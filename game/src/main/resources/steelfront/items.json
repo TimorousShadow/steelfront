@@ -1,0 +1,1088 @@
+{
+ "shell_90_apcbc": {
+  "name": "90 mm APCBC",
+  "info": "Solid shot. Best against armour hit square on.",
+  "stack": 8
+ },
+ "shell_90_heat": {
+  "name": "90 mm HEAT",
+  "info": "Same penetration at any range. Weak through tracks.",
+  "stack": 8
+ },
+ "shell_90_he": {
+  "name": "90 mm HE",
+  "info": "Large blast. Use on infantry, trucks and tracks.",
+  "stack": 8
+ },
+ "rounds_762": {
+  "name": "7.62 mm rounds",
+  "info": "Belt ammunition for coaxial machine guns."
+ },
+ "rounds_556": {
+  "name": "5.56 mm rounds",
+  "info": "Rifle ammunition."
+ },
+ "jerrycan": {
+  "name": "Jerrycan",
+  "info": "Adds 20 litres of fuel to a vehicle.",
+  "stack": 16
+ },
+ "repair_kit": {
+  "name": "Repair kit",
+  "info": "Fixes the most damaged part of a vehicle.",
+  "uses": 16
+ },
+ "fire_extinguisher": {
+  "name": "Fire extinguisher",
+  "info": "Puts out a burning vehicle.",
+  "uses": 8
+ },
+ "wrench": {
+  "name": "Heavy wrench",
+  "info": "Strips a wreck for parts.",
+  "stack": 1
+ },
+ "steel_plate": {
+  "name": "Steel plate"
+ },
+ "armor_plate": {
+  "name": "Rolled armour plate"
+ },
+ "machined_parts": {
+  "name": "Machined parts"
+ },
+ "rubber_pad": {
+  "name": "Rubber pad"
+ },
+ "track_link": {
+  "name": "Track link"
+ },
+ "road_wheel": {
+  "name": "Road wheel",
+  "stack": 16
+ },
+ "propellant": {
+  "name": "Propellant"
+ },
+ "brass_casing": {
+  "name": "Brass casing"
+ },
+ "optics": {
+  "name": "Gun optics",
+  "stack": 16
+ },
+ "electronics": {
+  "name": "Field electronics"
+ },
+ "diesel_engine": {
+  "name": "Diesel engine",
+  "stack": 1
+ },
+ "gun_barrel_90": {
+  "name": "90 mm gun barrel",
+  "stack": 1
+ },
+ "breech_90": {
+  "name": "90 mm breech",
+  "stack": 1
+ },
+ "rocket_70": {
+  "name": "70 mm rocket",
+  "info": "Unguided rocket for aircraft pods.",
+  "stack": 16
+ },
+ "rounds_20": {
+  "name": "20 mm rounds",
+  "info": "Cannon belts for helicopters."
+ },
+ "rounds_30": {
+  "name": "30 mm rounds",
+  "info": "Armour piercing belts for the A-10."
+ },
+ "geiger_counter": {
+  "name": "Geiger counter",
+  "info": "Clicks near radiation. Shows the rate and your dose while carried.",
+  "stack": 1
+ },
+ "iodine_tablets": {
+  "name": "Iodine tablets",
+  "info": "Use to lower your radiation dose by 1 Sv.",
+  "stack": 16
+ },
+ "pac3_missile": {
+  "name": "PAC-3 missile",
+  "info": "Load it in a PAC-3 battery to stop missiles and foreign aircraft.",
+  "stack": 16
+ },
+ "interceptor": {
+  "name": "Interceptor",
+  "info": "Load it in an interceptor battery to stop nuclear bombs in the air.",
+  "stack": 16
+ },
+ "oil_prospector": {
+  "name": "Oil prospector",
+  "info": "Use it to find the nearest oil field, then place a pumpjack there.",
+  "stack": 1
+ },
+ "binoculars": {
+  "name": "Binoculars",
+  "info": "Hold use to look. Shows range and bearing. Attack marks the spot for your faction.",
+  "stack": 1
+ },
+ "bandage": {
+  "name": "Bandage",
+  "info": "Stops bleeding and heals. Aim at a teammate to treat them, or sneak to treat yourself.",
+  "stack": 16
+ },
+ "tourniquet": {
+  "name": "Tourniquet",
+  "info": "Stops bleeding in one second. Does not heal.",
+  "stack": 8
+ },
+ "splint": {
+  "name": "Splint",
+  "info": "Sets a broken leg so you can run again.",
+  "stack": 8
+ },
+ "first_aid_kit": {
+  "name": "First aid kit",
+  "info": "Stops bleeding, sets broken legs and heals. Good for 4 uses.",
+  "uses": 4
+ },
+ "morphine": {
+  "name": "Morphine",
+  "info": "Walk normally on a broken leg for 2 minutes and heal slowly.",
+  "stack": 8
+ },
+ "adrenaline": {
+  "name": "Adrenaline",
+  "info": "Move faster for 20 seconds.",
+  "stack": 8
+ },
+ "blood_bag": {
+  "name": "Blood bag",
+  "info": "Heals a teammate by 8 hearts. You cannot use it on yourself.",
+  "stack": 4
+ },
+ "raw_uranium": {
+  "name": "Raw uranium"
+ },
+ "fuel_pellet": {
+  "name": "Fuel pellet"
+ },
+ "fuel_rod": {
+  "name": "Natural uranium rod",
+  "info": "Needs heavy water in the reactor to run. Breeds a little plutonium.",
+  "stack": 4
+ },
+ "turbine_engine": {
+  "name": "Turbine engine",
+  "stack": 1
+ },
+ "rotor_blade": {
+  "name": "Rotor blade",
+  "stack": 4
+ },
+ "airframe_panel": {
+  "name": "Airframe panel"
+ },
+ "avionics": {
+  "name": "Avionics",
+  "stack": 16
+ },
+ "iron_dust": {
+  "name": "Iron dust"
+ },
+ "iron_plate": {
+  "name": "Iron plate"
+ },
+ "iron_rod": {
+  "name": "Iron rod"
+ },
+ "iron_wire": {
+  "name": "Iron wire"
+ },
+ "iron_gear": {
+  "name": "Iron gear"
+ },
+ "iron_bolt": {
+  "name": "Iron bolts"
+ },
+ "iron_pipe": {
+  "name": "Iron pipe"
+ },
+ "copper_dust": {
+  "name": "Copper dust"
+ },
+ "copper_plate": {
+  "name": "Copper plate"
+ },
+ "copper_rod": {
+  "name": "Copper rod"
+ },
+ "copper_wire": {
+  "name": "Copper wire"
+ },
+ "copper_gear": {
+  "name": "Copper gear"
+ },
+ "copper_bolt": {
+  "name": "Copper bolts"
+ },
+ "copper_pipe": {
+  "name": "Copper pipe"
+ },
+ "gold_dust": {
+  "name": "Gold dust"
+ },
+ "gold_plate": {
+  "name": "Gold plate"
+ },
+ "gold_wire": {
+  "name": "Gold wire"
+ },
+ "steel_dust": {
+  "name": "Steel dust"
+ },
+ "steel_ingot": {
+  "name": "Steel ingot"
+ },
+ "steel_rod": {
+  "name": "Steel rod"
+ },
+ "steel_wire": {
+  "name": "Steel wire"
+ },
+ "steel_gear": {
+  "name": "Steel gear"
+ },
+ "steel_bolt": {
+  "name": "Steel bolts"
+ },
+ "steel_pipe": {
+  "name": "Steel pipe"
+ },
+ "stainless_steel_dust": {
+  "name": "Stainless steel dust"
+ },
+ "stainless_steel_ingot": {
+  "name": "Stainless steel ingot"
+ },
+ "stainless_steel_plate": {
+  "name": "Stainless steel plate"
+ },
+ "stainless_steel_rod": {
+  "name": "Stainless steel rod"
+ },
+ "stainless_steel_wire": {
+  "name": "Stainless steel wire"
+ },
+ "stainless_steel_gear": {
+  "name": "Stainless steel gear"
+ },
+ "stainless_steel_bolt": {
+  "name": "Stainless steel bolts"
+ },
+ "stainless_steel_pipe": {
+  "name": "Stainless steel pipe"
+ },
+ "raw_tin": {
+  "name": "Raw tin"
+ },
+ "tin_dust": {
+  "name": "Tin dust"
+ },
+ "tin_ingot": {
+  "name": "Tin ingot"
+ },
+ "tin_plate": {
+  "name": "Tin plate"
+ },
+ "tin_rod": {
+  "name": "Tin rod"
+ },
+ "tin_wire": {
+  "name": "Tin wire"
+ },
+ "tin_pipe": {
+  "name": "Tin pipe"
+ },
+ "raw_lead": {
+  "name": "Raw lead"
+ },
+ "lead_dust": {
+  "name": "Lead dust"
+ },
+ "lead_ingot": {
+  "name": "Lead ingot"
+ },
+ "lead_plate": {
+  "name": "Lead plate"
+ },
+ "lead_wire": {
+  "name": "Lead wire"
+ },
+ "lead_pipe": {
+  "name": "Lead pipe"
+ },
+ "raw_zinc": {
+  "name": "Raw zinc"
+ },
+ "zinc_dust": {
+  "name": "Zinc dust"
+ },
+ "zinc_ingot": {
+  "name": "Zinc ingot"
+ },
+ "zinc_plate": {
+  "name": "Zinc plate"
+ },
+ "zinc_rod": {
+  "name": "Zinc rod"
+ },
+ "zinc_wire": {
+  "name": "Zinc wire"
+ },
+ "zinc_gear": {
+  "name": "Zinc gear"
+ },
+ "zinc_bolt": {
+  "name": "Zinc bolts"
+ },
+ "zinc_pipe": {
+  "name": "Zinc pipe"
+ },
+ "raw_nickel": {
+  "name": "Raw nickel"
+ },
+ "nickel_dust": {
+  "name": "Nickel dust"
+ },
+ "nickel_ingot": {
+  "name": "Nickel ingot"
+ },
+ "nickel_plate": {
+  "name": "Nickel plate"
+ },
+ "nickel_rod": {
+  "name": "Nickel rod"
+ },
+ "nickel_wire": {
+  "name": "Nickel wire"
+ },
+ "nickel_gear": {
+  "name": "Nickel gear"
+ },
+ "nickel_bolt": {
+  "name": "Nickel bolts"
+ },
+ "nickel_pipe": {
+  "name": "Nickel pipe"
+ },
+ "raw_aluminium": {
+  "name": "Raw aluminium"
+ },
+ "aluminium_dust": {
+  "name": "Aluminium dust"
+ },
+ "aluminium_ingot": {
+  "name": "Aluminium ingot"
+ },
+ "aluminium_plate": {
+  "name": "Aluminium plate"
+ },
+ "aluminium_rod": {
+  "name": "Aluminium rod"
+ },
+ "aluminium_wire": {
+  "name": "Aluminium wire"
+ },
+ "aluminium_gear": {
+  "name": "Aluminium gear"
+ },
+ "aluminium_bolt": {
+  "name": "Aluminium bolts"
+ },
+ "aluminium_pipe": {
+  "name": "Aluminium pipe"
+ },
+ "raw_titanium": {
+  "name": "Raw titanium"
+ },
+ "titanium_dust": {
+  "name": "Titanium dust"
+ },
+ "titanium_ingot": {
+  "name": "Titanium ingot"
+ },
+ "titanium_plate": {
+  "name": "Titanium plate"
+ },
+ "titanium_rod": {
+  "name": "Titanium rod"
+ },
+ "titanium_wire": {
+  "name": "Titanium wire"
+ },
+ "titanium_gear": {
+  "name": "Titanium gear"
+ },
+ "titanium_bolt": {
+  "name": "Titanium bolts"
+ },
+ "titanium_pipe": {
+  "name": "Titanium pipe"
+ },
+ "raw_tungsten": {
+  "name": "Raw tungsten"
+ },
+ "tungsten_dust": {
+  "name": "Tungsten dust"
+ },
+ "tungsten_ingot": {
+  "name": "Tungsten ingot"
+ },
+ "tungsten_plate": {
+  "name": "Tungsten plate"
+ },
+ "tungsten_rod": {
+  "name": "Tungsten rod"
+ },
+ "tungsten_wire": {
+  "name": "Tungsten wire"
+ },
+ "tungsten_gear": {
+  "name": "Tungsten gear"
+ },
+ "tungsten_bolt": {
+  "name": "Tungsten bolts"
+ },
+ "tungsten_pipe": {
+  "name": "Tungsten pipe"
+ },
+ "raw_chromium": {
+  "name": "Raw chromium"
+ },
+ "chromium_dust": {
+  "name": "Chromium dust"
+ },
+ "chromium_ingot": {
+  "name": "Chromium ingot"
+ },
+ "chromium_plate": {
+  "name": "Chromium plate"
+ },
+ "chromium_rod": {
+  "name": "Chromium rod"
+ },
+ "chromium_wire": {
+  "name": "Chromium wire"
+ },
+ "chromium_gear": {
+  "name": "Chromium gear"
+ },
+ "chromium_bolt": {
+  "name": "Chromium bolts"
+ },
+ "chromium_pipe": {
+  "name": "Chromium pipe"
+ },
+ "raw_silver": {
+  "name": "Raw silver"
+ },
+ "silver_dust": {
+  "name": "Silver dust"
+ },
+ "silver_ingot": {
+  "name": "Silver ingot"
+ },
+ "silver_plate": {
+  "name": "Silver plate"
+ },
+ "silver_rod": {
+  "name": "Silver rod"
+ },
+ "silver_wire": {
+  "name": "Silver wire"
+ },
+ "raw_cobalt": {
+  "name": "Raw cobalt"
+ },
+ "cobalt_dust": {
+  "name": "Cobalt dust"
+ },
+ "cobalt_ingot": {
+  "name": "Cobalt ingot"
+ },
+ "cobalt_plate": {
+  "name": "Cobalt plate"
+ },
+ "cobalt_rod": {
+  "name": "Cobalt rod"
+ },
+ "raw_lithium": {
+  "name": "Raw lithium"
+ },
+ "lithium_dust": {
+  "name": "Lithium dust"
+ },
+ "lithium_ingot": {
+  "name": "Lithium ingot"
+ },
+ "lithium_plate": {
+  "name": "Lithium plate"
+ },
+ "lithium_wire": {
+  "name": "Lithium wire"
+ },
+ "raw_manganese": {
+  "name": "Raw manganese"
+ },
+ "manganese_dust": {
+  "name": "Manganese dust"
+ },
+ "manganese_ingot": {
+  "name": "Manganese ingot"
+ },
+ "manganese_plate": {
+  "name": "Manganese plate"
+ },
+ "manganese_rod": {
+  "name": "Manganese rod"
+ },
+ "raw_molybdenum": {
+  "name": "Raw molybdenum"
+ },
+ "molybdenum_dust": {
+  "name": "Molybdenum dust"
+ },
+ "molybdenum_ingot": {
+  "name": "Molybdenum ingot"
+ },
+ "molybdenum_plate": {
+  "name": "Molybdenum plate"
+ },
+ "molybdenum_rod": {
+  "name": "Molybdenum rod"
+ },
+ "molybdenum_wire": {
+  "name": "Molybdenum wire"
+ },
+ "molybdenum_gear": {
+  "name": "Molybdenum gear"
+ },
+ "molybdenum_bolt": {
+  "name": "Molybdenum bolts"
+ },
+ "molybdenum_pipe": {
+  "name": "Molybdenum pipe"
+ },
+ "raw_thorium": {
+  "name": "Raw thorium"
+ },
+ "thorium_dust": {
+  "name": "Thorium dust"
+ },
+ "thorium_ingot": {
+  "name": "Thorium ingot"
+ },
+ "thorium_plate": {
+  "name": "Thorium plate"
+ },
+ "thorium_rod": {
+  "name": "Thorium rod"
+ },
+ "bronze_dust": {
+  "name": "Bronze dust"
+ },
+ "bronze_ingot": {
+  "name": "Bronze ingot"
+ },
+ "bronze_plate": {
+  "name": "Bronze plate"
+ },
+ "bronze_rod": {
+  "name": "Bronze rod"
+ },
+ "bronze_wire": {
+  "name": "Bronze wire"
+ },
+ "bronze_gear": {
+  "name": "Bronze gear"
+ },
+ "bronze_bolt": {
+  "name": "Bronze bolts"
+ },
+ "bronze_pipe": {
+  "name": "Bronze pipe"
+ },
+ "brass_dust": {
+  "name": "Brass dust"
+ },
+ "brass_ingot": {
+  "name": "Brass ingot"
+ },
+ "brass_plate": {
+  "name": "Brass plate"
+ },
+ "brass_rod": {
+  "name": "Brass rod"
+ },
+ "brass_wire": {
+  "name": "Brass wire"
+ },
+ "brass_gear": {
+  "name": "Brass gear"
+ },
+ "brass_bolt": {
+  "name": "Brass bolts"
+ },
+ "brass_pipe": {
+  "name": "Brass pipe"
+ },
+ "raw_zirconium": {
+  "name": "Raw zirconium"
+ },
+ "zirconium_dust": {
+  "name": "Zirconium dust"
+ },
+ "zirconium_ingot": {
+  "name": "Zirconium ingot"
+ },
+ "zirconium_plate": {
+  "name": "Zirconium plate"
+ },
+ "zirconium_rod": {
+  "name": "Zirconium rod"
+ },
+ "zirconium_pipe": {
+  "name": "Zirconium pipe"
+ },
+ "sulfur": {
+  "name": "Sulfur"
+ },
+ "niter": {
+  "name": "Niter"
+ },
+ "salt": {
+  "name": "Salt"
+ },
+ "coal_dust": {
+  "name": "Coal dust"
+ },
+ "coke": {
+  "name": "Coke",
+  "info": "Burns hotter than coal. Gives more steel per ingot."
+ },
+ "graphite_dust": {
+  "name": "Graphite dust"
+ },
+ "graphite_rod": {
+  "name": "Graphite rod"
+ },
+ "silicon": {
+  "name": "Silicon"
+ },
+ "silicon_wafer": {
+  "name": "Silicon wafer"
+ },
+ "plastic_pellets": {
+  "name": "Plastic pellets"
+ },
+ "plastic_sheet": {
+  "name": "Plastic sheet"
+ },
+ "synthetic_rubber": {
+  "name": "Synthetic rubber"
+ },
+ "fiberglass": {
+  "name": "Fibreglass"
+ },
+ "carbon_fiber": {
+  "name": "Carbon fibre"
+ },
+ "ceramic_tile": {
+  "name": "Ceramic tile"
+ },
+ "aramid_cloth": {
+  "name": "Aramid cloth",
+  "info": "Woven armour fibre for vests and liners."
+ },
+ "concrete_mix": {
+  "name": "Concrete mix"
+ },
+ "rebar": {
+  "name": "Rebar"
+ },
+ "explosive_block": {
+  "name": "RDX block",
+  "info": "High explosive for warheads and charges."
+ },
+ "tnt_flakes": {
+  "name": "TNT flakes"
+ },
+ "solid_propellant": {
+  "name": "Solid rocket propellant"
+ },
+ "uranium_dust": {
+  "name": "Uranium dust"
+ },
+ "yellowcake": {
+  "name": "Yellowcake",
+  "info": "Uranium oxide. The start of every fuel rod and every warhead."
+ },
+ "biomass": {
+  "name": "Biomass"
+ },
+ "fertilizer": {
+  "name": "Fertiliser"
+ },
+ "resistor": {
+  "name": "Resistor"
+ },
+ "capacitor": {
+  "name": "Capacitor"
+ },
+ "diode": {
+  "name": "Diode"
+ },
+ "transistor": {
+  "name": "Transistor"
+ },
+ "inductor": {
+  "name": "Inductor"
+ },
+ "relay": {
+  "name": "Relay"
+ },
+ "vacuum_tube": {
+  "name": "Vacuum tube"
+ },
+ "circuit_board": {
+  "name": "Circuit board"
+ },
+ "microchip": {
+  "name": "Microchip"
+ },
+ "processor": {
+  "name": "Processor",
+  "stack": 16
+ },
+ "memory_module": {
+  "name": "Memory module",
+  "stack": 16
+ },
+ "control_unit": {
+  "name": "Control unit",
+  "info": "The brain of every large machine.",
+  "stack": 16
+ },
+ "power_supply": {
+  "name": "Power supply",
+  "stack": 16
+ },
+ "inverter": {
+  "name": "Inverter",
+  "stack": 16
+ },
+ "transformer": {
+  "name": "Transformer",
+  "stack": 16
+ },
+ "radio_module": {
+  "name": "Radio module",
+  "stack": 16
+ },
+ "antenna": {
+  "name": "Antenna",
+  "stack": 16
+ },
+ "radar_module": {
+  "name": "Radar module",
+  "stack": 16
+ },
+ "infrared_sensor": {
+  "name": "Infrared sensor",
+  "stack": 16
+ },
+ "laser_diode": {
+  "name": "Laser diode",
+  "stack": 16
+ },
+ "gyroscope": {
+  "name": "Gyroscope",
+  "stack": 16
+ },
+ "accelerometer": {
+  "name": "Accelerometer",
+  "stack": 16
+ },
+ "quartz_crystal": {
+  "name": "Oscillator crystal"
+ },
+ "gps_receiver": {
+  "name": "GPS receiver",
+  "stack": 16
+ },
+ "guidance_unit": {
+  "name": "Guidance unit",
+  "info": "Steers missiles and guided bombs.",
+  "stack": 8
+ },
+ "seeker_head": {
+  "name": "Heat seeker",
+  "info": "Finds hot engines. Used in anti-air missiles.",
+  "stack": 8
+ },
+ "display_panel": {
+  "name": "Display panel",
+  "stack": 16
+ },
+ "lithium_cell": {
+  "name": "Lithium cell"
+ },
+ "battery_pack": {
+  "name": "Battery pack",
+  "stack": 16
+ },
+ "lead_battery": {
+  "name": "Lead-acid battery",
+  "stack": 16
+ },
+ "photovoltaic_cell": {
+  "name": "Photovoltaic cell"
+ },
+ "fiber_optic_cable": {
+  "name": "Fibre optic cable"
+ },
+ "wiring_loom": {
+  "name": "Wiring loom"
+ },
+ "fuse_box": {
+  "name": "Fuse box",
+  "stack": 16
+ },
+ "ball_bearing": {
+  "name": "Ball bearing"
+ },
+ "crankshaft": {
+  "name": "Crankshaft",
+  "stack": 16
+ },
+ "camshaft": {
+  "name": "Camshaft",
+  "stack": 16
+ },
+ "piston": {
+  "name": "Piston",
+  "stack": 16
+ },
+ "cylinder_block": {
+  "name": "Cylinder block",
+  "stack": 4
+ },
+ "spark_plug": {
+  "name": "Spark plug"
+ },
+ "fuel_injector": {
+  "name": "Fuel injector",
+  "stack": 16
+ },
+ "turbocharger": {
+  "name": "Turbocharger",
+  "stack": 8
+ },
+ "radiator": {
+  "name": "Radiator",
+  "stack": 16
+ },
+ "exhaust_manifold": {
+  "name": "Exhaust manifold",
+  "stack": 16
+ },
+ "clutch": {
+  "name": "Clutch",
+  "stack": 16
+ },
+ "transmission": {
+  "name": "Transmission",
+  "stack": 4
+ },
+ "differential": {
+  "name": "Differential",
+  "stack": 8
+ },
+ "drive_shaft": {
+  "name": "Drive shaft",
+  "stack": 16
+ },
+ "suspension_spring": {
+  "name": "Suspension spring",
+  "stack": 16
+ },
+ "torsion_bar": {
+  "name": "Torsion bar",
+  "stack": 16
+ },
+ "hydraulic_cylinder": {
+  "name": "Hydraulic cylinder",
+  "stack": 16
+ },
+ "hydraulic_pump": {
+  "name": "Hydraulic pump",
+  "stack": 16
+ },
+ "electric_motor": {
+  "name": "Electric motor",
+  "stack": 16
+ },
+ "servo": {
+  "name": "Servo motor",
+  "stack": 16
+ },
+ "valve": {
+  "name": "Valve"
+ },
+ "pressure_gauge": {
+  "name": "Pressure gauge"
+ },
+ "gasket": {
+  "name": "Gasket"
+ },
+ "filter": {
+  "name": "Filter cartridge"
+ },
+ "heat_exchanger": {
+  "name": "Heat exchanger",
+  "stack": 8
+ },
+ "turbine_blade": {
+  "name": "Turbine blade"
+ },
+ "compressor": {
+  "name": "Compressor",
+  "stack": 8
+ },
+ "drill_bit": {
+  "name": "Drill bit",
+  "stack": 16
+ },
+ "rubber_tire": {
+  "name": "Rubber tyre",
+  "stack": 8
+ },
+ "machine_frame": {
+  "name": "Machine frame",
+  "info": "The base of every industrial machine.",
+  "stack": 16
+ },
+ "heavy_frame": {
+  "name": "Heavy machine frame",
+  "stack": 8
+ },
+ "low_enriched_uranium": {
+  "name": "Low enriched uranium",
+  "info": "5% U-235. Civil reactor grade."
+ },
+ "highly_enriched_uranium": {
+  "name": "Highly enriched uranium",
+  "info": "90% U-235. Weapons grade."
+ },
+ "depleted_uranium": {
+  "name": "Depleted uranium",
+  "info": "Very dense. Used in armour and penetrators."
+ },
+ "plutonium": {
+  "name": "Plutonium",
+  "info": "Bred in reactors and separated from spent fuel."
+ },
+ "thorium_pellet": {
+  "name": "Thorium pellet"
+ },
+ "leu_pellet": {
+  "name": "LEU fuel pellet"
+ },
+ "mox_pellet": {
+  "name": "MOX fuel pellet",
+  "info": "Mixed plutonium and uranium oxide."
+ },
+ "zirconium_cladding": {
+  "name": "Zirconium cladding"
+ },
+ "leu_fuel_rod": {
+  "name": "LEU fuel rod",
+  "info": "Civil fuel. Steady, forgiving and long lasting.",
+  "stack": 4
+ },
+ "mox_fuel_rod": {
+  "name": "MOX fuel rod",
+  "info": "Runs hotter than LEU and is harder to hold steady.",
+  "stack": 4
+ },
+ "thorium_fuel_rod": {
+  "name": "Thorium fuel rod",
+  "info": "Slow and very safe. Breeds no plutonium.",
+  "stack": 4
+ },
+ "breeder_rod": {
+  "name": "Breeder rod",
+  "info": "Natural uranium. Little power, but it breeds plutonium.",
+  "stack": 4
+ },
+ "spent_fuel_rod": {
+  "name": "Spent fuel rod",
+  "info": "Radioactive. Keep it in a cask or reprocess it.",
+  "stack": 4
+ },
+ "spent_breeder_rod": {
+  "name": "Irradiated breeder rod",
+  "info": "Radioactive. Holds plutonium.",
+  "stack": 4
+ },
+ "control_rod": {
+  "name": "Control rod",
+  "stack": 16
+ },
+ "neutron_reflector": {
+  "name": "Neutron reflector",
+  "stack": 16
+ },
+ "explosive_lens": {
+  "name": "Explosive lens",
+  "info": "Shaped charge that crushes a warhead core evenly.",
+  "stack": 16
+ },
+ "nuclear_core": {
+  "name": "Warhead core",
+  "info": "Weapons grade. Declared to every faction when it is made.",
+  "stack": 1
+ },
+ "refined_core": {
+  "name": "Refined warhead core",
+  "info": "Purity 80%. Harder for interceptors to stop.",
+  "stack": 1
+ },
+ "pure_core": {
+  "name": "Pure warhead core",
+  "info": "Purity 95%. Very hard for interceptors to stop.",
+  "stack": 1
+ },
+ "nuclear_waste": {
+  "name": "Nuclear waste",
+  "info": "Radioactive. Store it in a waste cask."
+ },
+ "lead_shielding": {
+  "name": "Lead shielding",
+  "stack": 16
+ },
+ "rocket_body": {
+  "name": "Rocket body",
+  "info": "Goes on a launch ramp. Add a nuclear bomb as the warhead.",
+  "stack": 1
+ },
+ "dosimeter": {
+  "name": "Dosimeter",
+  "info": "Shows your radiation dose while carried.",
+  "stack": 1
+ }
+}

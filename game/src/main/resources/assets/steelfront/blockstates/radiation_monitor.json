@@ -1,0 +1,1 @@
+{"variants": {"facing=north": {"model": "steelfront:block/radiation_monitor", "y": 0}, "facing=east": {"model": "steelfront:block/radiation_monitor", "y": 90}, "facing=south": {"model": "steelfront:block/radiation_monitor", "y": 180}, "facing=west": {"model": "steelfront:block/radiation_monitor", "y": 270}}}

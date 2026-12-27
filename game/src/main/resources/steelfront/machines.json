@@ -1,0 +1,591 @@
+{
+ "solar_panel": {
+  "name": "Solar panel",
+  "info": "Makes 12 FE/t in full sun. Needs open sky.",
+  "kind": "SOLAR",
+  "buffer": 4000,
+  "make": 12
+ },
+ "solar_array": {
+  "name": "Solar array",
+  "info": "Makes 60 FE/t in full sun. Needs open sky.",
+  "kind": "SOLAR",
+  "buffer": 20000,
+  "make": 60
+ },
+ "wind_turbine": {
+  "name": "Wind turbine",
+  "info": "Makes up to 90 FE/t. Higher is better, and storms help.",
+  "kind": "WIND",
+  "buffer": 20000,
+  "make": 90
+ },
+ "coal_generator": {
+  "name": "Coal generator",
+  "info": "Burns anything a furnace burns. Makes 40 FE/t.",
+  "kind": "BURNER",
+  "buffer": 20000,
+  "make": 40,
+  "in": 1
+ },
+ "diesel_generator": {
+  "name": "Diesel generator",
+  "info": "Burns diesel, biofuel, petrol or heavy oil. Makes 160 FE/t.",
+  "kind": "BURNER",
+  "buffer": 80000,
+  "make": 160,
+  "tanks": [
+   {
+    "capacity": 8000,
+    "fluids": [
+     "diesel",
+     "biofuel",
+     "petrol",
+     "heavy_oil"
+    ],
+    "out": false
+   }
+  ],
+  "fuels": {
+   "diesel": 320,
+   "biofuel": 200,
+   "petrol": 260,
+   "heavy_oil": 120
+  }
+ },
+ "gas_turbine": {
+  "name": "Gas turbine",
+  "info": "Burns kerosene, petroleum gas or hydrogen. Makes 480 FE/t.",
+  "kind": "BURNER",
+  "buffer": 200000,
+  "make": 480,
+  "tanks": [
+   {
+    "capacity": 16000,
+    "fluids": [
+     "kerosene",
+     "petroleum_gas",
+     "hydrogen"
+    ],
+    "out": false
+   }
+  ],
+  "fuels": {
+   "kerosene": 420,
+   "petroleum_gas": 300,
+   "hydrogen": 140
+  }
+ },
+ "steam_boiler": {
+  "name": "Steam boiler",
+  "info": "Burns fuel to turn water into steam.",
+  "kind": "BOILER",
+  "flow": 100,
+  "tanks": [
+   {
+    "capacity": 8000,
+    "fluids": [
+     "water"
+    ],
+    "out": false
+   },
+   {
+    "capacity": 16000,
+    "fluids": [
+     "steam"
+    ],
+    "out": true
+   }
+  ],
+  "in": 1
+ },
+ "steam_turbine": {
+  "name": "Steam turbine",
+  "info": "Turns 200 mB/t of steam into 500 FE/t and gives the water back.",
+  "kind": "TURBINE",
+  "buffer": 200000,
+  "make": 500,
+  "flow": 200,
+  "tanks": [
+   {
+    "capacity": 16000,
+    "fluids": [
+     "steam"
+    ],
+    "out": false
+   },
+   {
+    "capacity": 8000,
+    "fluids": [
+     "water"
+    ],
+    "out": true
+   }
+  ]
+ },
+ "large_steam_turbine": {
+  "name": "Large steam turbine",
+  "info": "Turns 800 mB/t of steam into 2400 FE/t. Built for reactors.",
+  "kind": "TURBINE",
+  "buffer": 1000000,
+  "make": 2400,
+  "flow": 800,
+  "tanks": [
+   {
+    "capacity": 64000,
+    "fluids": [
+     "steam"
+    ],
+    "out": false
+   },
+   {
+    "capacity": 16000,
+    "fluids": [
+     "water"
+    ],
+    "out": true
+   }
+  ]
+ },
+ "battery_bank": {
+  "name": "Battery bank",
+  "info": "Stores 1 million FE.",
+  "kind": "BATTERY",
+  "buffer": 1000000,
+  "flow": 800
+ },
+ "grid_battery": {
+  "name": "Grid battery",
+  "info": "Stores 12 million FE.",
+  "kind": "BATTERY",
+  "buffer": 12000000,
+  "flow": 6000
+ },
+ "water_pump": {
+  "name": "Water pump",
+  "info": "Place it on top of a water source. Pumps 50 mB/t.",
+  "kind": "PUMP",
+  "buffer": 4000,
+  "use": 4,
+  "flow": 50,
+  "tanks": [
+   {
+    "capacity": 8000,
+    "fluids": [
+     "water"
+    ],
+    "out": true
+   }
+  ]
+ },
+ "high_pressure_pump": {
+  "name": "High pressure pump",
+  "info": "Place it on top of a water source. Pumps 240 mB/t for reactors.",
+  "kind": "PUMP",
+  "buffer": 20000,
+  "use": 18,
+  "flow": 240,
+  "tanks": [
+   {
+    "capacity": 32000,
+    "fluids": [
+     "water"
+    ],
+    "out": true
+   }
+  ]
+ },
+ "pumpjack": {
+  "name": "Pumpjack",
+  "info": "Draws crude oil from an oil field. Find one with the oil prospector.",
+  "kind": "PUMPJACK",
+  "buffer": 20000,
+  "use": 20,
+  "flow": 25,
+  "tanks": [
+   {
+    "capacity": 16000,
+    "fluids": [
+     "crude_oil"
+    ],
+    "out": true
+   }
+  ]
+ },
+ "fluid_tank": {
+  "name": "Fluid tank",
+  "info": "Holds 32 buckets of any one fluid.",
+  "kind": "TANK",
+  "tanks": [
+   {
+    "capacity": 32000,
+    "fluids": [],
+    "out": true
+   }
+  ]
+ },
+ "storage_tank": {
+  "name": "Storage tank",
+  "info": "Holds 512 buckets of any one fluid.",
+  "kind": "TANK",
+  "tanks": [
+   {
+    "capacity": 512000,
+    "fluids": [],
+    "out": true
+   }
+  ]
+ },
+ "item_extractor": {
+  "name": "Item extractor",
+  "info": "Pulls items from the container behind it. Put items in the left slots to pull only those.",
+  "kind": "EXTRACTOR",
+  "buffer": 2000,
+  "use": 1,
+  "flow": 8,
+  "out": 3,
+  "in": 3
+ },
+ "crusher": {
+  "name": "Crusher",
+  "info": "Grinds raw ore into twice as much dust.",
+  "kind": "PROCESS",
+  "buffer": 8000,
+  "use": 16,
+  "out": 3,
+  "tanks": [],
+  "in": 3
+ },
+ "arc_furnace": {
+  "name": "Arc furnace",
+  "info": "Melts dust into ingots and makes alloys.",
+  "kind": "PROCESS",
+  "buffer": 8000,
+  "use": 40,
+  "out": 3,
+  "tanks": [],
+  "in": 6
+ },
+ "rolling_mill": {
+  "name": "Rolling mill",
+  "info": "Rolls ingots into plates without waste.",
+  "kind": "PROCESS",
+  "buffer": 8000,
+  "use": 16,
+  "out": 3,
+  "tanks": [],
+  "in": 3
+ },
+ "wire_drawer": {
+  "name": "Wire drawer",
+  "info": "Draws ingots into wire.",
+  "kind": "PROCESS",
+  "buffer": 8000,
+  "use": 10,
+  "out": 3,
+  "tanks": [],
+  "in": 3
+ },
+ "lathe": {
+  "name": "Lathe",
+  "info": "Turns ingots into rods and silicon into wafers.",
+  "kind": "PROCESS",
+  "buffer": 8000,
+  "use": 14,
+  "out": 3,
+  "tanks": [],
+  "in": 3
+ },
+ "pipe_bender": {
+  "name": "Pipe mill",
+  "info": "Forms ingots into pipe.",
+  "kind": "PROCESS",
+  "buffer": 8000,
+  "use": 14,
+  "out": 3,
+  "tanks": [],
+  "in": 3
+ },
+ "stamping_press": {
+  "name": "Stamping press",
+  "info": "Stamps plates into gears and rods into bolts.",
+  "kind": "PROCESS",
+  "buffer": 8000,
+  "use": 20,
+  "out": 3,
+  "tanks": [],
+  "in": 3
+ },
+ "chemical_plant": {
+  "name": "Chemical plant",
+  "info": "Makes acids, plastics, explosives and yellowcake.",
+  "kind": "PROCESS",
+  "buffer": 8000,
+  "use": 30,
+  "out": 3,
+  "tanks": [
+   {
+    "capacity": 8000,
+    "fluids": [],
+    "out": false
+   },
+   {
+    "capacity": 8000,
+    "fluids": [],
+    "out": false
+   },
+   {
+    "capacity": 8000,
+    "fluids": [],
+    "out": true
+   }
+  ],
+  "in": 3
+ },
+ "oil_refinery": {
+  "name": "Oil refinery",
+  "info": "Splits crude oil into diesel, petrol, kerosene, gas and heavy oil.",
+  "kind": "PROCESS",
+  "buffer": 12000,
+  "use": 60,
+  "out": 0,
+  "tanks": [
+   {
+    "capacity": 16000,
+    "fluids": [
+     "crude_oil"
+    ],
+    "out": false
+   },
+   {
+    "capacity": 8000,
+    "fluids": [
+     "diesel"
+    ],
+    "out": true
+   },
+   {
+    "capacity": 8000,
+    "fluids": [
+     "petrol"
+    ],
+    "out": true
+   },
+   {
+    "capacity": 8000,
+    "fluids": [
+     "kerosene"
+    ],
+    "out": true
+   },
+   {
+    "capacity": 8000,
+    "fluids": [
+     "petroleum_gas"
+    ],
+    "out": true
+   },
+   {
+    "capacity": 8000,
+    "fluids": [
+     "heavy_oil"
+    ],
+    "out": true
+   }
+  ],
+  "in": 0
+ },
+ "cracking_unit": {
+  "name": "Cracking unit",
+  "info": "Breaks heavy fuels into lighter ones with hydrogen.",
+  "kind": "PROCESS",
+  "buffer": 12000,
+  "use": 60,
+  "out": 0,
+  "tanks": [
+   {
+    "capacity": 16000,
+    "fluids": [
+     "heavy_oil",
+     "diesel"
+    ],
+    "out": false
+   },
+   {
+    "capacity": 8000,
+    "fluids": [
+     "hydrogen"
+    ],
+    "out": false
+   },
+   {
+    "capacity": 8000,
+    "fluids": [
+     "diesel",
+     "petrol"
+    ],
+    "out": true
+   },
+   {
+    "capacity": 8000,
+    "fluids": [
+     "petroleum_gas"
+    ],
+    "out": true
+   }
+  ],
+  "in": 0
+ },
+ "electrolyser": {
+  "name": "Electrolyser",
+  "info": "Splits water into hydrogen and oxygen.",
+  "kind": "PROCESS",
+  "buffer": 16000,
+  "use": 80,
+  "out": 0,
+  "tanks": [
+   {
+    "capacity": 8000,
+    "fluids": [
+     "water"
+    ],
+    "out": false
+   },
+   {
+    "capacity": 8000,
+    "fluids": [
+     "hydrogen"
+    ],
+    "out": true
+   },
+   {
+    "capacity": 8000,
+    "fluids": [
+     "oxygen"
+    ],
+    "out": true
+   }
+  ],
+  "in": 0
+ },
+ "cooling_tower": {
+  "name": "Cooling tower",
+  "info": "Condenses spare steam back into water.",
+  "kind": "PROCESS",
+  "buffer": 8000,
+  "use": 1,
+  "out": 0,
+  "tanks": [
+   {
+    "capacity": 32000,
+    "fluids": [
+     "steam"
+    ],
+    "out": false
+   },
+   {
+    "capacity": 8000,
+    "fluids": [
+     "water"
+    ],
+    "out": true
+   }
+  ],
+  "in": 0
+ },
+ "heavy_water_plant": {
+  "name": "Heavy water plant",
+  "info": "Separates heavy water for breeder reactors.",
+  "kind": "PROCESS",
+  "buffer": 16000,
+  "use": 80,
+  "out": 0,
+  "tanks": [
+   {
+    "capacity": 16000,
+    "fluids": [
+     "water"
+    ],
+    "out": false
+   },
+   {
+    "capacity": 8000,
+    "fluids": [
+     "heavy_water"
+    ],
+    "out": true
+   }
+  ],
+  "in": 0
+ },
+ "centrifuge": {
+  "name": "Gas centrifuge",
+  "info": "Enriches uranium. One pass gives civil fuel. Weapons grade takes far longer.",
+  "kind": "PROCESS",
+  "buffer": 32000,
+  "use": 160,
+  "out": 3,
+  "tanks": [
+   {
+    "capacity": 8000,
+    "fluids": [
+     "uranium_hexafluoride"
+    ],
+    "out": false
+   }
+  ],
+  "in": 3
+ },
+ "fuel_fabricator": {
+  "name": "Fuel fabricator",
+  "info": "Presses pellets and seals them into fuel rods.",
+  "kind": "PROCESS",
+  "buffer": 12000,
+  "use": 60,
+  "out": 3,
+  "tanks": [],
+  "in": 3
+ },
+ "reprocessing_plant": {
+  "name": "Reprocessing plant",
+  "info": "Separates plutonium and uranium from spent rods.",
+  "kind": "PROCESS",
+  "buffer": 24000,
+  "use": 120,
+  "out": 3,
+  "tanks": [
+   {
+    "capacity": 8000,
+    "fluids": [
+     "nitric_acid"
+    ],
+    "out": false
+   }
+  ],
+  "in": 3
+ },
+ "interceptor_battery": {
+  "name": "Interceptor battery",
+  "info": "Shoots at nuclear bombs aimed within 192 blocks. Each shot uses 5,000 FE. Purer warheads are harder to stop.",
+  "kind": "DEFENSE",
+  "buffer": 100000,
+  "use": 40,
+  "out": 0,
+  "in": 6
+ },
+ "pac3_battery": {
+  "name": "PAC-3 battery",
+  "info": "Stops missiles aimed within 320 blocks and shoots at foreign aircraft within 160. Load it with PAC-3 missiles. Each shot uses 8,000 FE.",
+  "kind": "DEFENSE",
+  "buffer": 200000,
+  "use": 60,
+  "out": 0,
+  "in": 6
+ },
+ "waste_cask": {
+  "name": "Waste cask",
+  "info": "Stores radioactive items safely. Nothing gets out.",
+  "kind": "CASK",
+  "in": 9
+ }
+}

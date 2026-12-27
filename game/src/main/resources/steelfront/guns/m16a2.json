@@ -1,0 +1,1 @@
+{"id": "m16a2", "name": "M16A2", "class": "Assault rifle", "mesh": "m16a2", "round": "ball_556", "magazine": 30, "rpm": 800, "modes": ["SEMI", "BURST"], "reload": 46, "spread_hip": 2.6, "spread_aim": 0.12, "recoil_up": 1.15, "recoil_side": 0.4, "zoom": 0.62, "weight": 3.8, "aim": [0, 7.3], "muzzle": [0, 4.5, -17]}

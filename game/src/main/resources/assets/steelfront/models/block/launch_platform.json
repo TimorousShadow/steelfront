@@ -1,0 +1,1 @@
+{"parent": "minecraft:block/cube_column", "textures": {"end": "steelfront:block/launch_platform", "side": "steelfront:block/launch_platform_side"}}

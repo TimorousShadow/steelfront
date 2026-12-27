@@ -1,0 +1,110 @@
+package dev.timorousshadow.steelfront.industry;
+
+import com.google.gson.reflect.TypeToken;
+import dev.timorousshadow.steelfront.Content;
+import dev.timorousshadow.steelfront.Specs;
+import dev.timorousshadow.steelfront.Steelfront;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+import net.minecraft.world.inventory.MenuType;
+import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.GlassBlock;
+import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.material.MapColor;
+import dev.timorousshadow.steelfront.nuclear.ConsoleBlock;
+import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraftforge.common.extensions.IForgeMenuType;
+import net.minecraftforge.eventbus.api.IEventBus;
+import net.minecraftforge.registries.DeferredRegister;
+import net.minecraftforge.registries.ForgeRegistries;
+import net.minecraftforge.registries.RegistryObject;
+
+public final class Industry {
+    public enum Kind { SOLAR, WIND, BURNER, BOILER, TURBINE, BATTERY, TANK, PUMP, PUMPJACK, PROCESS, EXTRACTOR, CASK, DEFENSE }
+
+    public static class Tank {
+        public List<String> fluids = List.of();
+        public int capacity = 8000;
+        public boolean out;
+    }
+
+    public static class Machine {
+        public String name, info;
+        public Kind kind;
+        public int buffer, use, make, flow, in, out;
+        public List<Tank> tanks = List.of();
+        public Map<String, Integer> fuels = Map.of();
+
+        public boolean gives() {
+            return make > 0 || kind == Kind.BATTERY;
+        }
+
+        public boolean takes() {
+            return use > 0 || kind == Kind.BATTERY;
+        }
+    }
+
+    public static class Process {
+        public String machine;
+        public int time;
+        public Map<String, Integer> in = Map.of(), out = Map.of(), fluidIn = Map.of(), fluidOut = Map.of();
+    }
+
+    public static final Map<String, Machine> MACHINES = Specs.read("machines.json", new TypeToken<LinkedHashMap<String, Machine>>() {}.getType());
+    public static final List<Process> PROCESSES = Specs.read("processes.json", new TypeToken<List<Process>>() {}.getType());
+    private static final DeferredRegister<Block> BLOCKS = DeferredRegister.create(ForgeRegistries.BLOCKS, Steelfront.ID);
+    private static final DeferredRegister<BlockEntityType<?>> ENTITIES = DeferredRegister.create(ForgeRegistries.BLOCK_ENTITY_TYPES, Steelfront.ID);
+    private static final DeferredRegister<MenuType<?>> MENUS = DeferredRegister.create(ForgeRegistries.MENU_TYPES, Steelfront.ID);
+    public static final Map<String, RegistryObject<Block>> BLOCK = new LinkedHashMap<>();
+    public static final RegistryObject<BlockEntityType<MachineEntity>> MACHINE = ENTITIES.register("machine", () -> BlockEntityType.Builder.of(MachineEntity::new, MACHINES.keySet().stream().map(id -> BLOCK.get(id).get()).toArray(Block[]::new)).build(null));
+    public static final RegistryObject<BlockEntityType<dev.timorousshadow.steelfront.nuclear.DisplayEntity>> DISPLAY = ENTITIES.register("status_display", () -> BlockEntityType.Builder.of(dev.timorousshadow.steelfront.nuclear.DisplayEntity::new, BLOCK.get("status_display").get()).build(null));
+    public static final RegistryObject<BlockEntityType<dev.timorousshadow.steelfront.launch.LaunchEntity>> RAMP = ENTITIES.register("launch_ramp", () -> BlockEntityType.Builder.of(dev.timorousshadow.steelfront.launch.LaunchEntity::new, BLOCK.get("launch_ramp").get()).build(null));
+    public static final RegistryObject<BlockEntityType<dev.timorousshadow.steelfront.launch.SocketEntity>> SOCKET = ENTITIES.register("launch_socket", () -> BlockEntityType.Builder.of(dev.timorousshadow.steelfront.launch.SocketEntity::new, BLOCK.get("launch_socket").get()).build(null));
+    public static final RegistryObject<BlockEntityType<dev.timorousshadow.steelfront.launch.DeskEntity>> DESK = ENTITIES.register("launch_desk", () -> BlockEntityType.Builder.of(dev.timorousshadow.steelfront.launch.DeskEntity::new, BLOCK.get("launch_desk").get()).build(null));
+    public static final RegistryObject<MenuType<MachineMenu>> MENU = MENUS.register("machine", () -> IForgeMenuType.create((id, inventory, buf) -> new MachineMenu(id, inventory, buf.readBlockPos())));
+
+    static {
+        MACHINES.forEach((id, spec) -> block(id, () -> new MachineBlock(spec)));
+        List<String> ores = Specs.read("ores.json", new TypeToken<List<String>>() {}.getType());
+        ores.forEach(id -> block(id, () -> new Block(net.minecraft.world.level.block.state.BlockBehaviour.Properties.copy(id.startsWith("deepslate") ? net.minecraft.world.level.block.Blocks.DEEPSLATE_IRON_ORE : net.minecraft.world.level.block.Blocks.IRON_ORE))));
+        BlockBehaviour.Properties concrete = BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_LIGHT_GRAY).strength(4, 30).requiresCorrectToolForDrops().sound(SoundType.STONE);
+        block("reinforced_concrete", () -> new Block(concrete));
+        block("hazard_concrete", () -> new Block(concrete));
+        block("lead_glass", () -> new GlassBlock(BlockBehaviour.Properties.copy(Blocks.GLASS).strength(3, 20)));
+        block("control_console", ConsoleBlock::new);
+        block("status_display", dev.timorousshadow.steelfront.nuclear.DisplayBlock::new);
+        block("warning_siren", () -> new dev.timorousshadow.steelfront.nuclear.WatchBlock(true));
+        block("radiation_monitor", () -> new dev.timorousshadow.steelfront.nuclear.WatchBlock(false));
+        block("launch_platform", () -> new Block(concrete));
+        block("launch_socket", () -> new dev.timorousshadow.steelfront.launch.SocketBlock(concrete));
+        block("launch_ramp", dev.timorousshadow.steelfront.launch.RampBlock::new);
+        block("launch_desk", dev.timorousshadow.steelfront.launch.DeskBlock::new);
+        block("signal_cable", () -> new ConduitBlock(Links.Type.SIGNAL));
+        block("power_cable", () -> new ConduitBlock(Links.Type.POWER));
+        block("fluid_pipe", () -> new ConduitBlock(Links.Type.FLUID));
+        block("item_tube", () -> new ConduitBlock(Links.Type.ITEM));
+    }
+
+    private Industry() {
+    }
+
+    private static void block(String id, java.util.function.Supplier<Block> make) {
+        BLOCK.put(id, BLOCKS.register(id, make));
+    }
+
+    public static void items() {
+        BLOCK.forEach((id, block) -> Content.item(id, () -> new BlockItem(block.get(), new Item.Properties())));
+    }
+
+    public static void register(IEventBus bus) {
+        BLOCKS.register(bus);
+        ENTITIES.register(bus);
+        MENUS.register(bus);
+        Fluids.register(bus);
+    }
+}

@@ -1,0 +1,3053 @@
+[
+ {
+  "result": "vt2a1",
+  "count": 1,
+  "category": "Vehicles",
+  "ingredients": {
+   "armor_plate": 32,
+   "track_link": 32,
+   "road_wheel": 16,
+   "diesel_engine": 1,
+   "gun_barrel_90": 1,
+   "breech_90": 1,
+   "optics": 2,
+   "electronics": 4
+  }
+ },
+ {
+  "result": "uh1",
+  "count": 1,
+  "category": "Vehicles",
+  "ingredients": {
+   "airframe_panel": 24,
+   "turbine_engine": 1,
+   "rotor_blade": 2,
+   "avionics": 2,
+   "optics": 1
+  }
+ },
+ {
+  "result": "ah1",
+  "count": 1,
+  "category": "Vehicles",
+  "ingredients": {
+   "airframe_panel": 24,
+   "turbine_engine": 1,
+   "rotor_blade": 2,
+   "avionics": 3,
+   "optics": 2,
+   "armor_plate": 4
+  }
+ },
+ {
+  "result": "a10",
+  "count": 1,
+  "category": "Vehicles",
+  "ingredients": {
+   "airframe_panel": 40,
+   "turbine_engine": 2,
+   "avionics": 4,
+   "optics": 2,
+   "armor_plate": 12,
+   "machined_parts": 12
+  }
+ },
+ {
+  "result": "m16a2",
+  "count": 1,
+  "category": "Weapons",
+  "ingredients": {
+   "steel_plate": 4,
+   "machined_parts": 3,
+   "minecraft:black_dye": 2
+  }
+ },
+ {
+  "result": "shell_90_apcbc",
+  "count": 2,
+  "category": "Ammunition",
+  "ingredients": {
+   "brass_casing": 2,
+   "propellant": 4,
+   "steel_plate": 2
+  }
+ },
+ {
+  "result": "shell_90_heat",
+  "count": 2,
+  "category": "Ammunition",
+  "ingredients": {
+   "brass_casing": 2,
+   "propellant": 4,
+   "minecraft:copper_ingot": 3
+  }
+ },
+ {
+  "result": "shell_90_he",
+  "count": 2,
+  "category": "Ammunition",
+  "ingredients": {
+   "brass_casing": 2,
+   "propellant": 4,
+   "minecraft:tnt": 1
+  }
+ },
+ {
+  "result": "rounds_762",
+  "count": 50,
+  "category": "Ammunition",
+  "ingredients": {
+   "brass_casing": 1,
+   "propellant": 1,
+   "minecraft:iron_ingot": 1
+  }
+ },
+ {
+  "result": "rounds_556",
+  "count": 60,
+  "category": "Ammunition",
+  "ingredients": {
+   "brass_casing": 1,
+   "propellant": 1,
+   "minecraft:iron_ingot": 1
+  }
+ },
+ {
+  "result": "rocket_70",
+  "count": 4,
+  "category": "Ammunition",
+  "ingredients": {
+   "steel_plate": 2,
+   "propellant": 4,
+   "minecraft:tnt": 1
+  }
+ },
+ {
+  "result": "rounds_20",
+  "count": 40,
+  "category": "Ammunition",
+  "ingredients": {
+   "brass_casing": 2,
+   "propellant": 2,
+   "steel_plate": 1
+  }
+ },
+ {
+  "result": "rounds_30",
+  "count": 40,
+  "category": "Ammunition",
+  "ingredients": {
+   "brass_casing": 3,
+   "propellant": 3,
+   "steel_plate": 2
+  }
+ },
+ {
+  "result": "grenade_frag",
+  "count": 4,
+  "category": "Bombs",
+  "ingredients": {
+   "steel_plate": 1,
+   "machined_parts": 1,
+   "minecraft:gunpowder": 3
+  }
+ },
+ {
+  "result": "grenade_smoke",
+  "count": 4,
+  "category": "Bombs",
+  "ingredients": {
+   "steel_plate": 1,
+   "machined_parts": 1,
+   "minecraft:white_dye": 2,
+   "minecraft:coal": 2
+  }
+ },
+ {
+  "result": "satchel",
+  "count": 1,
+  "category": "Bombs",
+  "ingredients": {
+   "minecraft:tnt": 2,
+   "minecraft:leather": 2,
+   "machined_parts": 1
+  }
+ },
+ {
+  "result": "mine_at",
+  "count": 2,
+  "category": "Bombs",
+  "ingredients": {
+   "steel_plate": 2,
+   "minecraft:tnt": 1,
+   "machined_parts": 1
+  }
+ },
+ {
+  "result": "bomb_250",
+  "count": 1,
+  "category": "Bombs",
+  "ingredients": {
+   "steel_plate": 6,
+   "minecraft:tnt": 3,
+   "machined_parts": 1
+  }
+ },
+ {
+  "result": "bomb_cluster",
+  "count": 1,
+  "category": "Bombs",
+  "ingredients": {
+   "steel_plate": 5,
+   "grenade_frag": 8,
+   "machined_parts": 2
+  }
+ },
+ {
+  "result": "bomb_napalm",
+  "count": 1,
+  "category": "Bombs",
+  "ingredients": {
+   "airframe_panel": 3,
+   "jerrycan": 2,
+   "minecraft:slime_ball": 4
+  }
+ },
+ {
+  "result": "bomb_nuclear",
+  "count": 1,
+  "category": "Bombs",
+  "ingredients": {
+   "armor_plate": 8,
+   "nuclear_core": 1,
+   "explosive_lens": 8,
+   "guidance_unit": 1,
+   "avionics": 2
+  }
+ },
+ {
+  "result": "bomb_nuclear_refined",
+  "count": 1,
+  "category": "Bombs",
+  "ingredients": {
+   "armor_plate": 8,
+   "refined_core": 1,
+   "explosive_lens": 8,
+   "guidance_unit": 1,
+   "avionics": 2
+  }
+ },
+ {
+  "result": "bomb_nuclear_pure",
+  "count": 1,
+  "category": "Bombs",
+  "ingredients": {
+   "armor_plate": 8,
+   "pure_core": 1,
+   "explosive_lens": 8,
+   "guidance_unit": 1,
+   "avionics": 2
+  }
+ },
+ {
+  "result": "pac3_missile",
+  "count": 2,
+  "category": "Bombs",
+  "ingredients": {
+   "interceptor": 2,
+   "avionics": 1,
+   "solid_propellant": 2
+  }
+ },
+ {
+  "result": "interceptor",
+  "count": 2,
+  "category": "Bombs",
+  "ingredients": {
+   "steel_plate": 4,
+   "guidance_unit": 1,
+   "solid_propellant": 2,
+   "explosive_block": 1
+  }
+ },
+ {
+  "result": "steel_plate",
+  "count": 2,
+  "category": "Parts",
+  "ingredients": {
+   "minecraft:iron_ingot": 2,
+   "minecraft:coal": 1
+  }
+ },
+ {
+  "result": "armor_plate",
+  "count": 1,
+  "category": "Parts",
+  "ingredients": {
+   "steel_plate": 3
+  }
+ },
+ {
+  "result": "machined_parts",
+  "count": 2,
+  "category": "Parts",
+  "ingredients": {
+   "steel_plate": 1,
+   "minecraft:redstone": 1
+  }
+ },
+ {
+  "result": "rubber_pad",
+  "count": 4,
+  "category": "Parts",
+  "ingredients": {
+   "minecraft:slime_ball": 1,
+   "minecraft:coal": 1
+  }
+ },
+ {
+  "result": "track_link",
+  "count": 4,
+  "category": "Parts",
+  "ingredients": {
+   "steel_plate": 2,
+   "rubber_pad": 2
+  }
+ },
+ {
+  "result": "road_wheel",
+  "count": 2,
+  "category": "Parts",
+  "ingredients": {
+   "steel_plate": 2,
+   "rubber_pad": 2,
+   "machined_parts": 1
+  }
+ },
+ {
+  "result": "propellant",
+  "count": 4,
+  "category": "Parts",
+  "ingredients": {
+   "minecraft:gunpowder": 2,
+   "minecraft:paper": 1
+  }
+ },
+ {
+  "result": "brass_casing",
+  "count": 4,
+  "category": "Parts",
+  "ingredients": {
+   "minecraft:copper_ingot": 2
+  }
+ },
+ {
+  "result": "optics",
+  "count": 1,
+  "category": "Parts",
+  "ingredients": {
+   "minecraft:glass": 2,
+   "minecraft:amethyst_shard": 1,
+   "machined_parts": 1
+  }
+ },
+ {
+  "result": "electronics",
+  "count": 2,
+  "category": "Parts",
+  "ingredients": {
+   "minecraft:redstone": 3,
+   "minecraft:copper_ingot": 1,
+   "minecraft:quartz": 1
+  }
+ },
+ {
+  "result": "diesel_engine",
+  "count": 1,
+  "category": "Parts",
+  "ingredients": {
+   "steel_plate": 12,
+   "machined_parts": 12,
+   "electronics": 1
+  }
+ },
+ {
+  "result": "gun_barrel_90",
+  "count": 1,
+  "category": "Parts",
+  "ingredients": {
+   "armor_plate": 8,
+   "machined_parts": 2
+  }
+ },
+ {
+  "result": "breech_90",
+  "count": 1,
+  "category": "Parts",
+  "ingredients": {
+   "armor_plate": 4,
+   "machined_parts": 6
+  }
+ },
+ {
+  "result": "airframe_panel",
+  "count": 2,
+  "category": "Parts",
+  "ingredients": {
+   "minecraft:iron_ingot": 2,
+   "minecraft:copper_ingot": 1
+  }
+ },
+ {
+  "result": "turbine_engine",
+  "count": 1,
+  "category": "Parts",
+  "ingredients": {
+   "steel_plate": 10,
+   "machined_parts": 14,
+   "electronics": 2
+  }
+ },
+ {
+  "result": "rotor_blade",
+  "count": 1,
+  "category": "Parts",
+  "ingredients": {
+   "airframe_panel": 4,
+   "machined_parts": 2
+  }
+ },
+ {
+  "result": "avionics",
+  "count": 1,
+  "category": "Parts",
+  "ingredients": {
+   "electronics": 2,
+   "optics": 1,
+   "steel_plate": 1
+  }
+ },
+ {
+  "result": "fuel_pellet",
+  "count": 1,
+  "category": "Parts",
+  "ingredients": {
+   "raw_uranium": 2
+  }
+ },
+ {
+  "result": "fuel_rod",
+  "count": 1,
+  "category": "Parts",
+  "ingredients": {
+   "fuel_pellet": 6,
+   "steel_plate": 2
+  }
+ },
+ {
+  "result": "reactor",
+  "count": 1,
+  "category": "Field gear",
+  "ingredients": {
+   "heavy_frame": 2,
+   "lead_shielding": 8,
+   "control_rod": 8,
+   "control_unit": 2,
+   "zirconium_cladding": 4
+  }
+ },
+ {
+  "result": "geiger_counter",
+  "count": 1,
+  "category": "Field gear",
+  "ingredients": {
+   "electronics": 1,
+   "steel_plate": 1,
+   "minecraft:yellow_dye": 1
+  }
+ },
+ {
+  "result": "iodine_tablets",
+  "count": 2,
+  "category": "Field gear",
+  "ingredients": {
+   "minecraft:dried_kelp": 4,
+   "minecraft:glass": 1
+  }
+ },
+ {
+  "result": "oil_prospector",
+  "count": 1,
+  "category": "Field gear",
+  "ingredients": {
+   "copper_wire": 6,
+   "steel_plate": 2,
+   "minecraft:redstone": 4,
+   "minecraft:glass": 1
+  }
+ },
+ {
+  "result": "binoculars",
+  "count": 1,
+  "category": "Field gear",
+  "ingredients": {
+   "optics": 2,
+   "steel_plate": 1,
+   "minecraft:leather": 1
+  }
+ },
+ {
+  "result": "bandage",
+  "count": 4,
+  "category": "Field gear",
+  "ingredients": {
+   "minecraft:white_wool": 2,
+   "minecraft:string": 2
+  }
+ },
+ {
+  "result": "tourniquet",
+  "count": 2,
+  "category": "Field gear",
+  "ingredients": {
+   "minecraft:leather": 1,
+   "minecraft:string": 2,
+   "minecraft:stick": 1
+  }
+ },
+ {
+  "result": "splint",
+  "count": 2,
+  "category": "Field gear",
+  "ingredients": {
+   "minecraft:stick": 4,
+   "minecraft:string": 2
+  }
+ },
+ {
+  "result": "first_aid_kit",
+  "count": 1,
+  "category": "Field gear",
+  "ingredients": {
+   "bandage": 4,
+   "splint": 1,
+   "tourniquet": 1,
+   "minecraft:red_dye": 1
+  }
+ },
+ {
+  "result": "morphine",
+  "count": 2,
+  "category": "Field gear",
+  "ingredients": {
+   "minecraft:poppy": 6,
+   "minecraft:glass": 1,
+   "minecraft:iron_nugget": 2
+  }
+ },
+ {
+  "result": "adrenaline",
+  "count": 2,
+  "category": "Field gear",
+  "ingredients": {
+   "minecraft:sugar": 6,
+   "minecraft:glowstone_dust": 2,
+   "minecraft:glass": 1
+  }
+ },
+ {
+  "result": "blood_bag",
+  "count": 1,
+  "category": "Field gear",
+  "ingredients": {
+   "minecraft:glass": 1,
+   "minecraft:slime_ball": 1,
+   "minecraft:red_dye": 2,
+   "minecraft:golden_apple": 1
+  }
+ },
+ {
+  "result": "jerrycan",
+  "count": 2,
+  "category": "Field gear",
+  "ingredients": {
+   "steel_plate": 1,
+   "minecraft:coal": 4
+  }
+ },
+ {
+  "result": "repair_kit",
+  "count": 1,
+  "category": "Field gear",
+  "ingredients": {
+   "steel_plate": 2,
+   "machined_parts": 4
+  }
+ },
+ {
+  "result": "fire_extinguisher",
+  "count": 1,
+  "category": "Field gear",
+  "ingredients": {
+   "steel_plate": 2,
+   "minecraft:red_dye": 1,
+   "minecraft:snowball": 4
+  }
+ },
+ {
+  "result": "wrench",
+  "count": 1,
+  "category": "Field gear",
+  "ingredients": {
+   "steel_plate": 3
+  }
+ },
+ {
+  "result": "iron_plate",
+  "count": 1,
+  "category": "Metals",
+  "ingredients": {
+   "minecraft:iron_ingot": 2
+  }
+ },
+ {
+  "result": "iron_rod",
+  "count": 1,
+  "category": "Metals",
+  "ingredients": {
+   "minecraft:iron_ingot": 1
+  }
+ },
+ {
+  "result": "iron_wire",
+  "count": 2,
+  "category": "Metals",
+  "ingredients": {
+   "minecraft:iron_ingot": 1
+  }
+ },
+ {
+  "result": "iron_gear",
+  "count": 1,
+  "category": "Metals",
+  "ingredients": {
+   "minecraft:iron_ingot": 5
+  }
+ },
+ {
+  "result": "iron_bolt",
+  "count": 4,
+  "category": "Metals",
+  "ingredients": {
+   "minecraft:iron_ingot": 1
+  }
+ },
+ {
+  "result": "iron_pipe",
+  "count": 2,
+  "category": "Metals",
+  "ingredients": {
+   "minecraft:iron_ingot": 3
+  }
+ },
+ {
+  "result": "copper_plate",
+  "count": 1,
+  "category": "Metals",
+  "ingredients": {
+   "minecraft:copper_ingot": 2
+  }
+ },
+ {
+  "result": "copper_rod",
+  "count": 1,
+  "category": "Metals",
+  "ingredients": {
+   "minecraft:copper_ingot": 1
+  }
+ },
+ {
+  "result": "copper_wire",
+  "count": 2,
+  "category": "Metals",
+  "ingredients": {
+   "minecraft:copper_ingot": 1
+  }
+ },
+ {
+  "result": "copper_gear",
+  "count": 1,
+  "category": "Metals",
+  "ingredients": {
+   "minecraft:copper_ingot": 5
+  }
+ },
+ {
+  "result": "copper_bolt",
+  "count": 4,
+  "category": "Metals",
+  "ingredients": {
+   "minecraft:copper_ingot": 1
+  }
+ },
+ {
+  "result": "copper_pipe",
+  "count": 2,
+  "category": "Metals",
+  "ingredients": {
+   "minecraft:copper_ingot": 3
+  }
+ },
+ {
+  "result": "gold_plate",
+  "count": 1,
+  "category": "Metals",
+  "ingredients": {
+   "minecraft:gold_ingot": 2
+  }
+ },
+ {
+  "result": "gold_wire",
+  "count": 2,
+  "category": "Metals",
+  "ingredients": {
+   "minecraft:gold_ingot": 1
+  }
+ },
+ {
+  "result": "steel_rod",
+  "count": 1,
+  "category": "Metals",
+  "ingredients": {
+   "steel_ingot": 1
+  }
+ },
+ {
+  "result": "steel_wire",
+  "count": 2,
+  "category": "Metals",
+  "ingredients": {
+   "steel_ingot": 1
+  }
+ },
+ {
+  "result": "steel_gear",
+  "count": 1,
+  "category": "Metals",
+  "ingredients": {
+   "steel_ingot": 5
+  }
+ },
+ {
+  "result": "steel_bolt",
+  "count": 4,
+  "category": "Metals",
+  "ingredients": {
+   "steel_ingot": 1
+  }
+ },
+ {
+  "result": "steel_pipe",
+  "count": 2,
+  "category": "Metals",
+  "ingredients": {
+   "steel_ingot": 3
+  }
+ },
+ {
+  "result": "stainless_steel_plate",
+  "count": 1,
+  "category": "Metals",
+  "ingredients": {
+   "stainless_steel_ingot": 2
+  }
+ },
+ {
+  "result": "stainless_steel_rod",
+  "count": 1,
+  "category": "Metals",
+  "ingredients": {
+   "stainless_steel_ingot": 1
+  }
+ },
+ {
+  "result": "stainless_steel_wire",
+  "count": 2,
+  "category": "Metals",
+  "ingredients": {
+   "stainless_steel_ingot": 1
+  }
+ },
+ {
+  "result": "stainless_steel_gear",
+  "count": 1,
+  "category": "Metals",
+  "ingredients": {
+   "stainless_steel_ingot": 5
+  }
+ },
+ {
+  "result": "stainless_steel_bolt",
+  "count": 4,
+  "category": "Metals",
+  "ingredients": {
+   "stainless_steel_ingot": 1
+  }
+ },
+ {
+  "result": "stainless_steel_pipe",
+  "count": 2,
+  "category": "Metals",
+  "ingredients": {
+   "stainless_steel_ingot": 3
+  }
+ },
+ {
+  "result": "tin_plate",
+  "count": 1,
+  "category": "Metals",
+  "ingredients": {
+   "tin_ingot": 2
+  }
+ },
+ {
+  "result": "tin_rod",
+  "count": 1,
+  "category": "Metals",
+  "ingredients": {
+   "tin_ingot": 1
+  }
+ },
+ {
+  "result": "tin_wire",
+  "count": 2,
+  "category": "Metals",
+  "ingredients": {
+   "tin_ingot": 1
+  }
+ },
+ {
+  "result": "tin_pipe",
+  "count": 2,
+  "category": "Metals",
+  "ingredients": {
+   "tin_ingot": 3
+  }
+ },
+ {
+  "result": "lead_plate",
+  "count": 1,
+  "category": "Metals",
+  "ingredients": {
+   "lead_ingot": 2
+  }
+ },
+ {
+  "result": "lead_wire",
+  "count": 2,
+  "category": "Metals",
+  "ingredients": {
+   "lead_ingot": 1
+  }
+ },
+ {
+  "result": "lead_pipe",
+  "count": 2,
+  "category": "Metals",
+  "ingredients": {
+   "lead_ingot": 3
+  }
+ },
+ {
+  "result": "zinc_plate",
+  "count": 1,
+  "category": "Metals",
+  "ingredients": {
+   "zinc_ingot": 2
+  }
+ },
+ {
+  "result": "zinc_rod",
+  "count": 1,
+  "category": "Metals",
+  "ingredients": {
+   "zinc_ingot": 1
+  }
+ },
+ {
+  "result": "zinc_wire",
+  "count": 2,
+  "category": "Metals",
+  "ingredients": {
+   "zinc_ingot": 1
+  }
+ },
+ {
+  "result": "zinc_gear",
+  "count": 1,
+  "category": "Metals",
+  "ingredients": {
+   "zinc_ingot": 5
+  }
+ },
+ {
+  "result": "zinc_bolt",
+  "count": 4,
+  "category": "Metals",
+  "ingredients": {
+   "zinc_ingot": 1
+  }
+ },
+ {
+  "result": "zinc_pipe",
+  "count": 2,
+  "category": "Metals",
+  "ingredients": {
+   "zinc_ingot": 3
+  }
+ },
+ {
+  "result": "nickel_plate",
+  "count": 1,
+  "category": "Metals",
+  "ingredients": {
+   "nickel_ingot": 2
+  }
+ },
+ {
+  "result": "nickel_rod",
+  "count": 1,
+  "category": "Metals",
+  "ingredients": {
+   "nickel_ingot": 1
+  }
+ },
+ {
+  "result": "nickel_wire",
+  "count": 2,
+  "category": "Metals",
+  "ingredients": {
+   "nickel_ingot": 1
+  }
+ },
+ {
+  "result": "nickel_gear",
+  "count": 1,
+  "category": "Metals",
+  "ingredients": {
+   "nickel_ingot": 5
+  }
+ },
+ {
+  "result": "nickel_bolt",
+  "count": 4,
+  "category": "Metals",
+  "ingredients": {
+   "nickel_ingot": 1
+  }
+ },
+ {
+  "result": "nickel_pipe",
+  "count": 2,
+  "category": "Metals",
+  "ingredients": {
+   "nickel_ingot": 3
+  }
+ },
+ {
+  "result": "aluminium_plate",
+  "count": 1,
+  "category": "Metals",
+  "ingredients": {
+   "aluminium_ingot": 2
+  }
+ },
+ {
+  "result": "aluminium_rod",
+  "count": 1,
+  "category": "Metals",
+  "ingredients": {
+   "aluminium_ingot": 1
+  }
+ },
+ {
+  "result": "aluminium_wire",
+  "count": 2,
+  "category": "Metals",
+  "ingredients": {
+   "aluminium_ingot": 1
+  }
+ },
+ {
+  "result": "aluminium_gear",
+  "count": 1,
+  "category": "Metals",
+  "ingredients": {
+   "aluminium_ingot": 5
+  }
+ },
+ {
+  "result": "aluminium_bolt",
+  "count": 4,
+  "category": "Metals",
+  "ingredients": {
+   "aluminium_ingot": 1
+  }
+ },
+ {
+  "result": "aluminium_pipe",
+  "count": 2,
+  "category": "Metals",
+  "ingredients": {
+   "aluminium_ingot": 3
+  }
+ },
+ {
+  "result": "titanium_plate",
+  "count": 1,
+  "category": "Metals",
+  "ingredients": {
+   "titanium_ingot": 2
+  }
+ },
+ {
+  "result": "titanium_rod",
+  "count": 1,
+  "category": "Metals",
+  "ingredients": {
+   "titanium_ingot": 1
+  }
+ },
+ {
+  "result": "titanium_wire",
+  "count": 2,
+  "category": "Metals",
+  "ingredients": {
+   "titanium_ingot": 1
+  }
+ },
+ {
+  "result": "titanium_gear",
+  "count": 1,
+  "category": "Metals",
+  "ingredients": {
+   "titanium_ingot": 5
+  }
+ },
+ {
+  "result": "titanium_bolt",
+  "count": 4,
+  "category": "Metals",
+  "ingredients": {
+   "titanium_ingot": 1
+  }
+ },
+ {
+  "result": "titanium_pipe",
+  "count": 2,
+  "category": "Metals",
+  "ingredients": {
+   "titanium_ingot": 3
+  }
+ },
+ {
+  "result": "tungsten_plate",
+  "count": 1,
+  "category": "Metals",
+  "ingredients": {
+   "tungsten_ingot": 2
+  }
+ },
+ {
+  "result": "tungsten_rod",
+  "count": 1,
+  "category": "Metals",
+  "ingredients": {
+   "tungsten_ingot": 1
+  }
+ },
+ {
+  "result": "tungsten_wire",
+  "count": 2,
+  "category": "Metals",
+  "ingredients": {
+   "tungsten_ingot": 1
+  }
+ },
+ {
+  "result": "tungsten_gear",
+  "count": 1,
+  "category": "Metals",
+  "ingredients": {
+   "tungsten_ingot": 5
+  }
+ },
+ {
+  "result": "tungsten_bolt",
+  "count": 4,
+  "category": "Metals",
+  "ingredients": {
+   "tungsten_ingot": 1
+  }
+ },
+ {
+  "result": "tungsten_pipe",
+  "count": 2,
+  "category": "Metals",
+  "ingredients": {
+   "tungsten_ingot": 3
+  }
+ },
+ {
+  "result": "chromium_plate",
+  "count": 1,
+  "category": "Metals",
+  "ingredients": {
+   "chromium_ingot": 2
+  }
+ },
+ {
+  "result": "chromium_rod",
+  "count": 1,
+  "category": "Metals",
+  "ingredients": {
+   "chromium_ingot": 1
+  }
+ },
+ {
+  "result": "chromium_wire",
+  "count": 2,
+  "category": "Metals",
+  "ingredients": {
+   "chromium_ingot": 1
+  }
+ },
+ {
+  "result": "chromium_gear",
+  "count": 1,
+  "category": "Metals",
+  "ingredients": {
+   "chromium_ingot": 5
+  }
+ },
+ {
+  "result": "chromium_bolt",
+  "count": 4,
+  "category": "Metals",
+  "ingredients": {
+   "chromium_ingot": 1
+  }
+ },
+ {
+  "result": "chromium_pipe",
+  "count": 2,
+  "category": "Metals",
+  "ingredients": {
+   "chromium_ingot": 3
+  }
+ },
+ {
+  "result": "silver_plate",
+  "count": 1,
+  "category": "Metals",
+  "ingredients": {
+   "silver_ingot": 2
+  }
+ },
+ {
+  "result": "silver_rod",
+  "count": 1,
+  "category": "Metals",
+  "ingredients": {
+   "silver_ingot": 1
+  }
+ },
+ {
+  "result": "silver_wire",
+  "count": 2,
+  "category": "Metals",
+  "ingredients": {
+   "silver_ingot": 1
+  }
+ },
+ {
+  "result": "cobalt_plate",
+  "count": 1,
+  "category": "Metals",
+  "ingredients": {
+   "cobalt_ingot": 2
+  }
+ },
+ {
+  "result": "cobalt_rod",
+  "count": 1,
+  "category": "Metals",
+  "ingredients": {
+   "cobalt_ingot": 1
+  }
+ },
+ {
+  "result": "lithium_plate",
+  "count": 1,
+  "category": "Metals",
+  "ingredients": {
+   "lithium_ingot": 2
+  }
+ },
+ {
+  "result": "lithium_wire",
+  "count": 2,
+  "category": "Metals",
+  "ingredients": {
+   "lithium_ingot": 1
+  }
+ },
+ {
+  "result": "manganese_plate",
+  "count": 1,
+  "category": "Metals",
+  "ingredients": {
+   "manganese_ingot": 2
+  }
+ },
+ {
+  "result": "manganese_rod",
+  "count": 1,
+  "category": "Metals",
+  "ingredients": {
+   "manganese_ingot": 1
+  }
+ },
+ {
+  "result": "molybdenum_plate",
+  "count": 1,
+  "category": "Metals",
+  "ingredients": {
+   "molybdenum_ingot": 2
+  }
+ },
+ {
+  "result": "molybdenum_rod",
+  "count": 1,
+  "category": "Metals",
+  "ingredients": {
+   "molybdenum_ingot": 1
+  }
+ },
+ {
+  "result": "molybdenum_wire",
+  "count": 2,
+  "category": "Metals",
+  "ingredients": {
+   "molybdenum_ingot": 1
+  }
+ },
+ {
+  "result": "molybdenum_gear",
+  "count": 1,
+  "category": "Metals",
+  "ingredients": {
+   "molybdenum_ingot": 5
+  }
+ },
+ {
+  "result": "molybdenum_bolt",
+  "count": 4,
+  "category": "Metals",
+  "ingredients": {
+   "molybdenum_ingot": 1
+  }
+ },
+ {
+  "result": "molybdenum_pipe",
+  "count": 2,
+  "category": "Metals",
+  "ingredients": {
+   "molybdenum_ingot": 3
+  }
+ },
+ {
+  "result": "thorium_plate",
+  "count": 1,
+  "category": "Metals",
+  "ingredients": {
+   "thorium_ingot": 2
+  }
+ },
+ {
+  "result": "thorium_rod",
+  "count": 1,
+  "category": "Metals",
+  "ingredients": {
+   "thorium_ingot": 1
+  }
+ },
+ {
+  "result": "bronze_plate",
+  "count": 1,
+  "category": "Metals",
+  "ingredients": {
+   "bronze_ingot": 2
+  }
+ },
+ {
+  "result": "bronze_rod",
+  "count": 1,
+  "category": "Metals",
+  "ingredients": {
+   "bronze_ingot": 1
+  }
+ },
+ {
+  "result": "bronze_wire",
+  "count": 2,
+  "category": "Metals",
+  "ingredients": {
+   "bronze_ingot": 1
+  }
+ },
+ {
+  "result": "bronze_gear",
+  "count": 1,
+  "category": "Metals",
+  "ingredients": {
+   "bronze_ingot": 5
+  }
+ },
+ {
+  "result": "bronze_bolt",
+  "count": 4,
+  "category": "Metals",
+  "ingredients": {
+   "bronze_ingot": 1
+  }
+ },
+ {
+  "result": "bronze_pipe",
+  "count": 2,
+  "category": "Metals",
+  "ingredients": {
+   "bronze_ingot": 3
+  }
+ },
+ {
+  "result": "brass_plate",
+  "count": 1,
+  "category": "Metals",
+  "ingredients": {
+   "brass_ingot": 2
+  }
+ },
+ {
+  "result": "brass_rod",
+  "count": 1,
+  "category": "Metals",
+  "ingredients": {
+   "brass_ingot": 1
+  }
+ },
+ {
+  "result": "brass_wire",
+  "count": 2,
+  "category": "Metals",
+  "ingredients": {
+   "brass_ingot": 1
+  }
+ },
+ {
+  "result": "brass_gear",
+  "count": 1,
+  "category": "Metals",
+  "ingredients": {
+   "brass_ingot": 5
+  }
+ },
+ {
+  "result": "brass_bolt",
+  "count": 4,
+  "category": "Metals",
+  "ingredients": {
+   "brass_ingot": 1
+  }
+ },
+ {
+  "result": "brass_pipe",
+  "count": 2,
+  "category": "Metals",
+  "ingredients": {
+   "brass_ingot": 3
+  }
+ },
+ {
+  "result": "zirconium_plate",
+  "count": 1,
+  "category": "Metals",
+  "ingredients": {
+   "zirconium_ingot": 2
+  }
+ },
+ {
+  "result": "zirconium_rod",
+  "count": 1,
+  "category": "Metals",
+  "ingredients": {
+   "zirconium_ingot": 1
+  }
+ },
+ {
+  "result": "zirconium_pipe",
+  "count": 2,
+  "category": "Metals",
+  "ingredients": {
+   "zirconium_ingot": 3
+  }
+ },
+ {
+  "result": "steel_ingot",
+  "count": 1,
+  "category": "Metals",
+  "ingredients": {
+   "minecraft:iron_ingot": 2,
+   "minecraft:coal": 1
+  }
+ },
+ {
+  "result": "bronze_ingot",
+  "count": 3,
+  "category": "Metals",
+  "ingredients": {
+   "minecraft:copper_ingot": 3,
+   "tin_ingot": 1
+  }
+ },
+ {
+  "result": "brass_ingot",
+  "count": 3,
+  "category": "Metals",
+  "ingredients": {
+   "minecraft:copper_ingot": 3,
+   "zinc_ingot": 1
+  }
+ },
+ {
+  "result": "stainless_steel_ingot",
+  "count": 2,
+  "category": "Metals",
+  "ingredients": {
+   "steel_ingot": 2,
+   "chromium_ingot": 1,
+   "nickel_ingot": 1
+  }
+ },
+ {
+  "result": "graphite_rod",
+  "count": 1,
+  "category": "Materials",
+  "ingredients": {
+   "minecraft:coal": 6
+  }
+ },
+ {
+  "result": "synthetic_rubber",
+  "count": 2,
+  "category": "Materials",
+  "ingredients": {
+   "minecraft:dried_kelp": 4,
+   "sulfur": 1
+  }
+ },
+ {
+  "result": "fiberglass",
+  "count": 2,
+  "category": "Materials",
+  "ingredients": {
+   "minecraft:glass": 2,
+   "plastic_sheet": 1
+  }
+ },
+ {
+  "result": "ceramic_tile",
+  "count": 2,
+  "category": "Materials",
+  "ingredients": {
+   "minecraft:brick": 4,
+   "minecraft:quartz": 1
+  }
+ },
+ {
+  "result": "concrete_mix",
+  "count": 4,
+  "category": "Materials",
+  "ingredients": {
+   "minecraft:gravel": 2,
+   "minecraft:sand": 2,
+   "minecraft:clay_ball": 1
+  }
+ },
+ {
+  "result": "rebar",
+  "count": 2,
+  "category": "Materials",
+  "ingredients": {
+   "steel_rod": 2
+  }
+ },
+ {
+  "result": "resistor",
+  "count": 4,
+  "category": "Electronics",
+  "ingredients": {
+   "graphite_dust": 1,
+   "copper_wire": 1
+  }
+ },
+ {
+  "result": "capacitor",
+  "count": 4,
+  "category": "Electronics",
+  "ingredients": {
+   "aluminium_plate": 1,
+   "plastic_sheet": 1
+  }
+ },
+ {
+  "result": "diode",
+  "count": 4,
+  "category": "Electronics",
+  "ingredients": {
+   "silicon_wafer": 1,
+   "copper_wire": 1
+  }
+ },
+ {
+  "result": "transistor",
+  "count": 4,
+  "category": "Electronics",
+  "ingredients": {
+   "silicon_wafer": 1,
+   "tin_wire": 1
+  }
+ },
+ {
+  "result": "inductor",
+  "count": 2,
+  "category": "Electronics",
+  "ingredients": {
+   "copper_wire": 3,
+   "minecraft:iron_ingot": 1
+  }
+ },
+ {
+  "result": "relay",
+  "count": 2,
+  "category": "Electronics",
+  "ingredients": {
+   "copper_wire": 2,
+   "plastic_sheet": 1,
+   "iron_rod": 1
+  }
+ },
+ {
+  "result": "vacuum_tube",
+  "count": 1,
+  "category": "Electronics",
+  "ingredients": {
+   "minecraft:glass": 1,
+   "tungsten_wire": 1
+  }
+ },
+ {
+  "result": "circuit_board",
+  "count": 2,
+  "category": "Electronics",
+  "ingredients": {
+   "plastic_sheet": 1,
+   "copper_wire": 4
+  }
+ },
+ {
+  "result": "microchip",
+  "count": 2,
+  "category": "Electronics",
+  "ingredients": {
+   "silicon_wafer": 2,
+   "gold_wire": 1,
+   "plastic_sheet": 1
+  }
+ },
+ {
+  "result": "processor",
+  "count": 1,
+  "category": "Electronics",
+  "ingredients": {
+   "microchip": 4,
+   "gold_wire": 2,
+   "silver_wire": 1
+  }
+ },
+ {
+  "result": "memory_module",
+  "count": 1,
+  "category": "Electronics",
+  "ingredients": {
+   "circuit_board": 1,
+   "microchip": 4
+  }
+ },
+ {
+  "result": "control_unit",
+  "count": 1,
+  "category": "Electronics",
+  "ingredients": {
+   "circuit_board": 2,
+   "processor": 1,
+   "relay": 2,
+   "capacitor": 4
+  }
+ },
+ {
+  "result": "power_supply",
+  "count": 1,
+  "category": "Electronics",
+  "ingredients": {
+   "inductor": 2,
+   "capacitor": 4,
+   "diode": 4,
+   "steel_plate": 1
+  }
+ },
+ {
+  "result": "inverter",
+  "count": 1,
+  "category": "Electronics",
+  "ingredients": {
+   "power_supply": 1,
+   "transistor": 4,
+   "copper_wire": 4
+  }
+ },
+ {
+  "result": "transformer",
+  "count": 1,
+  "category": "Electronics",
+  "ingredients": {
+   "copper_wire": 12,
+   "iron_plate": 4
+  }
+ },
+ {
+  "result": "radio_module",
+  "count": 1,
+  "category": "Electronics",
+  "ingredients": {
+   "circuit_board": 1,
+   "transistor": 4,
+   "inductor": 2
+  }
+ },
+ {
+  "result": "antenna",
+  "count": 1,
+  "category": "Electronics",
+  "ingredients": {
+   "aluminium_rod": 3,
+   "copper_wire": 2
+  }
+ },
+ {
+  "result": "radar_module",
+  "count": 1,
+  "category": "Electronics",
+  "ingredients": {
+   "radio_module": 2,
+   "processor": 1,
+   "antenna": 1
+  }
+ },
+ {
+  "result": "infrared_sensor",
+  "count": 1,
+  "category": "Electronics",
+  "ingredients": {
+   "silicon_wafer": 2,
+   "optics": 1,
+   "microchip": 2
+  }
+ },
+ {
+  "result": "laser_diode",
+  "count": 1,
+  "category": "Electronics",
+  "ingredients": {
+   "diode": 4,
+   "optics": 1,
+   "gold_wire": 1
+  }
+ },
+ {
+  "result": "gyroscope",
+  "count": 1,
+  "category": "Electronics",
+  "ingredients": {
+   "brass_gear": 1,
+   "tungsten_rod": 1,
+   "steel_bolt": 4
+  }
+ },
+ {
+  "result": "accelerometer",
+  "count": 1,
+  "category": "Electronics",
+  "ingredients": {
+   "microchip": 1,
+   "quartz_crystal": 1
+  }
+ },
+ {
+  "result": "quartz_crystal",
+  "count": 2,
+  "category": "Electronics",
+  "ingredients": {
+   "minecraft:quartz": 1,
+   "silver_wire": 1
+  }
+ },
+ {
+  "result": "gps_receiver",
+  "count": 1,
+  "category": "Electronics",
+  "ingredients": {
+   "radio_module": 1,
+   "quartz_crystal": 1,
+   "processor": 1
+  }
+ },
+ {
+  "result": "guidance_unit",
+  "count": 1,
+  "category": "Electronics",
+  "ingredients": {
+   "gps_receiver": 1,
+   "gyroscope": 1,
+   "accelerometer": 2,
+   "processor": 1
+  }
+ },
+ {
+  "result": "seeker_head",
+  "count": 1,
+  "category": "Electronics",
+  "ingredients": {
+   "infrared_sensor": 1,
+   "gyroscope": 1,
+   "processor": 1
+  }
+ },
+ {
+  "result": "display_panel",
+  "count": 1,
+  "category": "Electronics",
+  "ingredients": {
+   "circuit_board": 1,
+   "minecraft:glass": 2,
+   "transistor": 4
+  }
+ },
+ {
+  "result": "lithium_cell",
+  "count": 2,
+  "category": "Electronics",
+  "ingredients": {
+   "lithium_dust": 1,
+   "graphite_dust": 1,
+   "aluminium_plate": 1
+  }
+ },
+ {
+  "result": "battery_pack",
+  "count": 1,
+  "category": "Electronics",
+  "ingredients": {
+   "lithium_cell": 6,
+   "copper_wire": 2,
+   "plastic_sheet": 1
+  }
+ },
+ {
+  "result": "lead_battery",
+  "count": 1,
+  "category": "Electronics",
+  "ingredients": {
+   "lead_plate": 4,
+   "plastic_sheet": 2,
+   "sulfur": 2
+  }
+ },
+ {
+  "result": "photovoltaic_cell",
+  "count": 1,
+  "category": "Electronics",
+  "ingredients": {
+   "silicon_wafer": 2,
+   "silver_wire": 1,
+   "minecraft:glass": 1
+  }
+ },
+ {
+  "result": "fiber_optic_cable",
+  "count": 4,
+  "category": "Electronics",
+  "ingredients": {
+   "minecraft:glass": 2,
+   "plastic_sheet": 1
+  }
+ },
+ {
+  "result": "wiring_loom",
+  "count": 1,
+  "category": "Electronics",
+  "ingredients": {
+   "copper_wire": 6,
+   "synthetic_rubber": 1
+  }
+ },
+ {
+  "result": "fuse_box",
+  "count": 1,
+  "category": "Electronics",
+  "ingredients": {
+   "tin_wire": 4,
+   "steel_plate": 1,
+   "relay": 1
+  }
+ },
+ {
+  "result": "ball_bearing",
+  "count": 2,
+  "category": "Mechanical",
+  "ingredients": {
+   "stainless_steel_rod": 1,
+   "steel_ingot": 1
+  }
+ },
+ {
+  "result": "crankshaft",
+  "count": 1,
+  "category": "Mechanical",
+  "ingredients": {
+   "steel_rod": 4,
+   "ball_bearing": 2
+  }
+ },
+ {
+  "result": "camshaft",
+  "count": 1,
+  "category": "Mechanical",
+  "ingredients": {
+   "steel_rod": 3,
+   "ball_bearing": 2
+  }
+ },
+ {
+  "result": "piston",
+  "count": 1,
+  "category": "Mechanical",
+  "ingredients": {
+   "aluminium_plate": 2,
+   "steel_rod": 1
+  }
+ },
+ {
+  "result": "cylinder_block",
+  "count": 1,
+  "category": "Mechanical",
+  "ingredients": {
+   "steel_plate": 6,
+   "steel_bolt": 8
+  }
+ },
+ {
+  "result": "spark_plug",
+  "count": 2,
+  "category": "Mechanical",
+  "ingredients": {
+   "ceramic_tile": 1,
+   "nickel_wire": 1
+  }
+ },
+ {
+  "result": "fuel_injector",
+  "count": 1,
+  "category": "Mechanical",
+  "ingredients": {
+   "stainless_steel_pipe": 1,
+   "brass_bolt": 2
+  }
+ },
+ {
+  "result": "turbocharger",
+  "count": 1,
+  "category": "Mechanical",
+  "ingredients": {
+   "nickel_plate": 2,
+   "ball_bearing": 2,
+   "steel_pipe": 2
+  }
+ },
+ {
+  "result": "radiator",
+  "count": 1,
+  "category": "Mechanical",
+  "ingredients": {
+   "aluminium_pipe": 4,
+   "aluminium_plate": 2
+  }
+ },
+ {
+  "result": "exhaust_manifold",
+  "count": 1,
+  "category": "Mechanical",
+  "ingredients": {
+   "stainless_steel_pipe": 3
+  }
+ },
+ {
+  "result": "clutch",
+  "count": 1,
+  "category": "Mechanical",
+  "ingredients": {
+   "steel_plate": 2,
+   "graphite_dust": 2
+  }
+ },
+ {
+  "result": "transmission",
+  "count": 1,
+  "category": "Mechanical",
+  "ingredients": {
+   "steel_gear": 6,
+   "clutch": 1,
+   "steel_plate": 4
+  }
+ },
+ {
+  "result": "differential",
+  "count": 1,
+  "category": "Mechanical",
+  "ingredients": {
+   "steel_gear": 4,
+   "ball_bearing": 2
+  }
+ },
+ {
+  "result": "drive_shaft",
+  "count": 1,
+  "category": "Mechanical",
+  "ingredients": {
+   "steel_pipe": 2,
+   "ball_bearing": 2
+  }
+ },
+ {
+  "result": "suspension_spring",
+  "count": 1,
+  "category": "Mechanical",
+  "ingredients": {
+   "steel_wire": 6
+  }
+ },
+ {
+  "result": "torsion_bar",
+  "count": 1,
+  "category": "Mechanical",
+  "ingredients": {
+   "steel_rod": 2,
+   "molybdenum_ingot": 1
+  }
+ },
+ {
+  "result": "hydraulic_cylinder",
+  "count": 1,
+  "category": "Mechanical",
+  "ingredients": {
+   "stainless_steel_pipe": 1,
+   "stainless_steel_rod": 1,
+   "synthetic_rubber": 1
+  }
+ },
+ {
+  "result": "hydraulic_pump",
+  "count": 1,
+  "category": "Mechanical",
+  "ingredients": {
+   "steel_gear": 2,
+   "steel_plate": 2,
+   "synthetic_rubber": 1
+  }
+ },
+ {
+  "result": "electric_motor",
+  "count": 1,
+  "category": "Mechanical",
+  "ingredients": {
+   "copper_wire": 8,
+   "steel_rod": 1,
+   "iron_plate": 2
+  }
+ },
+ {
+  "result": "servo",
+  "count": 1,
+  "category": "Mechanical",
+  "ingredients": {
+   "electric_motor": 1,
+   "brass_gear": 1,
+   "microchip": 1
+  }
+ },
+ {
+  "result": "valve",
+  "count": 1,
+  "category": "Mechanical",
+  "ingredients": {
+   "brass_plate": 1,
+   "brass_bolt": 2
+  }
+ },
+ {
+  "result": "pressure_gauge",
+  "count": 1,
+  "category": "Mechanical",
+  "ingredients": {
+   "brass_plate": 1,
+   "minecraft:glass": 1
+  }
+ },
+ {
+  "result": "gasket",
+  "count": 4,
+  "category": "Mechanical",
+  "ingredients": {
+   "synthetic_rubber": 1
+  }
+ },
+ {
+  "result": "filter",
+  "count": 1,
+  "category": "Mechanical",
+  "ingredients": {
+   "minecraft:paper": 3,
+   "steel_wire": 1
+  }
+ },
+ {
+  "result": "heat_exchanger",
+  "count": 1,
+  "category": "Mechanical",
+  "ingredients": {
+   "copper_pipe": 6,
+   "steel_plate": 2
+  }
+ },
+ {
+  "result": "turbine_blade",
+  "count": 2,
+  "category": "Mechanical",
+  "ingredients": {
+   "titanium_plate": 1,
+   "nickel_plate": 1
+  }
+ },
+ {
+  "result": "compressor",
+  "count": 1,
+  "category": "Mechanical",
+  "ingredients": {
+   "electric_motor": 1,
+   "piston": 2,
+   "steel_pipe": 2
+  }
+ },
+ {
+  "result": "drill_bit",
+  "count": 1,
+  "category": "Mechanical",
+  "ingredients": {
+   "tungsten_ingot": 2,
+   "steel_rod": 1
+  }
+ },
+ {
+  "result": "rubber_tire",
+  "count": 1,
+  "category": "Mechanical",
+  "ingredients": {
+   "synthetic_rubber": 4,
+   "steel_wire": 2
+  }
+ },
+ {
+  "result": "machine_frame",
+  "count": 1,
+  "category": "Mechanical",
+  "ingredients": {
+   "steel_plate": 4,
+   "steel_rod": 4,
+   "steel_bolt": 8
+  }
+ },
+ {
+  "result": "heavy_frame",
+  "count": 1,
+  "category": "Mechanical",
+  "ingredients": {
+   "machine_frame": 2,
+   "stainless_steel_plate": 6,
+   "steel_bolt": 16
+  }
+ },
+ {
+  "result": "thorium_pellet",
+  "count": 1,
+  "category": "Nuclear",
+  "ingredients": {
+   "thorium_dust": 2
+  }
+ },
+ {
+  "result": "zirconium_cladding",
+  "count": 1,
+  "category": "Nuclear",
+  "ingredients": {
+   "zirconium_pipe": 2
+  }
+ },
+ {
+  "result": "control_rod",
+  "count": 1,
+  "category": "Nuclear",
+  "ingredients": {
+   "silver_wire": 2,
+   "stainless_steel_pipe": 1,
+   "cobalt_dust": 1
+  }
+ },
+ {
+  "result": "neutron_reflector",
+  "count": 1,
+  "category": "Nuclear",
+  "ingredients": {
+   "graphite_dust": 4,
+   "nickel_plate": 1
+  }
+ },
+ {
+  "result": "explosive_lens",
+  "count": 1,
+  "category": "Nuclear",
+  "ingredients": {
+   "explosive_block": 2,
+   "brass_plate": 1
+  }
+ },
+ {
+  "result": "nuclear_core",
+  "count": 1,
+  "category": "Nuclear",
+  "ingredients": {
+   "plutonium": 6,
+   "neutron_reflector": 4
+  }
+ },
+ {
+  "result": "lead_shielding",
+  "count": 1,
+  "category": "Nuclear",
+  "ingredients": {
+   "lead_plate": 6
+  }
+ },
+ {
+  "result": "rocket_body",
+  "count": 1,
+  "category": "Nuclear",
+  "ingredients": {
+   "airframe_panel": 8,
+   "steel_pipe": 6,
+   "electronics": 4,
+   "stainless_steel_plate": 4
+  }
+ },
+ {
+  "result": "dosimeter",
+  "count": 1,
+  "category": "Nuclear",
+  "ingredients": {
+   "electronics": 1,
+   "plastic_sheet": 1
+  }
+ },
+ {
+  "result": "solar_panel",
+  "count": 1,
+  "category": "Machines",
+  "ingredients": {
+   "photovoltaic_cell": 6,
+   "aluminium_plate": 2,
+   "copper_wire": 4
+  }
+ },
+ {
+  "result": "solar_array",
+  "count": 1,
+  "category": "Machines",
+  "ingredients": {
+   "solar_panel": 4,
+   "inverter": 1,
+   "servo": 1,
+   "machine_frame": 1
+  }
+ },
+ {
+  "result": "wind_turbine",
+  "count": 1,
+  "category": "Machines",
+  "ingredients": {
+   "machine_frame": 1,
+   "electric_motor": 2,
+   "fiberglass": 6,
+   "steel_gear": 2,
+   "steel_pipe": 4
+  }
+ },
+ {
+  "result": "coal_generator",
+  "count": 1,
+  "category": "Machines",
+  "ingredients": {
+   "machine_frame": 1,
+   "electric_motor": 1,
+   "piston": 2,
+   "steel_pipe": 2
+  }
+ },
+ {
+  "result": "diesel_generator",
+  "count": 1,
+  "category": "Machines",
+  "ingredients": {
+   "machine_frame": 1,
+   "diesel_engine": 1,
+   "electric_motor": 2,
+   "radiator": 1
+  }
+ },
+ {
+  "result": "gas_turbine",
+  "count": 1,
+  "category": "Machines",
+  "ingredients": {
+   "heavy_frame": 1,
+   "control_unit": 1,
+   "turbine_engine": 1,
+   "turbine_blade": 8,
+   "transformer": 1
+  }
+ },
+ {
+  "result": "steam_boiler",
+  "count": 1,
+  "category": "Machines",
+  "ingredients": {
+   "machine_frame": 1,
+   "heat_exchanger": 1,
+   "steel_pipe": 4,
+   "valve": 2,
+   "pressure_gauge": 1
+  }
+ },
+ {
+  "result": "steam_turbine",
+  "count": 1,
+  "category": "Machines",
+  "ingredients": {
+   "machine_frame": 1,
+   "turbine_blade": 12,
+   "electric_motor": 4,
+   "transformer": 1
+  }
+ },
+ {
+  "result": "large_steam_turbine",
+  "count": 1,
+  "category": "Machines",
+  "ingredients": {
+   "heavy_frame": 1,
+   "control_unit": 1,
+   "steam_turbine": 2,
+   "turbine_blade": 16,
+   "transformer": 2,
+   "ball_bearing": 8
+  }
+ },
+ {
+  "result": "battery_bank",
+  "count": 1,
+  "category": "Machines",
+  "ingredients": {
+   "machine_frame": 1,
+   "lead_battery": 6,
+   "fuse_box": 1,
+   "copper_wire": 8
+  }
+ },
+ {
+  "result": "grid_battery",
+  "count": 1,
+  "category": "Machines",
+  "ingredients": {
+   "heavy_frame": 1,
+   "control_unit": 1,
+   "battery_pack": 16,
+   "inverter": 2,
+   "transformer": 1
+  }
+ },
+ {
+  "result": "water_pump",
+  "count": 1,
+  "category": "Machines",
+  "ingredients": {
+   "machine_frame": 1,
+   "electric_motor": 1,
+   "steel_pipe": 3,
+   "gasket": 2
+  }
+ },
+ {
+  "result": "high_pressure_pump",
+  "count": 1,
+  "category": "Machines",
+  "ingredients": {
+   "machine_frame": 1,
+   "electric_motor": 3,
+   "stainless_steel_pipe": 4,
+   "gasket": 4,
+   "hydraulic_pump": 1
+  }
+ },
+ {
+  "result": "pumpjack",
+  "count": 1,
+  "category": "Machines",
+  "ingredients": {
+   "machine_frame": 1,
+   "electric_motor": 2,
+   "steel_gear": 4,
+   "drill_bit": 2,
+   "steel_pipe": 8
+  }
+ },
+ {
+  "result": "fluid_tank",
+  "count": 1,
+  "category": "Machines",
+  "ingredients": {
+   "steel_plate": 6,
+   "valve": 2,
+   "minecraft:glass": 2
+  }
+ },
+ {
+  "result": "storage_tank",
+  "count": 1,
+  "category": "Machines",
+  "ingredients": {
+   "heavy_frame": 1,
+   "steel_plate": 16,
+   "valve": 4,
+   "pressure_gauge": 1
+  }
+ },
+ {
+  "result": "item_extractor",
+  "count": 1,
+  "category": "Machines",
+  "ingredients": {
+   "servo": 1,
+   "steel_plate": 2,
+   "item_tube": 2
+  }
+ },
+ {
+  "result": "crusher",
+  "count": 1,
+  "category": "Machines",
+  "ingredients": {
+   "machine_frame": 1,
+   "electric_motor": 2,
+   "steel_gear": 4
+  }
+ },
+ {
+  "result": "arc_furnace",
+  "count": 1,
+  "category": "Machines",
+  "ingredients": {
+   "machine_frame": 1,
+   "graphite_rod": 3,
+   "transformer": 1,
+   "ceramic_tile": 8
+  }
+ },
+ {
+  "result": "rolling_mill",
+  "count": 1,
+  "category": "Machines",
+  "ingredients": {
+   "machine_frame": 1,
+   "electric_motor": 2,
+   "steel_rod": 6
+  }
+ },
+ {
+  "result": "wire_drawer",
+  "count": 1,
+  "category": "Machines",
+  "ingredients": {
+   "machine_frame": 1,
+   "electric_motor": 1,
+   "tungsten_plate": 1
+  }
+ },
+ {
+  "result": "lathe",
+  "count": 1,
+  "category": "Machines",
+  "ingredients": {
+   "machine_frame": 1,
+   "electric_motor": 1,
+   "drill_bit": 1,
+   "steel_gear": 2
+  }
+ },
+ {
+  "result": "pipe_bender",
+  "count": 1,
+  "category": "Machines",
+  "ingredients": {
+   "machine_frame": 1,
+   "hydraulic_cylinder": 2,
+   "electric_motor": 1
+  }
+ },
+ {
+  "result": "stamping_press",
+  "count": 1,
+  "category": "Machines",
+  "ingredients": {
+   "machine_frame": 1,
+   "hydraulic_cylinder": 2,
+   "hydraulic_pump": 1
+  }
+ },
+ {
+  "result": "chemical_plant",
+  "count": 1,
+  "category": "Machines",
+  "ingredients": {
+   "machine_frame": 1,
+   "stainless_steel_pipe": 6,
+   "valve": 4,
+   "pressure_gauge": 2,
+   "electric_motor": 1
+  }
+ },
+ {
+  "result": "oil_refinery",
+  "count": 1,
+  "category": "Machines",
+  "ingredients": {
+   "heavy_frame": 1,
+   "control_unit": 1,
+   "stainless_steel_pipe": 12,
+   "heat_exchanger": 2,
+   "valve": 6
+  }
+ },
+ {
+  "result": "cracking_unit",
+  "count": 1,
+  "category": "Machines",
+  "ingredients": {
+   "heavy_frame": 1,
+   "control_unit": 1,
+   "stainless_steel_pipe": 8,
+   "molybdenum_dust": 4,
+   "heat_exchanger": 2
+  }
+ },
+ {
+  "result": "electrolyser",
+  "count": 1,
+  "category": "Machines",
+  "ingredients": {
+   "machine_frame": 1,
+   "nickel_plate": 4,
+   "copper_wire": 8,
+   "steel_pipe": 4
+  }
+ },
+ {
+  "result": "cooling_tower",
+  "count": 1,
+  "category": "Machines",
+  "ingredients": {
+   "machine_frame": 1,
+   "concrete_mix": 16,
+   "heat_exchanger": 2
+  }
+ },
+ {
+  "result": "heavy_water_plant",
+  "count": 1,
+  "category": "Machines",
+  "ingredients": {
+   "heavy_frame": 1,
+   "control_unit": 1,
+   "stainless_steel_pipe": 8,
+   "filter": 8
+  }
+ },
+ {
+  "result": "centrifuge",
+  "count": 1,
+  "category": "Machines",
+  "ingredients": {
+   "heavy_frame": 1,
+   "control_unit": 1,
+   "electric_motor": 6,
+   "ball_bearing": 12,
+   "aluminium_pipe": 6
+  }
+ },
+ {
+  "result": "fuel_fabricator",
+  "count": 1,
+  "category": "Machines",
+  "ingredients": {
+   "heavy_frame": 1,
+   "control_unit": 1,
+   "hydraulic_cylinder": 2,
+   "lead_shielding": 2,
+   "servo": 2
+  }
+ },
+ {
+  "result": "reprocessing_plant",
+  "count": 1,
+  "category": "Machines",
+  "ingredients": {
+   "heavy_frame": 1,
+   "control_unit": 1,
+   "lead_shielding": 8,
+   "stainless_steel_pipe": 8,
+   "servo": 4
+  }
+ },
+ {
+  "result": "interceptor_battery",
+  "count": 1,
+  "category": "Machines",
+  "ingredients": {
+   "heavy_frame": 1,
+   "control_unit": 1,
+   "servo": 4,
+   "steel_plate": 12,
+   "electronics": 6
+  }
+ },
+ {
+  "result": "pac3_battery",
+  "count": 1,
+  "category": "Machines",
+  "ingredients": {
+   "heavy_frame": 1,
+   "control_unit": 1,
+   "interceptor_battery": 1,
+   "servo": 6,
+   "avionics": 4,
+   "display_panel": 1
+  }
+ },
+ {
+  "result": "waste_cask",
+  "count": 1,
+  "category": "Machines",
+  "ingredients": {
+   "lead_shielding": 6,
+   "stainless_steel_plate": 4,
+   "concrete_mix": 8
+  }
+ },
+ {
+  "result": "power_cable",
+  "count": 8,
+  "category": "Machines",
+  "ingredients": {
+   "copper_wire": 4,
+   "synthetic_rubber": 1
+  }
+ },
+ {
+  "result": "fluid_pipe",
+  "count": 6,
+  "category": "Machines",
+  "ingredients": {
+   "steel_pipe": 3,
+   "gasket": 1
+  }
+ },
+ {
+  "result": "item_tube",
+  "count": 6,
+  "category": "Machines",
+  "ingredients": {
+   "brass_plate": 2,
+   "minecraft:glass": 2
+  }
+ },
+ {
+  "result": "reinforced_concrete",
+  "count": 8,
+  "category": "Machines",
+  "ingredients": {
+   "concrete_mix": 4,
+   "rebar": 2
+  }
+ },
+ {
+  "result": "hazard_concrete",
+  "count": 8,
+  "category": "Machines",
+  "ingredients": {
+   "reinforced_concrete": 8,
+   "minecraft:yellow_dye": 1
+  }
+ },
+ {
+  "result": "lead_glass",
+  "count": 4,
+  "category": "Machines",
+  "ingredients": {
+   "minecraft:glass": 4,
+   "lead_plate": 1
+  }
+ },
+ {
+  "result": "control_console",
+  "count": 1,
+  "category": "Machines",
+  "ingredients": {
+   "display_panel": 2,
+   "control_unit": 1,
+   "circuit_board": 2,
+   "steel_plate": 4
+  }
+ },
+ {
+  "result": "status_display",
+  "count": 1,
+  "category": "Machines",
+  "ingredients": {
+   "display_panel": 2,
+   "circuit_board": 1
+  }
+ },
+ {
+  "result": "warning_siren",
+  "count": 1,
+  "category": "Machines",
+  "ingredients": {
+   "circuit_board": 1,
+   "steel_plate": 2,
+   "minecraft:redstone_lamp": 1
+  }
+ },
+ {
+  "result": "radiation_monitor",
+  "count": 1,
+  "category": "Machines",
+  "ingredients": {
+   "geiger_counter": 1,
+   "circuit_board": 1
+  }
+ },
+ {
+  "result": "launch_platform",
+  "count": 4,
+  "category": "Machines",
+  "ingredients": {
+   "reinforced_concrete": 4,
+   "steel_plate": 2
+  }
+ },
+ {
+  "result": "launch_socket",
+  "count": 1,
+  "category": "Machines",
+  "ingredients": {
+   "launch_platform": 1,
+   "copper_wire": 4,
+   "steel_pipe": 2
+  }
+ },
+ {
+  "result": "launch_ramp",
+  "count": 1,
+  "category": "Machines",
+  "ingredients": {
+   "heavy_frame": 2,
+   "hydraulic_cylinder": 4,
+   "hydraulic_pump": 2,
+   "steel_plate": 16,
+   "control_unit": 1
+  }
+ },
+ {
+  "result": "launch_desk",
+  "count": 1,
+  "category": "Machines",
+  "ingredients": {
+   "display_panel": 2,
+   "control_unit": 1,
+   "circuit_board": 4,
+   "steel_plate": 4
+  }
+ },
+ {
+  "result": "signal_cable",
+  "count": 8,
+  "category": "Machines",
+  "ingredients": {
+   "copper_wire": 3,
+   "synthetic_rubber": 1
+  }
+ },
+ {
+  "result": "helmet_ballistic",
+  "count": 1,
+  "category": "Gear",
+  "ingredients": {
+   "steel_plate": 2,
+   "minecraft:leather": 1
+  }
+ },
+ {
+  "result": "helmet_special",
+  "count": 1,
+  "category": "Gear",
+  "ingredients": {
+   "steel_plate": 2,
+   "minecraft:leather": 1,
+   "electronics": 1
+  }
+ },
+ {
+  "result": "helmet_crew",
+  "count": 1,
+  "category": "Gear",
+  "ingredients": {
+   "steel_plate": 2,
+   "minecraft:leather": 1,
+   "electronics": 1
+  }
+ },
+ {
+  "result": "helmet_pilot",
+  "count": 1,
+  "category": "Gear",
+  "ingredients": {
+   "steel_plate": 2,
+   "minecraft:leather": 1,
+   "electronics": 1
+  }
+ },
+ {
+  "result": "beret",
+  "count": 1,
+  "category": "Gear",
+  "ingredients": {
+   "minecraft:white_wool": 2
+  }
+ },
+ {
+  "result": "boonie",
+  "count": 1,
+  "category": "Gear",
+  "ingredients": {
+   "minecraft:white_wool": 2
+  }
+ },
+ {
+  "result": "cap_headset",
+  "count": 1,
+  "category": "Gear",
+  "ingredients": {
+   "minecraft:white_wool": 2,
+   "electronics": 1
+  }
+ },
+ {
+  "result": "helmet_eod",
+  "count": 1,
+  "category": "Gear",
+  "ingredients": {
+   "steel_plate": 4,
+   "minecraft:leather": 1
+  }
+ },
+ {
+  "result": "gas_mask",
+  "count": 1,
+  "category": "Gear",
+  "ingredients": {
+   "rubber_pad": 2,
+   "minecraft:glass": 1,
+   "minecraft:charcoal": 2
+  }
+ },
+ {
+  "result": "balaclava",
+  "count": 1,
+  "category": "Gear",
+  "ingredients": {
+   "minecraft:white_wool": 2
+  }
+ },
+ {
+  "result": "goggles",
+  "count": 1,
+  "category": "Gear",
+  "ingredients": {
+   "minecraft:glass": 1,
+   "minecraft:leather": 1
+  }
+ },
+ {
+  "result": "shemagh",
+  "count": 1,
+  "category": "Gear",
+  "ingredients": {
+   "minecraft:white_wool": 2
+  }
+ },
+ {
+  "result": "nvg",
+  "count": 1,
+  "category": "Gear",
+  "ingredients": {
+   "optics": 2,
+   "electronics": 2
+  }
+ },
+ {
+  "result": "vest_plate_olive",
+  "count": 1,
+  "category": "Gear",
+  "ingredients": {
+   "minecraft:leather": 4,
+   "minecraft:string": 4,
+   "armor_plate": 3
+  }
+ },
+ {
+  "result": "vest_plate_heavy",
+  "count": 1,
+  "category": "Gear",
+  "ingredients": {
+   "minecraft:leather": 4,
+   "minecraft:string": 4,
+   "armor_plate": 4
+  }
+ },
+ {
+  "result": "vest_rig",
+  "count": 1,
+  "category": "Gear",
+  "ingredients": {
+   "minecraft:leather": 4,
+   "minecraft:string": 4
+  }
+ },
+ {
+  "result": "vest_flak",
+  "count": 1,
+  "category": "Gear",
+  "ingredients": {
+   "minecraft:leather": 4,
+   "minecraft:string": 4,
+   "armor_plate": 2
+  }
+ },
+ {
+  "result": "vest_medic",
+  "count": 1,
+  "category": "Gear",
+  "ingredients": {
+   "minecraft:leather": 4,
+   "minecraft:string": 4,
+   "armor_plate": 3
+  }
+ },
+ {
+  "result": "vest_survival",
+  "count": 1,
+  "category": "Gear",
+  "ingredients": {
+   "minecraft:leather": 4,
+   "minecraft:string": 4,
+   "armor_plate": 1
+  }
+ },
+ {
+  "result": "vest_eod",
+  "count": 1,
+  "category": "Gear",
+  "ingredients": {
+   "minecraft:leather": 4,
+   "minecraft:string": 4,
+   "armor_plate": 6
+  }
+ },
+ {
+  "result": "pack_field",
+  "count": 1,
+  "category": "Gear",
+  "ingredients": {
+   "minecraft:leather": 4,
+   "minecraft:string": 2
+  }
+ },
+ {
+  "result": "pack_assault",
+  "count": 1,
+  "category": "Gear",
+  "ingredients": {
+   "minecraft:leather": 4,
+   "minecraft:string": 2
+  }
+ },
+ {
+  "result": "pack_radio",
+  "count": 1,
+  "category": "Gear",
+  "ingredients": {
+   "minecraft:leather": 4,
+   "minecraft:string": 2,
+   "electronics": 3
+  }
+ },
+ {
+  "result": "pack_parachute",
+  "count": 1,
+  "category": "Gear",
+  "ingredients": {
+   "minecraft:leather": 4,
+   "minecraft:string": 2,
+   "minecraft:white_wool": 6
+  }
+ },
+ {
+  "result": "pack_ammo",
+  "count": 1,
+  "category": "Gear",
+  "ingredients": {
+   "minecraft:leather": 4,
+   "minecraft:string": 2,
+   "steel_plate": 2
+  }
+ },
+ {
+  "result": "uniform_woodland",
+  "count": 1,
+  "category": "Gear",
+  "ingredients": {
+   "minecraft:white_wool": 5,
+   "minecraft:leather": 3,
+   "minecraft:green_dye": 1
+  }
+ },
+ {
+  "result": "uniform_desert",
+  "count": 1,
+  "category": "Gear",
+  "ingredients": {
+   "minecraft:white_wool": 5,
+   "minecraft:leather": 3,
+   "minecraft:yellow_dye": 1
+  }
+ },
+ {
+  "result": "uniform_multi",
+  "count": 1,
+  "category": "Gear",
+  "ingredients": {
+   "minecraft:white_wool": 5,
+   "minecraft:leather": 3,
+   "minecraft:brown_dye": 1
+  }
+ },
+ {
+  "result": "uniform_winter",
+  "count": 1,
+  "category": "Gear",
+  "ingredients": {
+   "minecraft:white_wool": 5,
+   "minecraft:leather": 3,
+   "minecraft:white_dye": 1
+  }
+ },
+ {
+  "result": "uniform_flight",
+  "count": 1,
+  "category": "Gear",
+  "ingredients": {
+   "minecraft:white_wool": 5,
+   "minecraft:leather": 3,
+   "minecraft:gray_dye": 1
+  }
+ },
+ {
+  "result": "uniform_crew",
+  "count": 1,
+  "category": "Gear",
+  "ingredients": {
+   "minecraft:white_wool": 5,
+   "minecraft:leather": 3,
+   "minecraft:gray_dye": 1
+  }
+ },
+ {
+  "result": "uniform_cbrn",
+  "count": 1,
+  "category": "Gear",
+  "ingredients": {
+   "minecraft:white_wool": 5,
+   "minecraft:leather": 3,
+   "minecraft:gray_dye": 1,
+   "rubber_pad": 4
+  }
+ },
+ {
+  "result": "uniform_ghillie",
+  "count": 1,
+  "category": "Gear",
+  "ingredients": {
+   "minecraft:white_wool": 5,
+   "minecraft:leather": 3,
+   "minecraft:gray_dye": 1,
+   "minecraft:vine": 6
+  }
+ }
+]

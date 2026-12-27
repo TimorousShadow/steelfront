@@ -1,0 +1,1 @@
+{"variants": {"facing=north": {"model": "steelfront:block/diesel_generator", "y": 0}, "facing=east": {"model": "steelfront:block/diesel_generator", "y": 90}, "facing=south": {"model": "steelfront:block/diesel_generator", "y": 180}, "facing=west": {"model": "steelfront:block/diesel_generator", "y": 270}}}

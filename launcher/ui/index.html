@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Steelfront</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header data-tauri-drag-region>
+  <span data-tauri-drag-region>Steelfront</span>
+  <button id="small" aria-label="Minimise">&#8211;</button>
+  <button id="close" aria-label="Close">&#215;</button>
+</header>
+<main>
+  <img class="title" src="title.png" alt="Steelfront" draggable="false">
+  <p class="status"><i id="light"></i><span id="online">Checking the server</span></p>
+  <button id="play" class="big">PLAY</button>
+  <div class="bar" id="bar" hidden><b id="fill"></b></div>
+  <p id="note" class="note" role="status"></p>
+</main>
+<section class="panel" id="panel" hidden>
+  <h2>Settings</h2>
+  <label class="row"><span>Memory for the game<em id="amount">4 GB</em></span><input id="memory" type="range" min="2" max="12" step="1"></label>
+  <label class="row check"><span>Low-end PC<small>Lowest settings for the most frames.</small></span><input id="lite" type="checkbox"></label>
+  <label class="row check"><span>Shaders<small>Better light and shadows. Turn off for more frames.</small></span><input id="shaders" type="checkbox"></label>
+  <label class="row check"><span>Faithful textures<small>Sharper 64x blocks and items.</small></span><input id="textures" type="checkbox"></label>
+  <button id="folder" class="plain">Open game folder</button>
+  <button id="done" class="plain">Done</button>
+</section>
+<footer>
+  <button id="settings" class="link">Settings</button>
+  <span id="version"></span>
+  <span class="legal">Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.</span>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>

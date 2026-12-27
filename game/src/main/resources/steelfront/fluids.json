@@ -1,0 +1,104 @@
+{
+ "steam": {
+  "name": "Steam",
+  "colour": "C0E6EAF0",
+  "gas": true,
+  "temperature": 550
+ },
+ "crude_oil": {
+  "name": "Crude oil",
+  "colour": "FF17130F",
+  "gas": false,
+  "temperature": 300
+ },
+ "diesel": {
+  "name": "Diesel",
+  "colour": "FFC98A2E",
+  "gas": false,
+  "temperature": 300
+ },
+ "petrol": {
+  "name": "Petrol",
+  "colour": "FFE0B84A",
+  "gas": false,
+  "temperature": 300
+ },
+ "kerosene": {
+  "name": "Kerosene",
+  "colour": "FFB8C8D8",
+  "gas": false,
+  "temperature": 300
+ },
+ "petroleum_gas": {
+  "name": "Petroleum gas",
+  "colour": "B0D8C070",
+  "gas": true,
+  "temperature": 300
+ },
+ "heavy_oil": {
+  "name": "Heavy oil",
+  "colour": "FF3A2A1E",
+  "gas": false,
+  "temperature": 330
+ },
+ "lubricant": {
+  "name": "Lubricant",
+  "colour": "FFB07A28",
+  "gas": false,
+  "temperature": 300
+ },
+ "biofuel": {
+  "name": "Biofuel",
+  "colour": "FF8FA83A",
+  "gas": false,
+  "temperature": 300
+ },
+ "rocket_fuel": {
+  "name": "Rocket fuel",
+  "colour": "FFE27A9A",
+  "gas": false,
+  "temperature": 300
+ },
+ "hydrogen": {
+  "name": "Hydrogen",
+  "colour": "90D0E8FF",
+  "gas": true,
+  "temperature": 300
+ },
+ "oxygen": {
+  "name": "Oxygen",
+  "colour": "90A0C8FF",
+  "gas": true,
+  "temperature": 300
+ },
+ "sulfuric_acid": {
+  "name": "Sulfuric acid",
+  "colour": "FFD8D24A",
+  "gas": false,
+  "temperature": 300
+ },
+ "nitric_acid": {
+  "name": "Nitric acid",
+  "colour": "FFD88A4A",
+  "gas": false,
+  "temperature": 300
+ },
+ "uranium_hexafluoride": {
+  "name": "Uranium hexafluoride",
+  "colour": "D090C860",
+  "gas": true,
+  "temperature": 340
+ },
+ "coolant": {
+  "name": "Coolant",
+  "colour": "FF3AC0C8",
+  "gas": false,
+  "temperature": 280
+ },
+ "heavy_water": {
+  "name": "Heavy water",
+  "colour": "FF4A6AD0",
+  "gas": false,
+  "temperature": 300
+ }
+}

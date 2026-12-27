@@ -1,0 +1,15 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Steelfront",
+  "version": "0.1.0",
+  "identifier": "xyz.timorousshadow.steelfront",
+  "build": { "frontendDist": "ui" },
+  "app": {
+    "withGlobalTauri": true,
+    "windows": [
+      { "label": "main", "title": "Steelfront", "width": 1040, "height": 600, "resizable": false, "maximizable": false, "decorations": false, "center": true, "backgroundColor": "#0f0b12", "dragDropEnabled": false }
+    ],
+    "security": { "csp": "default-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; script-src 'self'; connect-src ipc: http://ipc.localhost" }
+  },
+  "bundle": { "active": false, "icon": ["icons/icon.ico"] }
+}

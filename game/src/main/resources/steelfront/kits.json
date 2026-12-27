@@ -1,0 +1,101 @@
+[
+ {
+  "name": "Rifleman",
+  "info": "Line infantry",
+  "items": [
+   "helmet_ballistic",
+   "goggles",
+   "vest_plate_olive",
+   "pack_assault",
+   "uniform_woodland"
+  ]
+ },
+ {
+  "name": "Assault",
+  "info": "Heaviest armour you can still run in",
+  "items": [
+   "helmet_special",
+   "balaclava",
+   "vest_plate_heavy",
+   "pack_assault",
+   "uniform_multi"
+  ]
+ },
+ {
+  "name": "Machine gunner",
+  "info": "Carries the belts",
+  "items": [
+   "helmet_ballistic",
+   "shemagh",
+   "vest_flak",
+   "pack_ammo",
+   "uniform_desert"
+  ]
+ },
+ {
+  "name": "Medic",
+  "info": "Marked aid carrier",
+  "items": [
+   "helmet_ballistic",
+   "",
+   "vest_medic",
+   "pack_field",
+   "uniform_woodland"
+  ]
+ },
+ {
+  "name": "Recon",
+  "info": "Light, hidden, works at night",
+  "items": [
+   "",
+   "nvg",
+   "vest_rig",
+   "pack_radio",
+   "uniform_ghillie"
+  ]
+ },
+ {
+  "name": "Tank crew",
+  "info": "Fire resistant",
+  "items": [
+   "helmet_crew",
+   "",
+   "vest_rig",
+   "",
+   "uniform_crew"
+  ]
+ },
+ {
+  "name": "Aircrew",
+  "info": "Survival vest and parachute",
+  "items": [
+   "helmet_pilot",
+   "",
+   "vest_survival",
+   "pack_parachute",
+   "uniform_flight"
+  ]
+ },
+ {
+  "name": "CBRN",
+  "info": "For fallout zones",
+  "items": [
+   "helmet_ballistic",
+   "gas_mask",
+   "vest_rig",
+   "pack_field",
+   "uniform_cbrn"
+  ]
+ },
+ {
+  "name": "Bomb disposal",
+  "info": "Slow and almost blast proof",
+  "items": [
+   "helmet_eod",
+   "",
+   "vest_eod",
+   "",
+   "uniform_crew"
+  ]
+ }
+]

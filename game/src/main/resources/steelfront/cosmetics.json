@@ -1,0 +1,518 @@
+[
+ {
+  "kind": "TITLE",
+  "id": "title_rookie",
+  "name": "Rookie",
+  "price": 0,
+  "info": "",
+  "a": "9FE8B8",
+  "stat": "hours",
+  "need": 1
+ },
+ {
+  "kind": "TITLE",
+  "id": "title_veteran",
+  "name": "Veteran",
+  "price": 0,
+  "info": "",
+  "a": "6FA8DC",
+  "stat": "hours",
+  "need": 25
+ },
+ {
+  "kind": "TITLE",
+  "id": "title_old_guard",
+  "name": "Old Guard",
+  "price": 0,
+  "info": "",
+  "a": "FFC43D",
+  "stat": "hours",
+  "need": 100
+ },
+ {
+  "kind": "TITLE",
+  "id": "title_hunter",
+  "name": "Hunter",
+  "price": 0,
+  "info": "",
+  "a": "FF8A3C",
+  "stat": "kills",
+  "need": 10
+ },
+ {
+  "kind": "TITLE",
+  "id": "title_ace",
+  "name": "Ace",
+  "price": 0,
+  "info": "",
+  "a": "F03A28",
+  "stat": "kills",
+  "need": 50
+ },
+ {
+  "kind": "TITLE",
+  "id": "title_reaper",
+  "name": "Reaper",
+  "price": 0,
+  "info": "",
+  "a": "C050FF",
+  "stat": "kills",
+  "need": 200
+ },
+ {
+  "kind": "TITLE",
+  "id": "title_unlucky",
+  "name": "Professional Target",
+  "price": 0,
+  "info": "",
+  "a": "B9B8C4",
+  "stat": "deaths",
+  "need": 50
+ },
+ {
+  "kind": "TITLE",
+  "id": "title_nomad",
+  "name": "Nomad",
+  "price": 0,
+  "info": "",
+  "a": "D8B878",
+  "stat": "travel",
+  "need": 100
+ },
+ {
+  "kind": "TITLE",
+  "id": "title_conscript",
+  "name": "Conscript",
+  "price": 800,
+  "info": "",
+  "a": "C9C8D2"
+ },
+ {
+  "kind": "TITLE",
+  "id": "title_wrench",
+  "name": "Grease Monkey",
+  "price": 1500,
+  "info": "",
+  "a": "D8A060"
+ },
+ {
+  "kind": "TITLE",
+  "id": "title_trader",
+  "name": "Black Marketeer",
+  "price": 2500,
+  "info": "",
+  "a": "B98CFF"
+ },
+ {
+  "kind": "TITLE",
+  "id": "title_ghost",
+  "name": "Ghost",
+  "price": 4000,
+  "info": "",
+  "a": "A8D8E8"
+ },
+ {
+  "kind": "TITLE",
+  "id": "title_sheriff",
+  "name": "Sheriff",
+  "price": 4000,
+  "info": "",
+  "a": "FFC43D"
+ },
+ {
+  "kind": "TITLE",
+  "id": "title_warlord",
+  "name": "Warlord",
+  "price": 9000,
+  "info": "",
+  "a": "FF6A4C"
+ },
+ {
+  "kind": "TITLE",
+  "id": "title_baron",
+  "name": "Oil Baron",
+  "price": 15000,
+  "info": "",
+  "a": "E8B04A"
+ },
+ {
+  "kind": "TITLE",
+  "id": "title_tycoon",
+  "name": "Tycoon",
+  "price": 40000,
+  "info": "",
+  "a": "7CF0A8"
+ },
+ {
+  "kind": "TITLE",
+  "id": "title_legend",
+  "name": "Living Legend",
+  "price": 100000,
+  "info": "",
+  "a": "FF5CA8"
+ },
+ {
+  "kind": "NAME",
+  "id": "name_mint",
+  "name": "Mint",
+  "price": 2000,
+  "info": "",
+  "a": "7CF0A8",
+  "b": ""
+ },
+ {
+  "kind": "NAME",
+  "id": "name_sky",
+  "name": "Sky",
+  "price": 2000,
+  "info": "",
+  "a": "7CC4FF",
+  "b": ""
+ },
+ {
+  "kind": "NAME",
+  "id": "name_amber",
+  "name": "Amber",
+  "price": 2000,
+  "info": "",
+  "a": "FFC43D",
+  "b": ""
+ },
+ {
+  "kind": "NAME",
+  "id": "name_rose",
+  "name": "Rose",
+  "price": 2000,
+  "info": "",
+  "a": "FF8CB0",
+  "b": ""
+ },
+ {
+  "kind": "NAME",
+  "id": "name_violet",
+  "name": "Violet",
+  "price": 3000,
+  "info": "",
+  "a": "B98CFF",
+  "b": ""
+ },
+ {
+  "kind": "NAME",
+  "id": "name_ember",
+  "name": "Ember",
+  "price": 8000,
+  "info": "",
+  "a": "FFD04C",
+  "b": "F0382C"
+ },
+ {
+  "kind": "NAME",
+  "id": "name_glacier",
+  "name": "Glacier",
+  "price": 8000,
+  "info": "",
+  "a": "E8FAFF",
+  "b": "4C9CF0"
+ },
+ {
+  "kind": "NAME",
+  "id": "name_toxic",
+  "name": "Toxic",
+  "price": 8000,
+  "info": "",
+  "a": "E4FF5C",
+  "b": "2CC060"
+ },
+ {
+  "kind": "NAME",
+  "id": "name_dusk",
+  "name": "Dusk",
+  "price": 12000,
+  "info": "",
+  "a": "FF9C5C",
+  "b": "9C5CF0"
+ },
+ {
+  "kind": "NAME",
+  "id": "name_gilded",
+  "name": "Gilded",
+  "price": 30000,
+  "info": "",
+  "a": "FFF0B0",
+  "b": "D89018"
+ },
+ {
+  "kind": "PLATE",
+  "id": "plate_crimson",
+  "name": "Crimson",
+  "price": 3000,
+  "info": "",
+  "a": "5A1A1E",
+  "b": "1E0C10",
+  "style": ""
+ },
+ {
+  "kind": "PLATE",
+  "id": "plate_navy",
+  "name": "Navy",
+  "price": 3000,
+  "info": "",
+  "a": "1C3458",
+  "b": "0C1424",
+  "style": ""
+ },
+ {
+  "kind": "PLATE",
+  "id": "plate_woodland",
+  "name": "Woodland",
+  "price": 5000,
+  "info": "",
+  "a": "3E4A2A",
+  "b": "1E2616",
+  "style": "camo"
+ },
+ {
+  "kind": "PLATE",
+  "id": "plate_desert",
+  "name": "Desert",
+  "price": 5000,
+  "info": "",
+  "a": "7A6844",
+  "b": "3E3420",
+  "style": "camo"
+ },
+ {
+  "kind": "PLATE",
+  "id": "plate_hazard",
+  "name": "Hazard",
+  "price": 7000,
+  "info": "",
+  "a": "26241C",
+  "b": "14130F",
+  "style": "hazard"
+ },
+ {
+  "kind": "PLATE",
+  "id": "plate_radar",
+  "name": "Radar",
+  "price": 9000,
+  "info": "",
+  "a": "10382A",
+  "b": "081812",
+  "style": "grid"
+ },
+ {
+  "kind": "PLATE",
+  "id": "plate_royal",
+  "name": "Royal",
+  "price": 20000,
+  "info": "",
+  "a": "4A2C78",
+  "b": "1C1034",
+  "style": "stars"
+ },
+ {
+  "kind": "TRAIL",
+  "id": "trail_dust",
+  "name": "Dust",
+  "price": 2500,
+  "info": "",
+  "style": "dust"
+ },
+ {
+  "kind": "TRAIL",
+  "id": "trail_petals",
+  "name": "Petals",
+  "price": 5000,
+  "info": "",
+  "style": "petals"
+ },
+ {
+  "kind": "TRAIL",
+  "id": "trail_frost",
+  "name": "Frost",
+  "price": 6000,
+  "info": "",
+  "style": "frost"
+ },
+ {
+  "kind": "TRAIL",
+  "id": "trail_sparks",
+  "name": "Sparks",
+  "price": 8000,
+  "info": "",
+  "style": "sparks"
+ },
+ {
+  "kind": "TRAIL",
+  "id": "trail_embers",
+  "name": "Embers",
+  "price": 10000,
+  "info": "",
+  "style": "embers"
+ },
+ {
+  "kind": "TRAIL",
+  "id": "trail_souls",
+  "name": "Souls",
+  "price": 14000,
+  "info": "",
+  "style": "souls"
+ },
+ {
+  "kind": "TRAIL",
+  "id": "trail_notes",
+  "name": "Music notes",
+  "price": 14000,
+  "info": "",
+  "style": "notes"
+ },
+ {
+  "kind": "TRAIL",
+  "id": "trail_gold",
+  "name": "Gold dust",
+  "price": 35000,
+  "info": "",
+  "style": "gold"
+ },
+ {
+  "kind": "KILL",
+  "id": "kill_confetti",
+  "name": "Confetti",
+  "price": 5000,
+  "info": "A burst of coloured paper",
+  "style": "confetti"
+ },
+ {
+  "kind": "KILL",
+  "id": "kill_smoke",
+  "name": "Smoke out",
+  "price": 6000,
+  "info": "A thick grey puff",
+  "style": "smoke"
+ },
+ {
+  "kind": "KILL",
+  "id": "kill_souls",
+  "name": "Soul harvest",
+  "price": 12000,
+  "info": "Blue souls rise up",
+  "style": "souls"
+ },
+ {
+  "kind": "KILL",
+  "id": "kill_fireworks",
+  "name": "Fireworks",
+  "price": 15000,
+  "info": "Bright sparks in every direction",
+  "style": "fireworks"
+ },
+ {
+  "kind": "KILL",
+  "id": "kill_thunder",
+  "name": "Thunderstrike",
+  "price": 40000,
+  "info": "Harmless lightning hits the spot",
+  "style": "thunder"
+ },
+ {
+  "kind": "HAT",
+  "id": "cos_shades",
+  "name": "Aviator shades",
+  "price": 4000,
+  "info": ""
+ },
+ {
+  "kind": "HAT",
+  "id": "cos_cavalry",
+  "name": "Cavalry hat",
+  "price": 6000,
+  "info": "",
+  "tall": 2.3
+ },
+ {
+  "kind": "HAT",
+  "id": "cos_ushanka",
+  "name": "Ushanka",
+  "price": 6000,
+  "info": "",
+  "tall": 1.4
+ },
+ {
+  "kind": "HAT",
+  "id": "cos_headphones",
+  "name": "Headphones",
+  "price": 8000,
+  "info": "",
+  "tall": 1
+ },
+ {
+  "kind": "HAT",
+  "id": "cos_cone",
+  "name": "Traffic cone",
+  "price": 9999,
+  "info": "",
+  "tall": 11
+ },
+ {
+  "kind": "HAT",
+  "id": "cos_tophat",
+  "name": "Top hat",
+  "price": 12000,
+  "info": "",
+  "tall": 7.7
+ },
+ {
+  "kind": "HAT",
+  "id": "cos_horns",
+  "name": "Horned helm",
+  "price": 25000,
+  "info": "",
+  "tall": 4.8
+ },
+ {
+  "kind": "HAT",
+  "id": "cos_crown",
+  "name": "Crown",
+  "price": 150000,
+  "info": "",
+  "tall": 4
+ },
+ {
+  "kind": "BACK",
+  "id": "cos_sabre",
+  "name": "Officer's sabre",
+  "price": 10000,
+  "info": ""
+ },
+ {
+  "kind": "BACK",
+  "id": "cos_cape_navy",
+  "name": "Navy cape",
+  "price": 18000,
+  "info": ""
+ },
+ {
+  "kind": "BACK",
+  "id": "cos_cape_crimson",
+  "name": "Crimson cape",
+  "price": 18000,
+  "info": ""
+ },
+ {
+  "kind": "BACK",
+  "id": "cos_banner",
+  "name": "War banner",
+  "price": 30000,
+  "info": "",
+  "tall": 12.4
+ },
+ {
+  "kind": "BACK",
+  "id": "cos_wings",
+  "name": "Steel wings",
+  "price": 80000,
+  "info": "",
+  "tall": 3
+ }
+]

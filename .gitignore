@@ -1,0 +1,8 @@
+build/
+.gradle/
+run/
+target/
+gen/
+*.log
+/steelfront.jar
+__pycache__/

@@ -1,0 +1,10 @@
+{
+ "type": "minecraft:smelting",
+ "category": "misc",
+ "ingredient": {
+  "item": "steelfront:brass_dust"
+ },
+ "result": "steelfront:brass_ingot",
+ "experience": 0.5,
+ "cookingtime": 200
+}

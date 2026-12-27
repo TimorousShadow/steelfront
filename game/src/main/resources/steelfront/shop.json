@@ -1,0 +1,588 @@
+{
+ "Raw metals": [
+  {
+   "item": "minecraft:iron_ingot",
+   "count": 1,
+   "buy": 32,
+   "sell": 8
+  },
+  {
+   "item": "minecraft:copper_ingot",
+   "count": 1,
+   "buy": 16,
+   "sell": 4
+  },
+  {
+   "item": "minecraft:gold_ingot",
+   "count": 1,
+   "buy": 80,
+   "sell": 20
+  },
+  {
+   "item": "minecraft:coal",
+   "count": 1,
+   "buy": 12,
+   "sell": 3
+  },
+  {
+   "item": "minecraft:redstone",
+   "count": 1,
+   "buy": 10,
+   "sell": 2
+  },
+  {
+   "item": "minecraft:lapis_lazuli",
+   "count": 1,
+   "buy": 14,
+   "sell": 3
+  },
+  {
+   "item": "minecraft:quartz",
+   "count": 1,
+   "buy": 20,
+   "sell": 5
+  },
+  {
+   "item": "minecraft:diamond",
+   "count": 1,
+   "buy": 600,
+   "sell": 150
+  },
+  {
+   "item": "minecraft:emerald",
+   "count": 1,
+   "buy": 0,
+   "sell": 60
+  },
+  {
+   "item": "steelfront:tin_ingot",
+   "count": 1,
+   "buy": 28,
+   "sell": 7
+  },
+  {
+   "item": "steelfront:lead_ingot",
+   "count": 1,
+   "buy": 32,
+   "sell": 8
+  },
+  {
+   "item": "steelfront:zinc_ingot",
+   "count": 1,
+   "buy": 32,
+   "sell": 8
+  },
+  {
+   "item": "steelfront:nickel_ingot",
+   "count": 1,
+   "buy": 48,
+   "sell": 12
+  },
+  {
+   "item": "steelfront:aluminium_ingot",
+   "count": 1,
+   "buy": 48,
+   "sell": 12
+  },
+  {
+   "item": "steelfront:silver_ingot",
+   "count": 1,
+   "buy": 80,
+   "sell": 20
+  },
+  {
+   "item": "steelfront:cobalt_ingot",
+   "count": 1,
+   "buy": 96,
+   "sell": 24
+  },
+  {
+   "item": "steelfront:manganese_ingot",
+   "count": 1,
+   "buy": 64,
+   "sell": 16
+  },
+  {
+   "item": "steelfront:chromium_ingot",
+   "count": 1,
+   "buy": 96,
+   "sell": 24
+  },
+  {
+   "item": "steelfront:titanium_ingot",
+   "count": 1,
+   "buy": 240,
+   "sell": 60
+  },
+  {
+   "item": "steelfront:tungsten_ingot",
+   "count": 1,
+   "buy": 280,
+   "sell": 70
+  }
+ ],
+ "Food": [
+  {
+   "item": "minecraft:bread",
+   "count": 4,
+   "buy": 20,
+   "sell": 0
+  },
+  {
+   "item": "minecraft:cooked_beef",
+   "count": 4,
+   "buy": 60,
+   "sell": 0
+  },
+  {
+   "item": "minecraft:golden_carrot",
+   "count": 4,
+   "buy": 140,
+   "sell": 0
+  },
+  {
+   "item": "minecraft:wheat",
+   "count": 4,
+   "buy": 0,
+   "sell": 4
+  },
+  {
+   "item": "minecraft:carrot",
+   "count": 4,
+   "buy": 0,
+   "sell": 4
+  },
+  {
+   "item": "minecraft:potato",
+   "count": 4,
+   "buy": 0,
+   "sell": 4
+  },
+  {
+   "item": "minecraft:beetroot",
+   "count": 4,
+   "buy": 0,
+   "sell": 4
+  },
+  {
+   "item": "minecraft:sugar_cane",
+   "count": 4,
+   "buy": 24,
+   "sell": 3
+  },
+  {
+   "item": "minecraft:pumpkin",
+   "count": 1,
+   "buy": 0,
+   "sell": 3
+  },
+  {
+   "item": "minecraft:melon_slice",
+   "count": 4,
+   "buy": 0,
+   "sell": 2
+  },
+  {
+   "item": "minecraft:wheat_seeds",
+   "count": 8,
+   "buy": 12,
+   "sell": 0
+  },
+  {
+   "item": "minecraft:oak_sapling",
+   "count": 2,
+   "buy": 20,
+   "sell": 0
+  }
+ ],
+ "Building": [
+  {
+   "item": "minecraft:stone_bricks",
+   "count": 32,
+   "buy": 40,
+   "sell": 0
+  },
+  {
+   "item": "minecraft:deepslate_bricks",
+   "count": 32,
+   "buy": 56,
+   "sell": 0
+  },
+  {
+   "item": "minecraft:smooth_stone",
+   "count": 32,
+   "buy": 40,
+   "sell": 0
+  },
+  {
+   "item": "minecraft:gray_concrete",
+   "count": 32,
+   "buy": 64,
+   "sell": 0
+  },
+  {
+   "item": "minecraft:light_gray_concrete",
+   "count": 32,
+   "buy": 64,
+   "sell": 0
+  },
+  {
+   "item": "minecraft:white_concrete",
+   "count": 32,
+   "buy": 64,
+   "sell": 0
+  },
+  {
+   "item": "minecraft:black_concrete",
+   "count": 32,
+   "buy": 64,
+   "sell": 0
+  },
+  {
+   "item": "minecraft:glass",
+   "count": 32,
+   "buy": 48,
+   "sell": 0
+  },
+  {
+   "item": "minecraft:oak_log",
+   "count": 16,
+   "buy": 48,
+   "sell": 6
+  },
+  {
+   "item": "minecraft:spruce_log",
+   "count": 16,
+   "buy": 48,
+   "sell": 6
+  },
+  {
+   "item": "minecraft:sea_lantern",
+   "count": 4,
+   "buy": 120,
+   "sell": 0
+  },
+  {
+   "item": "minecraft:lantern",
+   "count": 4,
+   "buy": 48,
+   "sell": 0
+  },
+  {
+   "item": "minecraft:torch",
+   "count": 16,
+   "buy": 24,
+   "sell": 0
+  },
+  {
+   "item": "minecraft:oak_door",
+   "count": 1,
+   "buy": 20,
+   "sell": 0
+  },
+  {
+   "item": "minecraft:ladder",
+   "count": 16,
+   "buy": 24,
+   "sell": 0
+  }
+ ],
+ "Tools": [
+  {
+   "item": "minecraft:bucket",
+   "count": 1,
+   "buy": 120,
+   "sell": 0
+  },
+  {
+   "item": "minecraft:shears",
+   "count": 1,
+   "buy": 80,
+   "sell": 0
+  },
+  {
+   "item": "minecraft:clock",
+   "count": 1,
+   "buy": 380,
+   "sell": 0
+  },
+  {
+   "item": "minecraft:compass",
+   "count": 1,
+   "buy": 180,
+   "sell": 0
+  },
+  {
+   "item": "minecraft:name_tag",
+   "count": 1,
+   "buy": 900,
+   "sell": 0
+  },
+  {
+   "item": "minecraft:lead",
+   "count": 1,
+   "buy": 120,
+   "sell": 0
+  },
+  {
+   "item": "minecraft:saddle",
+   "count": 1,
+   "buy": 800,
+   "sell": 0
+  },
+  {
+   "item": "minecraft:shulker_shell",
+   "count": 1,
+   "buy": 4000,
+   "sell": 0
+  },
+  {
+   "item": "steelfront:wrench",
+   "count": 1,
+   "buy": 220,
+   "sell": 0
+  },
+  {
+   "item": "steelfront:binoculars",
+   "count": 1,
+   "buy": 400,
+   "sell": 0
+  },
+  {
+   "item": "steelfront:oil_prospector",
+   "count": 1,
+   "buy": 900,
+   "sell": 0
+  },
+  {
+   "item": "steelfront:geiger_counter",
+   "count": 1,
+   "buy": 900,
+   "sell": 0
+  },
+  {
+   "item": "steelfront:dosimeter",
+   "count": 1,
+   "buy": 600,
+   "sell": 0
+  }
+ ],
+ "Medical": [
+  {
+   "item": "steelfront:bandage",
+   "count": 1,
+   "buy": 45,
+   "sell": 0
+  },
+  {
+   "item": "steelfront:tourniquet",
+   "count": 1,
+   "buy": 70,
+   "sell": 0
+  },
+  {
+   "item": "steelfront:splint",
+   "count": 1,
+   "buy": 60,
+   "sell": 0
+  },
+  {
+   "item": "steelfront:first_aid_kit",
+   "count": 1,
+   "buy": 350,
+   "sell": 0
+  },
+  {
+   "item": "steelfront:iodine_tablets",
+   "count": 1,
+   "buy": 160,
+   "sell": 0
+  }
+ ],
+ "Vehicle care": [
+  {
+   "item": "steelfront:jerrycan",
+   "count": 1,
+   "buy": 260,
+   "sell": 0
+  },
+  {
+   "item": "steelfront:repair_kit",
+   "count": 1,
+   "buy": 600,
+   "sell": 0
+  },
+  {
+   "item": "steelfront:fire_extinguisher",
+   "count": 1,
+   "buy": 320,
+   "sell": 0
+  },
+  {
+   "item": "steelfront:rubber_pad",
+   "count": 1,
+   "buy": 60,
+   "sell": 0
+  },
+  {
+   "item": "steelfront:filter",
+   "count": 1,
+   "buy": 90,
+   "sell": 0
+  }
+ ],
+ "Resources": [
+  {
+   "item": "steelfront:sulfur",
+   "count": 1,
+   "buy": 24,
+   "sell": 5
+  },
+  {
+   "item": "steelfront:niter",
+   "count": 1,
+   "buy": 24,
+   "sell": 5
+  },
+  {
+   "item": "steelfront:salt",
+   "count": 1,
+   "buy": 16,
+   "sell": 3
+  },
+  {
+   "item": "steelfront:coke",
+   "count": 1,
+   "buy": 30,
+   "sell": 0
+  },
+  {
+   "item": "steelfront:silicon",
+   "count": 1,
+   "buy": 60,
+   "sell": 0
+  },
+  {
+   "item": "steelfront:plastic_pellets",
+   "count": 1,
+   "buy": 48,
+   "sell": 0
+  },
+  {
+   "item": "steelfront:synthetic_rubber",
+   "count": 1,
+   "buy": 60,
+   "sell": 0
+  },
+  {
+   "item": "minecraft:string",
+   "count": 1,
+   "buy": 16,
+   "sell": 0
+  },
+  {
+   "item": "minecraft:slime_ball",
+   "count": 1,
+   "buy": 40,
+   "sell": 0
+  },
+  {
+   "item": "minecraft:gunpowder",
+   "count": 1,
+   "buy": 40,
+   "sell": 0
+  },
+  {
+   "item": "minecraft:ender_pearl",
+   "count": 1,
+   "buy": 250,
+   "sell": 0
+  },
+  {
+   "item": "minecraft:blaze_rod",
+   "count": 1,
+   "buy": 400,
+   "sell": 0
+  },
+  {
+   "item": "minecraft:bone",
+   "count": 1,
+   "buy": 20,
+   "sell": 0
+  },
+  {
+   "item": "minecraft:leather",
+   "count": 1,
+   "buy": 40,
+   "sell": 0
+  }
+ ],
+ "Ammunition": [
+  {
+   "item": "tacz:ammo{AmmoId:\"tacz:9mm\"}",
+   "count": 30,
+   "buy": 100,
+   "sell": 0
+  },
+  {
+   "item": "tacz:ammo{AmmoId:\"tacz:45acp\"}",
+   "count": 30,
+   "buy": 120,
+   "sell": 0
+  },
+  {
+   "item": "tacz:ammo{AmmoId:\"tacz:545x39\"}",
+   "count": 30,
+   "buy": 220,
+   "sell": 0
+  },
+  {
+   "item": "tacz:ammo{AmmoId:\"tacz:556x45\"}",
+   "count": 30,
+   "buy": 220,
+   "sell": 0
+  },
+  {
+   "item": "tacz:ammo{AmmoId:\"tacz:762x39\"}",
+   "count": 30,
+   "buy": 240,
+   "sell": 0
+  },
+  {
+   "item": "tacz:ammo{AmmoId:\"tacz:308\"}",
+   "count": 24,
+   "buy": 340,
+   "sell": 0
+  },
+  {
+   "item": "tacz:ammo{AmmoId:\"tacz:12g\"}",
+   "count": 12,
+   "buy": 220,
+   "sell": 0
+  },
+  {
+   "item": "tacz:ammo{AmmoId:\"tacz:50bmg\"}",
+   "count": 10,
+   "buy": 950,
+   "sell": 0
+  },
+  {
+   "item": "tacz:attachment{AttachmentId:\"tacz:sight_uh1\"}",
+   "count": 1,
+   "buy": 1800,
+   "sell": 0
+  },
+  {
+   "item": "tacz:attachment{AttachmentId:\"tacz:scope_xm157\"}",
+   "count": 1,
+   "buy": 4200,
+   "sell": 0
+  },
+  {
+   "item": "tacz:attachment{AttachmentId:\"tacz:scope_xl50\"}",
+   "count": 1,
+   "buy": 5200,
+   "sell": 0
+  }
+ ]
+}

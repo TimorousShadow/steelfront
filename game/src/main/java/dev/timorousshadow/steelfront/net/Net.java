@@ -1,0 +1,85 @@
+package dev.timorousshadow.steelfront.net;
+
+import dev.timorousshadow.steelfront.Steelfront;
+import java.util.function.BiConsumer;
+import java.util.function.Function;
+import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraftforge.network.NetworkDirection;
+import net.minecraftforge.network.NetworkEvent;
+import net.minecraftforge.network.NetworkRegistry;
+import net.minecraftforge.network.PacketDistributor;
+import net.minecraftforge.network.simple.SimpleChannel;
+
+public final class Net {
+    private static final String VERSION = "1";
+    private static final SimpleChannel CHANNEL = NetworkRegistry.newSimpleChannel(Steelfront.id("main"), () -> VERSION, VERSION::equals, VERSION::equals);
+    private static int next;
+
+    private Net() {
+    }
+
+    public static void register() {
+        client(SealPackets.Challenge.class, SealPackets.Challenge::write, SealPackets.Challenge::read, SealPackets.Challenge::handle);
+        client(SealPackets.Answer.class, SealPackets.Answer::write, SealPackets.Answer::read, SealPackets.Answer::handle);
+        open(SealPackets.Open.class, SealPackets.Open::write, SealPackets.Open::read, dev.timorousshadow.steelfront.lock.Gate::open);
+        open(SealPackets.Proof.class, SealPackets.Proof::write, SealPackets.Proof::read, dev.timorousshadow.steelfront.lock.Gate::proof);
+        server(VehicleInputPacket.class, VehicleInputPacket::write, VehicleInputPacket::read, VehicleInputPacket::handle);
+        server(VehicleActionPacket.class, VehicleActionPacket::write, VehicleActionPacket::read, VehicleActionPacket::handle);
+        server(GunPacket.class, GunPacket::write, GunPacket::read, GunPacket::handle);
+        server(CraftPacket.class, CraftPacket::write, CraftPacket::read, CraftPacket::handle);
+        server(ReactorPacket.class, ReactorPacket::write, ReactorPacket::read, ReactorPacket::handle);
+        server(GearPackets.Order.class, GearPackets.Order::write, GearPackets.Order::read, GearPackets.Order::handle);
+        client(FxPacket.class, FxPacket::write, FxPacket::read, FxPacket::handle);
+        server(DevPackets.Ask.class, DevPackets.Ask::write, DevPackets.Ask::read, DevPackets.Ask::handle);
+        client(DevPackets.Data.class, DevPackets.Data::write, DevPackets.Data::read, DevPackets.Data::handle);
+        client(DevPackets.Trace.class, DevPackets.Trace::write, DevPackets.Trace::read, DevPackets.Trace::handle);
+        client(FactionPacket.class, FactionPacket::write, FactionPacket::read, FactionPacket::handle);
+        server(FactionPacket.Claim.class, FactionPacket.Claim::write, FactionPacket.Claim::read, FactionPacket.Claim::handle);
+        client(ChatPacket.class, ChatPacket::write, ChatPacket::read, ChatPacket::handle);
+        server(ChatPacket.Talk.class, ChatPacket.Talk::write, ChatPacket.Talk::read, ChatPacket.Talk::handle);
+        server(MarkPackets.Point.class, MarkPackets.Point::write, MarkPackets.Point::read, MarkPackets.Point::handle);
+        client(MarkPackets.Seen.class, MarkPackets.Seen::write, MarkPackets.Seen::read, MarkPackets.Seen::handle);
+        client(LaunchPackets.Desk.class, LaunchPackets.Desk::write, LaunchPackets.Desk::read, LaunchPackets.Desk::handle);
+        server(LaunchPackets.Order.class, LaunchPackets.Order::write, LaunchPackets.Order::read, LaunchPackets.Order::handle);
+        server(DeskPackets.Order.class, DeskPackets.Order::write, DeskPackets.Order::read, DeskPackets.Order::handle);
+        client(DeskPackets.View.class, DeskPackets.View::write, DeskPackets.View::read, DeskPackets.View::handle);
+        client(StrikePacket.class, StrikePacket::write, StrikePacket::read, StrikePacket::handle);
+        client(CardPacket.class, CardPacket::write, CardPacket::read, CardPacket::handle);
+        client(DosePacket.class, DosePacket::write, DosePacket::read, DosePacket::handle);
+        client(GearPackets.Worn.class, GearPackets.Worn::write, GearPackets.Worn::read, GearPackets.Worn::handle);
+        CHANNEL.messageBuilder(HitReportPacket.class, next++, NetworkDirection.PLAY_TO_CLIENT).encoder(HitReportPacket::write).decoder(HitReportPacket::read)
+            .consumerMainThread((packet, context) -> packet.handle()).add();
+    }
+
+    private static <T> void client(Class<T> type, BiConsumer<T, FriendlyByteBuf> write, Function<FriendlyByteBuf, T> read, java.util.function.Consumer<T> handle) {
+        CHANNEL.messageBuilder(type, next++, NetworkDirection.PLAY_TO_CLIENT).encoder(write).decoder(read).consumerMainThread((packet, context) -> handle.accept(packet)).add();
+    }
+
+    private static <T> void server(Class<T> type, BiConsumer<T, FriendlyByteBuf> write, Function<FriendlyByteBuf, T> read, BiConsumer<T, ServerPlayer> handle) {
+        open(type, write, read, (packet, player) -> {
+            if (!dev.timorousshadow.steelfront.lock.Gate.closed(player)) {
+                handle.accept(packet, player);
+            }
+        });
+    }
+
+    private static <T> void open(Class<T> type, BiConsumer<T, FriendlyByteBuf> write, Function<FriendlyByteBuf, T> read, BiConsumer<T, ServerPlayer> handle) {
+        CHANNEL.messageBuilder(type, next++, NetworkDirection.PLAY_TO_SERVER).encoder(write).decoder(read).consumerMainThread((packet, context) -> {
+            NetworkEvent.Context c = context.get();
+            if (c.getSender() != null) {
+                handle.accept(packet, c.getSender());
+            }
+        }).add();
+    }
+
+    public static void toServer(Object packet) {
+        CHANNEL.sendToServer(packet);
+    }
+
+    public static void toTracking(ServerPlayer player, Object packet) {
+    }
+
+    public static void toPlayer(ServerPlayer player, Object packet) {
+    }
+}

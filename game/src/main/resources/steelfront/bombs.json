@@ -1,0 +1,13 @@
+{
+  "grenade_frag": {"name": "Frag grenade", "info": "Throw it. Goes off after 3.5 seconds.", "kind": "THROW", "mesh": "grenade_frag", "fuse": 70, "blast": 3, "shrapnel": 11, "stack": 16},
+  "grenade_smoke": {"name": "Smoke grenade", "info": "Throw it. Makes a smoke screen for 20 seconds.", "kind": "THROW", "mesh": "grenade_smoke", "fuse": 30, "smoke": 400, "stack": 16},
+  "satchel": {"name": "Satchel charge", "info": "Sticks where you place it. Goes off after 6 seconds.", "kind": "STICK", "mesh": "satchel", "fuse": 120, "blast": 6, "pen": 70, "stack": 4},
+  "mine_at": {"name": "Anti-tank mine", "info": "Goes off when a vehicle drives over it.", "kind": "MINE", "mesh": "mine_at", "fuse": 40, "blast": 4.4, "pen": 120, "stack": 8},
+  "bomb_250": {"name": "250 kg bomb", "info": "Load it on an aircraft, or place it with a 10 second timer.", "kind": "DROP", "mesh": "bomb_250", "fuse": 200, "blast": 10, "pen": 200, "shrapnel": 22, "stack": 4},
+  "bomb_cluster": {"name": "Cluster bomb", "info": "Opens in the air and spreads 36 small charges.", "kind": "DROP", "mesh": "bomb_cluster", "fuse": 200, "blast": 2, "cluster": 36, "stack": 4},
+  "bomb_napalm": {"name": "Napalm canister", "info": "Leaves a strip of fire along its path.", "kind": "DROP", "mesh": "bomb_napalm", "fuse": 200, "blast": 2, "fire": 18, "stack": 4},
+  "bomb_nuclear": {"name": "Tactical nuclear bomb", "info": "Flash, shock wave and fallout. Placed by hand it has a 30 second timer. Use a wrench to disarm it. Purity 60%: easy to intercept.", "kind": "DROP", "mesh": "bomb_nuclear", "fuse": 600, "nuclear": 1, "purity": 60, "stack": 1},
+  "bomb_nuclear_refined": {"name": "Refined nuclear bomb", "info": "Flash, shock wave and fallout. Placed by hand it has a 30 second timer. Use a wrench to disarm it. Purity 80%: harder to intercept.", "kind": "DROP", "mesh": "bomb_nuclear", "fuse": 600, "nuclear": 1, "purity": 80, "stack": 1},
+  "bomb_nuclear_pure": {"name": "Pure nuclear bomb", "info": "Flash, shock wave and fallout. Placed by hand it has a 30 second timer. Use a wrench to disarm it. Purity 95%: very hard to intercept.", "kind": "DROP", "mesh": "bomb_nuclear", "fuse": 600, "nuclear": 1, "purity": 95, "stack": 1},
+  "bomblet": {"name": "Bomblet", "kind": "DROP", "mesh": "grenade_frag", "fuse": 200, "blast": 2.8, "shrapnel": 8, "pen": 40, "hidden": true}
+}

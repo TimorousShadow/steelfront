@@ -1,0 +1,9 @@
+{
+ "replace": false,
+ "values": [
+  "steelfront:shot",
+  "steelfront:spall",
+  "steelfront:radiation",
+  "steelfront:thermal"
+ ]
+}

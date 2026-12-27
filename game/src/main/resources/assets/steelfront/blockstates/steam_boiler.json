@@ -1,0 +1,1 @@
+{"variants": {"facing=north": {"model": "steelfront:block/steam_boiler", "y": 0}, "facing=east": {"model": "steelfront:block/steam_boiler", "y": 90}, "facing=south": {"model": "steelfront:block/steam_boiler", "y": 180}, "facing=west": {"model": "steelfront:block/steam_boiler", "y": 270}}}

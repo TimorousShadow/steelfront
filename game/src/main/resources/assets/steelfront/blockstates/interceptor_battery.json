@@ -1,0 +1,1 @@
+{"variants": {"facing=north": {"model": "steelfront:block/interceptor_battery", "y": 0}, "facing=east": {"model": "steelfront:block/interceptor_battery", "y": 90}, "facing=south": {"model": "steelfront:block/interceptor_battery", "y": 180}, "facing=west": {"model": "steelfront:block/interceptor_battery", "y": 270}}}

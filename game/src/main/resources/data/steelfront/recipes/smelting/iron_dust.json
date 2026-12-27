@@ -1,0 +1,10 @@
+{
+ "type": "minecraft:smelting",
+ "category": "misc",
+ "ingredient": {
+  "item": "steelfront:iron_dust"
+ },
+ "result": "minecraft:iron_ingot",
+ "experience": 0.5,
+ "cookingtime": 200
+}

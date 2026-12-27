@@ -1,0 +1,508 @@
+{
+ "cannon": {
+  "sounds": [
+   {
+    "name": "steelfront:cannon_1",
+    "attenuation_distance": 160
+   },
+   {
+    "name": "steelfront:cannon_2",
+    "attenuation_distance": 160
+   },
+   {
+    "name": "steelfront:cannon_3",
+    "attenuation_distance": 160
+   }
+  ]
+ },
+ "rifle": {
+  "sounds": [
+   {
+    "name": "steelfront:rifle_1",
+    "attenuation_distance": 72
+   },
+   {
+    "name": "steelfront:rifle_2",
+    "attenuation_distance": 72
+   },
+   {
+    "name": "steelfront:rifle_3",
+    "attenuation_distance": 72
+   },
+   {
+    "name": "steelfront:rifle_4",
+    "attenuation_distance": 72
+   }
+  ]
+ },
+ "coax": {
+  "sounds": [
+   {
+    "name": "steelfront:coax_1",
+    "attenuation_distance": 72
+   },
+   {
+    "name": "steelfront:coax_2",
+    "attenuation_distance": 72
+   },
+   {
+    "name": "steelfront:coax_3",
+    "attenuation_distance": 72
+   },
+   {
+    "name": "steelfront:coax_4",
+    "attenuation_distance": 72
+   }
+  ]
+ },
+ "engine": {
+  "sounds": [
+   {
+    "name": "steelfront:engine",
+    "attenuation_distance": 48
+   }
+  ]
+ },
+ "starter": {
+  "sounds": [
+   {
+    "name": "steelfront:starter"
+   }
+  ]
+ },
+ "tracks": {
+  "sounds": [
+   {
+    "name": "steelfront:tracks",
+    "attenuation_distance": 40
+   }
+  ]
+ },
+ "breech": {
+  "sounds": [
+   {
+    "name": "steelfront:breech_1"
+   },
+   {
+    "name": "steelfront:breech_2"
+   }
+  ]
+ },
+ "hatch": {
+  "sounds": [
+   {
+    "name": "steelfront:hatch_1"
+   },
+   {
+    "name": "steelfront:hatch_2"
+   },
+   {
+    "name": "steelfront:hatch_3"
+   }
+  ]
+ },
+ "pour": {
+  "sounds": [
+   {
+    "name": "steelfront:pour"
+   }
+  ]
+ },
+ "ratchet": {
+  "sounds": [
+   {
+    "name": "steelfront:ratchet_1"
+   },
+   {
+    "name": "steelfront:ratchet_2"
+   },
+   {
+    "name": "steelfront:ratchet_3"
+   }
+  ]
+ },
+ "ricochet": {
+  "sounds": [
+   {
+    "name": "steelfront:ricochet",
+    "attenuation_distance": 48
+   }
+  ]
+ },
+ "penetrate": {
+  "sounds": [
+   {
+    "name": "steelfront:penetrate_1",
+    "attenuation_distance": 64
+   },
+   {
+    "name": "steelfront:penetrate_2",
+    "attenuation_distance": 64
+   },
+   {
+    "name": "steelfront:penetrate_3",
+    "attenuation_distance": 64
+   }
+  ]
+ },
+ "dry": {
+  "sounds": [
+   {
+    "name": "steelfront:dry_1"
+   },
+   {
+    "name": "steelfront:dry_2"
+   }
+  ]
+ },
+ "mag_out": {
+  "sounds": [
+   {
+    "name": "steelfront:mag_out_1"
+   },
+   {
+    "name": "steelfront:mag_out_2"
+   },
+   {
+    "name": "steelfront:mag_out_3"
+   }
+  ]
+ },
+ "mag_in": {
+  "sounds": [
+   {
+    "name": "steelfront:mag_in_1"
+   },
+   {
+    "name": "steelfront:mag_in_2"
+   }
+  ]
+ },
+ "engine_loop": {
+  "sounds": [
+   {
+    "name": "steelfront:engine_loop",
+    "attenuation_distance": 64
+   }
+  ]
+ },
+ "rotor_loop": {
+  "sounds": [
+   {
+    "name": "steelfront:rotor_loop",
+    "attenuation_distance": 160
+   }
+  ]
+ },
+ "jet_loop": {
+  "sounds": [
+   {
+    "name": "steelfront:jet_loop",
+    "attenuation_distance": 200
+   }
+  ]
+ },
+ "wind_loop": {
+  "sounds": [
+   {
+    "name": "steelfront:wind_loop",
+    "attenuation_distance": 24
+   }
+  ]
+ },
+ "explosion_small": {
+  "sounds": [
+   {
+    "name": "steelfront:explosion_small_1",
+    "attenuation_distance": 96
+   },
+   {
+    "name": "steelfront:explosion_small_2",
+    "attenuation_distance": 96
+   },
+   {
+    "name": "steelfront:explosion_small_3",
+    "attenuation_distance": 96
+   }
+  ]
+ },
+ "explosion": {
+  "sounds": [
+   {
+    "name": "steelfront:explosion_1",
+    "attenuation_distance": 200
+   },
+   {
+    "name": "steelfront:explosion_2",
+    "attenuation_distance": 200
+   },
+   {
+    "name": "steelfront:explosion_3",
+    "attenuation_distance": 200
+   }
+  ]
+ },
+ "explosion_far": {
+  "sounds": [
+   {
+    "name": "steelfront:explosion_far_1",
+    "attenuation_distance": 420
+   },
+   {
+    "name": "steelfront:explosion_far_2",
+    "attenuation_distance": 420
+   }
+  ]
+ },
+ "nuke": {
+  "sounds": [
+   {
+    "name": "steelfront:nuke",
+    "attenuation_distance": 900
+   }
+  ]
+ },
+ "rumble": {
+  "sounds": [
+   {
+    "name": "steelfront:rumble_1",
+    "attenuation_distance": 420
+   },
+   {
+    "name": "steelfront:rumble_2",
+    "attenuation_distance": 420
+   }
+  ]
+ },
+ "debris": {
+  "sounds": [
+   {
+    "name": "steelfront:debris_1",
+    "attenuation_distance": 90
+   },
+   {
+    "name": "steelfront:debris_2",
+    "attenuation_distance": 90
+   },
+   {
+    "name": "steelfront:debris_3",
+    "attenuation_distance": 90
+   }
+  ]
+ },
+ "cannon_far": {
+  "sounds": [
+   {
+    "name": "steelfront:cannon_far_1",
+    "attenuation_distance": 420
+   },
+   {
+    "name": "steelfront:cannon_far_2",
+    "attenuation_distance": 420
+   },
+   {
+    "name": "steelfront:cannon_far_3",
+    "attenuation_distance": 420
+   }
+  ]
+ },
+ "rifle_far": {
+  "sounds": [
+   {
+    "name": "steelfront:rifle_far_1",
+    "attenuation_distance": 200
+   },
+   {
+    "name": "steelfront:rifle_far_2",
+    "attenuation_distance": 200
+   },
+   {
+    "name": "steelfront:rifle_far_3",
+    "attenuation_distance": 200
+   }
+  ]
+ },
+ "rocket": {
+  "sounds": [
+   {
+    "name": "steelfront:rocket",
+    "attenuation_distance": 120
+   }
+  ]
+ },
+ "autocannon": {
+  "sounds": [
+   {
+    "name": "steelfront:autocannon_1",
+    "attenuation_distance": 120
+   },
+   {
+    "name": "steelfront:autocannon_2",
+    "attenuation_distance": 120
+   }
+  ]
+ },
+ "rotary": {
+  "sounds": [
+   {
+    "name": "steelfront:rotary_1",
+    "attenuation_distance": 180
+   },
+   {
+    "name": "steelfront:rotary_2",
+    "attenuation_distance": 180
+   }
+  ]
+ },
+ "bomb_fall": {
+  "sounds": [
+   {
+    "name": "steelfront:bomb_fall",
+    "attenuation_distance": 90
+   }
+  ]
+ },
+ "release": {
+  "sounds": [
+   {
+    "name": "steelfront:release_1"
+   },
+   {
+    "name": "steelfront:release_2"
+   },
+   {
+    "name": "steelfront:release_3"
+   }
+  ]
+ },
+ "pin": {
+  "sounds": [
+   {
+    "name": "steelfront:pin_1"
+   },
+   {
+    "name": "steelfront:pin_2"
+   },
+   {
+    "name": "steelfront:pin_3"
+   }
+  ]
+ },
+ "bounce": {
+  "sounds": [
+   {
+    "name": "steelfront:bounce_1"
+   },
+   {
+    "name": "steelfront:bounce_2"
+   },
+   {
+    "name": "steelfront:bounce_3"
+   }
+  ]
+ },
+ "beep": {
+  "sounds": [
+   {
+    "name": "steelfront:beep"
+   }
+  ]
+ },
+ "smoke_hiss": {
+  "sounds": [
+   {
+    "name": "steelfront:smoke_hiss",
+    "attenuation_distance": 24
+   }
+  ]
+ },
+ "dirt": {
+  "sounds": [
+   {
+    "name": "steelfront:dirt_1"
+   },
+   {
+    "name": "steelfront:dirt_2"
+   },
+   {
+    "name": "steelfront:dirt_3"
+   },
+   {
+    "name": "steelfront:dirt_4"
+   }
+  ]
+ },
+ "crack": {
+  "sounds": [
+   {
+    "name": "steelfront:crack",
+    "attenuation_distance": 24
+   }
+  ]
+ },
+ "casing": {
+  "sounds": [
+   {
+    "name": "steelfront:casing_1",
+    "attenuation_distance": 12
+   },
+   {
+    "name": "steelfront:casing_2",
+    "attenuation_distance": 12
+   },
+   {
+    "name": "steelfront:casing_3",
+    "attenuation_distance": 12
+   }
+  ]
+ },
+ "geiger": {
+  "sounds": [
+   {
+    "name": "steelfront:geiger",
+    "attenuation_distance": 12
+   }
+  ]
+ },
+ "alarm": {
+  "sounds": [
+   {
+    "name": "steelfront:alarm",
+    "attenuation_distance": 48
+   }
+  ]
+ },
+ "reactor_hum": {
+  "sounds": [
+   {
+    "name": "steelfront:reactor_hum",
+    "attenuation_distance": 14
+   }
+  ]
+ },
+ "equip": {
+  "sounds": [
+   {
+    "name": "steelfront:equip_1"
+   },
+   {
+    "name": "steelfront:equip_2"
+   }
+  ]
+ },
+ "chute": {
+  "sounds": [
+   {
+    "name": "steelfront:chute",
+    "attenuation_distance": 40
+   }
+  ]
+ },
+ "ringing": {
+  "sounds": [
+   {
+    "name": "steelfront:ringing"
+   }
+  ]
+ }
+}

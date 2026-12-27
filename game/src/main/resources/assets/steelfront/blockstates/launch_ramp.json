@@ -1,0 +1,1 @@
+{"variants": {"facing=north": {"model": "steelfront:block/launch_ramp", "y": 0}, "facing=east": {"model": "steelfront:block/launch_ramp", "y": 90}, "facing=south": {"model": "steelfront:block/launch_ramp", "y": 180}, "facing=west": {"model": "steelfront:block/launch_ramp", "y": 270}}}

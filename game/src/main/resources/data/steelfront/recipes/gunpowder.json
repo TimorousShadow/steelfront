@@ -1,0 +1,22 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "steelfront:niter"
+  },
+  {
+   "item": "steelfront:niter"
+  },
+  {
+   "item": "steelfront:sulfur"
+  },
+  {
+   "item": "minecraft:charcoal"
+  }
+ ],
+ "result": {
+  "item": "minecraft:gunpowder",
+  "count": 4
+ }
+}

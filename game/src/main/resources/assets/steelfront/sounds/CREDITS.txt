@@ -1,0 +1,8 @@
+Sound recordings used in Steelfront. All are published under CC0 on OpenGameArt.org.
+
+Prepared SFX Library (gun recordings), Chunky Explosion, Muffled Distant Explosion, Explosion somewhere far,
+Battle at sea (cannon sounds), 25 CC0 bang sfx, Rocket launch, Rocket Engine, Helicopter Sounds,
+Engine/Mechanic working sound, Sirens and Alarm Noise, 100 CC0 SFX, 100 CC0 SFX #2, Breaking and falling SFX,
+SFX loops, Metal interactions, Equipment clicks.
+
+Geiger counter, ricochet, tracks, jet, wind and a few short interface sounds were made for Steelfront.

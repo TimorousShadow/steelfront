@@ -1,0 +1,22 @@
+# Changelog
+
+## 0.7.1, 27 December 2026
+
+- Text on filled buttons and labels shows again, including the shop prices.
+- Bullets can no longer break glass or start fires after a server restart.
+
+## 0.7.0, 26 December 2026
+
+- Titles, name colours, name tags, trails, kill effects, hats and back items, bought with in-game money or earned by playing. Type `/style`.
+- Smaller name tags above players.
+- Your Minecraft cape hides while you wear a Steelfront back item.
+
+## 0.6.0, 26 December 2026
+
+- Guns, attachments and ammo from Timeless and Classics Zero, with Steelfront menus.
+
+## 0.5.0, 26 December 2026
+
+- A new world, with a flying carrier as the safe starting area.
+- Bank accounts, loans, a shop and auctions.
+- Every item can be made in survival.

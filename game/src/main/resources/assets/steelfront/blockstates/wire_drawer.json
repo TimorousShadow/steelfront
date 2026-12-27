@@ -1,0 +1,1 @@
+{"variants": {"facing=north": {"model": "steelfront:block/wire_drawer", "y": 0}, "facing=east": {"model": "steelfront:block/wire_drawer", "y": 90}, "facing=south": {"model": "steelfront:block/wire_drawer", "y": 180}, "facing=west": {"model": "steelfront:block/wire_drawer", "y": 270}}}

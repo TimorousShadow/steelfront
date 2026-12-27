@@ -1,0 +1,133 @@
+import java.util.zip.ZipFile
+import org.objectweb.asm.ClassReader
+import org.objectweb.asm.Handle
+import org.objectweb.asm.Opcodes
+import org.objectweb.asm.tree.*
+
+buildscript {
+    repositories {
+        mavenCentral()
+    }
+    dependencies {
+        classpath 'org.ow2.asm:asm-tree:9.9.1'
+    }
+}
+
+ext.readClasses = { File file ->
+    def out = new TreeMap<String, ClassNode>()
+    def zip = new ZipFile(file)
+    zip.entries().findAll { it.name.startsWith('dev/timorousshadow/') && it.name.endsWith('.class') }.each { e ->
+        def node = new ClassNode()
+        new ClassReader(zip.getInputStream(e).bytes).accept(node, ClassReader.SKIP_DEBUG | ClassReader.SKIP_FRAMES)
+        out[node.name] = node
+    }
+    zip.close()
+    return out
+}
+
+ext.describe = { ClassNode node ->
+    def lambdas = node.methods.findAll { it.name.startsWith('lambda$') }.collectEntries { [(it.name + it.desc): it] }
+    def names = [:]
+    def bodies = new TreeMap<String, String>()
+    def queue = new ArrayDeque()
+    def show
+    show = { value ->
+        if (value instanceof Handle) {
+            def key = value.name + value.desc
+            if (value.owner == node.name && lambdas.containsKey(key)) {
+                if (!names.containsKey(key)) {
+                    names[key] = 'lambda ' + names.size()
+                    queue.add(key)
+                }
+                return names[key] + value.desc
+            }
+            return "${value.tag} ${value.owner}.${value.name}${value.desc}"
+        }
+        return value instanceof Object[] || value instanceof List ? value.collect { show(it) }.toString() : "${value?.class?.simpleName} ${value}"
+    }
+    def body = { MethodNode m ->
+        def labels = [:]
+        m.instructions.toArray().each { if (it instanceof LabelNode) labels[it] = 0 }
+        def used = [] as Set
+        m.instructions.toArray().each {
+            if (it instanceof JumpInsnNode) used << it.label
+            if (it instanceof TableSwitchInsnNode || it instanceof LookupSwitchInsnNode) { used << it.dflt; used.addAll(it.labels) }
+        }
+        m.tryCatchBlocks.each { used << it.start; used << it.end; used << it.handler }
+        int next = 0
+        m.instructions.toArray().each { if (it instanceof LabelNode && used.contains(it)) labels[it] = next++ }
+        def text = new StringBuilder()
+        m.instructions.toArray().each { i ->
+            if (i instanceof LabelNode) { if (used.contains(i)) text << "L${labels[i]}\n"; return }
+            if (i instanceof LineNumberNode || i instanceof FrameNode) return
+            text << i.opcode << ' '
+            switch (i) {
+                case MethodInsnNode: text << i.owner << '.' << i.name << i.desc; break
+                case FieldInsnNode: text << i.owner << '.' << i.name << i.desc; break
+                case TypeInsnNode: text << i.desc; break
+                case VarInsnNode: text << i.var; break
+                case IntInsnNode: text << i.operand; break
+                case IincInsnNode: text << i.var << ' ' << i.incr; break
+                case LdcInsnNode: text << show(i.cst); break
+                case JumpInsnNode: text << 'L' << labels[i.label]; break
+                case MultiANewArrayInsnNode: text << i.desc << i.dims; break
+                case TableSwitchInsnNode: text << i.min << ' ' << i.max << ' ' << labels[i.dflt] << i.labels.collect { labels[it] }; break
+                case LookupSwitchInsnNode: text << i.keys << ' ' << labels[i.dflt] << i.labels.collect { labels[it] }; break
+                case InvokeDynamicInsnNode: text << i.name << i.desc << show(i.bsm) << i.bsmArgs.collect { show(it) }; break
+            }
+            text << '\n'
+        }
+        m.tryCatchBlocks.each { text << "try ${labels[it.start]} ${labels[it.end]} ${labels[it.handler]} ${it.type}\n" }
+        return text.toString()
+    }
+    bodies['class'] = "${node.access} ${node.superName} ${node.interfaces}"
+    node.fields.sort { it.name }.each { bodies['field ' + it.name] = "${it.access} ${it.desc} ${it.value}" }
+    node.methods.findAll { !it.name.startsWith('lambda$') }.sort { it.name + it.desc }.each { bodies[it.name + it.desc] = "${it.access}\n" + body(it) }
+    while (!queue.isEmpty()) {
+        def key = queue.poll()
+        bodies[names[key]] = lambdas[key].desc + '\n' + body(lambdas[key])
+    }
+    return bodies
+}
+
+tasks.register('compare') {
+    dependsOn 'reobfJar'
+    def built = tasks.named('jar').flatMap { it.archiveFile }
+    doLast {
+        def given = project.findProperty('jar')
+        if (!given) throw new GradleException('Add -Pjar=<path to steelfront.jar>')
+        def ours = readClasses(built.get().asFile)
+        def theirs = readClasses(new File(given))
+        def table = { ClassNode n -> n != null && !n.fields.isEmpty() && n.fields.every { it.name.startsWith('$SwitchMap$') } }
+        def hollow = { String text -> text != null && (text.readLines().drop(1).collect { it.trim() } - '').size() <= 2 && !text.contains('try') }
+        def different = []
+        def leftovers = []
+        int same = 0
+        (ours.keySet() + theirs.keySet()).toSorted().each { name ->
+            def label = name.substring('dev/timorousshadow/steelfront/'.length())
+            if (table(theirs[name]) && (ours[name] == null || table(ours[name]))) {
+                def a = ours[name] == null ? [:] : describe(ours[name])
+                if (a == describe(theirs[name])) same++
+                else leftovers << label + ': switch table still listing removed server code'
+                return
+            }
+            if (!ours[name] || !theirs[name]) {
+                different << label + (ours[name] ? ' is only in this source' : ' is only in the download')
+                return
+            }
+            def a = describe(ours[name])
+            def b = describe(theirs[name])
+            def parts = (a.keySet() + b.keySet()).findAll { a[it] != b[it] }
+            def emptied = parts.findAll { it.startsWith('lambda') && hollow(b[it]) }
+            if (parts - emptied) different << label + ' differs in ' + (parts - emptied).join(', ')
+            else if (emptied) leftovers << label + ': one small server-only block is empty in the download'
+            else same++
+        }
+        println "${same} classes are identical"
+        println "${leftovers.size()} classes differ only by removed server code"
+        leftovers.each { println '  ' + it }
+        println "${different.size()} classes do not match"
+        different.each { println '  ' + it }
+        if (different) throw new GradleException('The source and the download do not match')
+    }
+}

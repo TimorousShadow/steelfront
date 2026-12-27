@@ -1,0 +1,1 @@
+{"variants": {"facing=north": {"model": "steelfront:block/high_pressure_pump", "y": 0}, "facing=east": {"model": "steelfront:block/high_pressure_pump", "y": 90}, "facing=south": {"model": "steelfront:block/high_pressure_pump", "y": 180}, "facing=west": {"model": "steelfront:block/high_pressure_pump", "y": 270}}}

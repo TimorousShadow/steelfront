@@ -1,0 +1,299 @@
+{
+ "helmet_ballistic": {
+  "name": "Ballistic helmet",
+  "info": "Steel shell with a woodland cover.",
+  "slot": "HEAD",
+  "protect": 9,
+  "weight": 1.6,
+  "rad": 0,
+  "fire": 0
+ },
+ "helmet_special": {
+  "name": "Special forces helmet",
+  "info": "Light shell with a headset, side rails and a goggle mount.",
+  "slot": "HEAD",
+  "protect": 8,
+  "weight": 1.2,
+  "rad": 0,
+  "fire": 0
+ },
+ "helmet_crew": {
+  "name": "Tank crew helmet",
+  "info": "Padded cap with an intercom.",
+  "slot": "HEAD",
+  "protect": 4,
+  "weight": 0.9,
+  "rad": 0,
+  "fire": 0
+ },
+ "helmet_pilot": {
+  "name": "Flight helmet",
+  "info": "Hard shell with a dark visor and a radio.",
+  "slot": "HEAD",
+  "protect": 5,
+  "weight": 1.5,
+  "rad": 0,
+  "fire": 0
+ },
+ "beret": {
+  "name": "Red beret",
+  "info": "Parade wear. No protection.",
+  "slot": "HEAD",
+  "protect": 0,
+  "weight": 0.2,
+  "rad": 0,
+  "fire": 0
+ },
+ "boonie": {
+  "name": "Boonie hat",
+  "info": "Wide brim for scouts.",
+  "slot": "HEAD",
+  "protect": 0,
+  "weight": 0.2,
+  "rad": 0,
+  "fire": 0
+ },
+ "cap_headset": {
+  "name": "Cap and headset",
+  "info": "Field cap with ear protection.",
+  "slot": "HEAD",
+  "protect": 1,
+  "weight": 0.5,
+  "rad": 0,
+  "fire": 0
+ },
+ "helmet_eod": {
+  "name": "Bomb suit helmet",
+  "info": "Thick face shield with a fan. Heavy.",
+  "slot": "HEAD",
+  "protect": 16,
+  "weight": 4.5,
+  "rad": 0,
+  "fire": 0.1
+ },
+ "gas_mask": {
+  "name": "Gas mask",
+  "info": "Keeps out part of the fallout you would breathe in.",
+  "slot": "FACE",
+  "protect": 1,
+  "weight": 0.8,
+  "rad": 0.35,
+  "fire": 0
+ },
+ "balaclava": {
+  "name": "Balaclava",
+  "info": "Covers the face.",
+  "slot": "FACE",
+  "protect": 0,
+  "weight": 0.1,
+  "rad": 0,
+  "fire": 0
+ },
+ "goggles": {
+  "name": "Ballistic goggles",
+  "info": "Stops splinters and dust.",
+  "slot": "FACE",
+  "protect": 2,
+  "weight": 0.2,
+  "rad": 0,
+  "fire": 0
+ },
+ "shemagh": {
+  "name": "Shemagh",
+  "info": "Desert scarf.",
+  "slot": "FACE",
+  "protect": 0,
+  "weight": 0.2,
+  "rad": 0,
+  "fire": 0
+ },
+ "nvg": {
+  "name": "Night vision goggles",
+  "info": "Press N to switch them on.",
+  "slot": "FACE",
+  "protect": 1,
+  "weight": 0.6,
+  "rad": 0,
+  "fire": 0
+ },
+ "vest_plate_olive": {
+  "name": "Plate carrier, olive",
+  "info": "Ceramic plates front and back with rifle pouches.",
+  "slot": "VEST",
+  "protect": 26,
+  "weight": 9,
+  "rad": 0,
+  "fire": 0
+ },
+ "vest_plate_heavy": {
+  "name": "Assault armour, coyote",
+  "info": "Adds shoulder, neck and groin plates.",
+  "slot": "VEST",
+  "protect": 34,
+  "weight": 14,
+  "rad": 0,
+  "fire": 0
+ },
+ "vest_rig": {
+  "name": "Chest rig",
+  "info": "Pouches only. Light and quick.",
+  "slot": "VEST",
+  "protect": 4,
+  "weight": 2.5,
+  "rad": 0,
+  "fire": 0
+ },
+ "vest_flak": {
+  "name": "Flak vest",
+  "info": "Old aramid vest. Good against splinters.",
+  "slot": "VEST",
+  "protect": 17,
+  "weight": 6,
+  "rad": 0,
+  "fire": 0
+ },
+ "vest_medic": {
+  "name": "Medic vest",
+  "info": "Plate carrier with aid pouches and markings.",
+  "slot": "VEST",
+  "protect": 22,
+  "weight": 8,
+  "rad": 0,
+  "fire": 0
+ },
+ "vest_survival": {
+  "name": "Aircrew survival vest",
+  "info": "Flares, radio and a life collar.",
+  "slot": "VEST",
+  "protect": 8,
+  "weight": 4,
+  "rad": 0,
+  "fire": 0
+ },
+ "vest_eod": {
+  "name": "Bomb suit",
+  "info": "Covers the whole body. Very slow.",
+  "slot": "VEST",
+  "protect": 46,
+  "weight": 30,
+  "rad": 0,
+  "fire": 0.4
+ },
+ "pack_field": {
+  "name": "Field pack",
+  "info": "Large pack with a bed roll.",
+  "slot": "BACK",
+  "protect": 3,
+  "weight": 6,
+  "rad": 0,
+  "fire": 0
+ },
+ "pack_assault": {
+  "name": "Assault pack",
+  "info": "Small day pack.",
+  "slot": "BACK",
+  "protect": 2,
+  "weight": 3,
+  "rad": 0,
+  "fire": 0
+ },
+ "pack_radio": {
+  "name": "Radio pack",
+  "info": "Field radio with a long whip antenna.",
+  "slot": "BACK",
+  "protect": 2,
+  "weight": 8,
+  "rad": 0,
+  "fire": 0
+ },
+ "pack_parachute": {
+  "name": "Parachute",
+  "info": "Opens by itself when you fall from height.",
+  "slot": "BACK",
+  "protect": 1,
+  "weight": 5,
+  "rad": 0,
+  "fire": 0
+ },
+ "pack_ammo": {
+  "name": "Ammo backpack",
+  "info": "Belt box for machine gunners.",
+  "slot": "BACK",
+  "protect": 2,
+  "weight": 10,
+  "rad": 0,
+  "fire": 0
+ },
+ "uniform_woodland": {
+  "name": "Woodland uniform",
+  "info": "Standard field uniform.",
+  "slot": "UNIFORM",
+  "protect": 3,
+  "weight": 2,
+  "rad": 0,
+  "fire": 0
+ },
+ "uniform_desert": {
+  "name": "Desert uniform",
+  "info": "Field uniform for dry ground.",
+  "slot": "UNIFORM",
+  "protect": 3,
+  "weight": 2,
+  "rad": 0,
+  "fire": 0
+ },
+ "uniform_multi": {
+  "name": "Combat uniform",
+  "info": "Knee and elbow pads.",
+  "slot": "UNIFORM",
+  "protect": 5,
+  "weight": 2.5,
+  "rad": 0,
+  "fire": 0
+ },
+ "uniform_winter": {
+  "name": "Winter uniform",
+  "info": "Hooded snow suit.",
+  "slot": "UNIFORM",
+  "protect": 4,
+  "weight": 3,
+  "rad": 0,
+  "fire": 0
+ },
+ "uniform_flight": {
+  "name": "Flight suit",
+  "info": "One piece suit for aircrew. Resists fire.",
+  "slot": "UNIFORM",
+  "protect": 2,
+  "weight": 1.5,
+  "rad": 0,
+  "fire": 0.35
+ },
+ "uniform_crew": {
+  "name": "Tank crew coverall",
+  "info": "Fire resistant coverall.",
+  "slot": "UNIFORM",
+  "protect": 3,
+  "weight": 2,
+  "rad": 0,
+  "fire": 0.45
+ },
+ "uniform_cbrn": {
+  "name": "CBRN suit",
+  "info": "Sealed suit against fallout. Wear it with a gas mask.",
+  "slot": "UNIFORM",
+  "protect": 3,
+  "weight": 4,
+  "rad": 0.55,
+  "fire": 0.1
+ },
+ "uniform_ghillie": {
+  "name": "Ghillie suit",
+  "info": "Covered in strips. Mobs notice you from half as far.",
+  "slot": "UNIFORM",
+  "protect": 2,
+  "weight": 3,
+  "rad": 0,
+  "fire": 0
+ }
+}

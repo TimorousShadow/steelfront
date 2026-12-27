@@ -1,0 +1,10 @@
+{
+ "type": "minecraft:blasting",
+ "category": "misc",
+ "ingredient": {
+  "item": "steelfront:bronze_dust"
+ },
+ "result": "steelfront:bronze_ingot",
+ "experience": 0.5,
+ "cookingtime": 100
+}

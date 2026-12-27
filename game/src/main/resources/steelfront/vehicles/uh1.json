@@ -1,0 +1,335 @@
+{
+ "id": "uh1",
+ "name": "UH-1 Huey",
+ "class": "Transport helicopter",
+ "mesh": "uh1",
+ "width": 2.6,
+ "height": 3.0,
+ "wheelbase": 3.6,
+ "track": 2.2,
+ "mass": 4.3,
+ "power": 1040,
+ "max_speed": 165,
+ "max_reverse": 45,
+ "turn_rate": 60,
+ "fuel": 830,
+ "fuel_burn": 0.8,
+ "camera_distance": 16,
+ "plan": 0.55,
+ "flight": {
+  "type": "HELI",
+  "climb": 0.38,
+  "rotor": [
+   0,
+   50,
+   4
+  ],
+  "radius": 92
+ },
+ "turret": {
+  "pivot": [
+   0,
+   16,
+   0
+  ],
+  "rate": 0,
+  "gun_pivot": [
+   0,
+   16,
+   0
+  ],
+  "gun_rate": 0,
+  "elevation": 0,
+  "depression": 0,
+  "muzzle": [
+   18.4,
+   16,
+   -24
+  ],
+  "coax": [
+   18.4,
+   16,
+   -24
+  ],
+  "sight": [
+   0,
+   27,
+   -40
+  ]
+ },
+ "gun": {
+  "name": "Rocket pods",
+  "reload": 0.2,
+  "ready_reload": 0.2,
+  "shells": [
+   "rocket_70"
+  ],
+  "stowage": [
+   14
+  ],
+  "points": [
+   [
+    18.5,
+    10.5,
+    -14
+   ],
+   [
+    -18.5,
+    10.5,
+    -14
+   ]
+  ]
+ },
+ "coax": {
+  "name": "7.62 mm door guns",
+  "round": "ball_762",
+  "rpm": 600,
+  "stowage": 1500,
+  "sound": "coax",
+  "points": [
+   [
+    18.4,
+    16,
+    -24
+   ],
+   [
+    -18.4,
+    16,
+    -24
+   ]
+  ]
+ },
+ "seats": [
+  {
+   "role": "pilot",
+   "pos": [
+    6,
+    14,
+    -24
+   ],
+   "eye": [
+    6,
+    28,
+    -25
+   ]
+  },
+  {
+   "role": "copilot",
+   "pos": [
+    -6,
+    14,
+    -24
+   ],
+   "eye": [
+    -6,
+    28,
+    -25
+   ]
+  },
+  {
+   "role": "passenger",
+   "pos": [
+    6,
+    14,
+    6
+   ],
+   "eye": [
+    9,
+    27,
+    2
+   ]
+  },
+  {
+   "role": "passenger",
+   "pos": [
+    -6,
+    14,
+    6
+   ],
+   "eye": [
+    -9,
+    27,
+    2
+   ]
+  }
+ ],
+ "armor": [
+  {
+   "name": "cabin",
+   "from": [
+    -13,
+    9,
+    -58
+   ],
+   "to": [
+    13,
+    36,
+    28
+   ],
+   "turret": false,
+   "front": 5,
+   "side": 5,
+   "rear": 5,
+   "top": 5,
+   "bottom": 5,
+   "slope": 0
+  },
+  {
+   "name": "cowl",
+   "from": [
+    -8,
+    36,
+    -14
+   ],
+   "to": [
+    8,
+    43,
+    38
+   ],
+   "turret": false,
+   "front": 6,
+   "side": 6,
+   "rear": 6,
+   "top": 6,
+   "bottom": 6,
+   "slope": 0
+  },
+  {
+   "name": "tail",
+   "from": [
+    -6,
+    20,
+    28
+   ],
+   "to": [
+    6,
+    32,
+    96
+   ],
+   "turret": false,
+   "front": 4,
+   "side": 4,
+   "rear": 4,
+   "top": 4,
+   "bottom": 4,
+   "slope": 0
+  },
+  {
+   "name": "fin",
+   "from": [
+    -4,
+    26,
+    88
+   ],
+   "to": [
+    2,
+    52,
+    106
+   ],
+   "turret": false,
+   "front": 4,
+   "side": 4,
+   "rear": 4,
+   "top": 4,
+   "bottom": 4,
+   "slope": 0
+  },
+  {
+   "name": "mast",
+   "from": [
+    -3,
+    43,
+    0
+   ],
+   "to": [
+    3,
+    52,
+    8
+   ],
+   "turret": false,
+   "front": 10,
+   "side": 10,
+   "rear": 10,
+   "top": 10,
+   "bottom": 10,
+   "slope": 0
+  }
+ ],
+ "modules": [
+  {
+   "name": "engine",
+   "from": [
+    -7,
+    36,
+    0
+   ],
+   "to": [
+    7,
+    43,
+    34
+   ],
+   "turret": false,
+   "hp": 45
+  },
+  {
+   "name": "main_rotor",
+   "from": [
+    -4,
+    43,
+    -3
+   ],
+   "to": [
+    4,
+    53,
+    11
+   ],
+   "turret": false,
+   "hp": 40
+  },
+  {
+   "name": "tail_rotor",
+   "from": [
+    -5,
+    22,
+    60
+   ],
+   "to": [
+    5,
+    52,
+    106
+   ],
+   "turret": false,
+   "hp": 35
+  },
+  {
+   "name": "fuel_tank",
+   "from": [
+    -11,
+    9.5,
+    8
+   ],
+   "to": [
+    11,
+    16,
+    28
+   ],
+   "turret": false,
+   "hp": 45
+  },
+  {
+   "name": "gun",
+   "from": [
+    -20,
+    9,
+    -20
+   ],
+   "to": [
+    20,
+    18,
+    4
+   ],
+   "turret": false,
+   "hp": 35
+  }
+ ]
+}

@@ -1,0 +1,1 @@
+{"variants": {"facing=north": {"model": "steelfront:block/waste_cask", "y": 0}, "facing=east": {"model": "steelfront:block/waste_cask", "y": 90}, "facing=south": {"model": "steelfront:block/waste_cask", "y": 180}, "facing=west": {"model": "steelfront:block/waste_cask", "y": 270}}}

@@ -1,0 +1,315 @@
+{
+ "id": "a10",
+ "name": "A-10 Thunderbolt II",
+ "class": "Attack aircraft",
+ "mesh": "a10",
+ "width": 2.8,
+ "height": 2.7,
+ "wheelbase": 3.8,
+ "track": 3.6,
+ "mass": 14,
+ "power": 8000,
+ "max_speed": 260,
+ "max_reverse": 0,
+ "turn_rate": 48,
+ "fuel": 2400,
+ "fuel_burn": 2.2,
+ "camera_distance": 19,
+ "plan": 0.45,
+ "flight": {
+  "type": "PLANE",
+  "stall": 0.85,
+  "thrust": 0.028
+ },
+ "turret": {
+  "pivot": [
+   0,
+   21.5,
+   -60
+  ],
+  "rate": 0,
+  "gun_pivot": [
+   0,
+   21.5,
+   -60
+  ],
+  "gun_rate": 0,
+  "elevation": 0,
+  "depression": 0,
+  "muzzle": [
+   0,
+   21.5,
+   -98
+  ],
+  "coax": [
+   0,
+   21.5,
+   -98
+  ],
+  "sight": [
+   0,
+   40,
+   -66
+  ]
+ },
+ "gun": {
+  "name": "Bombs",
+  "reload": 0.6,
+  "ready_reload": 0.6,
+  "shells": [
+   "bomb_250",
+   "bomb_cluster",
+   "bomb_napalm",
+   "bomb_nuclear"
+  ],
+  "stowage": [
+   4,
+   2,
+   2,
+   1
+  ],
+  "points": [
+   [
+    14,
+    12,
+    4
+   ],
+   [
+    -14,
+    12,
+    4
+   ],
+   [
+    24,
+    12,
+    4
+   ],
+   [
+    -24,
+    12,
+    4
+   ]
+  ]
+ },
+ "coax": {
+  "name": "30 mm rotary cannon",
+  "round": "ap_30",
+  "rpm": 1200,
+  "stowage": 1174,
+  "sound": "rotary"
+ },
+ "seats": [
+  {
+   "role": "pilot",
+   "pos": [
+    0,
+    26,
+    -52
+   ],
+   "eye": [
+    0,
+    40,
+    -53
+   ]
+  }
+ ],
+ "armor": [
+  {
+   "name": "cockpit",
+   "from": [
+    -8,
+    18,
+    -87
+   ],
+   "to": [
+    8,
+    43,
+    -30
+   ],
+   "turret": false,
+   "front": 38,
+   "side": 38,
+   "rear": 38,
+   "top": 38,
+   "bottom": 38,
+   "slope": 0
+  },
+  {
+   "name": "body",
+   "from": [
+    -8,
+    18,
+    -30
+   ],
+   "to": [
+    8,
+    37,
+    88
+   ],
+   "turret": false,
+   "front": 12,
+   "side": 12,
+   "rear": 12,
+   "top": 12,
+   "bottom": 12,
+   "slope": 0
+  },
+  {
+   "name": "wings",
+   "from": [
+    -104,
+    19,
+    -16
+   ],
+   "to": [
+    104,
+    24,
+    30
+   ],
+   "turret": false,
+   "front": 8,
+   "side": 8,
+   "rear": 8,
+   "top": 8,
+   "bottom": 8,
+   "slope": 0
+  },
+  {
+   "name": "left_engine",
+   "from": [
+    -26,
+    34,
+    12
+   ],
+   "to": [
+    -8,
+    53,
+    68
+   ],
+   "turret": false,
+   "front": 10,
+   "side": 10,
+   "rear": 10,
+   "top": 10,
+   "bottom": 10,
+   "slope": 0
+  },
+  {
+   "name": "right_engine",
+   "from": [
+    8,
+    34,
+    12
+   ],
+   "to": [
+    26,
+    53,
+    68
+   ],
+   "turret": false,
+   "front": 10,
+   "side": 10,
+   "rear": 10,
+   "top": 10,
+   "bottom": 10,
+   "slope": 0
+  },
+  {
+   "name": "tail",
+   "from": [
+    -41,
+    20,
+    64
+   ],
+   "to": [
+    41,
+    52,
+    90
+   ],
+   "turret": false,
+   "front": 7,
+   "side": 7,
+   "rear": 7,
+   "top": 7,
+   "bottom": 7,
+   "slope": 0
+  }
+ ],
+ "modules": [
+  {
+   "name": "engine",
+   "from": [
+    -26,
+    34,
+    12
+   ],
+   "to": [
+    26,
+    53,
+    68
+   ],
+   "turret": false,
+   "hp": 80
+  },
+  {
+   "name": "wings",
+   "from": [
+    -104,
+    19,
+    -16
+   ],
+   "to": [
+    104,
+    24,
+    30
+   ],
+   "turret": false,
+   "hp": 110
+  },
+  {
+   "name": "tail",
+   "from": [
+    -41,
+    20,
+    64
+   ],
+   "to": [
+    41,
+    52,
+    90
+   ],
+   "turret": false,
+   "hp": 70
+  },
+  {
+   "name": "fuel_tank",
+   "from": [
+    -7,
+    20,
+    -8
+   ],
+   "to": [
+    7,
+    33,
+    30
+   ],
+   "turret": false,
+   "hp": 70
+  },
+  {
+   "name": "gun",
+   "from": [
+    -4,
+    18,
+    -97
+   ],
+   "to": [
+    4,
+    25,
+    -62
+   ],
+   "turret": false,
+   "hp": 70
+  }
+ ]
+}

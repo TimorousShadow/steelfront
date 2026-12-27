@@ -1,0 +1,237 @@
+package dev.timorousshadow.steelfront.client;
+
+import com.google.gson.JsonArray;
+import com.google.gson.JsonObject;
+import dev.timorousshadow.steelfront.client.ui.Draw;
+import dev.timorousshadow.steelfront.client.ui.Draw.Face;
+import dev.timorousshadow.steelfront.client.ui.Theme;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Locale;
+import java.util.Map;
+import net.minecraft.client.gui.GuiGraphics;
+
+public class ModScreen extends DeskScreen {
+    private String who = "";
+    private String sure = "";
+    private int asked;
+
+    public ModScreen() {
+        super("Moderation", new String[]{"Overview", "Players", "Reports", "Economy", "Factions", "Log"});
+    }
+
+    public static ModScreen demo(int tab) {
+        ModScreen screen = new ModScreen();
+        screen.tab = tab;
+        screen.who = net.minecraft.client.Minecraft.getInstance().getUser().getName();
+        return screen;
+    }
+
+    @Override
+    public void tick() {
+        if (++asked % 100 == 0) {
+            ask("modlook", "", "", 0, 0, 0);
+        }
+    }
+
+    @Override
+    protected void page(GuiGraphics g) {
+        switch (tab) {
+            case 0 -> overview(g);
+            case 1 -> players(g);
+            case 2 -> reports(g);
+            case 3 -> economy(g);
+            case 4 -> factions(g);
+            default -> log(g);
+        }
+    }
+
+    private void tile(GuiGraphics g, String name, String value, int ink, float tx, float ty, float tw) {
+        Draw.vertical(g, tx, ty, tw, 34, 0xFF24252E, 0xFF17181D);
+        Draw.text(g, Face.TEXT, name, tx + 7, ty + 6, 5.8f, 0xFFB9B8C4);
+        Draw.text(g, Face.BOLD, Draw.clip(Face.BOLD, value, 10, tw - 12), tx + 7, ty + 17, 10, ink);
+    }
+
+    private void overview(GuiGraphics g) {
+        double tps = data.get("tps").getAsDouble();
+        float w = 122;
+        JsonArray on = rows("players");
+        String[][] tiles = {{"PLAYERS ONLINE", on.size() + " of " + text("slots")}, {"SERVER SPEED", String.format(Locale.ROOT, "%.1f TPS", tps)}, {"TICK TIME", String.format(Locale.ROOT, "%.1f ms", data.get("ms").getAsDouble())}, {"MEMORY", text("memory") + " MB"},
+            {"RUNNING FOR", span(whole("uptime") * 1000)}, {"OPEN REPORTS", String.valueOf(rows("reports").size())}, {"BANNED", String.valueOf(rows("bans").size())}, {"LATE LOANS", text("late")},
+            {"VEHICLES", text("vehicles")}, {"MACHINES", text("machines")}, {"ENTITIES", text("entities")}, {"LOADED CHUNKS", text("chunks")}};
+        for (int i = 0; i < tiles.length; i++) {
+            int ink = i == 1 ? tps > 18 ? Theme.GREEN : tps > 14 ? Theme.YELLOW : Theme.RED : i == 5 && !rows("reports").isEmpty() ? Theme.YELLOW : Theme.WHITE;
+            tile(g, tiles[i][0], tiles[i][1], ink, x + 20 + i % 4 * (w + 4), y + 34 + i / 4 * 38, w);
+        }
+        Theme.divider(g, "Latest staff actions", "", x + 20, y + 156, 500);
+        lines(g, "log", y + 172, 6);
+    }
+
+    private void lines(GuiGraphics g, String id, float top, int shown) {
+        JsonArray all = rows(id);
+        int at = from(id, all.size(), shown);
+        if (all.isEmpty()) {
+            Draw.text(g, Face.TEXT, "Nothing here yet", x + 22, top + 5, 7, Theme.MUTED);
+        }
+        for (int i = at; i < Math.min(all.size(), at + shown); i++) {
+            String line = all.get(i).getAsString();
+            int cut = line.indexOf(' ');
+            float ry = top + (i - at) * 17;
+            well(g, x + 20, ry, 495, 15);
+            Draw.text(g, Face.BOLD, Draw.clip(Face.BOLD, line.substring(cut + 1), 7, 410), x + 26, ry + 7.5f - Draw.half(Face.BOLD, 7), 7, Theme.WHITE);
+            Draw.right(g, Face.TEXT, span(System.currentTimeMillis() - Long.parseLong(line.substring(0, cut))) + " ago", x + 509, ry + 7.5f - Draw.half(Face.TEXT, 6), 6, Theme.MUTED);
+        }
+        rail(g, x + 518, top, shown * 17 - 2, at, all.size(), shown);
+    }
+
+    private void act(GuiGraphics g, String label, String act, float bx, float by, int colour, boolean enabled, boolean careful) {
+        boolean ready = !careful || sure.equals(act + who);
+        button(g, ready && careful ? "Sure?" : label, bx, by, 72, 18, colour, enabled, () -> {
+            if (!ready) {
+                sure = act + who;
+                return;
+            }
+            sure = "";
+            long minutes = number("minutes");
+            ask("mod", who, act + " " + words("why"), act.equals("mute") && minutes == 0 ? 60 : minutes, 0, 0);
+        });
+    }
+
+    private void players(GuiGraphics g) {
+        Map<String, JsonObject> live = new HashMap<>();
+        rows("players").forEach(e -> live.put(e.getAsJsonObject().get("name").getAsString(), e.getAsJsonObject()));
+        String find = words("find").toLowerCase(Locale.ROOT);
+        List<JsonObject> all = new ArrayList<>();
+        rows("people").forEach(e -> {
+            if (e.getAsJsonObject().get("name").getAsString().toLowerCase(Locale.ROOT).contains(find)) {
+                all.add(e.getAsJsonObject());
+            }
+        });
+        all.sort(java.util.Comparator.comparing((JsonObject e) -> !live.containsKey(e.get("name").getAsString())).thenComparing(e -> -e.get("seen").getAsLong()));
+        field(g, "find", "Find a player", "Name", x + 20, y + 30, 160, false, 20);
+        int at = from("people", all.size(), 12);
+        for (int i = at; i < Math.min(all.size(), at + 12); i++) {
+            String name = all.get(i).get("name").getAsString();
+            float ry = y + 62 + (i - at) * 18;
+            boolean on = name.equals(who);
+            Draw.rect(g, x + 20, ry, 155, 16, on ? CALM : over(x + 20, ry, 155, 16) ? 0xFF2C2D36 : 0xFF1B1C22);
+            Draw.text(g, Face.BOLD, Draw.clip(Face.BOLD, name, 7.4f, 126), x + 26, ry + 8 - Draw.half(Face.BOLD, 7.4f), 7.4f, live.containsKey(name) ? Theme.WHITE : Theme.MUTED);
+            Draw.disc(g, x + 166, ry + 8, 2.4f, live.containsKey(name) ? 0xFF1EDC6E : 0xFF565564);
+            area(x + 20, ry, 155, 16, () -> {
+                who = name;
+                click(1);
+            });
+        }
+        rail(g, x + 178, y + 62, 214, at, all.size(), 12);
+        JsonObject p = all.stream().filter(e -> e.get("name").getAsString().equals(who)).findFirst().orElse(null);
+        float rx = x + 196;
+        if (p == null) {
+            Draw.text(g, Face.TEXT, "Choose a player on the left", rx, y + 40, 7.4f, Theme.MUTED);
+            return;
+        }
+        JsonObject l = live.get(who);
+        Draw.text(g, Face.BOLD, who, rx, y + 34, 13, Theme.WHITE);
+        long muted = p.get("muted").getAsLong() - System.currentTimeMillis();
+        Draw.text(g, Face.TEXT, l == null ? "Last seen " + span(System.currentTimeMillis() - p.get("seen").getAsLong()) + " ago" : l.get("world").getAsString().replace('_', ' ') + " " + l.get("x").getAsInt() + ", " + l.get("y").getAsInt() + ", " + l.get("z").getAsInt() + ". Ping " + l.get("ping").getAsInt() + " ms", rx, y + 51, 6.6f, 0xFFB9B8C4);
+        if (muted > 0) {
+            Draw.text(g, Face.BOLD, "Muted for " + span(muted), rx + 226, y + 51, 6.6f, Theme.YELLOW);
+        }
+        if (l != null) {
+            tile(g, "HEALTH", l.get("health").getAsString() + " of 20", Theme.WHITE, rx, y + 64, 78);
+            tile(g, "PLAYED", span(l.get("played").getAsLong() * 1000), Theme.WHITE, rx + 81, y + 64, 78);
+            tile(g, "RANK", Theme.label(l.get("rank").getAsString().toLowerCase(Locale.ROOT)), Theme.WHITE, rx + 162, y + 64, 78);
+            String faction = l.get("faction").getAsString();
+            tile(g, "FACTION", faction.isEmpty() ? "None" : faction, Theme.WHITE, rx + 243, y + 64, 78);
+        }
+        field(g, "why", "Reason or message", "Needed to warn, mute, kick, ban or message", rx, y + 104, 240, false, 100);
+        field(g, "minutes", "Minutes, 0 = forever", "0", rx + 246, y + 104, 75, true, 6);
+        boolean on = l != null;
+        boolean high = whole("level") >= 3;
+        boolean frozen = on && l.get("frozen").getAsBoolean();
+        act(g, "Warn", "warn", rx, y + 138, 0xFFB07A18, true, false);
+        act(g, muted > 0 ? "Unmute" : "Mute", muted > 0 ? "unmute" : "mute", rx + 83, y + 138, 0xFFB07A18, true, false);
+        act(g, "Kick", "kick", rx + 166, y + 138, STOP, on, true);
+        act(g, "Ban", "ban", rx + 249, y + 138, STOP, high, true);
+        act(g, frozen ? "Release" : "Freeze", "freeze", rx, y + 160, CALM, on, false);
+        act(g, "Message", "message", rx + 83, y + 160, CALM, on, false);
+        act(g, "To spawn", "spawn", rx + 166, y + 160, CALM, on, false);
+        button(g, "Go to", rx + 249, y + 160, 72, 18, CALM, on, () -> ask("modgo", who, "", 0, 0, 0));
+        JsonArray warnings = p.getAsJsonArray("warnings");
+        Theme.divider(g, "Warnings", String.valueOf(warnings.size()), rx, y + 190, 321);
+        for (int i = 0; i < Math.min(4, warnings.size()); i++) {
+            float ry = y + 206 + i * 17;
+            well(g, rx, ry, 321, 15);
+            Draw.text(g, Face.TEXT, Draw.clip(Face.TEXT, warnings.get(warnings.size() - 1 - i).getAsString(), 6.8f, 308), rx + 6, ry + 7.5f - Draw.half(Face.TEXT, 6.8f), 6.8f, Theme.WHITE);
+        }
+        if (warnings.isEmpty()) {
+            Draw.text(g, Face.TEXT, "No warnings", rx + 2, y + 210, 7, Theme.MUTED);
+        }
+    }
+
+    private void reports(GuiGraphics g) {
+        JsonArray all = rows("reports");
+        Theme.divider(g, "Player reports", String.valueOf(all.size()), x + 20, y + 34, 500);
+        int at = from("reports", all.size(), 7);
+        if (all.isEmpty()) {
+            Draw.text(g, Face.TEXT, "No open reports", x + 22, y + 58, 7.4f, Theme.MUTED);
+        }
+        for (int i = at; i < Math.min(all.size(), at + 7); i++) {
+            JsonObject r = all.get(i).getAsJsonObject();
+            float ry = y + 52 + (i - at) * 31;
+            well(g, x + 20, ry, 495, 28);
+            float ty = ry + 6;
+            List<String> wrapped = Draw.wrap(Face.TEXT, r.get("text").getAsString(), 6.8f, 410);
+            for (String line : wrapped.subList(0, Math.min(2, wrapped.size()))) {
+                Draw.text(g, Face.TEXT, line, x + 27, ty, 6.8f, Theme.WHITE);
+                ty += 9.4f;
+            }
+            button(g, "Close", x + 451, ry + 6, 58, 16, GO, true, () -> ask("mod", "", "dismiss " + r.get("id").getAsString(), 0, 0, 0));
+        }
+        rail(g, x + 518, y + 52, 214, at, all.size(), 7);
+    }
+
+    private void economy(GuiGraphics g) {
+        tile(g, "MONEY IN PLAY", cash(whole("supply")), Theme.WHITE, x + 20, y + 34, 90);
+        tile(g, "OPEN DEBT", cash(whole("debt")), Theme.YELLOW, x + 114, y + 34, 90);
+        Theme.divider(g, "Richest accounts", "", x + 20, y + 78, 184);
+        JsonArray rich = rows("rich");
+        for (int i = 0; i < Math.min(11, rich.size()); i++) {
+            JsonObject r = rich.get(i).getAsJsonObject();
+            float ry = y + 94 + i * 16.6f;
+            well(g, x + 20, ry, 184, 15);
+            Draw.text(g, Face.BOLD, Draw.clip(Face.BOLD, r.get("name").getAsString(), 6.8f, 108), x + 26, ry + 7.5f - Draw.half(Face.BOLD, 6.8f), 6.8f, r.get("faction").getAsBoolean() ? Theme.BLUE : Theme.WHITE);
+            Draw.right(g, Face.BOLD, cash(r.get("amount").getAsLong()), x + 199, ry + 7.5f - Draw.half(Face.BOLD, 6.8f), 6.8f, Theme.GREEN);
+        }
+        Theme.divider(g, "Every transaction", "", x + 218, y + 34, 302);
+        ledger(g, "ledger", x + 218, y + 52, 302, 11, false);
+    }
+
+    private void factions(GuiGraphics g) {
+        JsonArray all = rows("factions");
+        Theme.divider(g, "Factions", String.valueOf(all.size()), x + 20, y + 34, 500);
+        int at = from("factions", all.size(), 9);
+        if (all.isEmpty()) {
+            Draw.text(g, Face.TEXT, "No factions yet", x + 22, y + 58, 7.4f, Theme.MUTED);
+        }
+        for (int i = at; i < Math.min(all.size(), at + 9); i++) {
+            JsonObject f = all.get(i).getAsJsonObject();
+            float ry = y + 52 + (i - at) * 25;
+            int colour = 0xFF000000 | f.get("colour").getAsInt();
+            well(g, x + 20, ry, 495, 22);
+            Theme.label(g, f.get("tag").getAsString(), x + 26, ry + 6, 40, Draw.mix(colour, 0xFF000000, 0.2f), Theme.WHITE);
+            Draw.text(g, Face.BOLD, Draw.clip(Face.BOLD, f.get("name").getAsString(), 7.8f, 130), x + 74, ry + 11 - Draw.half(Face.BOLD, 7.8f), 7.8f, Theme.WHITE);
+            String[] facts = {"Leader " + f.get("leader").getAsString(), f.get("online").getAsInt() + " of " + f.get("members").getAsInt() + " online", f.get("land").getAsInt() + " chunks", "Power " + Math.round(f.get("power").getAsDouble())};
+            float[] cols = {214, 324, 398, 456};
+            for (int c = 0; c < 4; c++) {
+                Draw.text(g, Face.TEXT, Draw.clip(Face.TEXT, facts[c], 6.6f, c == 0 ? 104 : 70), x + cols[c], ry + 11 - Draw.half(Face.TEXT, 6.6f), 6.6f, 0xFFB9B8C4);
+            }
+        }
+        rail(g, x + 518, y + 52, 222, at, all.size(), 9);
+    }
+
+    private void log(GuiGraphics g) {
+        Theme.divider(g, "Staff log", String.valueOf(rows("log").size()), x + 20, y + 34, 500);
+        lines(g, "log", y + 52, 13);
+    }
+}

@@ -1,0 +1,14 @@
+{
+  "apcbc_90": {"name": "90 mm APCBC", "kind": "AP", "calibre": 90, "velocity": 14.0, "gravity": 0.03, "pen": 188, "pen_loss": 0.22, "damage": 70, "blast": 0, "item": "shell_90_apcbc"},
+  "heat_90": {"name": "90 mm HEAT", "kind": "HEAT", "calibre": 90, "velocity": 13.0, "gravity": 0.03, "pen": 300, "pen_loss": 0, "damage": 60, "blast": 1.6, "item": "shell_90_heat"},
+  "he_90": {"name": "90 mm HE", "kind": "HE", "calibre": 90, "velocity": 11.5, "gravity": 0.03, "pen": 24, "pen_loss": 0, "damage": 80, "blast": 3.4, "item": "shell_90_he"},
+  "ball_762": {"name": "7.62 mm ball", "kind": "BALL", "calibre": 7.62, "velocity": 11.0, "gravity": 0.03, "pen": 9, "pen_loss": 0.04, "damage": 9, "blast": 0, "item": "rounds_762"},
+  "ball_556": {"name": "5.56 mm ball", "kind": "BALL", "calibre": 5.56, "velocity": 12.0, "gravity": 0.03, "pen": 6, "pen_loss": 0.03, "damage": 7, "blast": 0, "item": "rounds_556"},
+  "rocket_70": {"tag": "Rockets", "name": "70 mm rocket", "kind": "HE", "calibre": 70, "velocity": 5.0, "gravity": 0.012, "pen": 60, "pen_loss": 0, "damage": 45, "blast": 2.6, "item": "rocket_70", "interval": 5, "trail": true},
+  "ball_20": {"name": "20 mm shell", "kind": "BALL", "calibre": 20, "velocity": 10.0, "gravity": 0.03, "pen": 32, "pen_loss": 0.1, "damage": 14, "blast": 0.5, "item": "rounds_20"},
+  "ap_30": {"name": "30 mm shell", "kind": "BALL", "calibre": 30, "velocity": 11.0, "gravity": 0.03, "pen": 78, "pen_loss": 0.15, "damage": 22, "blast": 0.7, "item": "rounds_30"},
+  "bomb_250": {"tag": "250 kg", "name": "250 kg bomb", "kind": "HE", "item": "bomb_250", "interval": 12, "bomb": "bomb_250", "velocity": 1, "calibre": 250},
+  "bomb_cluster": {"tag": "Cluster", "name": "Cluster bomb", "kind": "HE", "item": "bomb_cluster", "interval": 12, "bomb": "bomb_cluster", "velocity": 1, "calibre": 250},
+  "bomb_napalm": {"tag": "Napalm", "name": "Napalm canister", "kind": "HE", "item": "bomb_napalm", "interval": 12, "bomb": "bomb_napalm", "velocity": 1, "calibre": 250},
+  "bomb_nuclear": {"tag": "Nuclear", "name": "Nuclear bomb", "kind": "HE", "item": "bomb_nuclear", "interval": 40, "bomb": "bomb_nuclear", "velocity": 1, "calibre": 250}
+}

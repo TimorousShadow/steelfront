@@ -1,0 +1,756 @@
+package dev.timorousshadow.steelfront.vehicle;
+
+import dev.timorousshadow.steelfront.Content;
+import dev.timorousshadow.steelfront.Specs;
+import dev.timorousshadow.steelfront.ballistics.Armor;
+import dev.timorousshadow.steelfront.ballistics.Frame;
+import dev.timorousshadow.steelfront.ballistics.RoundEntity;
+import dev.timorousshadow.steelfront.bomb.BombEntity;
+import dev.timorousshadow.steelfront.net.FxPacket;
+import java.util.ArrayList;
+import java.util.List;
+import net.minecraft.core.BlockPos;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.protocol.Packet;
+import net.minecraft.network.protocol.game.ClientGamePacketListener;
+import net.minecraft.network.syncher.EntityDataAccessor;
+import net.minecraft.network.syncher.EntityDataSerializers;
+import net.minecraft.network.syncher.SynchedEntityData;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.util.Mth;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.MoverType;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.ClipContext;
+import net.minecraft.world.level.GameRules;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.HitResult;
+import net.minecraft.world.phys.Vec3;
+import net.minecraftforge.network.NetworkHooks;
+import net.minecraftforge.registries.ForgeRegistries;
+import org.joml.Vector3f;
+
+public class VehicleEntity extends Entity {
+    private static final EntityDataAccessor<CompoundTag> STATE = SynchedEntityData.defineId(VehicleEntity.class, EntityDataSerializers.COMPOUND_TAG);
+    private static final EntityDataAccessor<Float> HEADING = SynchedEntityData.defineId(VehicleEntity.class, EntityDataSerializers.FLOAT);
+    private static final EntityDataAccessor<Float> SPEED = SynchedEntityData.defineId(VehicleEntity.class, EntityDataSerializers.FLOAT);
+    private static final EntityDataAccessor<Float> TURRET = SynchedEntityData.defineId(VehicleEntity.class, EntityDataSerializers.FLOAT);
+    private static final EntityDataAccessor<Float> ELEVATION = SynchedEntityData.defineId(VehicleEntity.class, EntityDataSerializers.FLOAT);
+    private static final EntityDataAccessor<Float> FUEL = SynchedEntityData.defineId(VehicleEntity.class, EntityDataSerializers.FLOAT);
+    private static final EntityDataAccessor<Integer> RELOAD = SynchedEntityData.defineId(VehicleEntity.class, EntityDataSerializers.INT);
+    private static final EntityDataAccessor<Integer> SHELL = SynchedEntityData.defineId(VehicleEntity.class, EntityDataSerializers.INT);
+    private static final EntityDataAccessor<Integer> RANGE = SynchedEntityData.defineId(VehicleEntity.class, EntityDataSerializers.INT);
+    private static final EntityDataAccessor<Integer> BURNING = SynchedEntityData.defineId(VehicleEntity.class, EntityDataSerializers.INT);
+    private static final EntityDataAccessor<Integer> SHOTS = SynchedEntityData.defineId(VehicleEntity.class, EntityDataSerializers.INT);
+    private static final EntityDataAccessor<Boolean> ENGINE = SynchedEntityData.defineId(VehicleEntity.class, EntityDataSerializers.BOOLEAN);
+    private static final EntityDataAccessor<Boolean> WRECK = SynchedEntityData.defineId(VehicleEntity.class, EntityDataSerializers.BOOLEAN);
+
+    private static final EntityDataAccessor<Float> THROTTLE = SynchedEntityData.defineId(VehicleEntity.class, EntityDataSerializers.FLOAT);
+    private static final EntityDataAccessor<Float> PITCH = SynchedEntityData.defineId(VehicleEntity.class, EntityDataSerializers.FLOAT);
+    private static final EntityDataAccessor<Integer> COAX = SynchedEntityData.defineId(VehicleEntity.class, EntityDataSerializers.INT);
+    private static final EntityDataAccessor<Float> ROLL = SynchedEntityData.defineId(VehicleEntity.class, EntityDataSerializers.FLOAT);
+
+    public final Specs.Vehicle spec;
+    Vec3 air = Vec3.ZERO;
+    private int coaxShots;
+    public float spin, spinO, gear = 1, gearO = 1;
+    private final VehicleInput[] inputs;
+    float turnSpeed;
+    private int coaxDelay;
+    private int lerpSteps;
+    private double lerpX, lerpY, lerpZ;
+    public static java.util.function.Predicate<VehicleEntity> obscured = vehicle -> false;
+    private int blasts = -1;
+    private int lastShots;
+    public float bodyPitch, bodyPitchO, bodyRoll, bodyRollO;
+    public float turretYaw, turretYawO, gunPitch, gunPitchO;
+    public float leftTrack, leftTrackO, rightTrack, rightTrackO;
+    public float recoil, recoilO;
+
+    public VehicleEntity(EntityType<?> type, Level level) {
+        super(type, level);
+        spec = Specs.VEHICLES.get(ForgeRegistries.ENTITY_TYPES.getKey(type).getPath());
+        inputs = new VehicleInput[spec.seats.size()];
+        java.util.Arrays.fill(inputs, VehicleInput.NONE);
+        setMaxUpStep(1.1f);
+        noCulling = false;
+        CompoundTag state = new CompoundTag();
+        for (Specs.Zone module : spec.modules) {
+            state.putFloat(module.name, module.hp);
+        }
+        for (String shell : spec.gun.shells) {
+            state.putInt(shell, 0);
+        }
+        for (int i = 0; i < inputs.length; i++) {
+            state.putInt("seat" + i, -1);
+        }
+        entityData.set(STATE, state);
+        entityData.set(FUEL, spec.fuel * 0.25f);
+    }
+
+    @Override
+    protected void defineSynchedData() {
+        entityData.define(STATE, new CompoundTag());
+        entityData.define(HEADING, 0f);
+        entityData.define(THROTTLE, 0f);
+        entityData.define(PITCH, 0f);
+        entityData.define(ROLL, 0f);
+        entityData.define(COAX, 0);
+        entityData.define(SPEED, 0f);
+        entityData.define(TURRET, 0f);
+        entityData.define(ELEVATION, 0f);
+        entityData.define(FUEL, 0f);
+        entityData.define(RELOAD, 0);
+        entityData.define(SHELL, 0);
+        entityData.define(RANGE, 0);
+        entityData.define(BURNING, 0);
+        entityData.define(SHOTS, 0);
+        entityData.define(ENGINE, false);
+        entityData.define(WRECK, false);
+    }
+
+    private void edit(java.util.function.Consumer<CompoundTag> change) {
+        CompoundTag copy = entityData.get(STATE).copy();
+        change.accept(copy);
+        entityData.set(STATE, copy);
+    }
+
+    public float throttle() {
+        return entityData.get(THROTTLE);
+    }
+
+    void throttle(float value) {
+        entityData.set(THROTTLE, value);
+    }
+
+    public float pitch() {
+        return entityData.get(PITCH);
+    }
+
+    public float roll() {
+        return entityData.get(ROLL);
+    }
+
+    void attitude(float pitch, float roll, float turn) {
+        entityData.set(PITCH, pitch);
+        entityData.set(ROLL, Math.abs(roll) < 0.01f ? 0 : roll);
+        yRotO = getYRot();
+        setYRot(getYRot() + turn);
+        entityData.set(HEADING, getYRot());
+    }
+
+    void speedNow(float speed) {
+        entityData.set(SPEED, speed);
+    }
+
+    void stopEngine() {
+        entityData.set(ENGINE, false);
+    }
+
+    public void launchAt(Vec3 velocity, float throttle) {
+        air = velocity;
+        entityData.set(THROTTLE, throttle);
+        entityData.set(ENGINE, true);
+        entityData.set(SPEED, (float) velocity.horizontalDistance());
+    }
+
+    public double height() {
+        return getY() - level().getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING, getBlockX(), getBlockZ());
+    }
+
+    public double gap(Vec3 at) {
+        double best = 99;
+        for (Specs.Zone zone : spec.armor) {
+            Vector3f p = frame(1).toLocal(at, zone.turret);
+            double sum = 0;
+            for (int i = 0; i < 3; i++) {
+                double d = Math.max(0, Math.max(zone.from[i] - p.get(i), p.get(i) - zone.to[i])) / 16;
+                sum += d * d;
+            }
+            best = Math.min(best, Math.sqrt(sum));
+        }
+        return best;
+    }
+
+    public float health(String module) {
+        CompoundTag state = entityData.get(STATE);
+        return state.contains(module) ? state.getFloat(module) : 100;
+    }
+
+    public float condition(String module) {
+        return Mth.clamp(health(module) / spec.moduleHp(module), 0, 1);
+    }
+
+    public int ammo(String round) {
+        return entityData.get(STATE).getInt(round);
+    }
+
+    public void setAmmo(String round, int count) {
+        edit(t -> t.putInt(round, count));
+    }
+
+    public float speed() {
+        return entityData.get(SPEED);
+    }
+
+    public float kmh() {
+        return speed() * 72;
+    }
+
+    public float fuel() {
+        return entityData.get(FUEL);
+    }
+
+    public void setFuel(float litres) {
+        entityData.set(FUEL, Mth.clamp(litres, 0, spec.fuel));
+    }
+
+    public int reload() {
+        return entityData.get(RELOAD);
+    }
+
+    public int range() {
+        return entityData.get(RANGE);
+    }
+
+    public boolean engineOn() {
+        return entityData.get(ENGINE);
+    }
+
+    public boolean wrecked() {
+        return entityData.get(WRECK);
+    }
+
+    private int wreckSeen = -1;
+
+    public float blown(float partial) {
+        if (!wrecked() || spec.flight != null || health("ammo_rack") > 0) {
+            wreckSeen = -1;
+            return 0;
+        }
+        if (wreckSeen < 0) {
+            wreckSeen = entityData.get(BURNING) > 1150 ? tickCount : tickCount - 100;
+        }
+        return Math.max(0.01f, tickCount - wreckSeen + partial);
+    }
+
+    public boolean burning() {
+        return entityData.get(BURNING) > 0;
+    }
+
+    public String shell() {
+        return spec.gun.shells.get(entityData.get(SHELL));
+    }
+
+    public int reloadTime() {
+        int interval = Specs.ROUNDS.get(shell()).interval;
+        if (interval > 0) {
+            return interval;
+        }
+        boolean loader = occupant(seat("loader")) != null;
+        return Math.round(spec.gun.reload * 20 * (loader ? 1 : 1.4f) * (2 - condition("gun")));
+    }
+
+    public void aim(float yaw, float pitch) {
+        entityData.set(TURRET, yaw);
+        entityData.set(ELEVATION, pitch);
+    }
+
+    public void place(float yaw) {
+        entityData.set(HEADING, yaw);
+        setYRot(yaw);
+        yRotO = yaw;
+    }
+
+    public int seat(String role) {
+        for (int i = 0; i < spec.seats.size(); i++) {
+            String name = spec.seats.get(i).role;
+            if (name.equals(role) || role.equals("driver") && name.equals("pilot")) {
+                return i;
+            }
+        }
+        return -1;
+    }
+
+    public int seatOf(Entity entity) {
+        CompoundTag state = entityData.get(STATE);
+        for (int i = 0; i < inputs.length; i++) {
+            if (state.getInt("seat" + i) == entity.getId()) {
+                return i;
+            }
+        }
+        return -1;
+    }
+
+    public Entity occupant(int seat) {
+        if (seat < 0) {
+            return null;
+        }
+        int id = entityData.get(STATE).getInt("seat" + seat);
+        for (Entity passenger : getPassengers()) {
+            if (passenger.getId() == id) {
+                return passenger;
+            }
+        }
+        return null;
+    }
+
+    public int gunnerSeat() {
+        for (String role : new String[]{"gunner", "commander", "driver"}) {
+            int seat = seat(role);
+            if (occupant(seat) != null) {
+                return seat;
+            }
+        }
+        return -1;
+    }
+
+    public boolean controlsGun(Entity entity) {
+        int seat = seatOf(entity);
+        return seat >= 0 && (seat == gunnerSeat() || spec.flight != null && seat == seat("driver"));
+    }
+
+    public void input(Entity from, VehicleInput input) {
+        int seat = seatOf(from);
+        if (seat >= 0) {
+            inputs[seat] = input;
+        }
+    }
+
+    public Frame frame(float partial) {
+        return new Frame(spec.turret, getPosition(partial), Mth.rotLerp(partial, yRotO, getYRot()), Mth.lerp(partial, bodyPitchO, bodyPitch), Mth.lerp(partial, bodyRollO, bodyRoll), Mth.rotLerp(partial, turretYawO, turretYaw), Mth.lerp(partial, gunPitchO, gunPitch));
+    }
+
+    @Override
+    public void tick() {
+        super.tick();
+        bodyPitchO = bodyPitch;
+        bodyRollO = bodyRoll;
+        turretYawO = turretYaw;
+        gunPitchO = gunPitch;
+        leftTrackO = leftTrack;
+        rightTrackO = rightTrack;
+        recoilO = recoil;
+        if (level().isClientSide) {
+            tickClient();
+        } else {
+            for (int i = 0; i < inputs.length; i++) {
+                if (occupant(i) == null) {
+                    inputs[i] = VehicleInput.NONE;
+                }
+            }
+            if (spec.flight != null) {
+                Flight.tick(this, inputs[seat("driver")]);
+            } else {
+                drive();
+            }
+            traverse();
+            weapons();
+            hazards();
+        }
+        if (spec.flight != null) {
+            float ease = level().isClientSide ? 0.45f : 1;
+            bodyPitch += (pitch() - bodyPitch) * ease;
+            bodyRoll += (roll() - bodyRoll) * ease;
+        } else {
+            settle();
+        }
+        turretYaw = entityData.get(TURRET);
+        gunPitch = entityData.get(ELEVATION);
+        recoil *= 0.72f;
+        int fired = entityData.get(COAX);
+        if (fired != coaxShots) {
+            coaxShots = fired;
+            float[][] points = spec.coax.points;
+            Frame frame = frame(1);
+            Vec3 at = points == null ? frame.gunToWorld(spec.turret.coax) : frame.hullToWorld(points[(fired - 1 + points.length) % points.length]);
+            fx(FxPacket.Kind.SMALL_MUZZLE, at.subtract(getX() - xo, getY() - yo, getZ() - zo), frame.gunDirection(), Specs.ROUNDS.get(spec.coax.round).calibre > 25 ? 2.6f : Specs.ROUNDS.get(spec.coax.round).calibre > 10 ? 1.7f : 1);
+        }
+        if (entityData.get(SHOTS) != lastShots) {
+            lastShots = entityData.get(SHOTS);
+            recoil = 1;
+        }
+    }
+
+    private void tickClient() {
+        if (blasts >= 0 && entityData.get(SHOTS) > blasts) {
+            blast();
+        }
+        blasts = entityData.get(SHOTS);
+        if (lerpSteps > 0) {
+            setPos(getX() + (lerpX - getX()) / lerpSteps, getY() + (lerpY - getY()) / lerpSteps, getZ() + (lerpZ - getZ()) / lerpSteps);
+            lerpSteps--;
+        }
+        float turn = Mth.wrapDegrees(entityData.get(HEADING) - getYRot());
+        yRotO = getYRot();
+        setYRot(getYRot() + turn * 0.5f);
+        float slip = (float) Math.toRadians(turn * 0.5f) * spec.track / 2;
+        spinO = spin;
+        gearO = gear;
+        if (spec.flight != null) {
+            fly();
+            return;
+        }
+        leftTrack += (speed() + slip) * 16;
+        rightTrack += (speed() - slip) * 16;
+        if (engineOn() && !wrecked()) {
+            if (tickCount % 3 == 0) {
+                Vec3 exhaust = frame(1).hullToWorld(new float[]{tickCount % 2 == 0 ? 5 : -5, 21, 73});
+                fx(FxPacket.Kind.EXHAUST, exhaust, new Vec3(0, 0.05, 0), 1);
+            }
+            if (Math.abs(speed()) > 0.08f && tickCount % 2 == 0) {
+                for (int side = -1; side <= 1; side += 2) {
+                    fx(FxPacket.Kind.DUST, frame(1).hullToWorld(new float[]{20 * side, 2, speed() > 0 ? 62 : -17}), new Vec3(0, 0.05, 0), 0.7f + Math.abs(speed()));
+                }
+            }
+        }
+        smoulder();
+    }
+
+    private void smoulder() {
+        if ((burning() || wrecked()) && tickCount % 2 == 0) {
+            boolean air = spec.flight != null;
+            Vec3 p = frame(1).hullToWorld(new float[]{random.nextInt(14) - 7, air ? 30 : 24, air ? 20 : wrecked() ? 20 : 54});
+            fx(FxPacket.Kind.BURN, p, Vec3.ZERO, wrecked() ? 1.5f : 1.1f);
+        }
+    }
+
+    private void fly() {
+        float rotor = throttle();
+        spin += spec.flight.heli() ? rotor * 62 : 0;
+        double height = height();
+        if (!spec.flight.heli()) {
+            boolean down = onGround() || height < 9 && speed() < spec.flight.stall * 2.2f;
+            gear = Mth.clamp(gear + (down ? 0.06f : -0.06f), 0, 1);
+            if (speed() > 1.4f && Math.abs(turnOf()) > 1.2f && tickCount % 2 == 0) {
+                for (int side = -1; side <= 1; side += 2) {
+                    fx(FxPacket.Kind.VAPOUR, frame(1).hullToWorld(new float[]{107 * side, 28, 5}), Vec3.ZERO, 1);
+                }
+            }
+            if (engineOn() && rotor > 0.2f) {
+                for (int i = 0; i < 6; i++) {
+                    fx(FxPacket.Kind.EXHAUST, frame(i / 2 / 3f).hullToWorld(new float[]{i % 2 * 34 - 17, 43, 70}), Vec3.ZERO, 0.3f + rotor * 0.3f);
+                }
+            }
+        } else if (rotor > 0.5f && height < 9) {
+            fx(FxPacket.Kind.WASH, new Vec3(getX(), getY() - height, getZ()), Vec3.ZERO, rotor * (float) (1 - height / 11));
+        }
+        smoulder();
+    }
+
+    private float turnOf() {
+        return Mth.wrapDegrees(getYRot() - yRotO);
+    }
+
+    private void fx(FxPacket.Kind kind, Vec3 at, Vec3 dir, float scale) {
+        if (level().isClientSide) {
+            FxPacket.play(level(), kind, at, dir, scale);
+        }
+    }
+
+    private void blast() {
+        if (spec.flight != null) {
+            return;
+        }
+        Frame frame = frame(1);
+        Vec3 muzzle = frame.gunToWorld(spec.turret.muzzle);
+        if (obscured.test(this)) {
+            muzzle = muzzle.add(frame.gunDirection().scale(1.5));
+        }
+        fx(FxPacket.Kind.MUZZLE, muzzle, frame.gunDirection(), obscured.test(this) ? 0.35f : 1);
+    }
+
+    private void drive() {
+    }
+
+    private void crush() {
+    }
+
+    private void settle() {
+        double r = Math.toRadians(getYRot());
+        Vec3 forward = new Vec3(-Math.sin(r), 0, Math.cos(r)).scale(spec.wheelbase / 2);
+        Vec3 side = new Vec3(-Math.cos(r), 0, -Math.sin(r)).scale(spec.track / 2);
+        double fl = ground(position().add(forward).subtract(side));
+        double fr = ground(position().add(forward).add(side));
+        double bl = ground(position().subtract(forward).subtract(side));
+        double br = ground(position().subtract(forward).add(side));
+        float pitch = (float) Math.toDegrees(Math.atan2((fl + fr - bl - br) / 2, spec.wheelbase));
+        float roll = (float) Math.toDegrees(Math.atan2((fr + br - fl - bl) / 2, spec.track));
+        bodyPitch += (Mth.clamp(pitch, -35, 35) - bodyPitch) * 0.2f;
+        bodyRoll += (Mth.clamp(roll, -25, 25) - bodyRoll) * 0.2f;
+    }
+
+    private double ground(Vec3 at) {
+        BlockHitResult hit = level().clip(new ClipContext(at.add(0, 1.3, 0), at.add(0, -1.3, 0), ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, this));
+        return hit.getType() == HitResult.Type.MISS || hit.isInside() ? at.y : hit.getLocation().y;
+    }
+
+    private void traverse() {
+    }
+
+    private void weapons() {
+    }
+
+    public boolean release(LivingEntity shooter) {
+        return false;
+    }
+
+    public boolean fireGun(LivingEntity shooter) {
+        return false;
+    }
+
+    private void launch(String id, Vec3 from, LivingEntity shooter, float spread) {
+    }
+
+    private void hazards() {
+    }
+
+    public void damageModule(String module, float amount) {
+    }
+
+    public int totalShells() {
+        return spec.gun.shells.stream().mapToInt(this::ammo).sum();
+    }
+
+    public void ignite() {
+    }
+
+    public void destroy() {
+    }
+
+    public List<String> absorb(Specs.Round round, Armor.Result result) {
+        return null;
+    }
+
+    public VehicleAction primary(Player player) {
+        ItemStack held = player.getMainHandItem();
+        if (wrecked()) {
+            return held.is(Content.item("wrench")) ? VehicleAction.SALVAGE : null;
+        }
+        if (burning() && held.is(Content.item("fire_extinguisher"))) {
+            return VehicleAction.EXTINGUISH;
+        }
+        if (held.is(Content.item("jerrycan")) && fuel() < spec.fuel - 1) {
+            return VehicleAction.REFUEL;
+        }
+        if (held.is(Content.item("repair_kit")) && worst() != null) {
+            return VehicleAction.REPAIR;
+        }
+        if (roundFor(held) != null && ammo(roundFor(held)) < capacity(roundFor(held))) {
+            return VehicleAction.LOAD;
+        }
+        return freeSeat() >= 0 ? VehicleAction.ENTER : null;
+    }
+
+    public String roundFor(ItemStack stack) {
+        for (String id : spec.gun.shells) {
+            if (stack.is(Content.item(Specs.ROUNDS.get(id).item))) {
+                return id;
+            }
+        }
+        return stack.is(Content.item(Specs.ROUNDS.get(spec.coax.round).item)) ? spec.coax.round : null;
+    }
+
+    public int capacity(String round) {
+        int i = spec.gun.shells.indexOf(round);
+        return i >= 0 ? spec.gun.stowage[i] : spec.coax.stowage;
+    }
+
+    public String worst() {
+        String worst = null;
+        float low = 0.999f;
+        for (Specs.Zone module : spec.modules) {
+            if (condition(module.name) < low) {
+                low = condition(module.name);
+                worst = module.name;
+            }
+        }
+        return worst;
+    }
+
+    public int freeSeat() {
+        for (int i = 0; i < inputs.length; i++) {
+            if (occupant(i) == null) {
+                return i;
+            }
+        }
+        return -1;
+    }
+
+    public void act(Player player, VehicleAction action, int arg) {
+    }
+
+    public List<String> rounds() {
+        List<String> all = new ArrayList<>(spec.gun.shells);
+        all.add(spec.coax.round);
+        return all;
+    }
+
+    private static ItemStack find(Player player, net.minecraft.world.item.Item item) {
+        for (ItemStack stack : player.getInventory().items) {
+            if (stack.is(item)) {
+                return stack;
+            }
+        }
+        return ItemStack.EMPTY;
+    }
+
+    private void use(Player player, ItemStack stack, int cooldown) {
+    }
+
+    private void sound(SoundEvent event, float volume, float pitch) {
+        level().playSound(null, getX(), getY() + 1, getZ(), event, SoundSource.PLAYERS, volume, pitch);
+    }
+
+    @Override
+    public InteractionResult interact(Player player, InteractionHand hand) {
+        return InteractionResult.PASS;
+    }
+
+    @Override
+    public boolean hurt(DamageSource source, float amount) {
+        if (!level().isClientSide && source.getDirectEntity() instanceof Player player && player.getAbilities().instabuild && player.isShiftKeyDown()) {
+            discard();
+            return true;
+        }
+        if (!level().isClientSide && source.is(net.minecraft.tags.DamageTypeTags.IS_EXPLOSION) && amount > 8) {
+            damageModule(spec.flight != null ? spec.modules.get(random.nextInt(spec.modules.size())).name : random.nextBoolean() ? "left_track" : "right_track", amount * 0.4f);
+        }
+        return false;
+    }
+
+    @Override
+    protected void removePassenger(Entity passenger) {
+        int seat = seatOf(passenger);
+        super.removePassenger(passenger);
+        if (seat >= 0 && !level().isClientSide) {
+            edit(t -> t.putInt("seat" + seat, -1));
+        }
+    }
+
+    @Override
+    protected boolean canAddPassenger(Entity passenger) {
+        return getPassengers().size() < inputs.length;
+    }
+
+    @Override
+    protected void positionRider(Entity passenger, Entity.MoveFunction move) {
+        int seat = seatOf(passenger);
+        Specs.Seat place = spec.seats.get(Math.max(0, seat));
+        Vec3 eye = eye(place, 1);
+        move.accept(passenger, eye.x, eye.y - passenger.getEyeHeight(), eye.z);
+    }
+
+    public Vec3 eye(Specs.Seat seat, float partial) {
+        Frame frame = frame(partial);
+        return seat.turret ? frame.turretToWorld(seat.eye) : frame.hullToWorld(seat.eye);
+    }
+
+    @Override
+    public Vec3 getDismountLocationForPassenger(LivingEntity passenger) {
+        double r = Math.toRadians(getYRot());
+        for (int side = 1; side >= -1; side -= 2) {
+            Vec3 at = position().add(Math.cos(r) * 2.6 * side, 0.1, Math.sin(r) * 2.6 * side);
+            if (level().noCollision(passenger, passenger.getDimensions(passenger.getPose()).makeBoundingBox(at))) {
+                return at;
+            }
+        }
+        return position().add(0, getBbHeight() + 0.1, 0);
+    }
+
+    @Override
+    public void lerpTo(double x, double y, double z, float yaw, float pitch, int steps, boolean teleport) {
+        lerpX = x;
+        lerpY = y;
+        lerpZ = z;
+        lerpSteps = 4;
+    }
+
+    @Override
+    public void recreateFromPacket(net.minecraft.network.protocol.game.ClientboundAddEntityPacket packet) {
+        super.recreateFromPacket(packet);
+        yRotO = getYRot();
+    }
+
+    @Override
+    public boolean isPickable() {
+        return !isRemoved();
+    }
+
+    @Override
+    public boolean canBeCollidedWith() {
+        return true;
+    }
+
+    @Override
+    public boolean canCollideWith(Entity other) {
+        return other instanceof VehicleEntity && other != this;
+    }
+
+    @Override
+    public boolean isPushable() {
+        return false;
+    }
+
+    @Override
+    public boolean shouldRenderAtSqrDistance(double distance) {
+        return distance < 256 * 256;
+    }
+
+    @Override
+    public net.minecraft.world.phys.AABB getBoundingBoxForCulling() {
+        return getBoundingBox().inflate(spec.flight != null ? 9 : 4);
+    }
+
+    @Override
+    public Component getTypeName() {
+        return Component.literal(spec.name);
+    }
+
+    @Override
+    protected void addAdditionalSaveData(CompoundTag tag) {
+        CompoundTag state = entityData.get(STATE).copy();
+        for (int i = 0; i < inputs.length; i++) {
+            state.remove("seat" + i);
+        }
+        tag.put("State", state);
+        tag.putFloat("Fuel", fuel());
+        tag.putFloat("Turret", entityData.get(TURRET));
+        tag.putFloat("Elevation", entityData.get(ELEVATION));
+        tag.putInt("Shell", entityData.get(SHELL));
+        tag.putInt("Reload", reload());
+        tag.putInt("Burning", entityData.get(BURNING));
+        tag.putBoolean("Wreck", wrecked());
+    }
+
+    @Override
+    protected void readAdditionalSaveData(CompoundTag tag) {
+        if (tag.contains("State")) {
+            CompoundTag saved = tag.getCompound("State");
+            edit(t -> saved.getAllKeys().stream().filter(t::contains).forEach(k -> t.put(k, saved.get(k).copy())));
+            setFuel(tag.getFloat("Fuel"));
+            aim(tag.getFloat("Turret"), tag.getFloat("Elevation"));
+            entityData.set(SHELL, Mth.clamp(tag.getInt("Shell"), 0, spec.gun.shells.size() - 1));
+            entityData.set(RELOAD, tag.getInt("Reload"));
+            entityData.set(BURNING, tag.getInt("Burning"));
+            entityData.set(WRECK, tag.getBoolean("Wreck"));
+        }
+        entityData.set(HEADING, getYRot());
+    }
+
+    @Override
+    public Packet<ClientGamePacketListener> getAddEntityPacket() {
+        return NetworkHooks.getEntitySpawningPacket(this);
+    }
+}

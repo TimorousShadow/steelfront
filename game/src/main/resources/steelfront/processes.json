@@ -1,0 +1,2415 @@
+[
+ {
+  "machine": "arc_furnace",
+  "time": 60,
+  "in": {
+   "iron_dust": 1
+  },
+  "out": {
+   "minecraft:iron_ingot": 1
+  },
+  "fluid_in": {},
+  "fluid_out": {}
+ },
+ {
+  "machine": "rolling_mill",
+  "time": 50,
+  "in": {
+   "minecraft:iron_ingot": 1
+  },
+  "out": {
+   "iron_plate": 1
+  },
+  "fluid_in": {},
+  "fluid_out": {}
+ },
+ {
+  "machine": "lathe",
+  "time": 50,
+  "in": {
+   "minecraft:iron_ingot": 1
+  },
+  "out": {
+   "iron_rod": 2
+  },
+  "fluid_in": {},
+  "fluid_out": {}
+ },
+ {
+  "machine": "wire_drawer",
+  "time": 40,
+  "in": {
+   "minecraft:iron_ingot": 1
+  },
+  "out": {
+   "iron_wire": 4
+  },
+  "fluid_in": {},
+  "fluid_out": {}
+ },
+ {
+  "machine": "pipe_bender",
+  "time": 50,
+  "in": {
+   "minecraft:iron_ingot": 1
+  },
+  "out": {
+   "iron_pipe": 1
+  },
+  "fluid_in": {},
+  "fluid_out": {}
+ },
+ {
+  "machine": "stamping_press",
+  "time": 60,
+  "in": {
+   "iron_plate": 3
+  },
+  "out": {
+   "iron_gear": 1
+  },
+  "fluid_in": {},
+  "fluid_out": {}
+ },
+ {
+  "machine": "stamping_press",
+  "time": 30,
+  "in": {
+   "iron_rod": 1
+  },
+  "out": {
+   "iron_bolt": 4
+  },
+  "fluid_in": {},
+  "fluid_out": {}
+ },
+ {
+  "machine": "arc_furnace",
+  "time": 60,
+  "in": {
+   "copper_dust": 1
+  },
+  "out": {
+   "minecraft:copper_ingot": 1
+  },
+  "fluid_in": {},
+  "fluid_out": {}
+ },
+ {
+  "machine": "rolling_mill",
+  "time": 50,
+  "in": {
+   "minecraft:copper_ingot": 1
+  },
+  "out": {
+   "copper_plate": 1
+  },
+  "fluid_in": {},
+  "fluid_out": {}
+ },
+ {
+  "machine": "lathe",
+  "time": 50,
+  "in": {
+   "minecraft:copper_ingot": 1
+  },
+  "out": {
+   "copper_rod": 2
+  },
+  "fluid_in": {},
+  "fluid_out": {}
+ },
+ {
+  "machine": "wire_drawer",
+  "time": 40,
+  "in": {
+   "minecraft:copper_ingot": 1
+  },
+  "out": {
+   "copper_wire": 4
+  },
+  "fluid_in": {},
+  "fluid_out": {}
+ },
+ {
+  "machine": "pipe_bender",
+  "time": 50,
+  "in": {
+   "minecraft:copper_ingot": 1
+  },
+  "out": {
+   "copper_pipe": 1
+  },
+  "fluid_in": {},
+  "fluid_out": {}
+ },
+ {
+  "machine": "stamping_press",
+  "time": 60,
+  "in": {
+   "copper_plate": 3
+  },
+  "out": {
+   "copper_gear": 1
+  },
+  "fluid_in": {},
+  "fluid_out": {}
+ },
+ {
+  "machine": "stamping_press",
+  "time": 30,
+  "in": {
+   "copper_rod": 1
+  },
+  "out": {
+   "copper_bolt": 4
+  },
+  "fluid_in": {},
+  "fluid_out": {}
+ },
+ {
+  "machine": "arc_furnace",
+  "time": 60,
+  "in": {
+   "gold_dust": 1
+  },
+  "out": {
+   "minecraft:gold_ingot": 1
+  },
+  "fluid_in": {},
+  "fluid_out": {}
+ },
+ {
+  "machine": "rolling_mill",
+  "time": 50,
+  "in": {
+   "minecraft:gold_ingot": 1
+  },
+  "out": {
+   "gold_plate": 1
+  },
+  "fluid_in": {},
+  "fluid_out": {}
+ },
+ {
+  "machine": "wire_drawer",
+  "time": 40,
+  "in": {
+   "minecraft:gold_ingot": 1
+  },
+  "out": {
+   "gold_wire": 4
+  },
+  "fluid_in": {},
+  "fluid_out": {}
+ },
+ {
+  "machine": "arc_furnace",
+  "time": 60,
+  "in": {
+   "steel_dust": 1
+  },
+  "out": {
+   "steel_ingot": 1
+  },
+  "fluid_in": {},
+  "fluid_out": {}
+ },
+ {
+  "machine": "rolling_mill",
+  "time": 50,
+  "in": {
+   "steel_ingot": 1
+  },
+  "out": {
+   "steel_plate": 1
+  },
+  "fluid_in": {},
+  "fluid_out": {}
+ },
+ {
+  "machine": "lathe",
+  "time": 50,
+  "in": {
+   "steel_ingot": 1
+  },
+  "out": {
+   "steel_rod": 2
+  },
+  "fluid_in": {},
+  "fluid_out": {}
+ },
+ {
+  "machine": "wire_drawer",
+  "time": 40,
+  "in": {
+   "steel_ingot": 1
+  },
+  "out": {
+   "steel_wire": 4
+  },
+  "fluid_in": {},
+  "fluid_out": {}
+ },
+ {
+  "machine": "pipe_bender",
+  "time": 50,
+  "in": {
+   "steel_ingot": 1
+  },
+  "out": {
+   "steel_pipe": 1
+  },
+  "fluid_in": {},
+  "fluid_out": {}
+ },
+ {
+  "machine": "stamping_press",
+  "time": 60,
+  "in": {
+   "steel_plate": 3
+  },
+  "out": {
+   "steel_gear": 1
+  },
+  "fluid_in": {},
+  "fluid_out": {}
+ },
+ {
+  "machine": "stamping_press",
+  "time": 30,
+  "in": {
+   "steel_rod": 1
+  },
+  "out": {
+   "steel_bolt": 4
+  },
+  "fluid_in": {},
+  "fluid_out": {}
+ },
+ {
+  "machine": "arc_furnace",
+  "time": 60,
+  "in": {
+   "stainless_steel_dust": 1
+  },
+  "out": {
+   "stainless_steel_ingot": 1
+  },
+  "fluid_in": {},
+  "fluid_out": {}
+ },
+ {
+  "machine": "rolling_mill",
+  "time": 50,
+  "in": {
+   "stainless_steel_ingot": 1
+  },
+  "out": {
+   "stainless_steel_plate": 1
+  },
+  "fluid_in": {},
+  "fluid_out": {}
+ },
+ {
+  "machine": "lathe",
+  "time": 50,
+  "in": {
+   "stainless_steel_ingot": 1
+  },
+  "out": {
+   "stainless_steel_rod": 2
+  },
+  "fluid_in": {},
+  "fluid_out": {}
+ },
+ {
+  "machine": "wire_drawer",
+  "time": 40,
+  "in": {
+   "stainless_steel_ingot": 1
+  },
+  "out": {
+   "stainless_steel_wire": 4
+  },
+  "fluid_in": {},
+  "fluid_out": {}
+ },
+ {
+  "machine": "pipe_bender",
+  "time": 50,
+  "in": {
+   "stainless_steel_ingot": 1
+  },
+  "out": {
+   "stainless_steel_pipe": 1
+  },
+  "fluid_in": {},
+  "fluid_out": {}
+ },
+ {
+  "machine": "stamping_press",
+  "time": 60,
+  "in": {
+   "stainless_steel_plate": 3
+  },
+  "out": {
+   "stainless_steel_gear": 1
+  },
+  "fluid_in": {},
+  "fluid_out": {}
+ },
+ {
+  "machine": "stamping_press",
+  "time": 30,
+  "in": {
+   "stainless_steel_rod": 1
+  },
+  "out": {
+   "stainless_steel_bolt": 4
+  },
+  "fluid_in": {},
+  "fluid_out": {}
+ },
+ {
+  "machine": "crusher",
+  "time": 80,
+  "in": {
+   "raw_tin": 1
+  },
+  "out": {
+   "tin_dust": 2
+  },
+  "fluid_in": {},
+  "fluid_out": {}
+ },
+ {
+  "machine": "arc_furnace",
+  "time": 60,
+  "in": {
+   "tin_dust": 1
+  },
+  "out": {
+   "tin_ingot": 1
+  },
+  "fluid_in": {},
+  "fluid_out": {}
+ },
+ {
+  "machine": "rolling_mill",
+  "time": 50,
+  "in": {
+   "tin_ingot": 1
+  },
+  "out": {
+   "tin_plate": 1
+  },
+  "fluid_in": {},
+  "fluid_out": {}
+ },
+ {
+  "machine": "lathe",
+  "time": 50,
+  "in": {
+   "tin_ingot": 1
+  },
+  "out": {
+   "tin_rod": 2
+  },
+  "fluid_in": {},
+  "fluid_out": {}
+ },
+ {
+  "machine": "wire_drawer",
+  "time": 40,
+  "in": {
+   "tin_ingot": 1
+  },
+  "out": {
+   "tin_wire": 4
+  },
+  "fluid_in": {},
+  "fluid_out": {}
+ },
+ {
+  "machine": "pipe_bender",
+  "time": 50,
+  "in": {
+   "tin_ingot": 1
+  },
+  "out": {
+   "tin_pipe": 1
+  },
+  "fluid_in": {},
+  "fluid_out": {}
+ },
+ {
+  "machine": "crusher",
+  "time": 80,
+  "in": {
+   "raw_lead": 1
+  },
+  "out": {
+   "lead_dust": 2
+  },
+  "fluid_in": {},
+  "fluid_out": {}
+ },
+ {
+  "machine": "arc_furnace",
+  "time": 60,
+  "in": {
+   "lead_dust": 1
+  },
+  "out": {
+   "lead_ingot": 1
+  },
+  "fluid_in": {},
+  "fluid_out": {}
+ },
+ {
+  "machine": "rolling_mill",
+  "time": 50,
+  "in": {
+   "lead_ingot": 1
+  },
+  "out": {
+   "lead_plate": 1
+  },
+  "fluid_in": {},
+  "fluid_out": {}
+ },
+ {
+  "machine": "wire_drawer",
+  "time": 40,
+  "in": {
+   "lead_ingot": 1
+  },
+  "out": {
+   "lead_wire": 4
+  },
+  "fluid_in": {},
+  "fluid_out": {}
+ },
+ {
+  "machine": "pipe_bender",
+  "time": 50,
+  "in": {
+   "lead_ingot": 1
+  },
+  "out": {
+   "lead_pipe": 1
+  },
+  "fluid_in": {},
+  "fluid_out": {}
+ },
+ {
+  "machine": "crusher",
+  "time": 80,
+  "in": {
+   "raw_zinc": 1
+  },
+  "out": {
+   "zinc_dust": 2
+  },
+  "fluid_in": {},
+  "fluid_out": {}
+ },
+ {
+  "machine": "arc_furnace",
+  "time": 60,
+  "in": {
+   "zinc_dust": 1
+  },
+  "out": {
+   "zinc_ingot": 1
+  },
+  "fluid_in": {},
+  "fluid_out": {}
+ },
+ {
+  "machine": "rolling_mill",
+  "time": 50,
+  "in": {
+   "zinc_ingot": 1
+  },
+  "out": {
+   "zinc_plate": 1
+  },
+  "fluid_in": {},
+  "fluid_out": {}
+ },
+ {
+  "machine": "lathe",
+  "time": 50,
+  "in": {
+   "zinc_ingot": 1
+  },
+  "out": {
+   "zinc_rod": 2
+  },
+  "fluid_in": {},
+  "fluid_out": {}
+ },
+ {
+  "machine": "wire_drawer",
+  "time": 40,
+  "in": {
+   "zinc_ingot": 1
+  },
+  "out": {
+   "zinc_wire": 4
+  },
+  "fluid_in": {},
+  "fluid_out": {}
+ },
+ {
+  "machine": "pipe_bender",
+  "time": 50,
+  "in": {
+   "zinc_ingot": 1
+  },
+  "out": {
+   "zinc_pipe": 1
+  },
+  "fluid_in": {},
+  "fluid_out": {}
+ },
+ {
+  "machine": "stamping_press",
+  "time": 60,
+  "in": {
+   "zinc_plate": 3
+  },
+  "out": {
+   "zinc_gear": 1
+  },
+  "fluid_in": {},
+  "fluid_out": {}
+ },
+ {
+  "machine": "stamping_press",
+  "time": 30,
+  "in": {
+   "zinc_rod": 1
+  },
+  "out": {
+   "zinc_bolt": 4
+  },
+  "fluid_in": {},
+  "fluid_out": {}
+ },
+ {
+  "machine": "crusher",
+  "time": 80,
+  "in": {
+   "raw_nickel": 1
+  },
+  "out": {
+   "nickel_dust": 2
+  },
+  "fluid_in": {},
+  "fluid_out": {}
+ },
+ {
+  "machine": "arc_furnace",
+  "time": 60,
+  "in": {
+   "nickel_dust": 1
+  },
+  "out": {
+   "nickel_ingot": 1
+  },
+  "fluid_in": {},
+  "fluid_out": {}
+ },
+ {
+  "machine": "rolling_mill",
+  "time": 50,
+  "in": {
+   "nickel_ingot": 1
+  },
+  "out": {
+   "nickel_plate": 1
+  },
+  "fluid_in": {},
+  "fluid_out": {}
+ },
+ {
+  "machine": "lathe",
+  "time": 50,
+  "in": {
+   "nickel_ingot": 1
+  },
+  "out": {
+   "nickel_rod": 2
+  },
+  "fluid_in": {},
+  "fluid_out": {}
+ },
+ {
+  "machine": "wire_drawer",
+  "time": 40,
+  "in": {
+   "nickel_ingot": 1
+  },
+  "out": {
+   "nickel_wire": 4
+  },
+  "fluid_in": {},
+  "fluid_out": {}
+ },
+ {
+  "machine": "pipe_bender",
+  "time": 50,
+  "in": {
+   "nickel_ingot": 1
+  },
+  "out": {
+   "nickel_pipe": 1
+  },
+  "fluid_in": {},
+  "fluid_out": {}
+ },
+ {
+  "machine": "stamping_press",
+  "time": 60,
+  "in": {
+   "nickel_plate": 3
+  },
+  "out": {
+   "nickel_gear": 1
+  },
+  "fluid_in": {},
+  "fluid_out": {}
+ },
+ {
+  "machine": "stamping_press",
+  "time": 30,
+  "in": {
+   "nickel_rod": 1
+  },
+  "out": {
+   "nickel_bolt": 4
+  },
+  "fluid_in": {},
+  "fluid_out": {}
+ },
+ {
+  "machine": "crusher",
+  "time": 80,
+  "in": {
+   "raw_aluminium": 1
+  },
+  "out": {
+   "aluminium_dust": 2
+  },
+  "fluid_in": {},
+  "fluid_out": {}
+ },
+ {
+  "machine": "arc_furnace",
+  "time": 60,
+  "in": {
+   "aluminium_dust": 1
+  },
+  "out": {
+   "aluminium_ingot": 1
+  },
+  "fluid_in": {},
+  "fluid_out": {}
+ },
+ {
+  "machine": "rolling_mill",
+  "time": 50,
+  "in": {
+   "aluminium_ingot": 1
+  },
+  "out": {
+   "aluminium_plate": 1
+  },
+  "fluid_in": {},
+  "fluid_out": {}
+ },
+ {
+  "machine": "lathe",
+  "time": 50,
+  "in": {
+   "aluminium_ingot": 1
+  },
+  "out": {
+   "aluminium_rod": 2
+  },
+  "fluid_in": {},
+  "fluid_out": {}
+ },
+ {
+  "machine": "wire_drawer",
+  "time": 40,
+  "in": {
+   "aluminium_ingot": 1
+  },
+  "out": {
+   "aluminium_wire": 4
+  },
+  "fluid_in": {},
+  "fluid_out": {}
+ },
+ {
+  "machine": "pipe_bender",
+  "time": 50,
+  "in": {
+   "aluminium_ingot": 1
+  },
+  "out": {
+   "aluminium_pipe": 1
+  },
+  "fluid_in": {},
+  "fluid_out": {}
+ },
+ {
+  "machine": "stamping_press",
+  "time": 60,
+  "in": {
+   "aluminium_plate": 3
+  },
+  "out": {
+   "aluminium_gear": 1
+  },
+  "fluid_in": {},
+  "fluid_out": {}
+ },
+ {
+  "machine": "stamping_press",
+  "time": 30,
+  "in": {
+   "aluminium_rod": 1
+  },
+  "out": {
+   "aluminium_bolt": 4
+  },
+  "fluid_in": {},
+  "fluid_out": {}
+ },
+ {
+  "machine": "crusher",
+  "time": 80,
+  "in": {
+   "raw_titanium": 1
+  },
+  "out": {
+   "titanium_dust": 2
+  },
+  "fluid_in": {},
+  "fluid_out": {}
+ },
+ {
+  "machine": "arc_furnace",
+  "time": 140,
+  "in": {
+   "titanium_dust": 1
+  },
+  "out": {
+   "titanium_ingot": 1
+  },
+  "fluid_in": {},
+  "fluid_out": {}
+ },
+ {
+  "machine": "rolling_mill",
+  "time": 50,
+  "in": {
+   "titanium_ingot": 1
+  },
+  "out": {
+   "titanium_plate": 1
+  },
+  "fluid_in": {},
+  "fluid_out": {}
+ },
+ {
+  "machine": "lathe",
+  "time": 50,
+  "in": {
+   "titanium_ingot": 1
+  },
+  "out": {
+   "titanium_rod": 2
+  },
+  "fluid_in": {},
+  "fluid_out": {}
+ },
+ {
+  "machine": "wire_drawer",
+  "time": 40,
+  "in": {
+   "titanium_ingot": 1
+  },
+  "out": {
+   "titanium_wire": 4
+  },
+  "fluid_in": {},
+  "fluid_out": {}
+ },
+ {
+  "machine": "pipe_bender",
+  "time": 50,
+  "in": {
+   "titanium_ingot": 1
+  },
+  "out": {
+   "titanium_pipe": 1
+  },
+  "fluid_in": {},
+  "fluid_out": {}
+ },
+ {
+  "machine": "stamping_press",
+  "time": 60,
+  "in": {
+   "titanium_plate": 3
+  },
+  "out": {
+   "titanium_gear": 1
+  },
+  "fluid_in": {},
+  "fluid_out": {}
+ },
+ {
+  "machine": "stamping_press",
+  "time": 30,
+  "in": {
+   "titanium_rod": 1
+  },
+  "out": {
+   "titanium_bolt": 4
+  },
+  "fluid_in": {},
+  "fluid_out": {}
+ },
+ {
+  "machine": "crusher",
+  "time": 80,
+  "in": {
+   "raw_tungsten": 1
+  },
+  "out": {
+   "tungsten_dust": 2
+  },
+  "fluid_in": {},
+  "fluid_out": {}
+ },
+ {
+  "machine": "arc_furnace",
+  "time": 140,
+  "in": {
+   "tungsten_dust": 1
+  },
+  "out": {
+   "tungsten_ingot": 1
+  },
+  "fluid_in": {},
+  "fluid_out": {}
+ },
+ {
+  "machine": "rolling_mill",
+  "time": 50,
+  "in": {
+   "tungsten_ingot": 1
+  },
+  "out": {
+   "tungsten_plate": 1
+  },
+  "fluid_in": {},
+  "fluid_out": {}
+ },
+ {
+  "machine": "lathe",
+  "time": 50,
+  "in": {
+   "tungsten_ingot": 1
+  },
+  "out": {
+   "tungsten_rod": 2
+  },
+  "fluid_in": {},
+  "fluid_out": {}
+ },
+ {
+  "machine": "wire_drawer",
+  "time": 40,
+  "in": {
+   "tungsten_ingot": 1
+  },
+  "out": {
+   "tungsten_wire": 4
+  },
+  "fluid_in": {},
+  "fluid_out": {}
+ },
+ {
+  "machine": "pipe_bender",
+  "time": 50,
+  "in": {
+   "tungsten_ingot": 1
+  },
+  "out": {
+   "tungsten_pipe": 1
+  },
+  "fluid_in": {},
+  "fluid_out": {}
+ },
+ {
+  "machine": "stamping_press",
+  "time": 60,
+  "in": {
+   "tungsten_plate": 3
+  },
+  "out": {
+   "tungsten_gear": 1
+  },
+  "fluid_in": {},
+  "fluid_out": {}
+ },
+ {
+  "machine": "stamping_press",
+  "time": 30,
+  "in": {
+   "tungsten_rod": 1
+  },
+  "out": {
+   "tungsten_bolt": 4
+  },
+  "fluid_in": {},
+  "fluid_out": {}
+ },
+ {
+  "machine": "crusher",
+  "time": 80,
+  "in": {
+   "raw_chromium": 1
+  },
+  "out": {
+   "chromium_dust": 2
+  },
+  "fluid_in": {},
+  "fluid_out": {}
+ },
+ {
+  "machine": "arc_furnace",
+  "time": 140,
+  "in": {
+   "chromium_dust": 1
+  },
+  "out": {
+   "chromium_ingot": 1
+  },
+  "fluid_in": {},
+  "fluid_out": {}
+ },
+ {
+  "machine": "rolling_mill",
+  "time": 50,
+  "in": {
+   "chromium_ingot": 1
+  },
+  "out": {
+   "chromium_plate": 1
+  },
+  "fluid_in": {},
+  "fluid_out": {}
+ },
+ {
+  "machine": "lathe",
+  "time": 50,
+  "in": {
+   "chromium_ingot": 1
+  },
+  "out": {
+   "chromium_rod": 2
+  },
+  "fluid_in": {},
+  "fluid_out": {}
+ },
+ {
+  "machine": "wire_drawer",
+  "time": 40,
+  "in": {
+   "chromium_ingot": 1
+  },
+  "out": {
+   "chromium_wire": 4
+  },
+  "fluid_in": {},
+  "fluid_out": {}
+ },
+ {
+  "machine": "pipe_bender",
+  "time": 50,
+  "in": {
+   "chromium_ingot": 1
+  },
+  "out": {
+   "chromium_pipe": 1
+  },
+  "fluid_in": {},
+  "fluid_out": {}
+ },
+ {
+  "machine": "stamping_press",
+  "time": 60,
+  "in": {
+   "chromium_plate": 3
+  },
+  "out": {
+   "chromium_gear": 1
+  },
+  "fluid_in": {},
+  "fluid_out": {}
+ },
+ {
+  "machine": "stamping_press",
+  "time": 30,
+  "in": {
+   "chromium_rod": 1
+  },
+  "out": {
+   "chromium_bolt": 4
+  },
+  "fluid_in": {},
+  "fluid_out": {}
+ },
+ {
+  "machine": "crusher",
+  "time": 80,
+  "in": {
+   "raw_silver": 1
+  },
+  "out": {
+   "silver_dust": 2
+  },
+  "fluid_in": {},
+  "fluid_out": {}
+ },
+ {
+  "machine": "arc_furnace",
+  "time": 60,
+  "in": {
+   "silver_dust": 1
+  },
+  "out": {
+   "silver_ingot": 1
+  },
+  "fluid_in": {},
+  "fluid_out": {}
+ },
+ {
+  "machine": "rolling_mill",
+  "time": 50,
+  "in": {
+   "silver_ingot": 1
+  },
+  "out": {
+   "silver_plate": 1
+  },
+  "fluid_in": {},
+  "fluid_out": {}
+ },
+ {
+  "machine": "lathe",
+  "time": 50,
+  "in": {
+   "silver_ingot": 1
+  },
+  "out": {
+   "silver_rod": 2
+  },
+  "fluid_in": {},
+  "fluid_out": {}
+ },
+ {
+  "machine": "wire_drawer",
+  "time": 40,
+  "in": {
+   "silver_ingot": 1
+  },
+  "out": {
+   "silver_wire": 4
+  },
+  "fluid_in": {},
+  "fluid_out": {}
+ },
+ {
+  "machine": "crusher",
+  "time": 80,
+  "in": {
+   "raw_cobalt": 1
+  },
+  "out": {
+   "cobalt_dust": 2
+  },
+  "fluid_in": {},
+  "fluid_out": {}
+ },
+ {
+  "machine": "arc_furnace",
+  "time": 60,
+  "in": {
+   "cobalt_dust": 1
+  },
+  "out": {
+   "cobalt_ingot": 1
+  },
+  "fluid_in": {},
+  "fluid_out": {}
+ },
+ {
+  "machine": "rolling_mill",
+  "time": 50,
+  "in": {
+   "cobalt_ingot": 1
+  },
+  "out": {
+   "cobalt_plate": 1
+  },
+  "fluid_in": {},
+  "fluid_out": {}
+ },
+ {
+  "machine": "lathe",
+  "time": 50,
+  "in": {
+   "cobalt_ingot": 1
+  },
+  "out": {
+   "cobalt_rod": 2
+  },
+  "fluid_in": {},
+  "fluid_out": {}
+ },
+ {
+  "machine": "crusher",
+  "time": 80,
+  "in": {
+   "raw_lithium": 1
+  },
+  "out": {
+   "lithium_dust": 2
+  },
+  "fluid_in": {},
+  "fluid_out": {}
+ },
+ {
+  "machine": "arc_furnace",
+  "time": 60,
+  "in": {
+   "lithium_dust": 1
+  },
+  "out": {
+   "lithium_ingot": 1
+  },
+  "fluid_in": {},
+  "fluid_out": {}
+ },
+ {
+  "machine": "rolling_mill",
+  "time": 50,
+  "in": {
+   "lithium_ingot": 1
+  },
+  "out": {
+   "lithium_plate": 1
+  },
+  "fluid_in": {},
+  "fluid_out": {}
+ },
+ {
+  "machine": "wire_drawer",
+  "time": 40,
+  "in": {
+   "lithium_ingot": 1
+  },
+  "out": {
+   "lithium_wire": 4
+  },
+  "fluid_in": {},
+  "fluid_out": {}
+ },
+ {
+  "machine": "crusher",
+  "time": 80,
+  "in": {
+   "raw_manganese": 1
+  },
+  "out": {
+   "manganese_dust": 2
+  },
+  "fluid_in": {},
+  "fluid_out": {}
+ },
+ {
+  "machine": "arc_furnace",
+  "time": 60,
+  "in": {
+   "manganese_dust": 1
+  },
+  "out": {
+   "manganese_ingot": 1
+  },
+  "fluid_in": {},
+  "fluid_out": {}
+ },
+ {
+  "machine": "rolling_mill",
+  "time": 50,
+  "in": {
+   "manganese_ingot": 1
+  },
+  "out": {
+   "manganese_plate": 1
+  },
+  "fluid_in": {},
+  "fluid_out": {}
+ },
+ {
+  "machine": "lathe",
+  "time": 50,
+  "in": {
+   "manganese_ingot": 1
+  },
+  "out": {
+   "manganese_rod": 2
+  },
+  "fluid_in": {},
+  "fluid_out": {}
+ },
+ {
+  "machine": "crusher",
+  "time": 80,
+  "in": {
+   "raw_molybdenum": 1
+  },
+  "out": {
+   "molybdenum_dust": 2
+  },
+  "fluid_in": {},
+  "fluid_out": {}
+ },
+ {
+  "machine": "arc_furnace",
+  "time": 140,
+  "in": {
+   "molybdenum_dust": 1
+  },
+  "out": {
+   "molybdenum_ingot": 1
+  },
+  "fluid_in": {},
+  "fluid_out": {}
+ },
+ {
+  "machine": "rolling_mill",
+  "time": 50,
+  "in": {
+   "molybdenum_ingot": 1
+  },
+  "out": {
+   "molybdenum_plate": 1
+  },
+  "fluid_in": {},
+  "fluid_out": {}
+ },
+ {
+  "machine": "lathe",
+  "time": 50,
+  "in": {
+   "molybdenum_ingot": 1
+  },
+  "out": {
+   "molybdenum_rod": 2
+  },
+  "fluid_in": {},
+  "fluid_out": {}
+ },
+ {
+  "machine": "wire_drawer",
+  "time": 40,
+  "in": {
+   "molybdenum_ingot": 1
+  },
+  "out": {
+   "molybdenum_wire": 4
+  },
+  "fluid_in": {},
+  "fluid_out": {}
+ },
+ {
+  "machine": "pipe_bender",
+  "time": 50,
+  "in": {
+   "molybdenum_ingot": 1
+  },
+  "out": {
+   "molybdenum_pipe": 1
+  },
+  "fluid_in": {},
+  "fluid_out": {}
+ },
+ {
+  "machine": "stamping_press",
+  "time": 60,
+  "in": {
+   "molybdenum_plate": 3
+  },
+  "out": {
+   "molybdenum_gear": 1
+  },
+  "fluid_in": {},
+  "fluid_out": {}
+ },
+ {
+  "machine": "stamping_press",
+  "time": 30,
+  "in": {
+   "molybdenum_rod": 1
+  },
+  "out": {
+   "molybdenum_bolt": 4
+  },
+  "fluid_in": {},
+  "fluid_out": {}
+ },
+ {
+  "machine": "crusher",
+  "time": 80,
+  "in": {
+   "raw_thorium": 1
+  },
+  "out": {
+   "thorium_dust": 2
+  },
+  "fluid_in": {},
+  "fluid_out": {}
+ },
+ {
+  "machine": "arc_furnace",
+  "time": 140,
+  "in": {
+   "thorium_dust": 1
+  },
+  "out": {
+   "thorium_ingot": 1
+  },
+  "fluid_in": {},
+  "fluid_out": {}
+ },
+ {
+  "machine": "rolling_mill",
+  "time": 50,
+  "in": {
+   "thorium_ingot": 1
+  },
+  "out": {
+   "thorium_plate": 1
+  },
+  "fluid_in": {},
+  "fluid_out": {}
+ },
+ {
+  "machine": "lathe",
+  "time": 50,
+  "in": {
+   "thorium_ingot": 1
+  },
+  "out": {
+   "thorium_rod": 2
+  },
+  "fluid_in": {},
+  "fluid_out": {}
+ },
+ {
+  "machine": "arc_furnace",
+  "time": 60,
+  "in": {
+   "bronze_dust": 1
+  },
+  "out": {
+   "bronze_ingot": 1
+  },
+  "fluid_in": {},
+  "fluid_out": {}
+ },
+ {
+  "machine": "rolling_mill",
+  "time": 50,
+  "in": {
+   "bronze_ingot": 1
+  },
+  "out": {
+   "bronze_plate": 1
+  },
+  "fluid_in": {},
+  "fluid_out": {}
+ },
+ {
+  "machine": "lathe",
+  "time": 50,
+  "in": {
+   "bronze_ingot": 1
+  },
+  "out": {
+   "bronze_rod": 2
+  },
+  "fluid_in": {},
+  "fluid_out": {}
+ },
+ {
+  "machine": "wire_drawer",
+  "time": 40,
+  "in": {
+   "bronze_ingot": 1
+  },
+  "out": {
+   "bronze_wire": 4
+  },
+  "fluid_in": {},
+  "fluid_out": {}
+ },
+ {
+  "machine": "pipe_bender",
+  "time": 50,
+  "in": {
+   "bronze_ingot": 1
+  },
+  "out": {
+   "bronze_pipe": 1
+  },
+  "fluid_in": {},
+  "fluid_out": {}
+ },
+ {
+  "machine": "stamping_press",
+  "time": 60,
+  "in": {
+   "bronze_plate": 3
+  },
+  "out": {
+   "bronze_gear": 1
+  },
+  "fluid_in": {},
+  "fluid_out": {}
+ },
+ {
+  "machine": "stamping_press",
+  "time": 30,
+  "in": {
+   "bronze_rod": 1
+  },
+  "out": {
+   "bronze_bolt": 4
+  },
+  "fluid_in": {},
+  "fluid_out": {}
+ },
+ {
+  "machine": "arc_furnace",
+  "time": 60,
+  "in": {
+   "brass_dust": 1
+  },
+  "out": {
+   "brass_ingot": 1
+  },
+  "fluid_in": {},
+  "fluid_out": {}
+ },
+ {
+  "machine": "rolling_mill",
+  "time": 50,
+  "in": {
+   "brass_ingot": 1
+  },
+  "out": {
+   "brass_plate": 1
+  },
+  "fluid_in": {},
+  "fluid_out": {}
+ },
+ {
+  "machine": "lathe",
+  "time": 50,
+  "in": {
+   "brass_ingot": 1
+  },
+  "out": {
+   "brass_rod": 2
+  },
+  "fluid_in": {},
+  "fluid_out": {}
+ },
+ {
+  "machine": "wire_drawer",
+  "time": 40,
+  "in": {
+   "brass_ingot": 1
+  },
+  "out": {
+   "brass_wire": 4
+  },
+  "fluid_in": {},
+  "fluid_out": {}
+ },
+ {
+  "machine": "pipe_bender",
+  "time": 50,
+  "in": {
+   "brass_ingot": 1
+  },
+  "out": {
+   "brass_pipe": 1
+  },
+  "fluid_in": {},
+  "fluid_out": {}
+ },
+ {
+  "machine": "stamping_press",
+  "time": 60,
+  "in": {
+   "brass_plate": 3
+  },
+  "out": {
+   "brass_gear": 1
+  },
+  "fluid_in": {},
+  "fluid_out": {}
+ },
+ {
+  "machine": "stamping_press",
+  "time": 30,
+  "in": {
+   "brass_rod": 1
+  },
+  "out": {
+   "brass_bolt": 4
+  },
+  "fluid_in": {},
+  "fluid_out": {}
+ },
+ {
+  "machine": "crusher",
+  "time": 80,
+  "in": {
+   "raw_zirconium": 1
+  },
+  "out": {
+   "zirconium_dust": 2
+  },
+  "fluid_in": {},
+  "fluid_out": {}
+ },
+ {
+  "machine": "arc_furnace",
+  "time": 140,
+  "in": {
+   "zirconium_dust": 1
+  },
+  "out": {
+   "zirconium_ingot": 1
+  },
+  "fluid_in": {},
+  "fluid_out": {}
+ },
+ {
+  "machine": "rolling_mill",
+  "time": 50,
+  "in": {
+   "zirconium_ingot": 1
+  },
+  "out": {
+   "zirconium_plate": 1
+  },
+  "fluid_in": {},
+  "fluid_out": {}
+ },
+ {
+  "machine": "lathe",
+  "time": 50,
+  "in": {
+   "zirconium_ingot": 1
+  },
+  "out": {
+   "zirconium_rod": 2
+  },
+  "fluid_in": {},
+  "fluid_out": {}
+ },
+ {
+  "machine": "pipe_bender",
+  "time": 50,
+  "in": {
+   "zirconium_ingot": 1
+  },
+  "out": {
+   "zirconium_pipe": 1
+  },
+  "fluid_in": {},
+  "fluid_out": {}
+ },
+ {
+  "machine": "crusher",
+  "time": 80,
+  "in": {
+   "minecraft:raw_iron": 1
+  },
+  "out": {
+   "iron_dust": 2
+  },
+  "fluid_in": {},
+  "fluid_out": {}
+ },
+ {
+  "machine": "crusher",
+  "time": 80,
+  "in": {
+   "minecraft:raw_copper": 1
+  },
+  "out": {
+   "copper_dust": 2
+  },
+  "fluid_in": {},
+  "fluid_out": {}
+ },
+ {
+  "machine": "crusher",
+  "time": 80,
+  "in": {
+   "minecraft:raw_gold": 1
+  },
+  "out": {
+   "gold_dust": 2
+  },
+  "fluid_in": {},
+  "fluid_out": {}
+ },
+ {
+  "machine": "arc_furnace",
+  "time": 100,
+  "in": {
+   "minecraft:iron_ingot": 2,
+   "minecraft:coal": 1
+  },
+  "out": {
+   "steel_ingot": 2
+  },
+  "fluid_in": {},
+  "fluid_out": {}
+ },
+ {
+  "machine": "arc_furnace",
+  "time": 100,
+  "in": {
+   "minecraft:iron_ingot": 2,
+   "coke": 1
+  },
+  "out": {
+   "steel_ingot": 3
+  },
+  "fluid_in": {},
+  "fluid_out": {}
+ },
+ {
+  "machine": "arc_furnace",
+  "time": 140,
+  "in": {
+   "steel_ingot": 3,
+   "chromium_dust": 1,
+   "nickel_dust": 1
+  },
+  "out": {
+   "stainless_steel_ingot": 4
+  },
+  "fluid_in": {},
+  "fluid_out": {}
+ },
+ {
+  "machine": "arc_furnace",
+  "time": 80,
+  "in": {
+   "minecraft:copper_ingot": 3,
+   "tin_dust": 1
+  },
+  "out": {
+   "bronze_ingot": 4
+  },
+  "fluid_in": {},
+  "fluid_out": {}
+ },
+ {
+  "machine": "arc_furnace",
+  "time": 80,
+  "in": {
+   "minecraft:copper_ingot": 3,
+   "zinc_dust": 1
+  },
+  "out": {
+   "brass_ingot": 4
+  },
+  "fluid_in": {},
+  "fluid_out": {}
+ },
+ {
+  "machine": "crusher",
+  "time": 60,
+  "in": {
+   "steel_ingot": 1
+  },
+  "out": {
+   "steel_dust": 1
+  },
+  "fluid_in": {},
+  "fluid_out": {}
+ },
+ {
+  "machine": "crusher",
+  "time": 60,
+  "in": {
+   "stainless_steel_ingot": 1
+  },
+  "out": {
+   "stainless_steel_dust": 1
+  },
+  "fluid_in": {},
+  "fluid_out": {}
+ },
+ {
+  "machine": "crusher",
+  "time": 60,
+  "in": {
+   "bronze_ingot": 1
+  },
+  "out": {
+   "bronze_dust": 1
+  },
+  "fluid_in": {},
+  "fluid_out": {}
+ },
+ {
+  "machine": "crusher",
+  "time": 60,
+  "in": {
+   "brass_ingot": 1
+  },
+  "out": {
+   "brass_dust": 1
+  },
+  "fluid_in": {},
+  "fluid_out": {}
+ },
+ {
+  "machine": "crusher",
+  "time": 40,
+  "in": {
+   "minecraft:coal": 1
+  },
+  "out": {
+   "coal_dust": 1
+  },
+  "fluid_in": {},
+  "fluid_out": {}
+ },
+ {
+  "machine": "crusher",
+  "time": 80,
+  "in": {
+   "raw_uranium": 1
+  },
+  "out": {
+   "uranium_dust": 2
+  },
+  "fluid_in": {},
+  "fluid_out": {}
+ },
+ {
+  "machine": "crusher",
+  "time": 40,
+  "in": {
+   "minecraft:quartz": 2
+  },
+  "out": {
+   "salt": 1
+  },
+  "fluid_in": {},
+  "fluid_out": {}
+ },
+ {
+  "machine": "crusher",
+  "time": 40,
+  "in": {
+   "minecraft:wheat": 4
+  },
+  "out": {
+   "biomass": 1
+  },
+  "fluid_in": {},
+  "fluid_out": {}
+ },
+ {
+  "machine": "arc_furnace",
+  "time": 80,
+  "in": {
+   "minecraft:coal": 2
+  },
+  "out": {
+   "coke": 1
+  },
+  "fluid_in": {},
+  "fluid_out": {}
+ },
+ {
+  "machine": "arc_furnace",
+  "time": 120,
+  "in": {
+   "coal_dust": 4
+  },
+  "out": {
+   "graphite_rod": 1
+  },
+  "fluid_in": {},
+  "fluid_out": {}
+ },
+ {
+  "machine": "crusher",
+  "time": 40,
+  "in": {
+   "graphite_rod": 1
+  },
+  "out": {
+   "graphite_dust": 2
+  },
+  "fluid_in": {},
+  "fluid_out": {}
+ },
+ {
+  "machine": "arc_furnace",
+  "time": 120,
+  "in": {
+   "minecraft:quartz": 2,
+   "coke": 1
+  },
+  "out": {
+   "silicon": 1
+  },
+  "fluid_in": {},
+  "fluid_out": {}
+ },
+ {
+  "machine": "lathe",
+  "time": 60,
+  "in": {
+   "silicon": 1
+  },
+  "out": {
+   "silicon_wafer": 4
+  },
+  "fluid_in": {},
+  "fluid_out": {}
+ },
+ {
+  "machine": "rolling_mill",
+  "time": 40,
+  "in": {
+   "plastic_pellets": 2
+  },
+  "out": {
+   "plastic_sheet": 1
+  },
+  "fluid_in": {},
+  "fluid_out": {}
+ },
+ {
+  "machine": "chemical_plant",
+  "time": 80,
+  "in": {},
+  "out": {
+   "plastic_pellets": 2
+  },
+  "fluid_in": {
+   "petroleum_gas": 100
+  },
+  "fluid_out": {}
+ },
+ {
+  "machine": "chemical_plant",
+  "time": 120,
+  "in": {
+   "biomass": 1,
+   "minecraft:sugar": 2
+  },
+  "out": {
+   "plastic_pellets": 2
+  },
+  "fluid_in": {
+   "water": 200
+  },
+  "fluid_out": {}
+ },
+ {
+  "machine": "chemical_plant",
+  "time": 80,
+  "in": {
+   "sulfur": 1
+  },
+  "out": {
+   "synthetic_rubber": 2
+  },
+  "fluid_in": {
+   "petroleum_gas": 60
+  },
+  "fluid_out": {}
+ },
+ {
+  "machine": "chemical_plant",
+  "time": 60,
+  "in": {
+   "sulfur": 1
+  },
+  "out": {},
+  "fluid_in": {
+   "water": 200,
+   "oxygen": 50
+  },
+  "fluid_out": {
+   "sulfuric_acid": 200
+  }
+ },
+ {
+  "machine": "chemical_plant",
+  "time": 60,
+  "in": {
+   "niter": 1
+  },
+  "out": {},
+  "fluid_in": {
+   "sulfuric_acid": 50,
+   "water": 100
+  },
+  "fluid_out": {
+   "nitric_acid": 150
+  }
+ },
+ {
+  "machine": "chemical_plant",
+  "time": 80,
+  "in": {
+   "coal_dust": 1
+  },
+  "out": {
+   "tnt_flakes": 3
+  },
+  "fluid_in": {
+   "nitric_acid": 100
+  },
+  "fluid_out": {}
+ },
+ {
+  "machine": "chemical_plant",
+  "time": 100,
+  "in": {
+   "tnt_flakes": 2,
+   "plastic_pellets": 1
+  },
+  "out": {
+   "explosive_block": 2
+  },
+  "fluid_in": {
+   "nitric_acid": 100
+  },
+  "fluid_out": {}
+ },
+ {
+  "machine": "chemical_plant",
+  "time": 100,
+  "in": {
+   "aluminium_dust": 1,
+   "synthetic_rubber": 1
+  },
+  "out": {
+   "solid_propellant": 3
+  },
+  "fluid_in": {
+   "nitric_acid": 50
+  },
+  "fluid_out": {}
+ },
+ {
+  "machine": "chemical_plant",
+  "time": 100,
+  "in": {
+   "plastic_pellets": 2
+  },
+  "out": {
+   "aramid_cloth": 1
+  },
+  "fluid_in": {
+   "sulfuric_acid": 100
+  },
+  "fluid_out": {}
+ },
+ {
+  "machine": "chemical_plant",
+  "time": 120,
+  "in": {
+   "graphite_dust": 2,
+   "plastic_pellets": 1
+  },
+  "out": {
+   "carbon_fiber": 2
+  },
+  "fluid_in": {
+   "petroleum_gas": 50
+  },
+  "fluid_out": {}
+ },
+ {
+  "machine": "chemical_plant",
+  "time": 80,
+  "in": {
+   "uranium_dust": 2
+  },
+  "out": {
+   "yellowcake": 1
+  },
+  "fluid_in": {
+   "sulfuric_acid": 100
+  },
+  "fluid_out": {}
+ },
+ {
+  "machine": "chemical_plant",
+  "time": 80,
+  "in": {
+   "yellowcake": 1
+  },
+  "out": {},
+  "fluid_in": {
+   "nitric_acid": 50
+  },
+  "fluid_out": {
+   "uranium_hexafluoride": 100
+  }
+ },
+ {
+  "machine": "chemical_plant",
+  "time": 60,
+  "in": {
+   "biomass": 2
+  },
+  "out": {},
+  "fluid_in": {
+   "water": 100
+  },
+  "fluid_out": {
+   "biofuel": 120
+  }
+ },
+ {
+  "machine": "chemical_plant",
+  "time": 60,
+  "in": {
+   "niter": 1,
+   "coal_dust": 1
+  },
+  "out": {
+   "fertilizer": 4
+  },
+  "fluid_in": {
+   "water": 100
+  },
+  "fluid_out": {}
+ },
+ {
+  "machine": "chemical_plant",
+  "time": 60,
+  "in": {},
+  "out": {},
+  "fluid_in": {
+   "heavy_oil": 100
+  },
+  "fluid_out": {
+   "lubricant": 80
+  }
+ },
+ {
+  "machine": "chemical_plant",
+  "time": 60,
+  "in": {
+   "lithium_dust": 1
+  },
+  "out": {},
+  "fluid_in": {
+   "water": 200
+  },
+  "fluid_out": {
+   "coolant": 200
+  }
+ },
+ {
+  "machine": "chemical_plant",
+  "time": 80,
+  "in": {
+   "aluminium_dust": 1
+  },
+  "out": {},
+  "fluid_in": {
+   "kerosene": 100,
+   "oxygen": 100
+  },
+  "fluid_out": {
+   "rocket_fuel": 200
+  }
+ },
+ {
+  "machine": "oil_refinery",
+  "time": 20,
+  "in": {},
+  "out": {},
+  "fluid_in": {
+   "crude_oil": 100
+  },
+  "fluid_out": {
+   "diesel": 35,
+   "petrol": 25,
+   "kerosene": 15,
+   "petroleum_gas": 10,
+   "heavy_oil": 15
+  }
+ },
+ {
+  "machine": "cracking_unit",
+  "time": 30,
+  "in": {},
+  "out": {},
+  "fluid_in": {
+   "heavy_oil": 100,
+   "hydrogen": 40
+  },
+  "fluid_out": {
+   "diesel": 60,
+   "petroleum_gas": 40
+  }
+ },
+ {
+  "machine": "cracking_unit",
+  "time": 30,
+  "in": {},
+  "out": {},
+  "fluid_in": {
+   "diesel": 100,
+   "hydrogen": 40
+  },
+  "fluid_out": {
+   "petrol": 80,
+   "petroleum_gas": 30
+  }
+ },
+ {
+  "machine": "electrolyser",
+  "time": 20,
+  "in": {},
+  "out": {},
+  "fluid_in": {
+   "water": 100
+  },
+  "fluid_out": {
+   "hydrogen": 130,
+   "oxygen": 65
+  }
+ },
+ {
+  "machine": "cooling_tower",
+  "time": 4,
+  "in": {},
+  "out": {},
+  "fluid_in": {
+   "steam": 400
+  },
+  "fluid_out": {
+   "water": 40
+  }
+ },
+ {
+  "machine": "heavy_water_plant",
+  "time": 100,
+  "in": {},
+  "out": {},
+  "fluid_in": {
+   "water": 1000
+  },
+  "fluid_out": {
+   "heavy_water": 20
+  }
+ },
+ {
+  "machine": "centrifuge",
+  "time": 200,
+  "in": {},
+  "out": {
+   "low_enriched_uranium": 1,
+   "depleted_uranium": 1
+  },
+  "fluid_in": {
+   "uranium_hexafluoride": 200
+  },
+  "fluid_out": {}
+ },
+ {
+  "machine": "centrifuge",
+  "time": 1200,
+  "in": {
+   "low_enriched_uranium": 8
+  },
+  "out": {
+   "highly_enriched_uranium": 1,
+   "depleted_uranium": 4
+  },
+  "fluid_in": {
+   "uranium_hexafluoride": 100
+  },
+  "fluid_out": {}
+ },
+ {
+  "machine": "centrifuge",
+  "time": 2400,
+  "in": {
+   "nuclear_core": 1,
+   "neutron_reflector": 4
+  },
+  "out": {
+   "refined_core": 1
+  },
+  "fluid_in": {},
+  "fluid_out": {}
+ },
+ {
+  "machine": "centrifuge",
+  "time": 4800,
+  "in": {
+   "refined_core": 1,
+   "neutron_reflector": 8
+  },
+  "out": {
+   "pure_core": 1
+  },
+  "fluid_in": {},
+  "fluid_out": {}
+ },
+ {
+  "machine": "fuel_fabricator",
+  "time": 100,
+  "in": {
+   "low_enriched_uranium": 1
+  },
+  "out": {
+   "leu_pellet": 4
+  },
+  "fluid_in": {},
+  "fluid_out": {}
+ },
+ {
+  "machine": "fuel_fabricator",
+  "time": 160,
+  "in": {
+   "plutonium": 1,
+   "depleted_uranium": 3
+  },
+  "out": {
+   "mox_pellet": 8
+  },
+  "fluid_in": {},
+  "fluid_out": {}
+ },
+ {
+  "machine": "fuel_fabricator",
+  "time": 200,
+  "in": {
+   "leu_pellet": 8,
+   "zirconium_cladding": 2
+  },
+  "out": {
+   "leu_fuel_rod": 1
+  },
+  "fluid_in": {},
+  "fluid_out": {}
+ },
+ {
+  "machine": "fuel_fabricator",
+  "time": 200,
+  "in": {
+   "mox_pellet": 8,
+   "zirconium_cladding": 2
+  },
+  "out": {
+   "mox_fuel_rod": 1
+  },
+  "fluid_in": {},
+  "fluid_out": {}
+ },
+ {
+  "machine": "fuel_fabricator",
+  "time": 200,
+  "in": {
+   "thorium_pellet": 8,
+   "zirconium_cladding": 2
+  },
+  "out": {
+   "thorium_fuel_rod": 1
+  },
+  "fluid_in": {},
+  "fluid_out": {}
+ },
+ {
+  "machine": "fuel_fabricator",
+  "time": 200,
+  "in": {
+   "yellowcake": 8,
+   "zirconium_cladding": 2
+  },
+  "out": {
+   "breeder_rod": 1
+  },
+  "fluid_in": {},
+  "fluid_out": {}
+ },
+ {
+  "machine": "reprocessing_plant",
+  "time": 400,
+  "in": {
+   "spent_fuel_rod": 1
+  },
+  "out": {
+   "plutonium": 1,
+   "depleted_uranium": 4,
+   "nuclear_waste": 3
+  },
+  "fluid_in": {
+   "nitric_acid": 500
+  },
+  "fluid_out": {}
+ },
+ {
+  "machine": "reprocessing_plant",
+  "time": 400,
+  "in": {
+   "spent_breeder_rod": 1
+  },
+  "out": {
+   "plutonium": 3,
+   "depleted_uranium": 3,
+   "nuclear_waste": 2
+  },
+  "fluid_in": {
+   "nitric_acid": 500
+  },
+  "fluid_out": {}
+ }
+]
