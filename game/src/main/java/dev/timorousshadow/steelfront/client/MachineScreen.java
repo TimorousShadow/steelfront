@@ -39,7 +39,7 @@ public class MachineScreen extends AbstractContainerScreen<MachineMenu> {
             case NO_SKY -> "Sky blocked";
             case NO_OIL -> "No oil here";
             case FULL -> "Output full";
-            case STOPPED -> "Stopped by redstone";
+            case STOPPED -> "Stopped";
         };
     }
 

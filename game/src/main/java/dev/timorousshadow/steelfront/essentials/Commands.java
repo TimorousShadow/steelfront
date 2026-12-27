@@ -198,4 +198,8 @@ public final class Commands {
     private static String power(ServerPlayer by, ServerPlayer to, String what) {
         return null;
     }
+
+    private static int announce(net.minecraft.commands.CommandSourceStack source, dev.timorousshadow.steelfront.net.NoticePacket.Kind kind, String raw) {
+        return 0;
+    }
 }

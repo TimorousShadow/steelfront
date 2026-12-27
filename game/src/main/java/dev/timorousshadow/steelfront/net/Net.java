@@ -44,6 +44,10 @@ public final class Net {
         server(LaunchPackets.Order.class, LaunchPackets.Order::write, LaunchPackets.Order::read, LaunchPackets.Order::handle);
         server(DeskPackets.Order.class, DeskPackets.Order::write, DeskPackets.Order::read, DeskPackets.Order::handle);
         client(DeskPackets.View.class, DeskPackets.View::write, DeskPackets.View::read, DeskPackets.View::handle);
+        server(TechPackets.Order.class, TechPackets.Order::write, TechPackets.Order::read, TechPackets.Order::handle);
+        server(TechPackets.Write.class, TechPackets.Write::write, TechPackets.Write::read, TechPackets.Write::handle);
+        client(TechPackets.View.class, TechPackets.View::write, TechPackets.View::read, TechPackets.View::handle);
+        client(NoticePacket.class, NoticePacket::write, NoticePacket::read, NoticePacket::handle);
         client(StrikePacket.class, StrikePacket::write, StrikePacket::read, StrikePacket::handle);
         client(CardPacket.class, CardPacket::write, CardPacket::read, CardPacket::handle);
         client(DosePacket.class, DosePacket::write, DosePacket::read, DosePacket::handle);

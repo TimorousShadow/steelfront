@@ -1,4 +1,4 @@
-# Downloads in version 0.7.3
+# Downloads in version 0.8.0
 
 Everything the launcher can put on your PC, with the exact file it accepts. A file with any other SHA-256 is refused.
 
@@ -6,7 +6,7 @@ This page is generated from [`manifest.json`](launcher/dist/launcher/manifest.js
 
 | File | What it is | Size | Downloaded from |
 |---|---|---|---|
-| Steelfront | The game itself. Source in [`game/`](game) | 5.5 MB | mc.timorousshadow.xyz |
+| Steelfront | The game itself. Source in [`game/`](game) | 5.6 MB | mc.timorousshadow.xyz |
 | [Embeddium](https://modrinth.com/mod/embeddium) | Faster rendering | 1.3 MB | cdn.modrinth.com |
 | [Oculus](https://modrinth.com/mod/oculus) | Shader support | 2.7 MB | cdn.modrinth.com |
 | [FerriteCore](https://modrinth.com/mod/ferrite-core) | Uses less memory | 120 KB | cdn.modrinth.com |
@@ -24,7 +24,7 @@ The Forge installer also downloads the libraries Forge needs, from Forge's and M
 ## SHA-256
 
 ```text
-710dbbcd0a8eb8da6989e880b37c40a78ee1e6e53062dfb708b447b938deb960  mods/steelfront.jar
+3d954230ca7965a8cae1ff01f0290c610486a9b9c40789cc702fefd7d2116b2c  mods/steelfront.jar
 eed3d1325f2acc2fd4e69bb495e5ccb91d962126ac5330f0582ebc2a3daf47fb  mods/embeddium.jar
 0945df0cba0f62b3901dd80c3268e5311b770ece78c78037a45db12ac0425fef  mods/oculus.jar
 9c2c9396a49e796d88497758caa4637d2bcbb433c318e2dd9cebcffbaf0f6c54  mods/ferritecore.jar
@@ -41,7 +41,7 @@ ebaeeef86cceb78d749f67c25ce555dfa47a3b8b40056c625a7514e07fe1223f  Steelfront.exe
 
 ## Direct links
 
-- `mods/steelfront.jar`: <https://mc.timorousshadow.xyz/launcher/steelfront-0.7.3-710dbbcd.jar>
+- `mods/steelfront.jar`: <https://mc.timorousshadow.xyz/launcher/steelfront-0.8.0-3d954230.jar>
 - `mods/embeddium.jar`: <https://cdn.modrinth.com/data/sk9rgfiA/versions/UTbfe5d1/embeddium-0.3.31%2Bmc1.20.1.jar>
 - `mods/oculus.jar`: <https://cdn.modrinth.com/data/GchcoXML/versions/iQ1SwGc3/oculus-mc1.20.1-1.8.0.jar>
 - `mods/ferritecore.jar`: <https://cdn.modrinth.com/data/uXXizFIs/versions/DG5Fn9Sz/ferritecore-6.0.1-forge.jar>

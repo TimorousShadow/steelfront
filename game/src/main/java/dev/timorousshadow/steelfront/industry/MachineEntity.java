@@ -41,6 +41,7 @@ public class MachineEntity extends BlockEntity {
     public final List<FluidTank> tanks = new ArrayList<>();
     public int energy, burn, burnTotal, rate;
     public float progress;
+    public boolean off;
     public Status status = Status.IDLE;
     public boolean bombs = true;
     public int planes = 1, wait, hold;
@@ -315,6 +316,7 @@ public class MachineEntity extends BlockEntity {
         tag.putInt("BurnTotal", burnTotal);
         tag.putFloat("Progress", progress);
         tag.putInt("Rate", rate);
+        tag.putBoolean("Off", off);
         tag.putInt("Status", status.ordinal());
         if (spec.kind == Industry.Kind.DEFENSE) {
             tag.putBoolean("Bombs", bombs);
@@ -338,6 +340,7 @@ public class MachineEntity extends BlockEntity {
         burnTotal = tag.getInt("BurnTotal");
         progress = tag.getFloat("Progress");
         rate = tag.getInt("Rate");
+        off = tag.getBoolean("Off");
         bombs = !tag.contains("Bombs") || tag.getBoolean("Bombs");
         planes = tag.contains("Planes") ? Mth.clamp(tag.getInt("Planes"), 0, 2) : 1;
         if (tag.contains("GoalYaw")) {

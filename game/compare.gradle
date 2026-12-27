@@ -111,6 +111,10 @@ tasks.register('compare') {
                 else leftovers << label + ': switch table still listing removed server code'
                 return
             }
+            if (!ours[name] && theirs[name] && theirs[name].superName == 'com/google/gson/reflect/TypeToken' && theirs[name].methods.size() == 1 && hollow(describe(theirs[name])['<init>()V']?.readLines()?.findAll { !(it ==~ /25 0/) }?.join('\n'))) {
+                leftovers << label + ': empty type marker left by removed server code'
+                return
+            }
             if (!ours[name] || !theirs[name]) {
                 different << label + (ours[name] ? ' is only in this source' : ' is only in the download')
                 return
@@ -118,7 +122,8 @@ tasks.register('compare') {
             def a = describe(ours[name])
             def b = describe(theirs[name])
             def parts = (a.keySet() + b.keySet()).findAll { a[it] != b[it] }
-            def emptied = parts.findAll { it.startsWith('lambda') && hollow(b[it]) }
+            def getter = { String part -> theirs[name].superName == 'java/lang/Record' && theirs[name].fields.any { part == it.name + '()' + it.desc } }
+            def emptied = parts.findAll { (it.startsWith('lambda') || getter(it)) && hollow(b[it]) }
             if (parts - emptied) different << label + ' differs in ' + (parts - emptied).join(', ')
             else if (emptied) leftovers << label + ': one small server-only block is empty in the download'
             else same++

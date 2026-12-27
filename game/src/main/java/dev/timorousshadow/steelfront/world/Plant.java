@@ -53,6 +53,7 @@ public final class Plant {
         public List<List<String>> fluids = List.of();
         public List<String> rods = List.of(), text = List.of();
         public int mode;
+        public List<int[]> rules = List.of();
         public double hold;
     }
 

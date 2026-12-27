@@ -21,7 +21,7 @@ public class DisplayRenderer implements BlockEntityRenderer<DisplayEntity> {
         font = context.getFont();
     }
 
-    private static void quad(VertexConsumer out, Matrix4f m, float x, float y, float w, float h, float z, int argb) {
+    static void quad(VertexConsumer out, Matrix4f m, float x, float y, float w, float h, float z, int argb) {
         int a = argb >>> 24;
         int r = argb >> 16 & 255;
         int g = argb >> 8 & 255;

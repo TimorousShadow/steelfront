@@ -138,8 +138,8 @@ public final class Hud {
                 if (mc.screen == null || mc.screen instanceof LayoutScreen) {
                     Layout.draw(g, "map", w, h, () -> Radar.draw(g, player, partial));
                 }
-                if (looking == null && mc.hitResult instanceof net.minecraft.world.phys.BlockHitResult hit && mc.level.getBlockEntity(hit.getBlockPos()) instanceof dev.timorousshadow.steelfront.industry.MachineEntity) {
-                    Layout.draw(g, "card", w, h, () -> Radar.machine(g, w));
+                if (looking == null) {
+                    LookAt.render(g, player, w, h);
                 }
                 Layout.draw(g, "heading", w, h, () -> compass(g, null, player, partial, w));
             }
@@ -154,6 +154,7 @@ public final class Hud {
         }
         Optics.marks(g, player, w, h);
         Alert.render(g, player, partial, w, h, Layout.ALL.get("alert").spot().at(w, h)[1]);
+        Notice.render(g, partial, w, h);
         Extras.render(g, player, partial, w, h);
         if (!Optics.on()) {
             Optics.health(g, player, partial, w / 2 - BELT / 2, w, h);

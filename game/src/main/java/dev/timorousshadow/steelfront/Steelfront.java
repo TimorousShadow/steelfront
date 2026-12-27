@@ -8,7 +8,7 @@ import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 @Mod(Steelfront.ID)
 public class Steelfront {
     public static final String ID = "steelfront";
-    public static final String RELEASE = "0.7.3";
+    public static final String RELEASE = "0.8.0";
 
     public Steelfront() {
         Content.register(FMLJavaModLoadingContext.get().getModEventBus());

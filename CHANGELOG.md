@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.8.0, 27 December 2026
+
+- Computers that show power, machines and reactors, switch machines on and off, and follow rules you set.
+- Info screens you can write on, plus desks, chairs, server racks, light panels and catwalks.
+- A panel at the top of the screen names what you look at. Move or hide it in the HUD editor.
+- Announcement banners from staff.
+- Build mode for builders, with eight ready-made facilities. WorldEdit runs on the server only, so there is nothing extra to download.
+
 ## 0.7.3, 27 December 2026
 
 - New players get 60 seconds instead of 10 to finish loading, so they aren't kicked on their first join. Until then they can't move, act or be hurt.

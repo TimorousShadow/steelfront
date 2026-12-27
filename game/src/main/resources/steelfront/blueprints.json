@@ -2684,6 +2684,71 @@
   }
  },
  {
+  "result": "computer",
+  "count": 1,
+  "category": "Machines",
+  "ingredients": {
+   "display_panel": 1,
+   "control_unit": 1,
+   "circuit_board": 2,
+   "steel_plate": 1
+  }
+ },
+ {
+  "result": "info_screen",
+  "count": 1,
+  "category": "Machines",
+  "ingredients": {
+   "display_panel": 1,
+   "copper_wire": 1
+  }
+ },
+ {
+  "result": "server_rack",
+  "count": 1,
+  "category": "Machines",
+  "ingredients": {
+   "steel_plate": 3,
+   "circuit_board": 2,
+   "copper_wire": 4
+  }
+ },
+ {
+  "result": "steel_desk",
+  "count": 2,
+  "category": "Machines",
+  "ingredients": {
+   "steel_plate": 3
+  }
+ },
+ {
+  "result": "office_chair",
+  "count": 2,
+  "category": "Machines",
+  "ingredients": {
+   "steel_plate": 1,
+   "synthetic_rubber": 1
+  }
+ },
+ {
+  "result": "light_panel",
+  "count": 4,
+  "category": "Machines",
+  "ingredients": {
+   "minecraft:glass": 2,
+   "minecraft:glowstone_dust": 2,
+   "steel_plate": 1
+  }
+ },
+ {
+  "result": "catwalk",
+  "count": 8,
+  "category": "Machines",
+  "ingredients": {
+   "steel_plate": 3
+  }
+ },
+ {
   "result": "launch_platform",
   "count": 4,
   "category": "Machines",

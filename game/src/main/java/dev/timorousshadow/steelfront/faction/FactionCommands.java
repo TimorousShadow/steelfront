@@ -28,6 +28,10 @@ public final class FactionCommands {
     }
 
 
+    public static String testFaction(net.minecraft.server.MinecraftServer server, int x, int z, String enemy, String name) {
+        return null;
+    }
+
     private FactionCommands() {
     }
 

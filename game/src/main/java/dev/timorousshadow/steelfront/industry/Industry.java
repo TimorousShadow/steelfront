@@ -66,6 +66,8 @@ public final class Industry {
     public static final RegistryObject<BlockEntityType<dev.timorousshadow.steelfront.launch.LaunchEntity>> RAMP = ENTITIES.register("launch_ramp", () -> BlockEntityType.Builder.of(dev.timorousshadow.steelfront.launch.LaunchEntity::new, BLOCK.get("launch_ramp").get()).build(null));
     public static final RegistryObject<BlockEntityType<dev.timorousshadow.steelfront.launch.SocketEntity>> SOCKET = ENTITIES.register("launch_socket", () -> BlockEntityType.Builder.of(dev.timorousshadow.steelfront.launch.SocketEntity::new, BLOCK.get("launch_socket").get()).build(null));
     public static final RegistryObject<BlockEntityType<dev.timorousshadow.steelfront.launch.DeskEntity>> DESK = ENTITIES.register("launch_desk", () -> BlockEntityType.Builder.of(dev.timorousshadow.steelfront.launch.DeskEntity::new, BLOCK.get("launch_desk").get()).build(null));
+    public static final RegistryObject<BlockEntityType<dev.timorousshadow.steelfront.tech.ScreenEntity>> SCREEN = ENTITIES.register("info_screen", () -> BlockEntityType.Builder.of(dev.timorousshadow.steelfront.tech.ScreenEntity::new, BLOCK.get("info_screen").get()).build(null));
+    public static final RegistryObject<BlockEntityType<dev.timorousshadow.steelfront.tech.ComputerEntity>> COMPUTER = ENTITIES.register("computer", () -> BlockEntityType.Builder.of(dev.timorousshadow.steelfront.tech.ComputerEntity::new, BLOCK.get("computer").get()).build(null));
     public static final RegistryObject<MenuType<MachineMenu>> MENU = MENUS.register("machine", () -> IForgeMenuType.create((id, inventory, buf) -> new MachineMenu(id, inventory, buf.readBlockPos())));
 
     static {
@@ -84,6 +86,13 @@ public final class Industry {
         block("launch_socket", () -> new dev.timorousshadow.steelfront.launch.SocketBlock(concrete));
         block("launch_ramp", dev.timorousshadow.steelfront.launch.RampBlock::new);
         block("launch_desk", dev.timorousshadow.steelfront.launch.DeskBlock::new);
+        block("computer", dev.timorousshadow.steelfront.tech.ComputerBlock::new);
+        block("info_screen", dev.timorousshadow.steelfront.tech.ScreenBlock::new);
+        block("server_rack", () -> new dev.timorousshadow.steelfront.tech.DecorBlock(Block.box(0, 0, 0, 16, 16, 16), 4));
+        block("steel_desk", () -> new dev.timorousshadow.steelfront.tech.DecorBlock(Block.box(0, 0, 0, 16, 16, 16), 0));
+        block("office_chair", () -> new dev.timorousshadow.steelfront.tech.DecorBlock(Block.box(2, 0, 2, 14, 16, 14), 0));
+        block("light_panel", () -> new dev.timorousshadow.steelfront.tech.DecorBlock(Block.box(0, 14, 0, 16, 16, 16), 15));
+        block("catwalk", () -> new dev.timorousshadow.steelfront.tech.DecorBlock(Block.box(0, 14, 0, 16, 16, 16), 0));
         block("signal_cable", () -> new ConduitBlock(Links.Type.SIGNAL));
         block("power_cable", () -> new ConduitBlock(Links.Type.POWER));
         block("fluid_pipe", () -> new ConduitBlock(Links.Type.FLUID));

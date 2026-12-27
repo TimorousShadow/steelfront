@@ -43,7 +43,9 @@ public final class Layout {
         add("weapon", "Weapon", "Rounds, spare ammo and fire mode", When.FOOT, true, false, (w, h) -> new float[]{w - 158, h - 72, 150, 64});
         add("armour", "Armour", "What you wear and its wear", When.FOOT, true, false, (w, h) -> new float[]{w / 2 - 240, h - 26, 98, 24});
         add("conditions", "Injuries", "Bleeding, broken leg, painkiller", When.FOOT, true, false, (w, h) -> new float[]{w / 2 - 106, h - 74, 150, 11});
-        add("card", "Target card", "The vehicle or machine you look at", When.FOOT, true, false, (w, h) -> new float[]{w - 166, 69, 158, 92});
+        add("look", "Looking at", "Name, tool and live state of what you look at", When.FOOT, true, false, (w, h) -> new float[]{w / 2 - 75, 8 + (strip() ? 23 : 0) + (moved("alert") ? 0 : Alert.used), 150, 42});
+        add("notice", "Announcements", "Messages from the staff", When.ALWAYS, true, false, (w, h) -> new float[]{w / 2 - Notice.WIDE / 2, Math.max(64, h * 0.2f), Notice.WIDE, Notice.HIGH});
+        add("card", "Target card", "The vehicle you look at", When.FOOT, true, false, (w, h) -> new float[]{w - 166, 69, 158, 92});
         add("heading", "Compass", "A compass strip on foot", When.FOOT, false, false, (w, h) -> new float[]{w / 2 - 114, 7, 228, 20});
         add("compass", "Vehicle compass", "With the hull direction", When.VEHICLE, true, false, (w, h) -> new float[]{w / 2 - 114, 5, 228, 35});
         add("engine", "Engine panel", "Speed, fuel and warning lamps", When.VEHICLE, true, false, (w, h) -> new float[]{8, h - 92, 204, 84});
@@ -179,7 +181,7 @@ public final class Layout {
     }
 
     public static void preset(int which) {
-        Set<String> small = Set.of("hotbar", "vitals", "weapon", "conditions", "engine", "flight", "shells", "alert", "strike", "radiation");
+        Set<String> small = Set.of("hotbar", "vitals", "weapon", "conditions", "engine", "flight", "shells", "alert", "notice", "strike", "radiation");
         Set<String> more = Set.of("fps", "ping", "position", "facing", "biome", "time", "online", "durability", "keys", "heading");
         for (Element e : ALL.values()) {
             item(e.id).shown = which == 0 ? small.contains(e.id) : which == 1 ? e.standard : e.standard || more.contains(e.id);

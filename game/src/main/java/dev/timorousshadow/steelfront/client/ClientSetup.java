@@ -82,6 +82,14 @@ public final class ClientSetup {
         dev.timorousshadow.steelfront.net.DevPackets.Trace.listener = DevPanel::receive;
         dev.timorousshadow.steelfront.net.LaunchPackets.Desk.listener = LaunchScreen::receive;
         dev.timorousshadow.steelfront.net.DeskPackets.View.listener = DeskScreen::take;
+        dev.timorousshadow.steelfront.net.TechPackets.View.listener = ComputerScreen::receive;
+        dev.timorousshadow.steelfront.tech.ComputerBlock.open = pos -> Minecraft.getInstance().setScreen(new ComputerScreen(pos));
+        dev.timorousshadow.steelfront.tech.ScreenBlock.open = pos -> {
+            if (Minecraft.getInstance().level.getBlockEntity(pos) instanceof dev.timorousshadow.steelfront.tech.ScreenEntity screen) {
+                Minecraft.getInstance().setScreen(new TextScreen(screen));
+            }
+        };
+        dev.timorousshadow.steelfront.net.NoticePacket.listener = Notice::receive;
         dev.timorousshadow.steelfront.net.FxPacket.listener = Fx::play;
         dev.timorousshadow.steelfront.nuclear.ReactorBlock.open = pos -> Minecraft.getInstance().setScreen(new ReactorScreen(pos));
         dev.timorousshadow.steelfront.nuclear.ConsoleBlock.open = pos -> {
@@ -126,6 +134,8 @@ public final class ClientSetup {
         Content.VEHICLE.values().forEach(type -> event.registerEntityRenderer(type.get(), VehicleRenderer::new));
         event.registerBlockEntityRenderer(dev.timorousshadow.steelfront.industry.Industry.MACHINE.get(), MachineRenderer::new);
         event.registerBlockEntityRenderer(dev.timorousshadow.steelfront.industry.Industry.DISPLAY.get(), DisplayRenderer::new);
+        event.registerBlockEntityRenderer(dev.timorousshadow.steelfront.industry.Industry.SCREEN.get(), ScreenRenderer::new);
+        event.registerBlockEntityRenderer(dev.timorousshadow.steelfront.industry.Industry.COMPUTER.get(), ScreenRenderer::new);
         event.registerBlockEntityRenderer(dev.timorousshadow.steelfront.Content.REACTOR_ENTITY.get(), ReactorRenderer::new);
         event.registerBlockEntityRenderer(dev.timorousshadow.steelfront.industry.Industry.RAMP.get(), LaunchRenderer::new);
         event.registerEntityRenderer(Content.ROUND.get(), RoundRenderer::new);
@@ -212,6 +222,7 @@ public final class ClientSetup {
             }
             Optics.tick(mc, player);
             Alert.tick();
+            Notice.tick();
             VehicleControl.tick(mc, player);
             GunControl.tick(mc, player);
             VehicleEntity vehicle = VehicleControl.riding();
