@@ -27,7 +27,7 @@
 <h2><img src="media/head-join.png" height="35" alt="Join the server"></h2>
 
 1. Install the [official Minecraft launcher](https://www.minecraft.net/download) and sign in once. You need Minecraft: Java Edition.
-2. Get the Steelfront launcher from [mc.timorousshadow.xyz/install](https://mc.timorousshadow.xyz/install). It's for Windows.
+2. Get the Steelfront launcher from [mc.timorousshadow.xyz/install](https://mc.timorousshadow.xyz/install). On Mac and Linux, run `curl -fsSL https://mc.timorousshadow.xyz/install/install.sh | bash` instead ([read it first](launcher/unix/install.sh)).
 3. Press **Install**, then press **Play** in the Minecraft launcher that opens.
 
 Windows warns about an unknown publisher because the launcher isn't signed with a paid certificate. You can compare its SHA-256 with the one in [DOWNLOADS.md](DOWNLOADS.md), or [build it yourself](launcher/README.md).
@@ -42,7 +42,7 @@ Only one file is ours: `steelfront.jar`. The rest comes straight from the people
 
 | | What the launcher does |
 |---|---|
-| **Creates** | `%APPDATA%\.steelfront`, with the game, its settings and its mods |
+| **Creates** | `%APPDATA%\.steelfront`, with the game, its settings and its mods. On a Mac it's `~/Library/Application Support/steelfront`, on Linux `~/.steelfront` |
 | **Changes** | In `%APPDATA%\.minecraft`, it installs Forge and adds a profile called Steelfront. It first saves a copy of your profile list as `launcher_profiles.json.before-steelfront` |
 | **Moves** | Mods you add to the Steelfront folder yourself go to `removed mods`. It doesn't touch your other mod folders |
 | **Reads** | How much memory your PC has, to pick the settings, and whether the Minecraft launcher is open |

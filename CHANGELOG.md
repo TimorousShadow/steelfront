@@ -1,5 +1,9 @@
 # Changelog
 
+## Launcher, 27 December 2026
+
+- The launcher now runs on Mac and Linux. The game files are the same.
+
 ## 0.8.0, 27 December 2026
 
 - Computers that show power, machines and reactors, switch machines on and off, and follow rules you set.

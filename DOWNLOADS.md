@@ -36,7 +36,9 @@ fdf5728ac785c12e4dd7bf1c7b5be133ff6228674fe9ca56f5b445b775f75cc1  mods/immediate
 fed6c879e732cf7fc7bc6570ebb1def43235aa7e96f62859fbdbdbfa0b484b38  shaderpacks/ComplementaryReimagined_r5.9.3.zip
 0ebcf198609f925e0018842a79473ef74fda78534f86d82f2c0fdb26449c1fa4  Forge installer
 739d8f2fd286dc2736d55cc8c9260980baefd275ad48cda242335bb0f08e0795  Java 17
-ebaeeef86cceb78d749f67c25ce555dfa47a3b8b40056c625a7514e07fe1223f  Steelfront.exe (the launcher)
+ebaeeef86cceb78d749f67c25ce555dfa47a3b8b40056c625a7514e07fe1223f  Steelfront.exe (the Windows launcher)
+b14b350f72b5679ea9865af411f5d643255adc8bef29b9ee7dc2900043725856  steelfront-launcher.jar (the Mac and Linux launcher)
+58b0979e9152f6ac1df86c555919cc50e1c48971e34421299f6266b3a5d5f8f4  install.sh (the Mac and Linux installer)
 ```
 
 ## Direct links
@@ -52,4 +54,5 @@ ebaeeef86cceb78d749f67c25ce555dfa47a3b8b40056c625a7514e07fe1223f  Steelfront.exe
 - `resourcepacks/Faithful 64x - Beta 9.zip`: <https://cdn.modrinth.com/data/r4GILswZ/versions/YOjutORB/Faithful%2064x%20-%20Beta%209.zip>
 - `shaderpacks/ComplementaryReimagined_r5.9.3.zip`: <https://cdn.modrinth.com/data/HVnmMxH1/versions/Bqen1mJX/ComplementaryReimagined_r5.9.3.zip>
 - Forge installer: <https://maven.minecraftforge.net/net/minecraftforge/forge/1.20.1-47.4.20/forge-1.20.1-47.4.20-installer.jar>
-- Java 17: <https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jre_x64_windows_hotspot_17.0.21.1_2.zip>
+- Java 17 for Windows: <https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jre_x64_windows_hotspot_17.0.21.1_2.zip>
+- Java 17 for Mac and Linux: the links and SHA-256 are in [`install.sh`](launcher/unix/install.sh)

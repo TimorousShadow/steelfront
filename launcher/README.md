@@ -21,3 +21,7 @@ cargo build --release --locked
 ```
 
 The app is then in `target\release\Steelfront.exe`. It works like ours, but its SHA-256 will be different, because each build records things like its time and folder.
+
+## Mac and Linux
+
+The launcher in [`unix/`](unix) is written in Java. It reads the same signed list, refuses the same changed files and installs the same mods. [`unix/install.sh`](unix/install.sh) downloads it with a copy of Java 17 from Eclipse Temurin and checks the SHA-256 of both.

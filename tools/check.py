@@ -40,11 +40,12 @@ for name, file in wanted:
         problems.append(name)
     if name == 'mods/steelfront.jar' and len(sys.argv) > 1:
         Path(sys.argv[1]).write_bytes(data)
-exe = hashlib.sha256(get(host + 'install/Steelfront.exe')).hexdigest()
-good = exe in (root / 'DOWNLOADS.md').read_text(encoding='utf-8')
-print('ok   ' if good else 'WRONG', 'Steelfront.exe')
-if not good:
-    problems.append('Steelfront.exe')
+listed = (root / 'DOWNLOADS.md').read_text(encoding='utf-8')
+for name in ('Steelfront.exe', 'steelfront-launcher.jar', 'install.sh'):
+    good = hashlib.sha256(get(host + 'install/' + name)).hexdigest() in listed
+    print('ok   ' if good else 'WRONG', name)
+    if not good:
+        problems.append(name)
 if problems:
     sys.exit('Problems: ' + ', '.join(problems))
 print('Everything matches', manifest['version'])
