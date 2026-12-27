@@ -24,6 +24,8 @@ public class Faction {
     public String name, tag, motto = "";
     public int colour;
     public double power = 10;
+    public int xp, points;
+    public final int[] research = new int[dev.timorousshadow.steelfront.quest.Research.values().length];
     public BlockPos home;
     public String homeWorld = "";
     public final Map<UUID, Member> members = new LinkedHashMap<>();
@@ -38,7 +40,7 @@ public class Faction {
     }
 
     public double limit() {
-        return 10 + members.size() * 10;
+        return 10 + members.size() * 10 + (dev.timorousshadow.steelfront.quest.Research.level(xp) - 1) * 3 + dev.timorousshadow.steelfront.quest.Research.LAND.value(this);
     }
 
     public Role role(UUID player) {
@@ -62,6 +64,9 @@ public class Faction {
         tag.putString("Motto", motto);
         tag.putInt("Colour", colour);
         tag.putDouble("Power", power);
+        tag.putInt("Xp", xp);
+        tag.putInt("Points", points);
+        tag.putIntArray("Research", research);
         if (home != null) {
             tag.putLong("Home", home.asLong());
             tag.putString("HomeWorld", homeWorld);
@@ -97,6 +102,10 @@ public class Faction {
         Faction f = new Faction(tag.getUUID("Id"), tag.getString("Name"), tag.getString("Tag"), tag.getInt("Colour"));
         f.motto = tag.getString("Motto");
         f.power = tag.getDouble("Power");
+        f.xp = tag.getInt("Xp");
+        f.points = tag.getInt("Points");
+        int[] done = tag.getIntArray("Research");
+        System.arraycopy(done, 0, f.research, 0, Math.min(done.length, f.research.length));
         if (tag.contains("Home")) {
             f.home = BlockPos.of(tag.getLong("Home"));
             f.homeWorld = tag.getString("HomeWorld");

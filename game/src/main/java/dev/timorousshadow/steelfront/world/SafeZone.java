@@ -57,7 +57,7 @@ public final class SafeZone extends SavedData {
     private static final int DECK = 215, STEP = 32, AREA = 1024;
     private static final Set<String> OPEN = Set.of("steelfront:fabricator", "minecraft:crafting_table", "minecraft:ender_chest");
     private static final Set<Item> FINE = Set.of(Items.POTION, Items.MILK_BUCKET, Items.WRITTEN_BOOK, Items.WRITABLE_BOOK, Items.MAP, Items.FILLED_MAP, Items.SPYGLASS, Items.SHIELD);
-    private ChunkPos centre;
+    public ChunkPos centre;
 
     public static SafeZone of(MinecraftServer server) {
         return null;

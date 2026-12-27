@@ -58,6 +58,7 @@ public final class ClientSetup {
 
     public static final KeyMapping FACTION = key("faction", GLFW.GLFW_KEY_O);
     public static final KeyMapping DEV = key("dev", GLFW.GLFW_KEY_J);
+    public static final KeyMapping MAP = key("map", GLFW.GLFW_KEY_COMMA);
     public static final KeyMapping BANK = key("bank", GLFW.GLFW_KEY_Y);
     public static final KeyMapping MOD = key("mod", GLFW.GLFW_KEY_U);
 
@@ -83,6 +84,12 @@ public final class ClientSetup {
         dev.timorousshadow.steelfront.net.LaunchPackets.Desk.listener = LaunchScreen::receive;
         dev.timorousshadow.steelfront.net.DeskPackets.View.listener = DeskScreen::take;
         dev.timorousshadow.steelfront.net.TechPackets.View.listener = ComputerScreen::receive;
+        dev.timorousshadow.steelfront.net.ProgressPackets.View.listener = ProgressScreen::receive;
+        dev.timorousshadow.steelfront.net.TradePackets.View.listener = TreatyScreen::receive;
+        dev.timorousshadow.steelfront.trade.ShopBlock.open = pos -> Minecraft.getInstance().setScreen(new ShopScreen(pos));
+        dev.timorousshadow.steelfront.net.QuestPackets.View.listener = QuestScreen::receive;
+        dev.timorousshadow.steelfront.net.TechPackets.Trace.listener = HackScreen::receive;
+        dev.timorousshadow.steelfront.tech.RackBlock.open = pos -> Minecraft.getInstance().setScreen(new RackScreen(pos));
         dev.timorousshadow.steelfront.tech.ComputerBlock.open = pos -> Minecraft.getInstance().setScreen(new ComputerScreen(pos));
         dev.timorousshadow.steelfront.tech.ScreenBlock.open = pos -> {
             if (Minecraft.getInstance().level.getBlockEntity(pos) instanceof dev.timorousshadow.steelfront.tech.ScreenEntity screen) {
@@ -140,6 +147,8 @@ public final class ClientSetup {
         event.registerBlockEntityRenderer(dev.timorousshadow.steelfront.industry.Industry.RAMP.get(), LaunchRenderer::new);
         event.registerEntityRenderer(Content.ROUND.get(), RoundRenderer::new);
         event.registerEntityRenderer(Content.BOMB.get(), BombRenderer::new);
+        event.registerEntityRenderer(Content.DRONE.get(), DroneRenderer::new);
+        event.registerBlockEntityRenderer(dev.timorousshadow.steelfront.industry.Industry.SHOP.get(), ShopRenderer::new);
         event.registerEntityRenderer(Content.NPC.get(), NpcRenderer::new);
         event.registerEntityRenderer(Content.ROTOR.get(), RotorRenderer::new);
         event.registerEntityRenderer(Content.MISSILE.get(), MissileRenderer::new);
@@ -153,7 +162,7 @@ public final class ClientSetup {
 
     @SubscribeEvent
     public static void keys(RegisterKeyMappingsEvent event) {
-        for (KeyMapping key : new KeyMapping[]{RELOAD, MODE, SEAT, ENGINE, RANGE, COAX, WHEEL, PAGE, SETTINGS, LAYOUT, GEAR, NVG, FACTION, DEV, BANK, MOD}) {
+        for (KeyMapping key : new KeyMapping[]{MAP, RELOAD, MODE, SEAT, ENGINE, RANGE, COAX, WHEEL, PAGE, SETTINGS, LAYOUT, GEAR, NVG, FACTION, DEV, BANK, MOD}) {
             event.register(key);
         }
     }
@@ -188,6 +197,15 @@ public final class ClientSetup {
             VehicleSound.update(mc);
             RadHud.tick(mc, player);
             Radar.tick(mc, player);
+            Atlas.tick(mc, player);
+            Trail.tick(player);
+            TutorialScreen.tick(mc);
+            UpdateScreen.greet(mc);
+            while (MAP.consumeClick()) {
+                if (mc.screen == null) {
+                    mc.setScreen(new MapScreen());
+                }
+            }
             DevPanel.tick(mc, player);
             while (BANK.consumeClick()) {
                 if (mc.screen == null) {
@@ -400,6 +418,51 @@ public final class ClientSetup {
         }
 
         @SubscribeEvent
+        public static void helpCommands(net.minecraftforge.client.event.RegisterClientCommandsEvent event) {
+            var mc = Minecraft.getInstance();
+            var wiki = net.minecraft.commands.Commands.literal("wiki").executes(c -> {
+                mc.tell(() -> mc.setScreen(new WikiScreen(null)));
+                return 1;
+            });
+            Guide.PAGES.forEach(p -> wiki.then(net.minecraft.commands.Commands.literal(p.id).executes(c -> {
+                mc.tell(() -> mc.setScreen(new WikiScreen(p.id)));
+                return 1;
+            })));
+            event.getDispatcher().register(wiki);
+            event.getDispatcher().register(net.minecraft.commands.Commands.literal("map").executes(c -> {
+                mc.tell(() -> mc.setScreen(new MapScreen()));
+                return 1;
+            }));
+            event.getDispatcher().register(net.minecraft.commands.Commands.literal("discord").executes(c -> {
+                mc.tell(() -> mc.setScreen(new DiscordScreen()));
+                return 1;
+            }));
+            event.getDispatcher().register(net.minecraft.commands.Commands.literal("updates").executes(c -> {
+                mc.tell(() -> mc.setScreen(new UpdateScreen()));
+                return 1;
+            }));
+            for (String name : new String[]{"recipe", "recipes"}) {
+                event.getDispatcher().register(net.minecraft.commands.Commands.literal(name).executes(c -> {
+                    mc.tell(() -> mc.setScreen(new RecipeScreen(null, mc.player.getMainHandItem())));
+                    return 1;
+                }).then(net.minecraft.commands.Commands.argument("item", com.mojang.brigadier.arguments.StringArgumentType.greedyString()).executes(c -> {
+                    String text = com.mojang.brigadier.arguments.StringArgumentType.getString(c, "item");
+                    mc.tell(() -> {
+                        RecipeScreen screen = new RecipeScreen(null, net.minecraft.world.item.ItemStack.EMPTY);
+                        screen.find(text);
+                        mc.setScreen(screen);
+                    });
+                    return 1;
+                })));
+            }
+        }
+
+        @SubscribeEvent
+        public static void recipesChanged(net.minecraftforge.client.event.RecipesUpdatedEvent event) {
+            Guide.forget();
+        }
+
+        @SubscribeEvent
         public static void opening(net.minecraftforge.client.event.ScreenEvent.Opening event) {
             net.minecraft.client.gui.screens.Screen next = event.getNewScreen();
             if (HomeScreen.on() && (next instanceof net.minecraft.client.gui.screens.TitleScreen || next instanceof net.minecraft.client.gui.screens.multiplayer.JoinMultiplayerScreen || next instanceof net.minecraft.client.gui.screens.worldselection.SelectWorldScreen || next instanceof net.minecraft.client.gui.screens.worldselection.CreateWorldScreen)) {
@@ -471,40 +534,47 @@ public final class ClientSetup {
         }
 
         @SubscribeEvent
-        public static void heard(net.minecraftforge.client.event.ClientChatReceivedEvent event) {
-            if (!event.isCanceled() && !(event instanceof net.minecraftforge.client.event.ClientChatReceivedEvent.System system && system.isOverlay())) {
-                Chat.system(event.getMessage());
+        public static void panel(RenderGuiOverlayEvent.Pre event) {
+            if (event.getOverlay().id().equals(VanillaGuiOverlay.CHAT_PANEL.id())) {
+                event.setCanceled(true);
             }
         }
 
-        @SubscribeEvent
-        public static void panel(RenderGuiOverlayEvent.Pre event) {
-            if (event.getOverlay().id().equals(VanillaGuiOverlay.CHAT_PANEL.id())) {
-                if (Minecraft.getInstance().screen instanceof net.minecraft.client.gui.screens.ChatScreen) {
-                    Chat.back(event.getGuiGraphics(), false);
-                } else {
-                    event.setCanceled(true);
-                }
-            }
+        private static boolean talking(net.minecraftforge.client.event.ScreenEvent event) {
+            return event.getScreen() instanceof net.minecraft.client.gui.screens.ChatScreen;
         }
 
         @SubscribeEvent
         public static void chatBack(net.minecraftforge.client.event.ScreenEvent.Render.Pre event) {
-            if (event.getScreen() instanceof net.minecraft.client.gui.screens.ChatScreen) {
-                Chat.back(event.getGuiGraphics(), true);
+            if (talking(event)) {
+                Chat.back(event.getGuiGraphics(), event.getMouseX(), event.getMouseY());
             }
         }
 
         @SubscribeEvent
-        public static void chatTabs(net.minecraftforge.client.event.ScreenEvent.Render.Post event) {
-            if (event.getScreen() instanceof net.minecraft.client.gui.screens.ChatScreen) {
-                Chat.screen(event.getGuiGraphics());
+        public static void chatFront(net.minecraftforge.client.event.ScreenEvent.Render.Post event) {
+            if (talking(event)) {
+                Chat.front(event.getGuiGraphics(), event.getMouseX(), event.getMouseY());
             }
         }
 
         @SubscribeEvent
         public static void chatClick(net.minecraftforge.client.event.ScreenEvent.MouseButtonPressed.Pre event) {
-            if (event.getScreen() instanceof net.minecraft.client.gui.screens.ChatScreen && event.getButton() == 0 && Chat.click(event.getMouseX(), event.getMouseY())) {
+            if (talking(event) && Chat.click(event.getMouseX(), event.getMouseY(), event.getButton())) {
+                event.setCanceled(true);
+            }
+        }
+
+        @SubscribeEvent
+        public static void chatWheel(net.minecraftforge.client.event.ScreenEvent.MouseScrolled.Pre event) {
+            if (talking(event) && Chat.wheel(event.getMouseX(), event.getMouseY(), event.getScrollDelta())) {
+                event.setCanceled(true);
+            }
+        }
+
+        @SubscribeEvent
+        public static void chatKey(net.minecraftforge.client.event.ScreenEvent.KeyPressed.Pre event) {
+            if (talking(event) && Chat.key(event.getKeyCode())) {
                 event.setCanceled(true);
             }
         }
@@ -524,6 +594,11 @@ public final class ClientSetup {
             dev.timorousshadow.steelfront.net.FactionPacket.last = dev.timorousshadow.steelfront.net.FactionPacket.NONE;
             Fx.clear();
             dev.timorousshadow.steelfront.net.StrikePacket.LIVE.clear();
+            Atlas.close();
+            Trail.clear();
+            TutorialScreen.forget();
+            dev.timorousshadow.steelfront.net.EventPacket.live = java.util.List.of();
+            QuestScreen.now = new net.minecraft.nbt.CompoundTag();
             dev.timorousshadow.steelfront.net.MarkPackets.Seen.LIVE.clear();
             dev.timorousshadow.steelfront.net.CardPacket.KNOWN.clear();
             dev.timorousshadow.steelfront.gear.Gear.clear();

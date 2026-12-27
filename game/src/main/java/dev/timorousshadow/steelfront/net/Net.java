@@ -47,6 +47,16 @@ public final class Net {
         server(TechPackets.Order.class, TechPackets.Order::write, TechPackets.Order::read, TechPackets.Order::handle);
         server(TechPackets.Write.class, TechPackets.Write::write, TechPackets.Write::read, TechPackets.Write::handle);
         client(TechPackets.View.class, TechPackets.View::write, TechPackets.View::read, TechPackets.View::handle);
+        server(TechPackets.Hack.class, TechPackets.Hack::write, TechPackets.Hack::read, TechPackets.Hack::handle);
+        client(TechPackets.Trace.class, TechPackets.Trace::write, TechPackets.Trace::read, TechPackets.Trace::handle);
+        server(QuestPackets.Order.class, QuestPackets.Order::write, QuestPackets.Order::read, QuestPackets.Order::handle);
+        client(QuestPackets.View.class, QuestPackets.View::write, QuestPackets.View::read, QuestPackets.View::handle);
+        server(ProgressPackets.Order.class, ProgressPackets.Order::write, ProgressPackets.Order::read, ProgressPackets.Order::handle);
+        client(ProgressPackets.View.class, ProgressPackets.View::write, ProgressPackets.View::read, ProgressPackets.View::handle);
+        client(EventPacket.class, EventPacket::write, EventPacket::read, EventPacket::handle);
+        server(TradePackets.Shop.class, TradePackets.Shop::write, TradePackets.Shop::read, TradePackets.Shop::handle);
+        server(TradePackets.Order.class, TradePackets.Order::write, TradePackets.Order::read, TradePackets.Order::handle);
+        client(TradePackets.View.class, TradePackets.View::write, TradePackets.View::read, TradePackets.View::handle);
         client(NoticePacket.class, NoticePacket::write, NoticePacket::read, NoticePacket::handle);
         client(StrikePacket.class, StrikePacket::write, StrikePacket::read, StrikePacket::handle);
         client(CardPacket.class, CardPacket::write, CardPacket::read, CardPacket::handle);

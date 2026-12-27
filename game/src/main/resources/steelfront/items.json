@@ -124,6 +124,11 @@
   "info": "Use it to find the nearest oil field, then place a pumpjack there.",
   "stack": 1
  },
+ "recon_drone": {
+  "name": "Recon drone",
+  "info": "Use it to send the drone 70 blocks ahead. It marks players standing in the open for your faction, then comes back.",
+  "stack": 1
+ },
  "binoculars": {
   "name": "Binoculars",
   "info": "Hold use to look. Shows range and bearing. Attack marks the spot for your faction.",

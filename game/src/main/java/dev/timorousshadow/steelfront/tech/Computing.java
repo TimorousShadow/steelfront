@@ -30,19 +30,19 @@ public final class Computing {
     private Computing() {
     }
 
-    private static boolean linked(ComputerEntity be, BlockEntity other) {
+    private static boolean linked(BlockEntity be, BlockEntity other) {
         return false;
     }
 
-    private static <T extends BlockEntity> List<T> near(ComputerEntity be, Stream<T> all) {
+    private static <T extends BlockEntity> List<T> near(BlockEntity be, Stream<T> all) {
         return null;
     }
 
-    public static List<MachineEntity> machines(ComputerEntity be) {
+    public static List<MachineEntity> machines(BlockEntity be) {
         return null;
     }
 
-    public static List<ReactorEntity> reactors(ComputerEntity be) {
+    public static List<ReactorEntity> reactors(BlockEntity be) {
         return null;
     }
 
@@ -60,11 +60,11 @@ public final class Computing {
     public static void update(ServerLevel level, BlockPos pos, ComputerEntity be) {
     }
 
-    private static boolean mayUse(ServerPlayer player, BlockPos pos) {
+    static boolean mayUse(ServerPlayer player, BlockPos pos) {
         return false;
     }
 
-    private static boolean here(ServerPlayer player, BlockPos pos) {
+    static boolean here(ServerPlayer player, BlockPos pos) {
         return false;
     }
 

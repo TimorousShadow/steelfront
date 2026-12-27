@@ -41,8 +41,16 @@ public class GunItem extends Item {
         return spec.modes.get((stack.hasTag() ? stack.getTag().getInt("Mode") : 0) % spec.modes.size());
     }
 
+    public boolean fits(ItemStack stack) {
+        if (stack.is(Content.item(Specs.ROUNDS.get(spec.round).item))) {
+            return true;
+        }
+        return spec.round.equals("ball_556") && stack.hasTag() && stack.getTag().getString("AmmoId").equals("tacz:556x45")
+            && String.valueOf(net.minecraftforge.registries.ForgeRegistries.ITEMS.getKey(stack.getItem())).equals("tacz:ammo");
+    }
+
     public int reserve(Player player) {
-        return player.getInventory().countItem(Content.item(Specs.ROUNDS.get(spec.round).item));
+        return player.getInventory().clearOrCountMatchingItems(this::fits, 0, player.inventoryMenu.getCraftSlots());
     }
 
     public float interval() {
@@ -75,8 +83,7 @@ public class GunItem extends Item {
         }
         if (left == 1) {
             int need = spec.magazine - tag.getInt("Ammo");
-            Item round = Content.item(Specs.ROUNDS.get(spec.round).item);
-            int got = player.getAbilities().instabuild ? need : player.getInventory().clearOrCountMatchingItems(s -> s.is(round), need, player.inventoryMenu.getCraftSlots());
+            int got = player.getAbilities().instabuild ? need : player.getInventory().clearOrCountMatchingItems(this::fits, need, player.inventoryMenu.getCraftSlots());
             tag.putInt("Ammo", tag.getInt("Ammo") + got);
         }
     }

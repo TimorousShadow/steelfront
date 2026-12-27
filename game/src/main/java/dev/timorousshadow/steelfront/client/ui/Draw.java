@@ -96,6 +96,11 @@ public final class Draw {
         return true;
     }
 
+    public static boolean knows(Face face, char c) {
+        FaceData data = FACES.get(face);
+        return data != null && data.glyphs.containsKey(c);
+    }
+
     private static String plain(String text) {
         return text.indexOf('\u00A7') < 0 ? text : net.minecraft.ChatFormatting.stripFormatting(text);
     }

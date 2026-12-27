@@ -14,6 +14,8 @@ public class Settings {
     private static Settings current;
 
     public int quality = 2;
+    public String seen;
+    public transient boolean fresh;
     public java.util.Map<String, Integer> before;
     public float size = 1, panels = 0.95f;
     public boolean footHud = true, callouts = true, gunKeys, shaderKeys;
@@ -26,7 +28,8 @@ public class Settings {
     public static Settings get() {
         if (current == null) {
             current = new Settings();
-            if (Files.exists(path())) {
+            current.fresh = !Files.exists(path());
+            if (!current.fresh) {
                 try {
                     Settings read = GSON.fromJson(Files.readString(path()), Settings.class);
                     current = read == null ? current : read;

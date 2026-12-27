@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.9.0 (December 2026)
+
+- New chat with faces, ranks, one tab per channel, scrolling and `[item]` sharing, and a new player list grouped by faction.
+- Big map with waypoints, claims and events. Full-screen tutorial with arrows on the ground.
+- Recipes shown in a 3x3 grid, in the viewer, in the real crafting table and in the wiki. The whole wiki opens in the game with `/wiki`.
+- Missions, contracts, jobs, faction research and seasons.
+- Outposts, supply drops, crashed aircraft and radiation storms.
+- Treaties, trades between factions and shop stands. Recon drone and radar station.
+- Server racks keep logs, and computers can break into an enemy faction.
+- Much larger nuclear craters, dug in small steps so the server doesn't freeze.
+- PAC-3 batteries fire before basic interceptors.
+- Fixes: M16A2 reloads with both kinds of 5.56 rounds, machines pick the fullest recipe, hydrogen no longer gives free power.
+
 ## Launcher, 27 December 2026
 
 - The launcher now runs on Mac and Linux. The game files are the same.

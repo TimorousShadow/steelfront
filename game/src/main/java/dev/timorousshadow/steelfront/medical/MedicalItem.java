@@ -72,6 +72,7 @@ public class MedicalItem extends InfoItem {
                 medic.displayClientMessage(Component.literal("Nothing to treat with this"), true);
             } else {
                 if (patient != medic) {
+                    dev.timorousshadow.steelfront.quest.Progress.treated(medic, patient);
                     medic.displayClientMessage(Component.literal("Treated " + patient.getGameProfile().getName()), true);
                     patient.displayClientMessage(Component.literal(medic.getGameProfile().getName() + " treated you"), true);
                 }

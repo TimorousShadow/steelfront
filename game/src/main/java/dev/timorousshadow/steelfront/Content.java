@@ -83,6 +83,8 @@ public final class Content {
         .sized(0.6f, 1.8f).clientTrackingRange(6).updateInterval(20).build(Steelfront.ID + ":npc"));
     public static final RegistryObject<EntityType<dev.timorousshadow.steelfront.world.RotorEntity>> ROTOR = ENTITIES.register("rotor", () -> EntityType.Builder.<dev.timorousshadow.steelfront.world.RotorEntity>of(dev.timorousshadow.steelfront.world.RotorEntity::new, MobCategory.MISC)
         .sized(1, 1).fireImmune().clientTrackingRange(16).updateInterval(40).build(Steelfront.ID + ":rotor"));
+    public static final RegistryObject<EntityType<dev.timorousshadow.steelfront.scout.DroneEntity>> DRONE = ENTITIES.register("recon_drone", () -> EntityType.Builder.<dev.timorousshadow.steelfront.scout.DroneEntity>of(dev.timorousshadow.steelfront.scout.DroneEntity::new, MobCategory.MISC)
+        .sized(0.9f, 0.5f).clientTrackingRange(12).updateInterval(1).build("recon_drone"));
     public static final RegistryObject<EntityType<BombEntity>> BOMB = ENTITIES.register("bomb", () -> EntityType.Builder.<BombEntity>of(BombEntity::new, MobCategory.MISC)
         .sized(0.5f, 0.4f).clientTrackingRange(14).updateInterval(1).fireImmune().build("bomb"));
     public static final RegistryObject<EntityType<dev.timorousshadow.steelfront.launch.MissileEntity>> MISSILE = ENTITIES.register("missile", () -> EntityType.Builder.<dev.timorousshadow.steelfront.launch.MissileEntity>of(dev.timorousshadow.steelfront.launch.MissileEntity::new, MobCategory.MISC)
@@ -113,7 +115,7 @@ public final class Content {
         });
         Gear.SPECS.keySet().forEach(id -> item(id, () -> new GearItem(id)));
         dev.timorousshadow.steelfront.industry.Industry.items();
-        ITEM_SPECS.forEach((id, spec) -> item(id, () -> id.equals("iodine_tablets") ? new TabletItem(spec) : id.equals("oil_prospector") ? new dev.timorousshadow.steelfront.item.ProspectorItem(spec) : id.equals("binoculars") ? new dev.timorousshadow.steelfront.item.BinocularsItem(spec) : dev.timorousshadow.steelfront.medical.Medical.CARE.containsKey(id) ? new dev.timorousshadow.steelfront.medical.MedicalItem(id, spec) : new InfoItem(spec)));
+        ITEM_SPECS.forEach((id, spec) -> item(id, () -> id.equals("iodine_tablets") ? new TabletItem(spec) : id.equals("oil_prospector") ? new dev.timorousshadow.steelfront.item.ProspectorItem(spec) : id.equals("recon_drone") ? new dev.timorousshadow.steelfront.scout.DroneItem(spec) : id.equals("binoculars") ? new dev.timorousshadow.steelfront.item.BinocularsItem(spec) : dev.timorousshadow.steelfront.medical.Medical.CARE.containsKey(id) ? new dev.timorousshadow.steelfront.medical.MedicalItem(id, spec) : new InfoItem(spec)));
         Map<String, Object> sounds = Specs.sounds();
         sounds.keySet().stream().filter(id -> !SOUND.containsKey(id)).toList().forEach(Content::register);
         TABS.register("main", () -> CreativeModeTab.builder().title(Component.translatable("itemGroup.steelfront")).icon(() -> new ItemStack(item("m16a2")))

@@ -208,6 +208,10 @@ public class VehicleEntity extends Entity {
         return speed() * 72;
     }
 
+    public double airSpeed() {
+        return spec.flight == null ? 0 : air.length();
+    }
+
     public float fuel() {
         return entityData.get(FUEL);
     }

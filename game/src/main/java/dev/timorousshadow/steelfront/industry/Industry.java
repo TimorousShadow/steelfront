@@ -25,7 +25,7 @@ import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
 
 public final class Industry {
-    public enum Kind { SOLAR, WIND, BURNER, BOILER, TURBINE, BATTERY, TANK, PUMP, PUMPJACK, PROCESS, EXTRACTOR, CASK, DEFENSE }
+    public enum Kind { SOLAR, WIND, BURNER, BOILER, TURBINE, BATTERY, TANK, PUMP, PUMPJACK, PROCESS, EXTRACTOR, CASK, DEFENSE, RADAR }
 
     public static class Tank {
         public List<String> fluids = List.of();
@@ -56,7 +56,7 @@ public final class Industry {
     }
 
     public static final Map<String, Machine> MACHINES = Specs.read("machines.json", new TypeToken<LinkedHashMap<String, Machine>>() {}.getType());
-    public static final List<Process> PROCESSES = Specs.read("processes.json", new TypeToken<List<Process>>() {}.getType());
+    public static final List<Process> PROCESSES = specific(Specs.read("processes.json", new TypeToken<List<Process>>() {}.getType()));
     private static final DeferredRegister<Block> BLOCKS = DeferredRegister.create(ForgeRegistries.BLOCKS, Steelfront.ID);
     private static final DeferredRegister<BlockEntityType<?>> ENTITIES = DeferredRegister.create(ForgeRegistries.BLOCK_ENTITY_TYPES, Steelfront.ID);
     private static final DeferredRegister<MenuType<?>> MENUS = DeferredRegister.create(ForgeRegistries.MENU_TYPES, Steelfront.ID);
@@ -68,6 +68,9 @@ public final class Industry {
     public static final RegistryObject<BlockEntityType<dev.timorousshadow.steelfront.launch.DeskEntity>> DESK = ENTITIES.register("launch_desk", () -> BlockEntityType.Builder.of(dev.timorousshadow.steelfront.launch.DeskEntity::new, BLOCK.get("launch_desk").get()).build(null));
     public static final RegistryObject<BlockEntityType<dev.timorousshadow.steelfront.tech.ScreenEntity>> SCREEN = ENTITIES.register("info_screen", () -> BlockEntityType.Builder.of(dev.timorousshadow.steelfront.tech.ScreenEntity::new, BLOCK.get("info_screen").get()).build(null));
     public static final RegistryObject<BlockEntityType<dev.timorousshadow.steelfront.tech.ComputerEntity>> COMPUTER = ENTITIES.register("computer", () -> BlockEntityType.Builder.of(dev.timorousshadow.steelfront.tech.ComputerEntity::new, BLOCK.get("computer").get()).build(null));
+    public static final RegistryObject<BlockEntityType<dev.timorousshadow.steelfront.trade.CrateEntity>> CRATE = ENTITIES.register("supply_crate", () -> BlockEntityType.Builder.of(dev.timorousshadow.steelfront.trade.CrateEntity::new, BLOCK.get("supply_crate").get()).build(null));
+    public static final RegistryObject<BlockEntityType<dev.timorousshadow.steelfront.trade.ShopEntity>> SHOP = ENTITIES.register("shop_stand", () -> BlockEntityType.Builder.of(dev.timorousshadow.steelfront.trade.ShopEntity::new, BLOCK.get("shop_stand").get()).build(null));
+    public static final RegistryObject<BlockEntityType<dev.timorousshadow.steelfront.tech.RackEntity>> RACK = ENTITIES.register("server_rack", () -> BlockEntityType.Builder.of(dev.timorousshadow.steelfront.tech.RackEntity::new, BLOCK.get("server_rack").get()).build(null));
     public static final RegistryObject<MenuType<MachineMenu>> MENU = MENUS.register("machine", () -> IForgeMenuType.create((id, inventory, buf) -> new MachineMenu(id, inventory, buf.readBlockPos())));
 
     static {
@@ -88,7 +91,9 @@ public final class Industry {
         block("launch_desk", dev.timorousshadow.steelfront.launch.DeskBlock::new);
         block("computer", dev.timorousshadow.steelfront.tech.ComputerBlock::new);
         block("info_screen", dev.timorousshadow.steelfront.tech.ScreenBlock::new);
-        block("server_rack", () -> new dev.timorousshadow.steelfront.tech.DecorBlock(Block.box(0, 0, 0, 16, 16, 16), 4));
+        block("server_rack", dev.timorousshadow.steelfront.tech.RackBlock::new);
+        block("supply_crate", dev.timorousshadow.steelfront.trade.CrateBlock::new);
+        block("shop_stand", dev.timorousshadow.steelfront.trade.ShopBlock::new);
         block("steel_desk", () -> new dev.timorousshadow.steelfront.tech.DecorBlock(Block.box(0, 0, 0, 16, 16, 16), 0));
         block("office_chair", () -> new dev.timorousshadow.steelfront.tech.DecorBlock(Block.box(2, 0, 2, 14, 16, 14), 0));
         block("light_panel", () -> new dev.timorousshadow.steelfront.tech.DecorBlock(Block.box(0, 14, 0, 16, 16, 16), 15));
@@ -97,6 +102,10 @@ public final class Industry {
         block("power_cable", () -> new ConduitBlock(Links.Type.POWER));
         block("fluid_pipe", () -> new ConduitBlock(Links.Type.FLUID));
         block("item_tube", () -> new ConduitBlock(Links.Type.ITEM));
+    }
+
+    private static List<Process> specific(List<Process> list) {
+        return list.stream().sorted(java.util.Comparator.comparingInt((Process p) -> -p.in.size() - p.fluidIn.size())).toList();
     }
 
     private Industry() {

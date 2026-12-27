@@ -73,7 +73,7 @@
   "fuels": {
    "kerosene": 420,
    "petroleum_gas": 300,
-   "hydrogen": 140
+   "hydrogen": 8
   }
  },
  "steam_boiler": {
@@ -581,6 +581,13 @@
   "use": 60,
   "out": 0,
   "in": 6
+ },
+ "radar_station": {
+  "name": "Radar station",
+  "info": "Spots foreign aircraft and drones within 160 blocks and marks them for your faction. Works on your own land.",
+  "kind": "RADAR",
+  "buffer": 20000,
+  "use": 20
  },
  "waste_cask": {
   "name": "Waste cask",

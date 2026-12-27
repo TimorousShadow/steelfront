@@ -487,6 +487,17 @@
   }
  },
  {
+  "result": "recon_drone",
+  "count": 1,
+  "category": "Field gear",
+  "ingredients": {
+   "electronics": 2,
+   "electric_motor": 4,
+   "optics": 1,
+   "aluminium_plate": 2
+  }
+ },
+ {
   "result": "binoculars",
   "count": 1,
   "category": "Field gear",
@@ -2581,6 +2592,18 @@
   }
  },
  {
+  "result": "radar_station",
+  "count": 1,
+  "category": "Machines",
+  "ingredients": {
+   "heavy_frame": 1,
+   "control_unit": 1,
+   "radar_module": 1,
+   "servo": 2,
+   "steel_plate": 6
+  }
+ },
+ {
   "result": "waste_cask",
   "count": 1,
   "category": "Machines",
@@ -2797,6 +2820,25 @@
   "ingredients": {
    "copper_wire": 3,
    "synthetic_rubber": 1
+  }
+ },
+ {
+  "result": "supply_crate",
+  "count": 1,
+  "category": "Machines",
+  "ingredients": {
+   "steel_plate": 2,
+   "minecraft:oak_planks": 4
+  }
+ },
+ {
+  "result": "shop_stand",
+  "count": 1,
+  "category": "Machines",
+  "ingredients": {
+   "steel_plate": 2,
+   "minecraft:oak_planks": 4,
+   "minecraft:glass": 1
   }
  },
  {

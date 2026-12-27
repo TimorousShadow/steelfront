@@ -13,6 +13,8 @@ import net.minecraft.server.level.ServerPlayer;
 public final class TechPackets {
     public enum Act { LOOK, SWITCH, ALL_OFF, ALL_ON, START, STOP, ADD, REMOVE, NOTES }
 
+    public enum Break { LOOK, BREACH, GUESS, PAYLOAD, PURGE }
+
     private TechPackets() {
     }
 
@@ -58,6 +60,36 @@ public final class TechPackets {
 
         public static View read(FriendlyByteBuf buf) {
             return new View(buf.readBlockPos(), buf.readNbt());
+        }
+
+        public void handle() {
+            listener.accept(this);
+        }
+    }
+
+    public record Hack(BlockPos at, Break act, java.util.UUID target, int value) {
+        public void write(FriendlyByteBuf buf) {
+            buf.writeBlockPos(at).writeEnum(act).writeUUID(target).writeInt(value);
+        }
+
+        public static Hack read(FriendlyByteBuf buf) {
+            return new Hack(buf.readBlockPos(), buf.readEnum(Break.class), buf.readUUID(), buf.readInt());
+        }
+
+        public void handle(ServerPlayer player) {
+    }
+    }
+
+    public record Trace(BlockPos at, CompoundTag tag) {
+        public static Consumer<Trace> listener = packet -> {
+        };
+
+        public void write(FriendlyByteBuf buf) {
+            buf.writeBlockPos(at).writeNbt(tag);
+        }
+
+        public static Trace read(FriendlyByteBuf buf) {
+            return new Trace(buf.readBlockPos(), buf.readNbt());
         }
 
         public void handle() {

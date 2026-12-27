@@ -1,0 +1,102 @@
+[
+ {
+  "text": "Need something? The shop sells materials and buys what you mine.",
+  "command": "/shop",
+  "when": ""
+ },
+ {
+  "text": "Make your character yours with titles, capes and hats, all for in-game money.",
+  "command": "/cosmetic",
+  "when": ""
+ },
+ {
+  "text": "Your money is safer in the bank, and savings earn interest.",
+  "command": "/bank",
+  "when": ""
+ },
+ {
+  "text": "Not sure what to do next? Missions pay you for it.",
+  "command": "/missions",
+  "when": ""
+ },
+ {
+  "text": "Deliver goods for daily and weekly contracts.",
+  "command": "/contracts",
+  "when": ""
+ },
+ {
+  "text": "Every machine, plan and recipe is in the wiki.",
+  "command": "/wiki",
+  "when": ""
+ },
+ {
+  "text": "Look up how to make any item.",
+  "command": "/recipe",
+  "when": ""
+ },
+ {
+  "text": "Supply drops, crash sites and outposts are marked for everyone.",
+  "command": "/events",
+  "when": ""
+ },
+ {
+  "text": "Miner, engineer, pilot or medic: jobs level up as you play.",
+  "command": "/jobs",
+  "when": ""
+ },
+ {
+  "text": "The season ranking pays money and titles.",
+  "command": "/season",
+  "when": ""
+ },
+ {
+  "text": "Claim land and share a base by joining a faction, or start your own.",
+  "command": "/faction",
+  "when": "alone"
+ },
+ {
+  "text": "Spend faction points on upgrades.",
+  "command": "/research",
+  "when": "faction"
+ },
+ {
+  "text": "Make peace or trade with another faction.",
+  "command": "/treaty",
+  "when": "faction"
+ },
+ {
+  "text": "Sell your rarest finds to other players.",
+  "command": "/auctions",
+  "when": ""
+ },
+ {
+  "text": "See what changed in the last update.",
+  "command": "/updates",
+  "when": ""
+ },
+ {
+  "text": "News, help and bug reports are on our Discord.",
+  "command": "/discord",
+  "when": ""
+ },
+ {
+  "text": "See where you have been and set waypoints on the big map.",
+  "command": "/map",
+  "when": ""
+ },
+ {
+  "text": "Press Right Shift to move or hide anything on your screen.",
+  "command": null,
+  "when": ""
+ },
+ {
+  "text": "Write [item] in the chat to show what you hold.",
+  "command": null,
+  "when": ""
+ },
+ {
+  "text": "Radiation nearby? A roof and thick walls protect you.",
+  "command": null,
+  "when": ""
+ }
+]

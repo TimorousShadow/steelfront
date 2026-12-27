@@ -1,0 +1,186 @@
+{
+ "steps": [
+  {
+   "id": "t_land",
+   "title": "Jump off the carrier",
+   "text": "Walk off the edge. Your parachute opens by itself.",
+   "key": "land",
+   "need": 1,
+   "pay": 50,
+   "page": "carrier"
+  },
+  {
+   "id": "t_kit",
+   "title": "Take your free kit",
+   "text": "Type /kit starter in the chat.",
+   "key": "kit",
+   "need": 1,
+   "pay": 25,
+   "page": "start"
+  },
+  {
+   "id": "t_iron",
+   "title": "Mine 8 iron ore",
+   "text": "Look in caves and hillsides, away from the carrier.",
+   "key": "mine:iron_ore",
+   "need": 8,
+   "pay": 75,
+   "page": "materials"
+  },
+  {
+   "id": "t_fab",
+   "title": "Make a fabricator",
+   "text": "Type /recipe fabricator to see how.",
+   "key": "make:fabricator",
+   "need": 1,
+   "pay": 100,
+   "page": "start"
+  },
+  {
+   "id": "t_place",
+   "title": "Place your fabricator",
+   "text": "Then right-click it to see what it makes.",
+   "key": "place:fabricator",
+   "need": 1,
+   "pay": 50,
+   "page": "machines"
+  },
+  {
+   "id": "t_sell",
+   "title": "Sell something",
+   "text": "Type /shop and sell any item.",
+   "key": "sell",
+   "need": 1,
+   "pay": 100,
+   "page": "economy"
+  }
+ ],
+ "missions": [
+  {
+   "id": "m_faction",
+   "title": "Join a faction",
+   "text": "Found one or accept an invitation.",
+   "key": "faction",
+   "need": 1,
+   "pay": 150,
+   "page": "factions"
+  },
+  {
+   "id": "m_claim",
+   "title": "Own some land",
+   "text": "Claim a chunk for your faction with /f claim.",
+   "key": "claim",
+   "need": 1,
+   "pay": 150,
+   "page": "factions"
+  },
+  {
+   "id": "m_coal",
+   "title": "Mine 64 coal ore",
+   "text": "Coal runs your first generators.",
+   "key": "mine:coal_ore",
+   "need": 64,
+   "pay": 120,
+   "page": "materials"
+  },
+  {
+   "id": "m_power",
+   "title": "Place a coal generator",
+   "text": "Your first source of power.",
+   "key": "place:coal_generator",
+   "need": 1,
+   "pay": 200,
+   "page": "power"
+  },
+  {
+   "id": "m_crusher",
+   "title": "Place a crusher",
+   "text": "It gets more metal out of every ore.",
+   "key": "place:crusher",
+   "need": 1,
+   "pay": 250,
+   "page": "materials"
+  },
+  {
+   "id": "m_battery",
+   "title": "Place a battery bank",
+   "text": "It stores what your generators make.",
+   "key": "place:battery_bank",
+   "need": 1,
+   "pay": 250,
+   "page": "power"
+  },
+  {
+   "id": "m_steel",
+   "title": "Make 32 steel plates",
+   "text": "Most machines and vehicles need them.",
+   "key": "make:steel_plate",
+   "need": 32,
+   "pay": 300,
+   "page": "materials"
+  },
+  {
+   "id": "m_sell",
+   "title": "Earn $1,000 in the shop",
+   "text": "Every sale counts.",
+   "key": "sell",
+   "need": 1000,
+   "pay": 250,
+   "page": "economy"
+  },
+  {
+   "id": "m_oil",
+   "title": "Place a pumpjack",
+   "text": "It must stand on an oil field.",
+   "key": "place:pumpjack",
+   "need": 1,
+   "pay": 500,
+   "page": "oil"
+  },
+  {
+   "id": "m_refinery",
+   "title": "Place an oil refinery",
+   "text": "It turns crude oil into fuel.",
+   "key": "place:oil_refinery",
+   "need": 1,
+   "pay": 600,
+   "page": "oil"
+  },
+  {
+   "id": "m_computer",
+   "title": "Place a computer",
+   "text": "It watches and controls your machines.",
+   "key": "place:computer",
+   "need": 1,
+   "pay": 400,
+   "page": "computers"
+  },
+  {
+   "id": "m_server",
+   "title": "Place a server rack",
+   "text": "It keeps logs and protects your network.",
+   "key": "place:server_rack",
+   "need": 1,
+   "pay": 400,
+   "page": "computers"
+  },
+  {
+   "id": "m_uranium",
+   "title": "Mine 16 uranium ore",
+   "text": "Wear protection, and keep it away from home.",
+   "key": "mine:uranium_ore",
+   "need": 16,
+   "pay": 600,
+   "page": "fuel"
+  },
+  {
+   "id": "m_reactor",
+   "title": "Place a reactor core",
+   "text": "Read the guide before you start it.",
+   "key": "place:reactor",
+   "need": 1,
+   "pay": 1500,
+   "page": "reactor"
+  }
+ ]
+}

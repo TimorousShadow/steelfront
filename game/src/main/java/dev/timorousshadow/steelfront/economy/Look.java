@@ -77,6 +77,7 @@ public class Look {
             case "kills" -> "Defeat " + need + " players";
             case "deaths" -> "Die " + need + " times";
             case "travel" -> "Travel " + need + " km on foot";
+            case "season" -> need == 1 ? "Win a season" : "Finish a season in the top 3";
             default -> "";
         };
     }

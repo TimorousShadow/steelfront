@@ -1,5 +1,5 @@
 {
- "version": "0.8.0",
+ "version": "0.9.0",
  "forge": "1.20.1-forge-47.4.20",
  "installer": {
   "url": "https://maven.minecraftforge.net/net/minecraftforge/forge/1.20.1-47.4.20/forge-1.20.1-47.4.20-installer.jar",
@@ -14,9 +14,9 @@
  "files": [
   {
    "path": "mods/steelfront.jar",
-   "url": "https://mc.timorousshadow.xyz/launcher/steelfront-0.8.0-3d954230.jar",
-   "sha256": "3d954230ca7965a8cae1ff01f0290c610486a9b9c40789cc702fefd7d2116b2c",
-   "size": 5832083
+   "url": "https://mc.timorousshadow.xyz/launcher/steelfront-0.9.0-bc75fa4a.jar",
+   "sha256": "bc75fa4a1db128b0b6cdf16cc76c5edaf8df477269ccc145ae17fb0cbf8aa266",
+   "size": 11767560
   },
   {
    "path": "mods/embeddium.jar",
@@ -76,7 +76,7 @@
  "seeds": [
   {
    "path": "shaderpacks/ComplementaryReimagined_r5.9.3.zip.txt",
-   "text": "#Sun Dec 27 04:02:03 CET 2026\nshadowDistance=96.0\nFXAA_DEFINE=-1\nSHADOW_QUALITY=0\nLIGHTSHAFT_QUALI_DEFINE=0\nBLOCK_REFLECT_QUALITY=1\nENTITY_SHADOW=-1\n"
+   "text": "#Sun Dec 27 04:13:48 CET 2026\nshadowDistance=96.0\nFXAA_DEFINE=-1\nSHADOW_QUALITY=0\nLIGHTSHAFT_QUALI_DEFINE=0\nBLOCK_REFLECT_QUALITY=1\nENTITY_SHADOW=-1\n"
   },
   {
    "path": "config/oculus.properties",

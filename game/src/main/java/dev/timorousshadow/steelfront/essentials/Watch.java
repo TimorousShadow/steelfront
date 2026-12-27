@@ -69,6 +69,10 @@ public final class Watch {
     public static void tick(TickEvent.PlayerTickEvent event) {
     }
 
+    public static boolean isAway(UUID player) {
+        return false;
+    }
+
     static void away(ServerPlayer player, boolean away) {
     }
 

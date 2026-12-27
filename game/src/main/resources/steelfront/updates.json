@@ -1,0 +1,96 @@
+[
+ {
+  "version": "0.9.0",
+  "date": "December 2026",
+  "title": "A bigger world",
+  "notes": [
+   {
+    "icon": "minecraft:writable_book",
+    "title": "New chat",
+    "text": "Faces, ranks and times, one tab per channel, scrolling, and right-click to copy. Write [item] to show what you hold."
+   },
+   {
+    "icon": "minecraft:player_head",
+    "title": "New player list",
+    "text": "Hold Tab to see players by faction, with ranks, season points and who is away."
+   },
+   {
+    "icon": "minecraft:filled_map",
+    "title": "Big map",
+    "text": "See the land you explored, with claims, events and your own waypoints."
+   },
+   {
+    "icon": "minecraft:crafting_table",
+    "title": "Recipes in a grid",
+    "text": "Recipes show in a 3x3 grid, and inside the real crafting table. Type /recipe."
+   },
+   {
+    "icon": "minecraft:compass",
+    "title": "New tutorial",
+    "text": "Full-screen steps and arrows that lead you. Replay it with /tutorial."
+   },
+   {
+    "icon": "minecraft:gold_ingot",
+    "title": "Missions and contracts",
+    "text": "Get paid for goals and for daily and weekly deliveries. Type /missions."
+   },
+   {
+    "icon": "bomb_nuclear",
+    "title": "Much bigger nukes",
+    "text": "The crater is now 560 blocks wide and reaches almost to bedrock. Keep your base far from your target."
+   },
+   {
+    "icon": "server_rack",
+    "title": "Servers and hacking",
+    "text": "Racks keep logs of your base. Computers can break into an enemy faction, and racks defend you."
+   },
+   {
+    "icon": "minecraft:iron_pickaxe",
+    "title": "Jobs, research and seasons",
+    "text": "Level up as you play, upgrade your faction and climb the ranking."
+   },
+   {
+    "icon": "supply_crate",
+    "title": "World events",
+    "text": "Outposts to capture, supply drops, crashed aircraft and radiation storms."
+   },
+   {
+    "icon": "radar_station",
+    "title": "Drones and radar",
+    "text": "Scout with a recon drone, and get warned about aircraft near your land."
+   },
+   {
+    "icon": "shop_stand",
+    "title": "Trade",
+    "text": "Sell from your own shop stand, and sign treaties with /treaty."
+   },
+   {
+    "icon": "minecraft:book",
+    "title": "The wiki in game",
+    "text": "Type /wiki to read every guide without leaving the game."
+   }
+  ]
+ },
+ {
+  "version": "0.8.0",
+  "date": "December 2026",
+  "title": "Computers and control rooms",
+  "notes": [
+   {
+    "icon": "computer",
+    "title": "Computers and screens",
+    "text": "Watch and control your machines from a desk, and show live numbers on a wall."
+   },
+   {
+    "icon": "minecraft:spyglass",
+    "title": "Look-at panel",
+    "text": "See what you are looking at, at the top of your screen."
+   },
+   {
+    "icon": "minecraft:bell",
+    "title": "Announcements",
+    "text": "Staff messages now have their own banner."
+   }
+  ]
+ }
+]

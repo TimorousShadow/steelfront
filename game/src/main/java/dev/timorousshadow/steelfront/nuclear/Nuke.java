@@ -27,12 +27,17 @@ public final class Nuke {
     private final Vec3 at;
     private final float yield;
     private final LivingEntity owner;
+    private Crater crater;
+    private final java.util.ArrayDeque<int[]> rings = new java.util.ArrayDeque<>();
+    private int[] ring;
+    private int next;
+    private long slowest;
     private int age;
 
     private Nuke(ServerLevel level, Vec3 at, float yield, LivingEntity owner) {
         this.level = level;
         this.at = at;
-        this.yield = yield;
+        this.yield = yield * 125;
         this.owner = owner;
     }
 
@@ -71,10 +76,14 @@ public final class Nuke {
         return false;
     }
 
-    private void crater() {
+    private void wave(double from, double to) {
     }
 
-    private void wave(double from, double to) {
+    private void sweep() {
+    }
+
+    private boolean ready(int x, int z) {
+        return false;
     }
 
     private void column(BlockPos.MutableBlockPos pos, int x, int z, double d) {

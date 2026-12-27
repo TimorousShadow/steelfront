@@ -56,6 +56,7 @@ public class MachineScreen extends AbstractContainerScreen<MachineMenu> {
             case SOLAR, WIND, BURNER, TURBINE -> "+" + count(m.rate) + " FE/t";
             case BATTERY -> count(m.rate) + " FE/t out";
             case DEFENSE -> "";
+            case RADAR -> m.rate + (m.rate == 1 ? " target" : " targets");
             case BOILER, PUMP, PUMPJACK -> count(m.rate) + " mB/t";
             default -> m.spec.use > 0 ? m.spec.use + " FE/t" : "";
         };
@@ -123,7 +124,7 @@ public class MachineScreen extends AbstractContainerScreen<MachineMenu> {
             }
             int reach = dev.timorousshadow.steelfront.nuclear.Strikes.reach(m);
             Draw.text(g, Face.TEXT, m.patriot() ? "Reach: " + reach + " blocks for missiles, 160 for aircraft." : "Reach: " + reach + " blocks.", x + 84, y + (m.patriot() ? 82 : 62), 6.4f, Theme.MUTED);
-            Draw.text(g, Face.TEXT, "Guards your faction and its allies.", x + 84, y + (m.patriot() ? 91 : 71), 6.4f, Theme.MUTED);
+            Draw.text(g, Face.TEXT, m.patriot() ? "Guards you and your allies. Ignores Creative pilots." : "Guards your faction and its allies.", x + 84, y + (m.patriot() ? 91 : 71), 6.4f, Theme.MUTED);
         }
         if (m.spec.buffer > 0) {
             float share = m.energy / (float) m.spec.buffer;

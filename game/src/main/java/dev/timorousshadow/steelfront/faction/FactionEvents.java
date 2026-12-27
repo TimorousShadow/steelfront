@@ -49,6 +49,20 @@ public final class FactionEvents {
         return null;
     }
 
+    public static void cards(MinecraftServer server) {
+    }
+
+    @SubscribeEvent
+    public static void fresh(TickEvent.ServerTickEvent event) {
+        if (event.phase == TickEvent.Phase.END && event.getServer().getTickCount() % 300 == 150) {
+            cards(event.getServer());
+        }
+    }
+
+    public static MutableComponent said(ServerPlayer from, Component message) {
+        return null;
+    }
+
     public static void sync(MinecraftServer server) {
     }
 

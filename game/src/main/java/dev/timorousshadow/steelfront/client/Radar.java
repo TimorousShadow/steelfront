@@ -41,6 +41,29 @@ public final class Radar {
         return 0xFF000000 | b << 16 | g << 8 | r;
     }
 
+    static int column(net.minecraft.world.level.Level level, BlockPos.MutableBlockPos p, int x, int z, int from, int before) {
+        p.set(x, from == Integer.MAX_VALUE ? level.getHeight(Heightmap.Types.WORLD_SURFACE, x, z) - 1 : from, z);
+        MapColor colour = level.getBlockState(p).getMapColor(level, p);
+        for (int down = 0; colour == MapColor.NONE && down < 12; down++) {
+            p.move(0, -1, 0);
+            colour = level.getBlockState(p).getMapColor(level, p);
+        }
+        int y = p.getY();
+        float light;
+        if (colour == MapColor.WATER) {
+            int deep = 0;
+            while (deep < 9 && !level.getFluidState(p.move(0, -1, 0)).isEmpty()) {
+                deep++;
+            }
+            light = 0.98f - deep * 0.045f;
+        } else {
+            int rise = before == Integer.MIN_VALUE ? 0 : Mth.clamp(y - before, -4, 4);
+            light = 0.84f + rise * 0.075f + (Math.floorMod(y, 8) == 0 ? -0.05f : 0);
+        }
+        p.setY(y);
+        return colour == MapColor.NONE ? 0xFF17131A : shade(colour.col, light);
+    }
+
     public static void tick(Minecraft mc, LocalPlayer player) {
         int wait = Quality.now() == Quality.LOW ? 30 : 10;
         int age = Math.abs(player.tickCount - drawn);
@@ -63,27 +86,8 @@ public final class Radar {
             for (int j = 0; j < SIDE; j++) {
                 int x = ox + i;
                 int z = oz + j;
-                int top = roof ? player.getBlockY() : mc.level.getHeight(Heightmap.Types.WORLD_SURFACE, x, z) - 1;
-                p.set(x, top, z);
-                MapColor colour = mc.level.getBlockState(p).getMapColor(mc.level, p);
-                for (int down = 0; colour == MapColor.NONE && down < 12; down++) {
-                    p.move(0, -1, 0);
-                    colour = mc.level.getBlockState(p).getMapColor(mc.level, p);
-                }
-                int y = p.getY();
-                float light;
-                if (colour == MapColor.WATER) {
-                    int deep = 0;
-                    while (deep < 9 && !mc.level.getFluidState(p.move(0, -1, 0)).isEmpty()) {
-                        deep++;
-                    }
-                    light = 0.98f - deep * 0.045f;
-                } else {
-                    int rise = before == Integer.MIN_VALUE ? 0 : Mth.clamp(y - before, -4, 4);
-                    light = 0.84f + rise * 0.075f + (Math.floorMod(y, 8) == 0 ? -0.05f : 0);
-                }
-                before = y;
-                image.setPixelRGBA(i, j, colour == MapColor.NONE ? 0xFF17131A : shade(colour.col, light));
+                image.setPixelRGBA(i, j, column(mc.level, p, x, z, roof ? player.getBlockY() : Integer.MAX_VALUE, before));
+                before = p.getY();
             }
         }
         texture.upload();
@@ -174,6 +178,18 @@ public final class Radar {
                     Draw.rhomb(g, sx, sy, pulse, 1.2f, Theme.RED);
                     Draw.diamond(g, sx, sy, 2.4f, Theme.RED);
                 }
+            }
+            for (var mark : dev.timorousshadow.steelfront.net.EventPacket.live) {
+                boolean post = mark.kind() == dev.timorousshadow.steelfront.net.EventPacket.Kind.OUTPOST;
+                float sx = (float) (mark.x() + 0.5 - wx) * step;
+                float sy = (float) (mark.z() + 0.5 - wz) * step;
+                if (mark.kind() == dev.timorousshadow.steelfront.net.EventPacket.Kind.STORM || post && (sx < 0 || sy < 0 || sx > SIZE || sy > SIZE)) {
+                    continue;
+                }
+                sx = x + Mth.clamp(sx, 5, SIZE - 5);
+                sy = y + Mth.clamp(sy, 5, SIZE - 5);
+                Draw.rect(g, sx - 3.4f, sy - 3.4f, 6.8f, 6.8f, 0xFF101115);
+                Draw.rect(g, sx - 2.4f, sy - 2.4f, 4.8f, 4.8f, post ? 0xFF000000 | mark.colour() : Theme.YELLOW);
             }
             for (var mark : dev.timorousshadow.steelfront.net.MarkPackets.Seen.LIVE) {
                 float sx = x + Mth.clamp((float) (mark.mark.at().x - wx) * step, 4, SIZE - 4);

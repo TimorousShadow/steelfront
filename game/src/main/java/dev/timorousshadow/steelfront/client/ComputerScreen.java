@@ -25,7 +25,7 @@ import net.minecraft.world.item.ItemStack;
 import org.lwjgl.glfw.GLFW;
 
 public class ComputerScreen extends PaperScreen {
-    private static final String[] TABS = {"Overview", "Machines", "Reactors", "Automation", "Notes"};
+    private static final String[] TABS = {"Overview", "Machines", "Reactors", "Automation", "Notes", "Intrusion"};
     private static final int ROWS = 8;
     private static int tab;
     private final BlockPos desk;
@@ -94,7 +94,7 @@ public class ComputerScreen extends PaperScreen {
     }
 
     private float tabX(int i) {
-        return x + 18 + i * 87;
+        return x + 18 + i * 73;
     }
 
     @Override
@@ -107,7 +107,7 @@ public class ComputerScreen extends PaperScreen {
         boolean alert = data.getBoolean("Alert");
         Theme.tag(g, alert ? "Alarm" : allowed ? "Online" : "View only", x + 28 + Draw.width(Face.TITLE, "Computer", 18), y + 18, alert ? Theme.RED : allowed ? 0xFF1E8A4C : Theme.FRAME, Theme.WHITE);
         for (int i = 0; i < TABS.length; i++) {
-            Theme.solid(g, TABS[i], tabX(i), y + 40, 84, 18, tab == i ? Theme.RED : 0xFF5B5A67, true, over(tabX(i), y + 40, 84, 18), false);
+            Theme.solid(g, TABS[i], tabX(i), y + 40, 69, 18, tab == i ? Theme.RED : 0xFF5B5A67, true, over(tabX(i), y + 40, 69, 18), false);
         }
         switch (tab) {
             case 0 -> overview(g);
@@ -253,8 +253,13 @@ public class ComputerScreen extends PaperScreen {
     @Override
     protected boolean press(int button) {
         for (int i = 0; i < TABS.length; i++) {
-            if (over(tabX(i), y + 40, 84, 18)) {
+            if (over(tabX(i), y + 40, 69, 18)) {
                 store();
+                if (i == 5) {
+                    click(1.1f);
+                    minecraft.setScreen(new HackScreen(desk));
+                    return true;
+                }
                 tab = i;
                 typing = false;
                 click(1.1f);

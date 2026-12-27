@@ -133,6 +133,15 @@ public final class Hud {
                 prompt(g, looking, player, w, h);
             }
             if (Settings.get().footHud) {
+                if (mc.screen == null) {
+                    Trail.draw(g, player, partial, w, h);
+                }
+                if (QuestScreen.active() && !(mc.screen instanceof TutorialScreen)) {
+                    Layout.draw(g, "quest", w, h, () -> QuestScreen.card(g, w, h));
+                }
+                if (!EventHud.shown(player).isEmpty()) {
+                    Layout.draw(g, "events", w, h, () -> EventHud.draw(g, player, w, h));
+                }
                 Layout.draw(g, "vitals", w, h, () -> vitals(g, player, ease, w, h));
                 Layout.draw(g, "hotbar", w, h, () -> belt(g, player, partial, ease, w, h));
                 if (mc.screen == null || mc.screen instanceof LayoutScreen) {

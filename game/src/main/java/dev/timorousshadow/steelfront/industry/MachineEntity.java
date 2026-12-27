@@ -42,6 +42,7 @@ public class MachineEntity extends BlockEntity {
     public int energy, burn, burnTotal, rate;
     public float progress;
     public boolean off;
+    public long jammed, dark;
     public Status status = Status.IDLE;
     public boolean bombs = true;
     public int planes = 1, wait, hold;
@@ -148,12 +149,18 @@ public class MachineEntity extends BlockEntity {
     private void share(Level level) {
     }
 
+    private Status scan(ServerLevel level) {
+        return null;
+    }
+
     private Status guard(ServerLevel level) {
         return null;
     }
 
     private void plume(Level level, boolean lit) {
     }
+
+    private float fast = 1, gain = 1;
 
     private void step(ServerLevel level) {
     }
@@ -169,7 +176,7 @@ public class MachineEntity extends BlockEntity {
         return ItemHandlerHelper.calcRedstoneFromInventory(items);
     }
 
-    private Status generate(float amount) {
+    private Status generate(float base) {
         return null;
     }
 
@@ -317,6 +324,8 @@ public class MachineEntity extends BlockEntity {
         tag.putFloat("Progress", progress);
         tag.putInt("Rate", rate);
         tag.putBoolean("Off", off);
+        tag.putLong("Jammed", jammed);
+        tag.putLong("Dark", dark);
         tag.putInt("Status", status.ordinal());
         if (spec.kind == Industry.Kind.DEFENSE) {
             tag.putBoolean("Bombs", bombs);
@@ -341,6 +350,8 @@ public class MachineEntity extends BlockEntity {
         progress = tag.getFloat("Progress");
         rate = tag.getInt("Rate");
         off = tag.getBoolean("Off");
+        jammed = tag.getLong("Jammed");
+        dark = tag.getLong("Dark");
         bombs = !tag.contains("Bombs") || tag.getBoolean("Bombs");
         planes = tag.contains("Planes") ? Mth.clamp(tag.getInt("Planes"), 0, 2) : 1;
         if (tag.contains("GoalYaw")) {

@@ -494,7 +494,7 @@ public final class Fx {
 
         private Cloud(Vec3 at, float s) {
             this.at = at;
-            this.s = s * 1.9f;
+            this.s = s * 4.6f;
         }
 
         private boolean tick() {

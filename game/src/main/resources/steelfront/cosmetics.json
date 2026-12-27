@@ -514,5 +514,27 @@
   "price": 80000,
   "info": "",
   "tall": 3
+ },
+ {
+  "kind": "TITLE",
+  "id": "title_champion",
+  "name": "Champion",
+  "price": 0,
+  "info": "Season winner",
+  "a": "FFD75E",
+  "b": "FF8A3C",
+  "stat": "season",
+  "need": 1
+ },
+ {
+  "kind": "TITLE",
+  "id": "title_podium",
+  "name": "Contender",
+  "price": 0,
+  "info": "Season top 3",
+  "a": "C9D3E0",
+  "b": "7FA6D6",
+  "stat": "season",
+  "need": 3
  }
 ]

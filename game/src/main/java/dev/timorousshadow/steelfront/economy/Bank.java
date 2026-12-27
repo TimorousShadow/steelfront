@@ -151,7 +151,7 @@ public class Bank extends SavedData {
         return null;
     }
 
-    private void post(UUID to, ItemStack stack) {
+    public void post(UUID to, ItemStack stack) {
     }
 
     public void settle(MinecraftServer server, long now) {
