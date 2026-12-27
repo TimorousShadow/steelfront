@@ -55,6 +55,10 @@ public abstract class DeskScreen extends PaperScreen {
             }
             return;
         }
+        if (v.kind().equals("faction")) {
+            mc.setScreen(new FactionScreen());
+            return;
+        }
         boolean mod = v.kind().equals("mod");
         if (!v.open().isEmpty() && !(mod ? mc.screen instanceof ModScreen : mc.screen instanceof MoneyScreen)) {
             mc.setScreen(mod ? new ModScreen() : new MoneyScreen(v.open()));

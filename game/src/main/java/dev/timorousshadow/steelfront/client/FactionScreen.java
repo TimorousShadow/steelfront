@@ -36,17 +36,22 @@ public class FactionScreen extends PaperScreen {
     }
 
     @Override
+    protected float shutY() {
+        return 7.6f;
+    }
+
+    @Override
     protected void draw(GuiGraphics g, float partial) {
         FactionPacket f = FactionPacket.last;
         for (int i = 0; i < TABS.length; i++) {
             float tx = x + 4 + i * 86;
             boolean on = i == tab;
-            boolean hot = over(tx, y - 4, 84, 24);
+            boolean hot = over(tx, y + 3.2f, 84, 17.8f);
             if (on) {
-                Draw.vertical(g, tx, y - 6, 84, 27, 0xFFF4483A, 0xFFDC2A20);
+                Draw.vertical(g, tx, y + 3.2f, 84, 17.8f, 0xFFF4483A, 0xFFDC2A20);
                 Draw.rect(g, tx, y + 18.4f, 84, 2.6f, 0xFFB0201A);
             }
-            Draw.centre(g, Face.TITLE, TABS[i], tx + 42, y + 3, 10, on || hot ? Theme.WHITE : 0xFFD6D5DE);
+            Draw.centre(g, Face.TITLE, TABS[i], tx + 42, y + 7.4f, 9, on || hot ? Theme.WHITE : 0xFFD6D5DE);
         }
         Draw.rect(g, x + 4, y + 21, sheetW - 8, 1, Theme.EDGE);
         if (tab == LAND) {
@@ -249,7 +254,7 @@ public class FactionScreen extends PaperScreen {
         FactionPacket f = FactionPacket.last;
         boolean officer = f.role() >= Faction.Role.OFFICER.ordinal();
         for (int i = 0; i < TABS.length; i++) {
-            if (over(x + 4 + i * 86, y - 4, 84, 24)) {
+            if (over(x + 4 + i * 86, y + 3.2f, 84, 17.8f)) {
                 tab = i;
                 click(1);
                 return true;

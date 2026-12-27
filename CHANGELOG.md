@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.7.2, 27 December 2026
+
+- New commands for everyone: `/faction`, `/cosmetic`, `/store`, `/money`, `/loan` and `/auction`. `/commands` lists them all.
+- The tabs on the faction screen fit inside its frame.
+
 ## 0.7.1, 27 December 2026
 
 - Text on filled buttons and labels shows again, including the shop prices.
