@@ -69,7 +69,11 @@ cd game
 .\gradlew compare "-Pjar=$env:APPDATA\.steelfront\mods\steelfront.jar"
 ```
 
-GitHub also runs both checks every week against the files on our server. See the [Actions tab](../../actions).
+**Check the server itself.** This downloads every file on the list from its real source and checks the signature and SHA-256 of each. You need Python 3 and OpenSSL.
+
+```
+python tools/check.py
+```
 
 <h2><img src="media/head-private.png" height="35" alt="What stays private"></h2>
 
