@@ -24,14 +24,15 @@ public final class SealPackets {
         }
     }
 
-    public record Open(byte[] nonce, byte[] key) {
+    public record Open(byte[] nonce, byte[] key, String release) {
         public void write(FriendlyByteBuf buf) {
             buf.writeByteArray(nonce);
             buf.writeByteArray(key);
+            buf.writeUtf(release, 16);
         }
 
         public static Open read(FriendlyByteBuf buf) {
-            return new Open(buf.readByteArray(64), buf.readByteArray(128));
+            return new Open(buf.readByteArray(64), buf.readByteArray(128), buf.isReadable() ? buf.readUtf(16) : "");
         }
     }
 

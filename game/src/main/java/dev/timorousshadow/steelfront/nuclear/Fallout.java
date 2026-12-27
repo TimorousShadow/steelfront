@@ -11,7 +11,14 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.saveddata.SavedData;
 
 public class Fallout extends SavedData {
-    public record Zone(double x, double z, double radius, double strength, long start) {
+    public record Zone(double x, double z, double radius, double strength, long start, double y, long end) {
+        double now(long time) {
+            return end == 0 ? strength * decay(time - start) : time >= end ? 0 : strength * Math.min(1, 4.0 * (end - time) / Math.max(1, end - start));
+        }
+
+        double drift(long time) {
+            return end == 0 ? Math.min(40, (time - start) / 60.0) * 0.6 : 0;
+        }
     }
 
     private final List<Zone> zones = new ArrayList<>();
@@ -20,11 +27,11 @@ public class Fallout extends SavedData {
         return null;
     }
 
-    private static Fallout load(CompoundTag tag) {
+    public static Fallout load(CompoundTag tag) {
         Fallout fallout = new Fallout();
         for (Tag each : tag.getList("Zones", Tag.TAG_COMPOUND)) {
             CompoundTag z = (CompoundTag) each;
-            fallout.zones.add(new Zone(z.getDouble("X"), z.getDouble("Z"), z.getDouble("R"), z.getDouble("S"), z.getLong("T")));
+            fallout.zones.add(new Zone(z.getDouble("X"), z.getDouble("Z"), z.getDouble("R"), z.getDouble("S"), z.getLong("T"), z.getDouble("Y"), z.getLong("E")));
         }
         return fallout;
     }
@@ -39,6 +46,8 @@ public class Fallout extends SavedData {
             z.putDouble("R", zone.radius);
             z.putDouble("S", zone.strength);
             z.putLong("T", zone.start);
+            z.putDouble("Y", zone.y);
+            z.putLong("E", zone.end);
             list.add(z);
         }
         tag.put("Zones", list);
@@ -46,6 +55,18 @@ public class Fallout extends SavedData {
     }
 
     public void add(double x, double z, double radius, double strength, long now) {
+    }
+
+    public void place(net.minecraft.world.phys.Vec3 at, double radius, double strength, long now, long ticks) {
+        zones.add(new Zone(at.x, at.z, radius, strength, now, at.y, now + ticks));
+        setDirty();
+    }
+
+    public int lift() {
+        int before = zones.size();
+        zones.removeIf(z -> z.end != 0);
+        setDirty();
+        return before - zones.size();
     }
 
     public void clear() {

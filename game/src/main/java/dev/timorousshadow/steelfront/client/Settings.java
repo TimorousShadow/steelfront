@@ -16,7 +16,7 @@ public class Settings {
     public int quality = 2;
     public java.util.Map<String, Integer> before;
     public float size = 1, panels = 0.95f;
-    public boolean footHud = true, callouts = true, gunKeys;
+    public boolean footHud = true, callouts = true, gunKeys, shaderKeys;
     public java.util.Map<String, Layout.Item> layout = new java.util.HashMap<>();
 
     private static Path path() {

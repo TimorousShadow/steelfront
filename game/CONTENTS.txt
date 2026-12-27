@@ -1,4 +1,4 @@
-Every file inside steelfront.jar 0.7.2
+Every file inside steelfront.jar 0.7.3
 
 566ad1a80220026d05099562645ce968ff0e7c36cde22634332605bb34cc3eff        25  data           META-INF/MANIFEST.MF
 a94e834987916cfb4ca8dfa6cb068cd78b0c91346a8d3ef47509b0a6d92ee274       919  data           META-INF/accesstransformer.cfg
@@ -1104,7 +1104,7 @@ bb1aa765ba4205b63c795b949618bd827b03907fe8106e388671f1ae23ae4ab6       343  code
 73f74bbd6615f82537bbe1b80582bc5abf4a54f14eeb1f1cd75f5cc68ed8d4f5      1954  code           dev/timorousshadow/steelfront/Specs$Vehicle.class
 e1a48799808947990563f383cdf41823641193d61f40673da34bd47ea64c3059       470  code           dev/timorousshadow/steelfront/Specs$Zone.class
 8b93b982357f5f30876547dce1fad18e8f216a491ad30c503331ce0e77a2868d      4753  code           dev/timorousshadow/steelfront/Specs.class
-2116ffb832d66a4314d2b4bb234cd972831ed99a12334cc80cf797a1e1fa34ae      2819  code           dev/timorousshadow/steelfront/Steelfront.class
+be0d5b20c165feb662d45925033e641b550d8fb0ea914409212dd788495e5e6f      2856  code           dev/timorousshadow/steelfront/Steelfront.class
 22177efd0dfba2f303d6b9b495760e84696fdb1b619881c19cf515dbefbd1a13      1798  code           dev/timorousshadow/steelfront/ballistics/Armor$Entry.class
 ea427ee0c5a9cd7d6528308a7837d92d0f2b382d038bb034ea86ee3987021434      1361  code           dev/timorousshadow/steelfront/ballistics/Armor$Module.class
 fd53efb872367becd2c3d83689b880e1329e3c681aa12331f95759213e01d36c      1201  code           dev/timorousshadow/steelfront/ballistics/Armor$Outcome.class
@@ -1151,8 +1151,8 @@ df5ee18062654ccc123a202361b340ea850d87fada981711e3996883870ad4bc     11617  code
 9a8bb0bdde4a0cec98d5f3a8fdb9776c715ee8f293186ba86a3b3666bd130e51     22618  code           dev/timorousshadow/steelfront/client/GearScreen.class
 7e05f1f75e3f97d52655f655a9208bb3c5966bab720e935f2ae80dab1051536d      5121  code           dev/timorousshadow/steelfront/client/GunControl.class
 cca26f36547f5e60b26e41a5fb05f235f8bbb5ccc711c1842a1b03a0e4232012     16638  code           dev/timorousshadow/steelfront/client/GunHud.class
-8be583523f25f622039f428c5dd50bb86db2970941d9a78c13e9d1fc13d81e7a      8093  code           dev/timorousshadow/steelfront/client/GunKeys$Inner.class
-314b9ff67a16fa4a17c5af60602a30c8d0a2577665b6f017ffbcf029576f6e4d      3699  code           dev/timorousshadow/steelfront/client/GunKeys.class
+064400b17a41db607b00cb97405d29b86c9ae1d8214f1bdb2c37305bc3edc731      8093  code           dev/timorousshadow/steelfront/client/GunKeys$Inner.class
+4f7bce990a6a9fbb97c22bb60ee80ee11e8b2191a1994e98040c20b6d2dbbfef      4667  code           dev/timorousshadow/steelfront/client/GunKeys.class
 42cf8e18bf0b4692af7d03c8adb8467a66983ea04602aa190f715da7f855801b       985  code           dev/timorousshadow/steelfront/client/GunTips$1.class
 ceee3567c0515e34b0b655e6eda9d5fa4a71bd416c2f258b54b6cd28b59a47de     19813  code           dev/timorousshadow/steelfront/client/GunTips.class
 80289d80969bfba332087ed2aa5e05074172e6ced5f906f5e2db75cdd10f509e     10761  code           dev/timorousshadow/steelfront/client/HomeScreen.class
@@ -1206,7 +1206,7 @@ e14c3acf2b8671a2502f99d88ebaf90c57b36b4309bb43ecb065260474632a71     43840  code
 377dc1e560cd75392dd4badcff24da11a3604ea222c1ece8cbcf8212e6523961      8259  code           dev/timorousshadow/steelfront/client/Roster.class
 396e59517843a06f132ba625f20957fc3d73c558ed815efbce9219969ea3be2e      4265  code           dev/timorousshadow/steelfront/client/RotorRenderer.class
 e2911ccdefc998b824047726c5d765fb50346d573da66e0986d666392ceace5c      5286  code           dev/timorousshadow/steelfront/client/RoundRenderer.class
-64ce3f8fd58598c0a1f594a3be38ebb86fbd2ac051ae71ca3f6609afd57ffeb6      4097  code           dev/timorousshadow/steelfront/client/Settings.class
+ec2a1868633597e1f3785933290035b282d6c5ec42d31c9c7f67a95deb2cde14      4118  code           dev/timorousshadow/steelfront/client/Settings.class
 6381b1fdc483b9e8a5af3da82042b2a99e8c2df77a500d529e2a11397292b11c      2913  code           dev/timorousshadow/steelfront/client/SettingsScreen$Toggle.class
 d439ab6ec24e4cbd2ca70906e507a59ebf8eaf8974bc8def360639ecc49e4715      8621  code           dev/timorousshadow/steelfront/client/SettingsScreen.class
 9b2be47b1b0d56bdb8a6eda69d88d0e21fd48581279808cdaa3ef7277c04ede5      3755  code           dev/timorousshadow/steelfront/client/Skin$Events.class
@@ -1216,7 +1216,7 @@ d439ab6ec24e4cbd2ca70906e507a59ebf8eaf8974bc8def360639ecc49e4715      8621  code
 2fd08ec0d3b655569e7352d40f1bae247dc4e9954bf1aad91d024955d1c8d425      1819  code           dev/timorousshadow/steelfront/client/Tips$Row.class
 a7d34c7a6fb9f9fe32321a3e31b2fcd99cc01bf8b45c6b1dfc012a4a800e493c     20576  code           dev/timorousshadow/steelfront/client/Tips.class
 b8a19827af7c06ed35f5ccc9f0241653bb55f056bf58d0067a611f2577291f79      5113  code           dev/timorousshadow/steelfront/client/Trails.class
-8104122bcd0957f1525e2c8520c7f45bdedb671043f371c26dda5db289edcd84     10457  code           dev/timorousshadow/steelfront/client/Vault.class
+48772450bcc2e449cb0f1f77f3060a9216c6f34724001d6ff3561eba2830b8e4     10488  code           dev/timorousshadow/steelfront/client/Vault.class
 645982ef2f43a0fa459a6aed418ded9e24465f5ed3bbef1c89b9cfbe552aa498     12834  code           dev/timorousshadow/steelfront/client/VehicleControl.class
 8ddd05668eeb53378d324773c22caf2e3918837f05c3410a644ce3bb6f4f403b     11430  code           dev/timorousshadow/steelfront/client/VehicleRenderer.class
 91de40c2dc51bcaaa31632503113eddafaa53e7aa7e51752728695339ea74c1b     12742  code           dev/timorousshadow/steelfront/client/VehicleScreen.class
@@ -1258,7 +1258,7 @@ ae2e3fe5a15cdfeb4e02ce572ebcad10cd9ab63c254832feed300fc260af54d4      7897  code
 fdd3688a29896473ec638c5e32971980df6cf87f08293c3b18995fc6d08d2728       696  code           dev/timorousshadow/steelfront/essentials/Commands$Act.class
 eae6b2cc04cfac55f344c579df9daefefefcbf68537f700fb4a4f858267e4dc9      1459  code           dev/timorousshadow/steelfront/essentials/Commands$Ask.class
 088b724aa61b72b16cc66193cd5d005f4e8e1382d16edfe9367bb27ac6a991b1      1730  code           dev/timorousshadow/steelfront/essentials/Commands$Kit.class
-9677b308c2e17567368ecb8ee2b7fec049cbca98c00ade8b2d038929a725faea     14235  code           dev/timorousshadow/steelfront/essentials/Commands.class
+945c64b637905ad86e1af057c98d8e5187669e6d20d8acf585aa9668254089be     15247  code           dev/timorousshadow/steelfront/essentials/Commands.class
 e86bc0eb13463afb172ad1ccc2793a916c88256edbbf2d1e97453912ab24c81a      6119  code           dev/timorousshadow/steelfront/essentials/Panel.class
 03d92c2a33bb2acdcb26843926d9e0236e299baaeb120d442e77305079e0fcc8      1121  code           dev/timorousshadow/steelfront/essentials/Pockets.class
 3af77d63a76c66d7a71f7a7d781a63a8126a2c003fb82e5790d6426eb58f4e21       985  code           dev/timorousshadow/steelfront/essentials/Records$Person.class
@@ -1341,8 +1341,8 @@ db5244789b6f24511df9c5ac0641205f91295f5f3f18409360ec15aad9432695       583  code
 5af74d7c2938e26bc49567e4097e97a0ca97c310a036ab855a1d4d1d34dc4f95      1252  code           dev/timorousshadow/steelfront/launch/SocketEntity$2.class
 0b6b5726af1c3f2b5eb83e28ae8c314cabfac60cdeeb7b1a6686c6b5434cb26d      2059  code           dev/timorousshadow/steelfront/launch/SocketEntity$3.class
 ccd7c580cbed82b519e1c1c9b4e231bd8d8fd74469d46740415968b7616cb8eb      4410  code           dev/timorousshadow/steelfront/launch/SocketEntity.class
-962e94b45a1ed812e9f9e2edf22bb590459588fe4629b19c322dbfbc8afc37ce       456  code           dev/timorousshadow/steelfront/lock/Gate$Guest.class
-f5f2841b2239fd75e3d21e2d5a4df55088f26e4f7676c382f8b4d841f9ddea99      2914  code           dev/timorousshadow/steelfront/lock/Gate.class
+50e26473bbd37305364f88cd5b56237d37848b3c0a4a36eb74c2a07bf80c9720       524  code           dev/timorousshadow/steelfront/lock/Gate$Guest.class
+5476de814ad98d0043fc9f3be9ef4a8b608e8db7d3a31ab40f5d279d5da8760e      4252  code           dev/timorousshadow/steelfront/lock/Gate.class
 71ba5cc7494a9f8df21e0f713c7a457d4c61261c9cd081fbe983dcb18ccbbffe      5293  code           dev/timorousshadow/steelfront/lock/Seal.class
 fba1e9c351ae230efca6b2f1a90941e16407a6f6a0da139c7307b4d8aa2edecb       928  code           dev/timorousshadow/steelfront/medical/Injuries.class
 33e704c58f57120322c683b6c956eb669e669cc19e3723f6756a49dcccdaf5ce      1827  code           dev/timorousshadow/steelfront/medical/Medical$Care.class
@@ -1395,7 +1395,7 @@ df5ac75028ca861fea04596eabbfcb2812202ba463be4a77afcdd09d9c4e30c2       734  code
 13e94a2ec34308f12e1f8ab8f4744b39aaa720fefc31f0212a65d1692de05b9f      2496  code           dev/timorousshadow/steelfront/net/ReactorPacket.class
 17c33f7978f1bb235266cf6cfa189328c3ac325ff0fea6c474db2df937e1263d      2620  code           dev/timorousshadow/steelfront/net/SealPackets$Answer.class
 d9cd4dea0fb7ba5f89eab56790af9b8da597f9f829c2c8f4d5a3117f0641672b      2423  code           dev/timorousshadow/steelfront/net/SealPackets$Challenge.class
-22bf3babd90d02b207923f54a94087dbef21e37bcc94e316985b3cb231c8bbb4      1703  code           dev/timorousshadow/steelfront/net/SealPackets$Open.class
+07796dc7736eb9c64ed35ecd4219d1eb3ba083cfada31a1c2824c30709eb9ed1      2121  code           dev/timorousshadow/steelfront/net/SealPackets$Open.class
 45629e5594617820cb03f73c39c4b53bbfe2353656edd94c062cb2f443013466      1601  code           dev/timorousshadow/steelfront/net/SealPackets$Proof.class
 666c90abdd9caeb2f367c3b3d41e9475ce6587b16775757bf677890c2b08761a       513  code           dev/timorousshadow/steelfront/net/SealPackets.class
 b4e09030f4d24392ac0004df0191608934110077436fa76e9f306b8360ae5169       479  code           dev/timorousshadow/steelfront/net/StrikePacket$Live.class
@@ -1408,8 +1408,8 @@ e57488addf76fb8188fa969a98ae47463dd7797ca1c2255f184093151cb057cc       778  code
 eea7dc5e53d832b4c7846c8c1f91cc498a1347edb31ab9b5421c7b1b7206c955       703  code           dev/timorousshadow/steelfront/nuclear/DisplayBlock$1.class
 301d4f7f2ec96b07109fc86efbe683289fb4b6a6b45d613ce317daa7d4873bbb      6784  code           dev/timorousshadow/steelfront/nuclear/DisplayBlock.class
 d640668d7e1b5aea2c1e757b114a5558b70bf0feee1c3d2c0db2e62540d850d8      4006  code           dev/timorousshadow/steelfront/nuclear/DisplayEntity.class
-3fa07f762bd91988e9ae899bc7bda5964616c02f8c713d3124667d557b634c55      1564  code           dev/timorousshadow/steelfront/nuclear/Fallout$Zone.class
-3682a91b075f36bc696658065c18b1563d1cdbfe71c25342be43fc47dd313078      3892  code           dev/timorousshadow/steelfront/nuclear/Fallout.class
+580d4fc3014625b6d9bdd1c62de5a4237f7fcfed8a230a76e3b7d8a9960c53b9      2068  code           dev/timorousshadow/steelfront/nuclear/Fallout$Zone.class
+c2667c5658233ed7eb296449b247ae66b1ea8746760e2de6c6b91c0239513308      4862  code           dev/timorousshadow/steelfront/nuclear/Fallout.class
 f8e756a922d0dcd5aa9ff64501b0ee153da88c1ab81fd7d4c07d0198da55a5e7      2587  code           dev/timorousshadow/steelfront/nuclear/Nuke.class
 c28631d7519ccca24be306e124cc89f722ae0f7a0bd7ac18dd3fc2d7dac96887      4004  code           dev/timorousshadow/steelfront/nuclear/Radiation.class
 d702bb1a2f4701320fb13e5d988315f1b48e59fbf141eaf2bca51fb22935fb5b      9795  code           dev/timorousshadow/steelfront/nuclear/ReactorBlock.class
@@ -1464,7 +1464,7 @@ a2331bad1ff72d4f74efcaea744124733e0beb970225237190379a0f93c7f57a     10761  data
 723a37f2fd2fe167170d327918242f26762c7dcfe39ef7a870eb46f058d365e1      2183  data           steelfront/rounds.json
 af7dd939058977aec9ba14636acdd3d0edb25f6e8f3df436c4598c6021c3b7e3        44  data           steelfront/server.pub
 1b1a4454de9443835e6c33c6d40ae69020503b26becea4305b1c9250bf263657      8552  data           steelfront/shop.json
-11009a67077da06038cbd9fe33cb8d26025f1cd903d92525a2f58ecdf493d04a   1503137  locked models  steelfront/vault.bin
+b2e30b581c026183d84e3ef2bb9b849f895a0c61ab9989791b3d2db4f5c4cf08   1503137  locked models  steelfront/vault.bin
 5e72c08c64814d642bbce323f0dbc51165f1af112c1203603608e61993471b96      3686  data           steelfront/vehicles/a10.json
 1849df06f5297b444420d3d24d4a0a58c145e5e873e67cc1d0c66f8721ccc9cc      3740  data           steelfront/vehicles/ah1.json
 3b22a94f1a045d44a0e1ac6c50951c3e86edd2cfb1ae8fcee33a4ab3ffeff86f      3777  data           steelfront/vehicles/uh1.json

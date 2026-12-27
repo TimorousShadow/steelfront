@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.7.3, 27 December 2026
+
+- New players get 60 seconds instead of 10 to finish loading, so they aren't kicked on their first join. Until then they can't move, act or be hurt.
+- The server now tells players with an outdated game to update, instead of letting them in with old bugs.
+- The shader mod no longer uses the R, K and O keys, which Steelfront also uses. You can set new ones in Options.
+- Staff can contaminate an area with radiation for a set time, and clear it.
+
 ## 0.7.2, 27 December 2026
 
 - New commands for everyone: `/faction`, `/cosmetic`, `/store`, `/money`, `/loan` and `/auction`. `/commands` lists them all.

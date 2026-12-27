@@ -73,7 +73,7 @@ public final class Vault {
             challenge = packet.nonce();
             nonce = Seal.random(32);
             pair = Seal.pair();
-            Net.toServer(new SealPackets.Open(nonce, pair.getPublic().getEncoded()));
+            Net.toServer(new SealPackets.Open(nonce, pair.getPublic().getEncoded(), dev.timorousshadow.steelfront.Steelfront.RELEASE));
         } catch (GeneralSecurityException e) {
             leave("This Java version can't open a secure connection.");
         }

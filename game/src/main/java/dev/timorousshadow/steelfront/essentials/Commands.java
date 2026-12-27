@@ -60,11 +60,15 @@ public final class Commands {
     }
 
     static final Map<UUID, Ask> ASKED = new HashMap<>();
+    private static final Map<String, Double> RADIATION = new LinkedHashMap<>();
     private static final long HOUR = 3_600_000;
     private static final Map<String, Kit> KITS = new LinkedHashMap<>();
     private static final List<String[]> HELP = new ArrayList<>(), STAFF = new ArrayList<>();
 
     static {
+        RADIATION.put("low", 0.6);
+        RADIATION.put("dangerous", 4.0);
+        RADIATION.put("lethal", 20.0);
         KITS.put("starter", new Kit(-1, "once", Map.of(Items.IRON_SWORD, 1, Items.IRON_PICKAXE, 1, Items.IRON_AXE, 1, Items.BREAD, 16, "bandage", 4, "binoculars", 1)));
         KITS.put("daily", new Kit(24 * HOUR, "every 24 h", Map.of(Items.BREAD, 16, Items.IRON_INGOT, 8, Items.COAL, 16, "bandage", 2)));
         KITS.put("medic", new Kit(12 * HOUR, "every 12 h", Map.of("bandage", 4, "splint", 2, "tourniquet", 2)));
@@ -128,6 +132,10 @@ public final class Commands {
 
     private static String text(CommandContext<CommandSourceStack> c) {
         return null;
+    }
+
+    private static int contaminate(CommandContext<CommandSourceStack> c, String level, int minutes) throws CommandSyntaxException {
+        return 0;
     }
 
     private static String called(ServerPlayer player) {

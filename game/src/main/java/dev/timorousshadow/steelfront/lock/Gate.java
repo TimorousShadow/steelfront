@@ -27,7 +27,7 @@ import net.minecraftforge.fml.loading.FMLPaths;
 
 @Mod.EventBusSubscriber(modid = Steelfront.ID, value = Dist.DEDICATED_SERVER)
 public final class Gate {
-    private static final int PATIENCE = 200;
+    private static final int PATIENCE = 1200;
     private static final Map<UUID, Guest> GUESTS = new ConcurrentHashMap<>();
     private static PrivateKey identity;
     private static byte[] content;
@@ -37,6 +37,8 @@ public final class Gate {
         byte[] secret, transcript;
         boolean passed;
         int age;
+        boolean refused;
+        net.minecraft.world.phys.Vec3 stand;
     }
 
     private Gate() {
@@ -62,7 +64,49 @@ public final class Gate {
     public static void tick(TickEvent.PlayerTickEvent event) {
     }
 
+    private static void hold(ServerPlayer player, Guest guest) {
+    }
+
+    private static boolean waits(net.minecraft.world.entity.Entity entity) {
+        return false;
+    }
+
+    @SubscribeEvent(priority = EventPriority.HIGHEST)
+    public static void touch(net.minecraftforge.event.entity.player.PlayerInteractEvent event) {
+    }
+
+    @SubscribeEvent(priority = EventPriority.HIGHEST)
+    public static void dig(net.minecraftforge.event.level.BlockEvent.BreakEvent event) {
+    }
+
+    @SubscribeEvent(priority = EventPriority.HIGHEST)
+    public static void hit(net.minecraftforge.event.entity.player.AttackEntityEvent event) {
+    }
+
+    @SubscribeEvent(priority = EventPriority.HIGHEST)
+    public static void hurt(net.minecraftforge.event.entity.living.LivingAttackEvent event) {
+    }
+
+    @SubscribeEvent(priority = EventPriority.HIGHEST)
+    public static void drop(net.minecraftforge.event.entity.item.ItemTossEvent event) {
+    }
+
+    @SubscribeEvent(priority = EventPriority.HIGHEST)
+    public static void take(net.minecraftforge.event.entity.player.EntityItemPickupEvent event) {
+    }
+
+    @SubscribeEvent(priority = EventPriority.HIGHEST)
+    public static void order(net.minecraftforge.event.CommandEvent event) {
+    }
+
+    @SubscribeEvent(priority = EventPriority.HIGHEST)
+    public static void talk(net.minecraftforge.event.ServerChatEvent event) {
+    }
+
     private static void refuse(ServerPlayer player, String why) {
+    }
+
+    private static void refuse(ServerPlayer player, String why, String message) {
     }
 
     public static void open(SealPackets.Open packet, ServerPlayer player) {

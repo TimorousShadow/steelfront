@@ -28,12 +28,28 @@ public class GunKeys {
         settled = true;
         GunHud.quiet();
         Inner.unbind();
+        shaders();
         if (Settings.get().gunKeys) {
             return;
         }
         Settings.get().gunKeys = true;
         Settings.save();
         Inner.settle();
+    }
+
+    private static void shaders() {
+        if (Settings.get().shaderKeys) {
+            return;
+        }
+        Settings.get().shaderKeys = true;
+        Settings.save();
+        for (KeyMapping key : Minecraft.getInstance().options.keyMappings) {
+            if (key.getName().startsWith("iris.keybind.") && key.isDefault()) {
+                key.setKey(InputConstants.UNKNOWN);
+            }
+        }
+        KeyMapping.resetMapping();
+        Minecraft.getInstance().options.save();
     }
 
     public static void start() {
