@@ -11,7 +11,7 @@ $local = Get-Content $list -Raw -Encoding UTF8
 $web = New-Object System.Net.WebClient
 $web.Headers.Add('User-Agent', 'steelfront-check')
 $web.Encoding = [System.Text.Encoding]::UTF8
-$live = $web.DownloadString('https://mc.timorousshadow.xyz/launcher/manifest.json')
+$live = $web.DownloadString('https://steelfront.xyz/launcher/manifest.json')
 if (($live -replace "`r", '') -ne ($local -replace "`r", '')) {
     Write-Host 'The list on the server is different from the one in this copy of the repo. Get the latest version of the repo.' -ForegroundColor Yellow
 }

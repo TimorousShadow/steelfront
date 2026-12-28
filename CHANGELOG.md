@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.9.7, 28 December 2026
+
+- Steelfront moved to steelfront.xyz: `play`, `songs`, `wiki` and `panel` each have their own address. The old address still works, and your explored map is kept.
+- Players link a Discord account once before they can play. Discord shares the ID and username with us and adds the player to the Steelfront Discord server. We save the ID, the username and the link.
+- Fresh and older food of the same kind stack in one click. The stack keeps the older date.
+- New launchers for Windows, Mac and Linux that use the new address. Older launchers keep working.
+
 ## 0.9.6, 28 December 2026
 
 - Jukeboxes play songs from a shared library, in time for everyone within 48 blocks. Speakers on the same land join in. Music discs still work.

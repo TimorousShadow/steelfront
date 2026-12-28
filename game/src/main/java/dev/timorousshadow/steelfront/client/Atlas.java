@@ -80,7 +80,7 @@ public final class Atlas {
 
     private static Path open(Minecraft mc) {
         if (home == null) {
-            String server = mc.getCurrentServer() == null ? "single" : mc.getCurrentServer().ip;
+            String server = mc.getCurrentServer() == null ? "single" : mc.getCurrentServer().ip.replaceFirst("^(play\\.)?steelfront\\.xyz", "mc.timorousshadow.xyz");
             BlockPos spawn = mc.level.getSharedSpawnPos();
             home = FMLPaths.GAMEDIR.get().resolve("steelfront-map").resolve((server + "_" + spawn.getX() + "_" + spawn.getZ()).replaceAll("[^A-Za-z0-9_-]", "-"));
             POINTS.clear();

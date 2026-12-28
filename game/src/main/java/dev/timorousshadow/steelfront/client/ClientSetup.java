@@ -101,6 +101,7 @@ public final class ClientSetup {
         dev.timorousshadow.steelfront.net.NoticePacket.listener = Notice::receive;
         dev.timorousshadow.steelfront.net.FeedPacket.listener = KillFeed::receive;
         Jukebox.load();
+        dev.timorousshadow.steelfront.net.LinkPacket.listener = LinkScreen::receive;
         dev.timorousshadow.steelfront.net.MovePacket.listener = HomeScreen::move;
         dev.timorousshadow.steelfront.net.FxPacket.listener = Fx::play;
         dev.timorousshadow.steelfront.nuclear.ReactorBlock.open = pos -> Minecraft.getInstance().setScreen(new ReactorScreen(pos));
@@ -205,6 +206,7 @@ public final class ClientSetup {
             Minecraft mc = Minecraft.getInstance();
             LocalPlayer player = mc.player;
             if (event.phase == TickEvent.Phase.END) {
+                LinkScreen.tick(Minecraft.getInstance());
                 Jukebox.tick();
             }
             if (event.phase != TickEvent.Phase.END || player == null || mc.level == null || mc.isPaused()) {

@@ -1,5 +1,37 @@
 [
  {
+  "version": "0.9.7",
+  "date": "December 2026",
+  "title": "New address and Discord accounts",
+  "notes": [
+   {
+    "icon": "minecraft:compass",
+    "title": "New address",
+    "text": "Steelfront is now at steelfront.xyz. The Play button takes you there by itself, and you keep your explored map."
+   },
+   {
+    "icon": "minecraft:name_tag",
+    "title": "Link your Discord",
+    "text": "You need a linked Discord account to play. You do it once, and it adds you to our Discord server."
+   },
+   {
+    "icon": "minecraft:jukebox",
+    "title": "Songs page",
+    "text": "The music library is now at songs.steelfront.xyz. Use /music upload to add a song."
+   },
+   {
+    "icon": "minecraft:book",
+    "title": "Wiki",
+    "text": "Find every guide and recipe at wiki.steelfront.xyz, or type /wiki."
+   },
+   {
+    "icon": "minecraft:cooked_beef",
+    "title": "Food stacks properly",
+    "text": "Fresh and older food of the same kind now stack in one click. The stack keeps the older date."
+   }
+  ]
+ },
+ {
   "version": "0.9.6",
   "date": "December 2026",
   "title": "Jukeboxes and random teleport",

@@ -556,6 +556,7 @@ lock/Gate.drop
 lock/Gate.hit
 lock/Gate.hold
 lock/Gate.hurt
+lock/Gate.link
 lock/Gate.login
 lock/Gate.logout
 lock/Gate.open
@@ -569,6 +570,10 @@ lock/Gate.talk
 lock/Gate.tick
 lock/Gate.touch
 lock/Gate.waits
+lock/Link.ask
+lock/Link.commands
+lock/Link.look
+lock/Link.send
 medical/Injuries.hurt
 medical/Injuries.treat
 music/Music.commands

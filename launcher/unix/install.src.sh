@@ -2,7 +2,7 @@
 set -euo pipefail
 
 main() {
-  local site="https://mc.timorousshadow.xyz/install"
+  local site="https://steelfront.xyz/install"
   local jar_sum="@JAR@"
   local base="https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jre"
   local system machine url sum root bin

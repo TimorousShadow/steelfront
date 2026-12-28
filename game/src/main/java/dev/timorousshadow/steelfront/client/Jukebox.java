@@ -38,7 +38,7 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
 public final class Jukebox {
-    private static final String FROM = System.getProperty("steelfront.music", "https://mc.timorousshadow.xyz/music/file/");
+    private static final String FROM = System.getProperty("steelfront.music", "https://songs.steelfront.xyz/music/file/");
     private static final long MOST = 12 << 20, KEEP = 300L << 20;
     private static final int NEAR = 52, FAR = 60, VOICES = 4;
     private static final ExecutorService WORK = Executors.newSingleThreadExecutor(r -> {

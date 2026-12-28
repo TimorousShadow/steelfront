@@ -6,7 +6,7 @@ use std::io::{Read, Write};
 use std::path::{Component, Path, PathBuf};
 use std::time::Duration;
 
-pub const HOST: &str = "mc.timorousshadow.xyz";
+pub const HOST: &str = "steelfront.xyz";
 const RELEASE: &[u8; 32] = include_bytes!("release.pub");
 
 #[derive(Clone, Deserialize)]

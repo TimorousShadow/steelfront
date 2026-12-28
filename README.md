@@ -6,7 +6,7 @@
 </p>
 
 <p align="center">
-  <a href="https://mc.timorousshadow.xyz/install">Install</a> ·
+  <a href="https://steelfront.xyz/install">Install</a> ·
   <a href="DOWNLOADS.md">Every download</a> ·
   <a href="launcher">Launcher source</a> ·
   <a href="game">Game source</a> ·
@@ -27,14 +27,14 @@
 <h2><img src="media/head-join.png" height="35" alt="Join the server"></h2>
 
 1. Install the [official Minecraft launcher](https://www.minecraft.net/download) and sign in once. You need Minecraft: Java Edition.
-2. Get the Steelfront launcher from [mc.timorousshadow.xyz/install](https://mc.timorousshadow.xyz/install). On Mac and Linux, run `curl -fsSL https://mc.timorousshadow.xyz/install/install.sh | bash` instead ([read it first](launcher/unix/install.sh)).
+2. Get the Steelfront launcher from [steelfront.xyz/install](https://steelfront.xyz/install). On Mac and Linux, run `curl -fsSL https://steelfront.xyz/install/install.sh | bash` instead ([read it first](launcher/unix/install.sh)).
 3. Press **Install**, then press **Play** in the Minecraft launcher that opens.
 
 Windows warns about an unknown publisher because the launcher isn't signed with a paid certificate. You can compare its SHA-256 with the one in [DOWNLOADS.md](DOWNLOADS.md), or [build it yourself](launcher/README.md).
 
 <h2><img src="media/head-download.png" height="35" alt="What you download"></h2>
 
-<p align="center"><img src="media/how.png" alt="The launcher gets a signed list from mc.timorousshadow.xyz, downloads each file from its official source, checks its SHA-256, and installs into two folders"></p>
+<p align="center"><img src="media/how.png" alt="The launcher gets a signed list from steelfront.xyz, downloads each file from its official source, checks its SHA-256, and installs into two folders"></p>
 
 Only one file is ours: `steelfront.jar`. The rest comes straight from the people who make it. [DOWNLOADS.md](DOWNLOADS.md) lists every file with its size, link and SHA-256.
 
@@ -46,7 +46,7 @@ Only one file is ours: `steelfront.jar`. The rest comes straight from the people
 | **Changes** | In `%APPDATA%\.minecraft`, it installs Forge and adds a profile called Steelfront. It first saves a copy of your profile list as `launcher_profiles.json.before-steelfront` |
 | **Moves** | Mods you add to the Steelfront folder yourself go to `removed mods`. It doesn't touch your other mod folders |
 | **Reads** | How much memory your PC has, to pick the settings, and whether the Minecraft launcher is open |
-| **Contacts** | `mc.timorousshadow.xyz`, plus Modrinth, Forge and GitHub for downloads. The Forge installer also contacts Mojang |
+| **Contacts** | `steelfront.xyz`, plus Modrinth, Forge and GitHub for downloads. The Forge installer also contacts Mojang |
 
 It has no ads, analytics or background service, and it never asks for a password. You sign in inside Minecraft's own launcher.
 

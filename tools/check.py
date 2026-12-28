@@ -9,7 +9,7 @@ from pathlib import Path
 
 root = Path(__file__).resolve().parent.parent
 kept = root / 'launcher/dist/launcher'
-host = 'https://mc.timorousshadow.xyz/'
+host = 'https://steelfront.xyz/'
 
 
 def get(url):

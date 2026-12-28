@@ -27,7 +27,7 @@ import net.minecraftforge.fml.loading.FMLPaths;
 
 @Mod.EventBusSubscriber(modid = Steelfront.ID, value = Dist.DEDICATED_SERVER)
 public final class Gate {
-    private static final int PATIENCE = 1200;
+    private static final int PATIENCE = 1200, LINKING = 12000;
     private static final Map<UUID, Guest> GUESTS = new ConcurrentHashMap<>();
     private static PrivateKey identity;
     private static byte[] content;
@@ -35,8 +35,8 @@ public final class Gate {
     private static final class Guest {
         final byte[] challenge = Seal.random(32);
         byte[] secret, transcript;
-        boolean passed;
-        int age;
+        boolean passed, linked;
+        int age, wait;
         boolean refused;
         net.minecraft.world.phys.Vec3 stand;
     }
@@ -62,6 +62,9 @@ public final class Gate {
 
     @SubscribeEvent
     public static void tick(TickEvent.PlayerTickEvent event) {
+    }
+
+    private static void link(ServerPlayer player, Guest guest) {
     }
 
     private static void hold(ServerPlayer player, Guest guest) {

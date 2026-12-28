@@ -23,7 +23,7 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraftforge.fml.ModList;
 
 public class HomeScreen extends Screen {
-    public static final String ADDRESS = "mc.timorousshadow.xyz";
+    public static final String ADDRESS = "play.steelfront.xyz";
     private static final ResourceLocation BACK = Steelfront.id("textures/home/back.png");
     private static final ResourceLocation TITLE = Steelfront.id("textures/home/title.png");
     private static final String[] NAMES = {"PLAY", "OPTIONS", "QUIT"};

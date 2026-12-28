@@ -1,4 +1,4 @@
-# Downloads in version 0.9.6
+# Downloads in version 0.9.7
 
 Everything the launcher can put on your PC, with the exact file it accepts. A file with any other SHA-256 is refused.
 
@@ -6,7 +6,7 @@ This page is generated from [`manifest.json`](launcher/dist/launcher/manifest.js
 
 | File | What it is | Size | Downloaded from |
 |---|---|---|---|
-| Steelfront | The game itself. Source in [`game/`](game) | 14.2 MB | mc.timorousshadow.xyz |
+| Steelfront | The game itself. Source in [`game/`](game) | 14.2 MB | steelfront.xyz |
 | [Embeddium](https://modrinth.com/mod/embeddium) | Faster rendering | 1.3 MB | cdn.modrinth.com |
 | [Oculus](https://modrinth.com/mod/oculus) | Shader support | 2.7 MB | cdn.modrinth.com |
 | [FerriteCore](https://modrinth.com/mod/ferrite-core) | Uses less memory | 120 KB | cdn.modrinth.com |
@@ -24,7 +24,7 @@ The Forge installer also downloads the libraries Forge needs, from Forge's and M
 ## SHA-256
 
 ```text
-cbbc14aa087205be1baf557e861c344bf735d081be4a28154aa4c3a4a82d0658  mods/steelfront.jar
+1dc1c50111bd3407748ba6f00bdb9520d032cc9b0eb72c5df3d275c04baaf163  mods/steelfront.jar
 eed3d1325f2acc2fd4e69bb495e5ccb91d962126ac5330f0582ebc2a3daf47fb  mods/embeddium.jar
 0945df0cba0f62b3901dd80c3268e5311b770ece78c78037a45db12ac0425fef  mods/oculus.jar
 9c2c9396a49e796d88497758caa4637d2bcbb433c318e2dd9cebcffbaf0f6c54  mods/ferritecore.jar
@@ -36,14 +36,14 @@ fdf5728ac785c12e4dd7bf1c7b5be133ff6228674fe9ca56f5b445b775f75cc1  mods/immediate
 fed6c879e732cf7fc7bc6570ebb1def43235aa7e96f62859fbdbdbfa0b484b38  shaderpacks/ComplementaryReimagined_r5.9.3.zip
 0ebcf198609f925e0018842a79473ef74fda78534f86d82f2c0fdb26449c1fa4  Forge installer
 739d8f2fd286dc2736d55cc8c9260980baefd275ad48cda242335bb0f08e0795  Java 17
-ebaeeef86cceb78d749f67c25ce555dfa47a3b8b40056c625a7514e07fe1223f  Steelfront.exe (the Windows launcher)
-b14b350f72b5679ea9865af411f5d643255adc8bef29b9ee7dc2900043725856  steelfront-launcher.jar (the Mac and Linux launcher)
-58b0979e9152f6ac1df86c555919cc50e1c48971e34421299f6266b3a5d5f8f4  install.sh (the Mac and Linux installer)
+3ef5d245ec8c4780038b87695efe740a1ccd4040df20426c938b63c21da418af  Steelfront.exe (the Windows launcher)
+e40df8ac71558cd2fdf8ea07286c87414dd202db3c1bf589502a19e5a4cc6b51  steelfront-launcher.jar (the Mac and Linux launcher)
+63ba896d4966f6704213623f9c1cf200e1e2a6dfa62e21ed33c76ec8ef34fbc2  install.sh (the Mac and Linux installer)
 ```
 
 ## Direct links
 
-- `mods/steelfront.jar`: <https://mc.timorousshadow.xyz/launcher/steelfront-0.9.6-cbbc14aa.jar>
+- `mods/steelfront.jar`: <https://steelfront.xyz/launcher/steelfront-0.9.7-1dc1c501.jar>
 - `mods/embeddium.jar`: <https://cdn.modrinth.com/data/sk9rgfiA/versions/UTbfe5d1/embeddium-0.3.31%2Bmc1.20.1.jar>
 - `mods/oculus.jar`: <https://cdn.modrinth.com/data/GchcoXML/versions/iQ1SwGc3/oculus-mc1.20.1-1.8.0.jar>
 - `mods/ferritecore.jar`: <https://cdn.modrinth.com/data/uXXizFIs/versions/DG5Fn9Sz/ferritecore-6.0.1-forge.jar>

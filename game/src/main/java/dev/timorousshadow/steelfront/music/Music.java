@@ -76,7 +76,7 @@ public final class Music {
     }
 
     private static final int HEAR = 96, WIRE = 48, QUEUE = 50;
-    private static final String FROM = System.getProperty("steelfront.library", "http://127.0.0.1:8974"), PAGE = System.getProperty("steelfront.musicpage", "https://mc.timorousshadow.xyz/music/");
+    private static final String FROM = System.getProperty("steelfront.library", "http://127.0.0.1:8974"), PAGE = System.getProperty("steelfront.musicpage", "https://songs.steelfront.xyz/music/");
     private static final Map<GlobalPos, Deck> DECKS = new HashMap<>();
     private static final Map<UUID, Integer> LINKS = new HashMap<>();
     private static final SecureRandom RANDOM = new SecureRandom();

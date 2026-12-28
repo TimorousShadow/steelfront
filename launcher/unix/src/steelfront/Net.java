@@ -26,7 +26,7 @@ import java.util.Map;
 import java.util.function.LongConsumer;
 
 final class Net {
-    static final String HOST = "mc.timorousshadow.xyz";
+    static final String HOST = "steelfront.xyz";
     private static final HttpClient CLIENT = HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(12)).followRedirects(HttpClient.Redirect.NORMAL).build();
 
     record Remote(String path, String url, String sha256, long size) {

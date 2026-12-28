@@ -35,7 +35,7 @@ public final class WebGif {
         t.setDaemon(true);
         return t;
     });
-    private static final String FROM = System.getProperty("steelfront.media", "https://mc.timorousshadow.xyz/media/");
+    private static final String FROM = System.getProperty("steelfront.media", "https://steelfront.xyz/media/");
     private static int next;
 
     private record Film(int w, int h, int across, int down, int[] ends, BufferedImage sheet) {
