@@ -614,6 +614,573 @@
   }
  },
  {
+  "result": "pickup",
+  "count": 1,
+  "category": "Vehicles",
+  "ingredients": {
+   "steel_plate": 12,
+   "road_wheel": 4,
+   "diesel_engine": 1,
+   "machined_parts": 2,
+   "minecraft:glass": 4
+  }
+ },
+ {
+  "result": "cargo_truck",
+  "count": 1,
+  "category": "Vehicles",
+  "ingredients": {
+   "steel_plate": 20,
+   "road_wheel": 6,
+   "diesel_engine": 1,
+   "machined_parts": 4,
+   "minecraft:glass": 4,
+   "minecraft:white_wool": 6
+  }
+ },
+ {
+  "result": "fuel_tanker",
+  "count": 1,
+  "category": "Vehicles",
+  "ingredients": {
+   "steel_plate": 26,
+   "road_wheel": 6,
+   "diesel_engine": 1,
+   "machined_parts": 4,
+   "valve": 2,
+   "minecraft:glass": 4
+  }
+ },
+ {
+  "result": "ambulance",
+  "count": 1,
+  "category": "Vehicles",
+  "ingredients": {
+   "steel_plate": 16,
+   "road_wheel": 4,
+   "diesel_engine": 1,
+   "machined_parts": 4,
+   "electronics": 1,
+   "minecraft:glass": 4
+  }
+ },
+ {
+  "result": "fire_engine",
+  "count": 1,
+  "category": "Vehicles",
+  "ingredients": {
+   "steel_plate": 24,
+   "road_wheel": 6,
+   "diesel_engine": 1,
+   "machined_parts": 6,
+   "valve": 4,
+   "minecraft:glass": 4
+  }
+ },
+ {
+  "result": "bulldozer",
+  "count": 1,
+  "category": "Vehicles",
+  "ingredients": {
+   "steel_plate": 32,
+   "track_link": 24,
+   "diesel_engine": 1,
+   "machined_parts": 6
+  }
+ },
+ {
+  "result": "excavator",
+  "count": 1,
+  "category": "Vehicles",
+  "ingredients": {
+   "steel_plate": 32,
+   "track_link": 24,
+   "diesel_engine": 1,
+   "machined_parts": 8,
+   "servo": 2
+  }
+ },
+ {
+  "result": "mobile_crane",
+  "count": 1,
+  "category": "Vehicles",
+  "ingredients": {
+   "steel_plate": 36,
+   "road_wheel": 8,
+   "diesel_engine": 1,
+   "machined_parts": 8,
+   "servo": 2
+  }
+ },
+ {
+  "result": "forklift",
+  "count": 1,
+  "category": "Vehicles",
+  "ingredients": {
+   "steel_plate": 8,
+   "road_wheel": 4,
+   "diesel_engine": 1,
+   "machined_parts": 2,
+   "servo": 1
+  }
+ },
+ {
+  "result": "quad_bike",
+  "count": 1,
+  "category": "Vehicles",
+  "ingredients": {
+   "steel_plate": 5,
+   "road_wheel": 4,
+   "machined_parts": 3
+  }
+ },
+ {
+  "result": "motorbike",
+  "count": 1,
+  "category": "Vehicles",
+  "ingredients": {
+   "steel_plate": 4,
+   "road_wheel": 2,
+   "machined_parts": 4
+  }
+ },
+ {
+  "result": "bus",
+  "count": 1,
+  "category": "Vehicles",
+  "ingredients": {
+   "steel_plate": 30,
+   "road_wheel": 6,
+   "diesel_engine": 1,
+   "machined_parts": 4,
+   "minecraft:glass": 16
+  }
+ },
+ {
+  "result": "snow_plough",
+  "count": 1,
+  "category": "Vehicles",
+  "ingredients": {
+   "steel_plate": 26,
+   "road_wheel": 6,
+   "diesel_engine": 1,
+   "machined_parts": 4,
+   "minecraft:glass": 4
+  }
+ },
+ {
+  "result": "recovery_vehicle",
+  "count": 1,
+  "category": "Vehicles",
+  "ingredients": {
+   "steel_plate": 30,
+   "road_wheel": 6,
+   "diesel_engine": 1,
+   "machined_parts": 8,
+   "servo": 2
+  }
+ },
+ {
+  "result": "mobile_workshop",
+  "count": 1,
+  "category": "Vehicles",
+  "ingredients": {
+   "steel_plate": 26,
+   "road_wheel": 6,
+   "diesel_engine": 1,
+   "machined_parts": 12,
+   "electronics": 2
+  }
+ },
+ {
+  "result": "bridge_layer",
+  "count": 1,
+  "category": "Vehicles",
+  "ingredients": {
+   "steel_plate": 48,
+   "track_link": 28,
+   "diesel_engine": 1,
+   "machined_parts": 8,
+   "servo": 4
+  }
+ },
+ {
+  "result": "command_van",
+  "count": 1,
+  "category": "Vehicles",
+  "ingredients": {
+   "steel_plate": 16,
+   "road_wheel": 4,
+   "diesel_engine": 1,
+   "machined_parts": 4,
+   "electronics": 4,
+   "display_panel": 2
+  }
+ },
+ {
+  "result": "camper_van",
+  "count": 1,
+  "category": "Vehicles",
+  "ingredients": {
+   "steel_plate": 16,
+   "road_wheel": 4,
+   "diesel_engine": 1,
+   "machined_parts": 2,
+   "minecraft:glass": 6,
+   "minecraft:red_bed": 1
+  }
+ },
+ {
+  "result": "dirt_buggy",
+  "count": 1,
+  "category": "Vehicles",
+  "ingredients": {
+   "steel_plate": 8,
+   "road_wheel": 4,
+   "machined_parts": 4
+  }
+ },
+ {
+  "result": "tractor",
+  "count": 1,
+  "category": "Vehicles",
+  "ingredients": {
+   "steel_plate": 12,
+   "road_wheel": 4,
+   "diesel_engine": 1,
+   "machined_parts": 4
+  }
+ },
+ {
+  "result": "combine_harvester",
+  "count": 1,
+  "category": "Vehicles",
+  "ingredients": {
+   "steel_plate": 28,
+   "road_wheel": 4,
+   "diesel_engine": 1,
+   "machined_parts": 10
+  }
+ },
+ {
+  "result": "trailer_flatbed",
+  "count": 1,
+  "category": "Vehicles",
+  "ingredients": {
+   "steel_plate": 12,
+   "road_wheel": 4
+  }
+ },
+ {
+  "result": "trailer_tank",
+  "count": 1,
+  "category": "Vehicles",
+  "ingredients": {
+   "steel_plate": 16,
+   "road_wheel": 4,
+   "valve": 1
+  }
+ },
+ {
+  "result": "trailer_livestock",
+  "count": 1,
+  "category": "Vehicles",
+  "ingredients": {
+   "steel_plate": 12,
+   "road_wheel": 4,
+   "minecraft:hay_block": 2
+  }
+ },
+ {
+  "result": "trailer_box",
+  "count": 1,
+  "category": "Vehicles",
+  "ingredients": {
+   "steel_plate": 14,
+   "road_wheel": 4
+  }
+ },
+ {
+  "result": "plough",
+  "count": 1,
+  "category": "Vehicles",
+  "ingredients": {
+   "steel_plate": 8,
+   "road_wheel": 2
+  }
+ },
+ {
+  "result": "rowing_boat",
+  "count": 1,
+  "category": "Vehicles",
+  "ingredients": {
+   "minecraft:oak_planks": 10,
+   "minecraft:stick": 4
+  }
+ },
+ {
+  "result": "speedboat",
+  "count": 1,
+  "category": "Vehicles",
+  "ingredients": {
+   "aluminium_plate": 12,
+   "diesel_engine": 1,
+   "machined_parts": 3,
+   "minecraft:glass": 2
+  }
+ },
+ {
+  "result": "trawler",
+  "count": 1,
+  "category": "Vehicles",
+  "ingredients": {
+   "steel_plate": 28,
+   "diesel_engine": 1,
+   "machined_parts": 6,
+   "minecraft:string": 16,
+   "minecraft:glass": 6
+  }
+ },
+ {
+  "result": "cargo_ship",
+  "count": 1,
+  "category": "Vehicles",
+  "ingredients": {
+   "steel_plate": 64,
+   "diesel_engine": 2,
+   "machined_parts": 12,
+   "electronics": 2,
+   "minecraft:glass": 8
+  }
+ },
+ {
+  "result": "ferry",
+  "count": 1,
+  "category": "Vehicles",
+  "ingredients": {
+   "steel_plate": 64,
+   "diesel_engine": 2,
+   "machined_parts": 16,
+   "servo": 4,
+   "minecraft:glass": 12
+  }
+ },
+ {
+  "result": "hovercraft",
+  "count": 1,
+  "category": "Vehicles",
+  "ingredients": {
+   "aluminium_plate": 20,
+   "diesel_engine": 2,
+   "machined_parts": 8,
+   "synthetic_rubber": 12,
+   "minecraft:glass": 6
+  }
+ },
+ {
+  "result": "submarine",
+  "count": 1,
+  "category": "Vehicles",
+  "ingredients": {
+   "steel_plate": 40,
+   "diesel_engine": 1,
+   "machined_parts": 10,
+   "electronics": 3,
+   "optics": 1,
+   "minecraft:glass": 6
+  }
+ },
+ {
+  "result": "diesel_locomotive",
+  "count": 1,
+  "category": "Vehicles",
+  "ingredients": {
+   "steel_plate": 48,
+   "road_wheel": 8,
+   "diesel_engine": 3,
+   "machined_parts": 12,
+   "minecraft:glass": 4
+  }
+ },
+ {
+  "result": "electric_locomotive",
+  "count": 1,
+  "category": "Vehicles",
+  "ingredients": {
+   "steel_plate": 48,
+   "road_wheel": 8,
+   "transformer": 2,
+   "copper_wire": 32,
+   "machined_parts": 12,
+   "minecraft:glass": 4
+  }
+ },
+ {
+  "result": "ore_wagon",
+  "count": 1,
+  "category": "Vehicles",
+  "ingredients": {
+   "steel_plate": 20,
+   "road_wheel": 8
+  }
+ },
+ {
+  "result": "tank_wagon",
+  "count": 1,
+  "category": "Vehicles",
+  "ingredients": {
+   "steel_plate": 24,
+   "road_wheel": 8,
+   "valve": 1
+  }
+ },
+ {
+  "result": "box_wagon",
+  "count": 1,
+  "category": "Vehicles",
+  "ingredients": {
+   "steel_plate": 20,
+   "road_wheel": 8
+  }
+ },
+ {
+  "result": "passenger_coach",
+  "count": 1,
+  "category": "Vehicles",
+  "ingredients": {
+   "steel_plate": 26,
+   "road_wheel": 8,
+   "minecraft:glass": 12,
+   "minecraft:red_wool": 6
+  }
+ },
+ {
+  "result": "weather_balloon",
+  "count": 2,
+  "category": "Field gear",
+  "ingredients": {
+   "electronics": 1,
+   "minecraft:white_wool": 1,
+   "minecraft:string": 2
+  }
+ },
+ {
+  "result": "camera_drone",
+  "count": 1,
+  "category": "Field gear",
+  "ingredients": {
+   "electronics": 2,
+   "electric_motor": 4,
+   "optics": 2
+  }
+ },
+ {
+  "result": "flight_recorder",
+  "count": 1,
+  "category": "Field gear",
+  "ingredients": {
+   "steel_plate": 3,
+   "electronics": 1,
+   "minecraft:orange_dye": 1
+  }
+ },
+ {
+  "result": "delivery_drone",
+  "count": 1,
+  "category": "Field gear",
+  "ingredients": {
+   "electronics": 2,
+   "electric_motor": 4,
+   "aluminium_plate": 4
+  }
+ },
+ {
+  "result": "light_plane",
+  "count": 1,
+  "category": "Vehicles",
+  "ingredients": {
+   "aluminium_plate": 16,
+   "diesel_engine": 1,
+   "machined_parts": 4,
+   "road_wheel": 3,
+   "minecraft:glass": 4
+  }
+ },
+ {
+  "result": "seaplane",
+  "count": 1,
+  "category": "Vehicles",
+  "ingredients": {
+   "aluminium_plate": 24,
+   "diesel_engine": 1,
+   "machined_parts": 5,
+   "synthetic_rubber": 4,
+   "minecraft:glass": 4
+  }
+ },
+ {
+  "result": "crop_duster",
+  "count": 1,
+  "category": "Vehicles",
+  "ingredients": {
+   "aluminium_plate": 20,
+   "diesel_engine": 1,
+   "machined_parts": 5,
+   "road_wheel": 2,
+   "valve": 2,
+   "minecraft:glass": 2
+  }
+ },
+ {
+  "result": "glider",
+  "count": 1,
+  "category": "Vehicles",
+  "ingredients": {
+   "aluminium_plate": 12,
+   "minecraft:white_wool": 8,
+   "machined_parts": 1,
+   "minecraft:glass": 2
+  }
+ },
+ {
+  "result": "cargo_plane",
+  "count": 1,
+  "category": "Vehicles",
+  "ingredients": {
+   "aluminium_plate": 64,
+   "diesel_engine": 4,
+   "machined_parts": 16,
+   "electronics": 4,
+   "road_wheel": 6,
+   "minecraft:glass": 6
+  }
+ },
+ {
+  "result": "rescue_helicopter",
+  "count": 1,
+  "category": "Vehicles",
+  "ingredients": {
+   "aluminium_plate": 36,
+   "diesel_engine": 2,
+   "machined_parts": 12,
+   "electronics": 3,
+   "servo": 2,
+   "minecraft:glass": 6
+  }
+ },
+ {
+  "result": "hot_air_balloon",
+  "count": 1,
+  "category": "Vehicles",
+  "ingredients": {
+   "minecraft:white_wool": 32,
+   "minecraft:string": 16,
+   "steel_pipe": 2,
+   "valve": 1,
+   "minecraft:stick": 12
+  }
+ },
+ {
   "result": "iron_plate",
   "count": 1,
   "category": "Metals",
@@ -2614,6 +3181,890 @@
   }
  },
  {
+  "result": "ration_pack",
+  "count": 2,
+  "category": "Food",
+  "ingredients": {
+   "canned_meat": 1,
+   "cheese": 1,
+   "minecraft:bread": 1,
+   "plastic_sheet": 1
+  }
+ },
+ {
+  "result": "seed_press",
+  "count": 1,
+  "category": "Machines",
+  "ingredients": {
+   "machine_frame": 1,
+   "hydraulic_cylinder": 1,
+   "steel_gear": 2
+  }
+ },
+ {
+  "result": "biofuel_still",
+  "count": 1,
+  "category": "Machines",
+  "ingredients": {
+   "machine_frame": 1,
+   "steel_pipe": 6,
+   "heat_exchanger": 1,
+   "valve": 2
+  }
+ },
+ {
+  "result": "fish_farm",
+  "count": 1,
+  "category": "Machines",
+  "ingredients": {
+   "machine_frame": 1,
+   "minecraft:glass": 6,
+   "steel_pipe": 2,
+   "electric_motor": 1
+  }
+ },
+ {
+  "result": "hydroponic_rack",
+  "count": 1,
+  "category": "Machines",
+  "ingredients": {
+   "machine_frame": 1,
+   "steel_pipe": 4,
+   "light_panel": 2,
+   "plastic_sheet": 4
+  }
+ },
+ {
+  "result": "mushroom_cellar",
+  "count": 1,
+  "category": "Machines",
+  "ingredients": {
+   "machine_frame": 1,
+   "minecraft:oak_planks": 8,
+   "steel_pipe": 1
+  }
+ },
+ {
+  "result": "canning_machine",
+  "count": 1,
+  "category": "Machines",
+  "ingredients": {
+   "machine_frame": 1,
+   "servo": 2,
+   "stainless_steel_plate": 2
+  }
+ },
+ {
+  "result": "honey_extractor",
+  "count": 1,
+  "category": "Machines",
+  "ingredients": {
+   "machine_frame": 1,
+   "electric_motor": 1,
+   "stainless_steel_plate": 2
+  }
+ },
+ {
+  "result": "cheese_press",
+  "count": 1,
+  "category": "Machines",
+  "ingredients": {
+   "machine_frame": 1,
+   "hydraulic_cylinder": 1,
+   "stainless_steel_plate": 1
+  }
+ },
+ {
+  "result": "bakery_oven",
+  "count": 1,
+  "category": "Machines",
+  "ingredients": {
+   "machine_frame": 1,
+   "minecraft:brick": 12,
+   "copper_wire": 6
+  }
+ },
+ {
+  "result": "coffee_machine",
+  "count": 1,
+  "category": "Machines",
+  "ingredients": {
+   "steel_plate": 3,
+   "copper_wire": 2,
+   "valve": 1,
+   "circuit_board": 1
+  }
+ },
+ {
+  "result": "field_kitchen",
+  "count": 1,
+  "category": "Machines",
+  "ingredients": {
+   "machine_frame": 1,
+   "stainless_steel_plate": 4,
+   "copper_wire": 6,
+   "valve": 1
+  }
+ },
+ {
+  "result": "compost_heap",
+  "count": 1,
+  "category": "Machines",
+  "ingredients": {
+   "minecraft:oak_planks": 8,
+   "steel_rod": 2
+  }
+ },
+ {
+  "result": "greenhouse_controller",
+  "count": 1,
+  "category": "Machines",
+  "ingredients": {
+   "machine_frame": 1,
+   "control_unit": 1,
+   "light_panel": 2,
+   "minecraft:glass": 4
+  }
+ },
+ {
+  "result": "drip_irrigator",
+  "count": 1,
+  "category": "Machines",
+  "ingredients": {
+   "steel_plate": 2,
+   "steel_pipe": 6,
+   "valve": 1
+  }
+ },
+ {
+  "result": "livestock_station",
+  "count": 1,
+  "category": "Machines",
+  "ingredients": {
+   "machine_frame": 1,
+   "servo": 2,
+   "steel_plate": 4
+  }
+ },
+ {
+  "result": "refrigerator",
+  "count": 1,
+  "category": "Machines",
+  "ingredients": {
+   "machine_frame": 1,
+   "heat_exchanger": 1,
+   "plastic_sheet": 4
+  }
+ },
+ {
+  "result": "cold_store",
+  "count": 1,
+  "category": "Machines",
+  "ingredients": {
+   "machine_frame": 1,
+   "heat_exchanger": 3,
+   "electric_motor": 2,
+   "plastic_sheet": 8
+  }
+ },
+ {
+  "result": "upgrade_speed",
+  "count": 1,
+  "category": "Machines",
+  "ingredients": {
+   "electronics": 1,
+   "servo": 1,
+   "steel_plate": 1
+  }
+ },
+ {
+  "result": "upgrade_saving",
+  "count": 1,
+  "category": "Machines",
+  "ingredients": {
+   "electronics": 1,
+   "capacitor": 2,
+   "steel_plate": 1
+  }
+ },
+ {
+  "result": "upgrade_silence",
+  "count": 1,
+  "category": "Machines",
+  "ingredients": {
+   "rubber_pad": 4,
+   "steel_plate": 1
+  }
+ },
+ {
+  "result": "plastic_moulder",
+  "count": 1,
+  "category": "Machines",
+  "ingredients": {
+   "machine_frame": 1,
+   "hydraulic_cylinder": 1,
+   "copper_wire": 4
+  }
+ },
+ {
+  "result": "printer_3d",
+  "count": 1,
+  "category": "Machines",
+  "ingredients": {
+   "machine_frame": 1,
+   "servo": 2,
+   "circuit_board": 2
+  }
+ },
+ {
+  "result": "laser_cutter",
+  "count": 1,
+  "category": "Machines",
+  "ingredients": {
+   "machine_frame": 1,
+   "optics": 1,
+   "transformer": 1,
+   "servo": 1
+  }
+ },
+ {
+  "result": "glass_furnace",
+  "count": 1,
+  "category": "Machines",
+  "ingredients": {
+   "machine_frame": 1,
+   "minecraft:brick": 12,
+   "copper_wire": 4
+  }
+ },
+ {
+  "result": "brick_kiln",
+  "count": 1,
+  "category": "Machines",
+  "ingredients": {
+   "machine_frame": 1,
+   "minecraft:brick": 16
+  }
+ },
+ {
+  "result": "concrete_mixer",
+  "count": 1,
+  "category": "Machines",
+  "ingredients": {
+   "machine_frame": 1,
+   "electric_motor": 1,
+   "steel_gear": 2
+  }
+ },
+ {
+  "result": "paint_mixer",
+  "count": 1,
+  "category": "Machines",
+  "ingredients": {
+   "machine_frame": 1,
+   "electric_motor": 1,
+   "steel_pipe": 2
+  }
+ },
+ {
+  "result": "textile_loom",
+  "count": 1,
+  "category": "Machines",
+  "ingredients": {
+   "machine_frame": 1,
+   "electric_motor": 1,
+   "steel_rod": 6
+  }
+ },
+ {
+  "result": "paper_mill",
+  "count": 1,
+  "category": "Machines",
+  "ingredients": {
+   "machine_frame": 1,
+   "steel_gear": 2,
+   "steel_pipe": 2
+  }
+ },
+ {
+  "result": "printing_press",
+  "count": 1,
+  "category": "Machines",
+  "ingredients": {
+   "machine_frame": 1,
+   "steel_gear": 4,
+   "rubber_pad": 2
+  }
+ },
+ {
+  "result": "freezer_unit",
+  "count": 1,
+  "category": "Machines",
+  "ingredients": {
+   "machine_frame": 1,
+   "heat_exchanger": 1,
+   "electric_motor": 1
+  }
+ },
+ {
+  "result": "air_separator",
+  "count": 1,
+  "category": "Machines",
+  "ingredients": {
+   "machine_frame": 1,
+   "heat_exchanger": 2,
+   "steel_pipe": 4,
+   "valve": 3
+  }
+ },
+ {
+  "result": "desalination_plant",
+  "count": 1,
+  "category": "Machines",
+  "ingredients": {
+   "machine_frame": 1,
+   "heat_exchanger": 2,
+   "steel_pipe": 4,
+   "filter": 2
+  }
+ },
+ {
+  "result": "water_treatment",
+  "count": 1,
+  "category": "Machines",
+  "ingredients": {
+   "machine_frame": 1,
+   "filter": 4,
+   "steel_pipe": 4,
+   "valve": 2
+  }
+ },
+ {
+  "result": "robotic_arm",
+  "count": 1,
+  "category": "Machines",
+  "ingredients": {
+   "servo": 3,
+   "steel_plate": 2,
+   "control_unit": 1
+  }
+ },
+ {
+  "result": "item_counter",
+  "count": 1,
+  "category": "Machines",
+  "ingredients": {
+   "servo": 1,
+   "steel_plate": 2,
+   "display_panel": 1
+  }
+ },
+ {
+  "result": "item_sorter",
+  "count": 1,
+  "category": "Machines",
+  "ingredients": {
+   "servo": 2,
+   "steel_plate": 3,
+   "circuit_board": 1
+  }
+ },
+ {
+  "result": "automatic_crafter",
+  "count": 1,
+  "category": "Machines",
+  "ingredients": {
+   "machine_frame": 1,
+   "servo": 2,
+   "control_unit": 1,
+   "minecraft:crafting_table": 1
+  }
+ },
+ {
+  "result": "assembly_table",
+  "count": 1,
+  "category": "Machines",
+  "ingredients": {
+   "heavy_frame": 1,
+   "servo": 4,
+   "control_unit": 2
+  }
+ },
+ {
+  "result": "vacuum_hopper",
+  "count": 1,
+  "category": "Machines",
+  "ingredients": {
+   "machine_frame": 1,
+   "electric_motor": 2,
+   "steel_pipe": 2
+  }
+ },
+ {
+  "result": "trash_compactor",
+  "count": 1,
+  "category": "Machines",
+  "ingredients": {
+   "machine_frame": 1,
+   "hydraulic_cylinder": 2
+  }
+ },
+ {
+  "result": "recycler",
+  "count": 1,
+  "category": "Machines",
+  "ingredients": {
+   "machine_frame": 1,
+   "hydraulic_cylinder": 2,
+   "servo": 1,
+   "drill_bit": 2
+  }
+ },
+ {
+  "result": "hydro_dam",
+  "count": 1,
+  "category": "Machines",
+  "ingredients": {
+   "heavy_frame": 1,
+   "control_unit": 1,
+   "turbine_blade": 8,
+   "electric_motor": 4,
+   "valve": 2
+  }
+ },
+ {
+  "result": "tidal_turbine",
+  "count": 1,
+  "category": "Machines",
+  "ingredients": {
+   "machine_frame": 1,
+   "turbine_blade": 4,
+   "electric_motor": 2,
+   "rubber_pad": 4
+  }
+ },
+ {
+  "result": "geothermal_plant",
+  "count": 1,
+  "category": "Machines",
+  "ingredients": {
+   "heavy_frame": 1,
+   "control_unit": 1,
+   "heat_exchanger": 4,
+   "turbine_blade": 6,
+   "steel_pipe": 8
+  }
+ },
+ {
+  "result": "biomass_boiler",
+  "count": 1,
+  "category": "Machines",
+  "ingredients": {
+   "machine_frame": 1,
+   "heat_exchanger": 1,
+   "steel_pipe": 4,
+   "valve": 2
+  }
+ },
+ {
+  "result": "portable_generator",
+  "count": 1,
+  "category": "Machines",
+  "ingredients": {
+   "piston": 1,
+   "electric_motor": 1,
+   "steel_plate": 3,
+   "steel_pipe": 1
+  }
+ },
+ {
+  "result": "fuel_cell",
+  "count": 1,
+  "category": "Machines",
+  "ingredients": {
+   "machine_frame": 1,
+   "filter": 4,
+   "lead_battery": 2,
+   "copper_wire": 6
+  }
+ },
+ {
+  "result": "solar_tracker",
+  "count": 1,
+  "category": "Machines",
+  "ingredients": {
+   "servo": 2,
+   "optics": 1,
+   "control_unit": 1,
+   "steel_pipe": 2
+  }
+ },
+ {
+  "result": "flywheel",
+  "count": 1,
+  "category": "Machines",
+  "ingredients": {
+   "machine_frame": 1,
+   "ball_bearing": 4,
+   "electric_motor": 2,
+   "steel_plate": 8
+  }
+ },
+ {
+  "result": "transformer_station",
+  "count": 1,
+  "category": "Machines",
+  "ingredients": {
+   "machine_frame": 1,
+   "transformer": 3,
+   "copper_wire": 12
+  }
+ },
+ {
+  "result": "circuit_breaker",
+  "count": 1,
+  "category": "Machines",
+  "ingredients": {
+   "copper_wire": 8,
+   "steel_plate": 2,
+   "relay": 2,
+   "fuse_box": 1
+  }
+ },
+ {
+  "result": "power_meter",
+  "count": 1,
+  "category": "Machines",
+  "ingredients": {
+   "copper_wire": 8,
+   "steel_plate": 2,
+   "relay": 2,
+   "display_panel": 1
+  }
+ },
+ {
+  "result": "load_priority",
+  "count": 1,
+  "category": "Machines",
+  "ingredients": {
+   "copper_wire": 8,
+   "steel_plate": 2,
+   "relay": 2,
+   "control_unit": 1
+  }
+ },
+ {
+  "result": "backup_switch",
+  "count": 1,
+  "category": "Machines",
+  "ingredients": {
+   "copper_wire": 8,
+   "steel_plate": 2,
+   "relay": 2,
+   "servo": 1
+  }
+ },
+ {
+  "result": "solar_tile",
+  "count": 1,
+  "category": "Machines",
+  "ingredients": {
+   "photovoltaic_cell": 2,
+   "ceramic_tile": 1,
+   "copper_wire": 1
+  }
+ },
+ {
+  "result": "street_light",
+  "count": 1,
+  "category": "Machines",
+  "ingredients": {
+   "steel_pipe": 2,
+   "copper_wire": 2,
+   "minecraft:glowstone_dust": 2
+  }
+ },
+ {
+  "result": "power_pylon",
+  "count": 2,
+  "category": "Machines",
+  "ingredients": {
+   "steel_rod": 8,
+   "steel_plate": 2,
+   "ceramic_tile": 2
+  }
+ },
+ {
+  "result": "isotope_target",
+  "count": 1,
+  "category": "Machines",
+  "ingredients": {
+   "molybdenum_dust": 2,
+   "aluminium_plate": 1
+  }
+ },
+ {
+  "result": "isotope_therapy",
+  "count": 1,
+  "category": "Machines",
+  "ingredients": {
+   "medical_isotope": 1,
+   "lead_plate": 1,
+   "minecraft:glass_bottle": 1
+  }
+ },
+ {
+  "result": "lake_condenser",
+  "count": 1,
+  "category": "Machines",
+  "ingredients": {
+   "machine_frame": 1,
+   "steel_pipe": 4,
+   "valve": 1
+  }
+ },
+ {
+  "result": "dome_kit",
+  "count": 1,
+  "category": "Machines",
+  "ingredients": {
+   "machine_frame": 1,
+   "servo": 2,
+   "control_unit": 1
+  }
+ },
+ {
+  "result": "emergency_tank",
+  "count": 1,
+  "category": "Machines",
+  "ingredients": {
+   "machine_frame": 1,
+   "steel_plate": 8,
+   "valve": 3
+  }
+ },
+ {
+  "result": "cleaner_robot",
+  "count": 1,
+  "category": "Machines",
+  "ingredients": {
+   "heavy_frame": 1,
+   "control_unit": 1,
+   "servo": 4,
+   "filter": 8,
+   "lead_shielding": 2
+  }
+ },
+ {
+  "result": "waste_vault",
+  "count": 1,
+  "category": "Machines",
+  "ingredients": {
+   "heavy_frame": 1,
+   "control_unit": 1,
+   "lead_shielding": 6,
+   "steel_plate": 8
+  }
+ },
+ {
+  "result": "research_reactor",
+  "count": 1,
+  "category": "Machines",
+  "ingredients": {
+   "heavy_frame": 1,
+   "control_unit": 1,
+   "lead_shielding": 4,
+   "control_rod": 2,
+   "zirconium_cladding": 2
+  }
+ },
+ {
+  "result": "laboratory",
+  "count": 1,
+  "category": "Machines",
+  "ingredients": {
+   "machine_frame": 1,
+   "optics": 1,
+   "circuit_board": 2,
+   "minecraft:glass": 4
+  }
+ },
+ {
+  "result": "fusion_core",
+  "count": 1,
+  "category": "Machines",
+  "ingredients": {
+   "heavy_frame": 1,
+   "control_unit": 4,
+   "transformer": 4,
+   "lead_shielding": 8
+  }
+ },
+ {
+  "result": "particle_detector",
+  "count": 1,
+  "category": "Machines",
+  "ingredients": {
+   "heavy_frame": 1,
+   "control_unit": 1,
+   "optics": 4,
+   "circuit_board": 6,
+   "lead_plate": 8
+  }
+ },
+ {
+  "result": "weather_station",
+  "count": 1,
+  "category": "Machines",
+  "ingredients": {
+   "machine_frame": 1,
+   "circuit_board": 1,
+   "relay": 2,
+   "copper_wire": 4
+  }
+ },
+ {
+  "result": "observatory",
+  "count": 1,
+  "category": "Machines",
+  "ingredients": {
+   "heavy_frame": 1,
+   "control_unit": 1,
+   "optics": 4,
+   "servo": 2
+  }
+ },
+ {
+  "result": "soil_lab",
+  "count": 1,
+  "category": "Machines",
+  "ingredients": {
+   "machine_frame": 1,
+   "optics": 1,
+   "circuit_board": 1
+  }
+ },
+ {
+  "result": "fusion_magnet",
+  "count": 2,
+  "category": "Machines",
+  "ingredients": {
+   "copper_wire": 32,
+   "steel_plate": 4,
+   "nickel_plate": 2
+  }
+ },
+ {
+  "result": "reactor_simulator",
+  "count": 1,
+  "category": "Machines",
+  "ingredients": {
+   "machine_frame": 1,
+   "control_unit": 2,
+   "display_panel": 2
+  }
+ },
+ {
+  "result": "harbour_crane",
+  "count": 1,
+  "category": "Machines",
+  "ingredients": {
+   "heavy_frame": 1,
+   "control_unit": 1,
+   "servo": 4,
+   "copper_wire": 8
+  }
+ },
+ {
+  "result": "lighthouse",
+  "count": 1,
+  "category": "Machines",
+  "ingredients": {
+   "minecraft:white_concrete": 8,
+   "minecraft:glowstone": 4,
+   "minecraft:glass": 4
+  }
+ },
+ {
+  "result": "buoy",
+  "count": 4,
+  "category": "Machines",
+  "ingredients": {
+   "steel_plate": 2,
+   "minecraft:glowstone_dust": 2,
+   "minecraft:red_dye": 1
+  }
+ },
+ {
+  "result": "railway_signal",
+  "count": 2,
+  "category": "Machines",
+  "ingredients": {
+   "steel_plate": 2,
+   "minecraft:redstone": 2,
+   "relay": 1
+  }
+ },
+ {
+  "result": "overhead_line",
+  "count": 8,
+  "category": "Machines",
+  "ingredients": {
+   "copper_wire": 4,
+   "steel_plate": 1
+  }
+ },
+ {
+  "result": "delivery_pad",
+  "count": 1,
+  "category": "Machines",
+  "ingredients": {
+   "steel_plate": 4,
+   "electronics": 1,
+   "minecraft:glowstone_dust": 2
+  }
+ },
+ {
+  "result": "control_tower",
+  "count": 1,
+  "category": "Machines",
+  "ingredients": {
+   "heavy_frame": 1,
+   "control_unit": 1,
+   "electronics": 4,
+   "minecraft:glass": 6
+  }
+ },
+ {
+  "result": "runway_light",
+  "count": 8,
+  "category": "Machines",
+  "ingredients": {
+   "steel_plate": 2,
+   "minecraft:glowstone_dust": 4
+  }
+ },
+ {
+  "result": "race_ring",
+  "count": 2,
+  "category": "Machines",
+  "ingredients": {
+   "steel_plate": 2,
+   "electronics": 1,
+   "minecraft:yellow_dye": 1
+  }
+ },
+ {
+  "result": "conveyor_belt",
+  "count": 8,
+  "category": "Machines",
+  "ingredients": {
+   "steel_plate": 2,
+   "rubber_pad": 2,
+   "steel_rod": 2
+  }
+ },
+ {
   "result": "power_cable",
   "count": 8,
   "category": "Machines",
@@ -2839,6 +4290,36 @@
    "steel_plate": 2,
    "minecraft:oak_planks": 4,
    "minecraft:glass": 1
+  }
+ },
+ {
+  "result": "sick_bay_bed",
+  "count": 1,
+  "category": "Medical",
+  "ingredients": {
+   "steel_rod": 4,
+   "minecraft:white_wool": 3,
+   "aluminium_plate": 2
+  }
+ },
+ {
+  "result": "operating_table",
+  "count": 1,
+  "category": "Medical",
+  "ingredients": {
+   "steel_plate": 4,
+   "hydraulic_cylinder": 1,
+   "display_panel": 1
+  }
+ },
+ {
+  "result": "decon_shower",
+  "count": 1,
+  "category": "Medical",
+  "ingredients": {
+   "steel_pipe": 4,
+   "valve": 1,
+   "steel_plate": 2
   }
  },
  {
@@ -3155,6 +4636,457 @@
    "minecraft:leather": 3,
    "minecraft:gray_dye": 1,
    "minecraft:vine": 6
+  }
+ },
+ {
+  "result": "electric_drill",
+  "count": 1,
+  "category": "Tools",
+  "ingredients": {
+   "electric_motor": 1,
+   "drill_bit": 1,
+   "lead_battery": 1,
+   "steel_plate": 2
+  }
+ },
+ {
+  "result": "chainsaw",
+  "count": 1,
+  "category": "Tools",
+  "ingredients": {
+   "electric_motor": 1,
+   "steel_gear": 2,
+   "lead_battery": 1,
+   "steel_plate": 2
+  }
+ },
+ {
+  "result": "angle_grinder",
+  "count": 1,
+  "category": "Tools",
+  "ingredients": {
+   "electric_motor": 1,
+   "tungsten_plate": 1,
+   "lead_battery": 1
+  }
+ },
+ {
+  "result": "welding_torch",
+  "count": 1,
+  "category": "Tools",
+  "ingredients": {
+   "copper_wire": 4,
+   "valve": 1,
+   "lead_battery": 1,
+   "steel_pipe": 1
+  }
+ },
+ {
+  "result": "multimeter",
+  "count": 1,
+  "category": "Tools",
+  "ingredients": {
+   "copper_wire": 4,
+   "circuit_board": 1,
+   "minecraft:glass": 1
+  }
+ },
+ {
+  "result": "pipe_inspector",
+  "count": 1,
+  "category": "Tools",
+  "ingredients": {
+   "steel_pipe": 1,
+   "circuit_board": 1,
+   "minecraft:glass": 1
+  }
+ },
+ {
+  "result": "laser_rangefinder",
+  "count": 1,
+  "category": "Tools",
+  "ingredients": {
+   "optics": 1,
+   "circuit_board": 1
+  }
+ },
+ {
+  "result": "surveyors_level",
+  "count": 1,
+  "category": "Tools",
+  "ingredients": {
+   "steel_rod": 3,
+   "minecraft:glass": 1
+  }
+ },
+ {
+  "result": "core_sampler",
+  "count": 1,
+  "category": "Tools",
+  "ingredients": {
+   "drill_bit": 1,
+   "steel_pipe": 3,
+   "circuit_board": 1
+  }
+ },
+ {
+  "result": "metal_detector",
+  "count": 1,
+  "category": "Tools",
+  "ingredients": {
+   "copper_wire": 6,
+   "circuit_board": 1,
+   "steel_rod": 2
+  }
+ },
+ {
+  "result": "handheld_radio",
+  "count": 1,
+  "category": "Tools",
+  "ingredients": {
+   "circuit_board": 1,
+   "copper_wire": 2,
+   "lead_battery": 1
+  }
+ },
+ {
+  "result": "crowbar",
+  "count": 1,
+  "category": "Tools",
+  "ingredients": {
+   "steel_rod": 3
+  }
+ },
+ {
+  "result": "bolt_cutters",
+  "count": 1,
+  "category": "Tools",
+  "ingredients": {
+   "steel_rod": 2,
+   "steel_plate": 1
+  }
+ },
+ {
+  "result": "paint_sprayer",
+  "count": 1,
+  "category": "Tools",
+  "ingredients": {
+   "steel_pipe": 1,
+   "valve": 1,
+   "minecraft:bucket": 1
+  }
+ },
+ {
+  "result": "stencil_set",
+  "count": 1,
+  "category": "Tools",
+  "ingredients": {
+   "steel_plate": 1,
+   "minecraft:black_dye": 2,
+   "minecraft:paper": 2
+  }
+ },
+ {
+  "result": "block_mover",
+  "count": 1,
+  "category": "Tools",
+  "ingredients": {
+   "hydraulic_cylinder": 2,
+   "steel_plate": 6,
+   "servo": 1
+  }
+ },
+ {
+  "result": "head_torch",
+  "count": 1,
+  "category": "Tools",
+  "ingredients": {
+   "lead_battery": 1,
+   "copper_wire": 2,
+   "minecraft:glass": 1,
+   "minecraft:leather": 1
+  }
+ },
+ {
+  "result": "grappling_hook",
+  "count": 1,
+  "category": "Tools",
+  "ingredients": {
+   "steel_rod": 3,
+   "minecraft:string": 6
+  }
+ },
+ {
+  "result": "folding_ladder",
+  "count": 1,
+  "category": "Tools",
+  "ingredients": {
+   "aluminium_plate": 3,
+   "steel_rod": 2
+  }
+ },
+ {
+  "result": "label_maker",
+  "count": 1,
+  "category": "Tools",
+  "ingredients": {
+   "steel_plate": 1,
+   "circuit_board": 1,
+   "minecraft:paper": 3
+  }
+ },
+ {
+  "result": "tool_belt",
+  "count": 1,
+  "category": "Tools",
+  "ingredients": {
+   "minecraft:leather": 6,
+   "steel_plate": 1
+  }
+ },
+ {
+  "result": "magnet",
+  "count": 1,
+  "category": "Tools",
+  "ingredients": {
+   "copper_wire": 8,
+   "minecraft:iron_ingot": 6,
+   "lead_battery": 1
+  }
+ },
+ {
+  "result": "flare",
+  "count": 4,
+  "category": "Tools",
+  "ingredients": {
+   "minecraft:paper": 1,
+   "minecraft:gunpowder": 1,
+   "minecraft:red_dye": 1
+  }
+ },
+ {
+  "result": "measuring_wheel",
+  "count": 1,
+  "category": "Tools",
+  "ingredients": {
+   "rubber_pad": 1,
+   "steel_rod": 2
+  }
+ },
+ {
+  "result": "blueprint_tablet",
+  "count": 1,
+  "category": "Tools",
+  "ingredients": {
+   "display_panel": 1,
+   "circuit_board": 2,
+   "lead_battery": 1
+  }
+ },
+ {
+  "result": "canteen",
+  "count": 1,
+  "category": "Medical",
+  "ingredients": {
+   "aluminium_plate": 2,
+   "minecraft:leather": 1
+  }
+ },
+ {
+  "result": "water_filter",
+  "count": 1,
+  "category": "Medical",
+  "ingredients": {
+   "plastic_sheet": 2,
+   "minecraft:charcoal": 4,
+   "minecraft:sand": 2
+  }
+ },
+ {
+  "result": "stretcher",
+  "count": 1,
+  "category": "Medical",
+  "ingredients": {
+   "aluminium_plate": 2,
+   "steel_rod": 2,
+   "minecraft:white_wool": 3
+  }
+ },
+ {
+  "result": "defibrillator",
+  "count": 1,
+  "category": "Medical",
+  "ingredients": {
+   "circuit_board": 2,
+   "lead_battery": 1,
+   "copper_wire": 4,
+   "plastic_sheet": 2
+  }
+ },
+ {
+  "result": "saline_bag",
+  "count": 2,
+  "category": "Medical",
+  "ingredients": {
+   "plastic_sheet": 1,
+   "minecraft:sugar": 1,
+   "minecraft:water_bucket": 1
+  }
+ },
+ {
+  "result": "antibiotics",
+  "count": 4,
+  "category": "Medical",
+  "ingredients": {
+   "minecraft:red_mushroom": 2,
+   "minecraft:brown_mushroom": 2,
+   "minecraft:sugar": 1
+  }
+ },
+ {
+  "result": "antiseptic_spray",
+  "count": 1,
+  "category": "Medical",
+  "ingredients": {
+   "aluminium_plate": 1,
+   "minecraft:sugar": 2,
+   "minecraft:glowstone_dust": 1
+  }
+ },
+ {
+  "result": "burn_cream",
+  "count": 4,
+  "category": "Medical",
+  "ingredients": {
+   "minecraft:honey_bottle": 1,
+   "minecraft:kelp": 2
+  }
+ },
+ {
+  "result": "eye_wash",
+  "count": 4,
+  "category": "Medical",
+  "ingredients": {
+   "plastic_sheet": 1,
+   "minecraft:glass_bottle": 1,
+   "minecraft:sugar": 1
+  }
+ },
+ {
+  "result": "radiation_blocker",
+  "count": 2,
+  "category": "Medical",
+  "ingredients": {
+   "iodine_tablets": 2,
+   "minecraft:glass": 1,
+   "minecraft:iron_nugget": 2
+  }
+ },
+ {
+  "result": "chelation_kit",
+  "count": 1,
+  "category": "Medical",
+  "ingredients": {
+   "iodine_tablets": 4,
+   "saline_bag": 1,
+   "plastic_sheet": 1
+  }
+ },
+ {
+  "result": "vitamin_tablets",
+  "count": 4,
+  "category": "Medical",
+  "ingredients": {
+   "minecraft:apple": 2,
+   "minecraft:carrot": 2,
+   "minecraft:sugar": 1
+  }
+ },
+ {
+  "result": "oxygen_bottle",
+  "count": 1,
+  "category": "Medical",
+  "ingredients": {
+   "steel_plate": 2,
+   "valve": 1,
+   "rubber_pad": 1
+  }
+ },
+ {
+  "result": "surgical_kit",
+  "count": 1,
+  "category": "Medical",
+  "ingredients": {
+   "steel_plate": 2,
+   "first_aid_kit": 1,
+   "minecraft:string": 4
+  }
+ },
+ {
+  "result": "cast",
+  "count": 2,
+  "category": "Medical",
+  "ingredients": {
+   "minecraft:bone_meal": 4,
+   "minecraft:white_wool": 1
+  }
+ },
+ {
+  "result": "medical_scanner",
+  "count": 1,
+  "category": "Medical",
+  "ingredients": {
+   "display_panel": 1,
+   "circuit_board": 1,
+   "copper_wire": 2
+  }
+ },
+ {
+  "result": "triage_tag",
+  "count": 1,
+  "category": "Medical",
+  "ingredients": {
+   "minecraft:paper": 3,
+   "minecraft:red_dye": 1,
+   "minecraft:yellow_dye": 1,
+   "minecraft:green_dye": 1
+  }
+ },
+ {
+  "result": "crutches",
+  "count": 1,
+  "category": "Medical",
+  "ingredients": {
+   "aluminium_plate": 2,
+   "rubber_pad": 1
+  }
+ },
+ {
+  "result": "thermal_blanket",
+  "count": 1,
+  "category": "Medical",
+  "ingredients": {
+   "aluminium_plate": 1,
+   "plastic_sheet": 1
+  }
+ },
+ {
+  "result": "hand_warmer",
+  "count": 4,
+  "category": "Medical",
+  "ingredients": {
+   "minecraft:charcoal": 1,
+   "minecraft:iron_nugget": 2,
+   "minecraft:paper": 1
+  }
+ },
+ {
+  "result": "painkillers",
+  "count": 4,
+  "category": "Medical",
+  "ingredients": {
+   "minecraft:sugar": 2,
+   "minecraft:poppy": 1
   }
  }
 ]

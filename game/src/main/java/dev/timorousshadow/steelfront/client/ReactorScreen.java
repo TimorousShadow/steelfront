@@ -75,7 +75,7 @@ public class ReactorScreen extends PaperScreen {
             return;
         }
         Core core = r.core;
-        String name = units.size() > 1 ? "Unit " + (units.indexOf(pos) + 1) : "Reactor";
+        String name = units.size() > 1 ? "Unit " + (units.indexOf(pos) + 1) : r.drill() ? "Simulator" : "Reactor";
         Theme.title(g, name, x + 18, y + 14, 20, Theme.RED);
         for (int i = 0; units.size() > 1 && i < units.size(); i++) {
             boolean on = units.get(i).equals(pos);
@@ -117,6 +117,9 @@ public class ReactorScreen extends PaperScreen {
     }
 
     private static String fuel(ReactorEntity r) {
+        if (r.drill()) {
+            return "Simulated";
+        }
         int spent = 0;
         double worn = 0;
         String name = "";

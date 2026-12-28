@@ -164,7 +164,7 @@ public final class Optics {
     }
 
     public static void health(GuiGraphics g, LocalPlayer player, float partial, float left, float w, float h) {
-        if (player.hasEffect(Medical.BLEEDING.get()) || player.hasEffect(Medical.BROKEN_LEG.get()) || player.hasEffect(Medical.PAINKILLER.get())) {
+        if (player.hasEffect(Medical.BLEEDING.get()) || player.hasEffect(Medical.BROKEN_LEG.get()) || player.hasEffect(Medical.PAINKILLER.get()) || Vitals.sick()) {
             Layout.draw(g, "conditions", w, h, () -> {
                 float x = left;
                 float y = h - 73;
@@ -175,14 +175,15 @@ public final class Optics {
                     x += Theme.tag(g, "Broken leg", x, y, 0xFFC97A1E, Theme.WHITE) + 3;
                 }
                 if (player.hasEffect(Medical.PAINKILLER.get())) {
-                    Theme.tag(g, "Painkiller", x, y, Theme.BLUE_DARK, Theme.WHITE);
+                    x += Theme.tag(g, "Painkiller", x, y, Theme.BLUE_DARK, Theme.WHITE) + 3;
                 }
+                Vitals.tags(g, x, y);
             });
         }
-        if (player.isUsingItem() && player.getUseItem().getItem() instanceof MedicalItem item) {
+        if (player.isUsingItem() && (player.getUseItem().getItem() instanceof MedicalItem || player.getUseItem().getItem() instanceof dev.timorousshadow.steelfront.body.BodyItem body && !body.id.equals("canteen"))) {
             Player patient = MedicalItem.patient(player);
-            String text = item.getDescription().getString() + ": " + (patient == player ? "yourself" : patient.getGameProfile().getName());
-            float done = Mth.clamp((player.getTicksUsingItem() + partial) / item.care.ticks(), 0, 1);
+            String text = player.getUseItem().getItem().getDescription().getString() + ": " + (patient == player ? "yourself" : patient.getGameProfile().getName());
+            float done = Mth.clamp((player.getTicksUsingItem() + partial) / player.getUseItem().getUseDuration(), 0, 1);
             float wide = Math.max(110, Draw.width(Face.PIXEL, text, 7) + 16);
             float bx = w / 2 - wide / 2;
             float by = h / 2 + 26;

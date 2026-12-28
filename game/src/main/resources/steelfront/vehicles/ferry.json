@@ -1,0 +1,179 @@
+{
+ "id": "ferry",
+ "name": "Ferry",
+ "class": "Ship",
+ "info": "Takes three vehicles across the water.",
+ "mesh": "ferry",
+ "width": 3.0,
+ "height": 4.38,
+ "wheelbase": 7.09,
+ "track": 1.8,
+ "mass": 50,
+ "power": 800,
+ "max_speed": 32,
+ "max_reverse": 10,
+ "turn_rate": 20,
+ "fuel": 600,
+ "fuel_burn": 0.25,
+ "camera_distance": 17.8,
+ "plan": 0.33,
+ "wheeled": true,
+ "turret": {
+  "pivot": [
+   0,
+   12,
+   0
+  ],
+  "rate": 0,
+  "gun_pivot": [
+   0,
+   12,
+   0
+  ],
+  "gun_rate": 0,
+  "elevation": 0,
+  "depression": 0,
+  "muzzle": [
+   0,
+   12,
+   0
+  ],
+  "coax": [
+   0,
+   12,
+   0
+  ],
+  "sight": [
+   0,
+   12,
+   0
+  ]
+ },
+ "seats": [
+  {
+   "role": "driver",
+   "pos": [
+    0,
+    52,
+    0
+   ],
+   "eye": [
+    0,
+    66,
+    0
+   ]
+  },
+  {
+   "role": "passenger",
+   "pos": [
+    -14,
+    52,
+    -3
+   ],
+   "eye": [
+    -14,
+    66,
+    -3
+   ]
+  },
+  {
+   "role": "passenger",
+   "pos": [
+    -14,
+    52,
+    3
+   ],
+   "eye": [
+    -14,
+    66,
+    3
+   ]
+  },
+  {
+   "role": "passenger",
+   "pos": [
+    14,
+    52,
+    -3
+   ],
+   "eye": [
+    14,
+    66,
+    -3
+   ]
+  },
+  {
+   "role": "passenger",
+   "pos": [
+    14,
+    52,
+    3
+   ],
+   "eye": [
+    14,
+    66,
+    3
+   ]
+  }
+ ],
+ "armor": [
+  {
+   "name": "body",
+   "from": [
+    -18,
+    5,
+    -94.5
+   ],
+   "to": [
+    18,
+    70.0,
+    94.5
+   ],
+   "turret": false,
+   "front": 4,
+   "side": 4,
+   "rear": 4,
+   "top": 4,
+   "bottom": 4,
+   "slope": 0
+  }
+ ],
+ "modules": [
+  {
+   "name": "engine",
+   "from": [
+    -6,
+    8,
+    -92.5
+   ],
+   "to": [
+    6,
+    18,
+    -76.5
+   ],
+   "turret": false,
+   "hp": 45
+  },
+  {
+   "name": "fuel_tank",
+   "from": [
+    -8,
+    5,
+    -5.0
+   ],
+   "to": [
+    8,
+    11,
+    5.0
+   ],
+   "turret": false,
+   "hp": 40
+  }
+ ],
+ "hitch": 5.91,
+ "nose": 5.91,
+ "boat": true,
+ "draft": 0.5,
+ "deck": 0.9,
+ "decks": 3
+}

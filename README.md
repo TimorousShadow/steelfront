@@ -91,6 +91,7 @@ The keys that sign updates and identify the server aren't in this repo.
 - **Mods:** Embeddium, Oculus, FerriteCore, ModernFix, ImmediatelyFast and Entity Culling.
 - **Looks:** Faithful 64x and Complementary Reimagined.
 - **Fonts:** Montserrat, B612 and Silkscreen, under the SIL Open Font License.
+- **Emojis:** Twemoji, under CC BY 4.0.
 - **Sounds:** CC0 recordings from OpenGameArt. [Full list](game/src/main/resources/assets/steelfront/sounds/CREDITS.txt).
 
 The code in this repo is under the [GPL-3.0](LICENSE). The Steelfront name, logo, pictures and artwork are not, and all rights to them are reserved.

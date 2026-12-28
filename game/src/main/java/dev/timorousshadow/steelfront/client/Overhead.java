@@ -65,6 +65,10 @@ public final class Overhead {
             float before = Draw.scale;
             Draw.scale = before * scale;
             plate(g, player, alpha);
+            if (Settings.get().bubbles) {
+                CardPacket.Card card = card(player);
+                Bubbles.draw(g, player.getUUID(), -BAR - (Look.find(card.looks(), Look.Kind.TITLE) == null && card.faction().isEmpty() ? 13 : 20.5f), alpha);
+            }
             Draw.scale = before;
             g.pose().popPose();
             z += 0.5f;

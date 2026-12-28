@@ -1,0 +1,1 @@
+{"variants": {"facing=north": {"model": "steelfront:block/item_counter", "y": 0}, "facing=east": {"model": "steelfront:block/item_counter", "y": 90}, "facing=south": {"model": "steelfront:block/item_counter", "y": 180}, "facing=west": {"model": "steelfront:block/item_counter", "y": 270}}}

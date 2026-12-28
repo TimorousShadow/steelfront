@@ -18,7 +18,7 @@ public class Settings {
     public transient boolean fresh;
     public java.util.Map<String, Integer> before;
     public float size = 1, panels = 0.95f;
-    public boolean footHud = true, callouts = true, gunKeys, shaderKeys;
+    public boolean footHud = true, callouts = true, bubbles = true, gifs = true, gunKeys, shaderKeys;
     public java.util.Map<String, Layout.Item> layout = new java.util.HashMap<>();
 
     private static Path path() {

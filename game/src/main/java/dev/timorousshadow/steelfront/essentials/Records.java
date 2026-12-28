@@ -57,6 +57,8 @@ public class Records extends SavedData {
     public final Map<String, Place> warps = new TreeMap<>();
     public final List<String> reports = new ArrayList<>();
     public final List<String> log = new ArrayList<>();
+    public final List<String> plans = new ArrayList<>();
+    public final Map<String, Long> boosts = new HashMap<>();
     public Place spawn;
 
     public static Records of(MinecraftServer server) {

@@ -23,6 +23,17 @@ final class Flight {
     private static void crash(VehicleEntity v, double lost, Vec3 before) {
     }
 
+    static Vec3 wind(VehicleEntity v) {
+        return null;
+    }
+
+    private static void balloon(VehicleEntity v, VehicleInput in, boolean power, boolean ground) {
+    }
+
+    static boolean warm(VehicleEntity v) {
+        return false;
+    }
+
     private static void heli(VehicleEntity v, VehicleInput in, boolean power, boolean ground) {
     }
 

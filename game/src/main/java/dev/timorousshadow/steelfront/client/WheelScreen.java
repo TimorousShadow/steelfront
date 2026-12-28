@@ -36,6 +36,31 @@ public class WheelScreen extends Screen {
         glow = new float[choices.size()];
     }
 
+    private void work(VehicleEntity v) {
+        if (v.spec.armed()) {
+            return;
+        }
+        if (v.spec.cargo > 54) {
+            for (int i = 0; i < v.spec.cargo / 54; i++) {
+                int page = i;
+                choices.add(new Choice("Container " + (i + 1), "54 stacks", "steel_plate", null, true, () -> VehicleControl.send(v, VehicleAction.CARGO, page)));
+            }
+        } else if (v.spec.cargo > 0) {
+            choices.add(new Choice("Open the hold", v.spec.cargo + " stacks", "steel_plate", null, true, () -> VehicleControl.send(v, VehicleAction.CARGO, 0)));
+        } else if (v.spec.stock > 0) {
+            choices.add(new Choice("Animals", "Load or let out", "steel_plate", null, true, () -> VehicleControl.send(v, VehicleAction.CARGO, 0)));
+        } else if (v.spec.deck > 0) {
+            choices.add(new Choice(v.spec.decks > 1 ? "Vehicles on deck" : "Vehicle on deck", "Load or set down", "steel_plate", null, true, () -> VehicleControl.send(v, VehicleAction.CARGO, 0)));
+        }
+        if (v.spec.tank > 0) {
+            choices.add(new Choice("Fill the tank", "From a machine nearby", "valve", null, true, () -> VehicleControl.send(v, VehicleAction.FILL, 0)));
+            choices.add(new Choice("Empty the tank", "Into a machine nearby", "valve", null, true, () -> VehicleControl.send(v, VehicleAction.DRAIN, 0)));
+        }
+        if (!v.spec.boat && (v.spec.towed || v.spec.wheeled && v.spec.mass >= 2)) {
+            choices.add(new Choice(v.spec.rail ? "Wagons" : "Trailer", v.spec.rail ? v.spec.towed ? "Release this one" : "Couple the next one" : "Attach or release", "track_link", null, true, () -> VehicleControl.send(v, VehicleAction.HITCH, 0)));
+        }
+    }
+
     private void fill() {
         net.minecraft.client.Minecraft mc = net.minecraft.client.Minecraft.getInstance();
         VehicleEntity riding = VehicleControl.riding();
@@ -53,8 +78,15 @@ public class WheelScreen extends Screen {
             if (riding.seatOf(mc.player) == riding.seat("driver")) {
                 choices.add(new Choice(riding.engineOn() ? "Stop engine" : "Start engine", Math.round(riding.fuel()) + " L of fuel", "diesel_engine", null, true, () -> VehicleControl.send(riding, VehicleAction.ENGINE, 0)));
             }
-            choices.add(new Choice("Vehicle page", "Crew, repairs, ammunition", "repair_kit", null, true, () -> minecraft.setScreen(new VehicleScreen(riding))));
+            work(riding);
+            choices.add(new Choice("Vehicle page", riding.spec.armed() ? "Crew, repairs, ammunition" : "Seats and repairs", "repair_kit", null, true, () -> minecraft.setScreen(new VehicleScreen(riding))));
             choices.add(new Choice("Change seat", "Next free seat", "road_wheel", null, true, () -> VehicleControl.send(riding, VehicleAction.NEXT_SEAT, 0)));
+            if (riding.spec.flight != null && !riding.spec.flight.heli() && !riding.spec.flight.glide) {
+                choices.add(new Choice("Eject", "Leaves by parachute", "pack_parachute", null, !riding.onGround(), () -> VehicleControl.send(riding, VehicleAction.EJECT, 0)));
+            }
+            if (riding.spec.job.equals("winch")) {
+                choices.add(new Choice("Winch", "Lift someone below", "servo", null, true, () -> VehicleControl.send(riding, VehicleAction.HITCH, 0)));
+            }
             choices.add(new Choice("Get out", "Leave the vehicle", "track_link", null, true, () -> VehicleControl.send(riding, VehicleAction.EXIT, 0)));
         } else {
             ItemStack held = mc.player.getMainHandItem();
@@ -64,8 +96,9 @@ public class WheelScreen extends Screen {
             }
             VehicleEntity near = VehicleControl.looking;
             if (near != null && !near.wrecked()) {
+                work(near);
                 choices.add(new Choice("Vehicle page", near.spec.name, "repair_kit", null, true, () -> minecraft.setScreen(new VehicleScreen(near))));
-                for (int i = 0; i < near.spec.seats.size(); i++) {
+                for (int i = 0; i < Math.min(4, near.spec.seats.size()); i++) {
                     int seat = i + 1;
                     choices.add(new Choice(Theme.label(near.spec.seats.get(i).role), near.occupant(i) == null ? "Get in here" : "Seat taken", "road_wheel", null, near.occupant(i) == null, () -> VehicleControl.send(near, VehicleAction.ENTER, seat)));
                 }

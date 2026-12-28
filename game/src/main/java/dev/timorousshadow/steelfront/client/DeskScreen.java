@@ -59,11 +59,15 @@ public abstract class DeskScreen extends PaperScreen {
             mc.setScreen(new FactionScreen());
             return;
         }
-        boolean mod = v.kind().equals("mod");
-        if (!v.open().isEmpty() && !(mod ? mc.screen instanceof ModScreen : mc.screen instanceof MoneyScreen)) {
-            mc.setScreen(mod ? new ModScreen() : new MoneyScreen(v.open()));
+        Class<? extends DeskScreen> kind = switch (v.kind()) {
+            case "mod" -> ModScreen.class;
+            case "dev" -> DevScreen.class;
+            default -> MoneyScreen.class;
+        };
+        if (!v.open().isEmpty() && !kind.isInstance(mc.screen)) {
+            mc.setScreen(kind == ModScreen.class ? new ModScreen() : kind == DevScreen.class ? new DevScreen() : new MoneyScreen(v.open()));
         }
-        if (mod ? mc.screen instanceof ModScreen : mc.screen instanceof MoneyScreen) {
+        if (kind.isInstance(mc.screen)) {
             DeskScreen screen = (DeskScreen) mc.screen;
             screen.data = JsonParser.parseString(v.json()).getAsJsonObject();
             screen.got = Util.getMillis();
@@ -80,7 +84,7 @@ public abstract class DeskScreen extends PaperScreen {
         click(good ? 1.2f : 0.6f);
     }
 
-    protected static void ask(String act, String who, String text, long a, long b, int c) {
+    public static void ask(String act, String who, String text, long a, long b, int c) {
         Net.toServer(new DeskPackets.Order(act, who, text, a, b, c));
     }
 

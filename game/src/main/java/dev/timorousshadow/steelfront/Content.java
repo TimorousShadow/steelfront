@@ -40,7 +40,9 @@ import net.minecraftforge.registries.RegistryObject;
 public final class Content {
     public static class ItemSpec {
         public String name, info;
-        public int stack = 64, uses;
+        public int stack = 64, uses, food;
+        public float sat;
+        public boolean drink;
     }
 
     private static final DeferredRegister<Item> ITEMS = DeferredRegister.create(ForgeRegistries.ITEMS, Steelfront.ID);
@@ -61,16 +63,12 @@ public final class Content {
     public static final ResourceKey<DamageType> THERMAL = damage("thermal");
     private static final Map<String, RegistryObject<SoundEvent>> SOUND = new LinkedHashMap<>();
 
-    public static final RegistryObject<SoundEvent> ENGINE = register("engine");
-    public static final RegistryObject<SoundEvent> STARTER = register("starter");
-    public static final RegistryObject<SoundEvent> TRACKS = register("tracks");
     public static final RegistryObject<SoundEvent> CANNON = register("cannon");
     public static final RegistryObject<SoundEvent> COAX = register("coax");
     public static final RegistryObject<SoundEvent> BREECH = register("breech");
     public static final RegistryObject<SoundEvent> HATCH = register("hatch");
     public static final RegistryObject<SoundEvent> POUR = register("pour");
     public static final RegistryObject<SoundEvent> RATCHET = register("ratchet");
-    public static final RegistryObject<SoundEvent> RICOCHET = register("ricochet");
     public static final RegistryObject<SoundEvent> PENETRATE = register("penetrate");
     public static final RegistryObject<SoundEvent> RIFLE = register("rifle");
     public static final RegistryObject<SoundEvent> DRY = register("dry");
@@ -85,6 +83,8 @@ public final class Content {
         .sized(1, 1).fireImmune().clientTrackingRange(16).updateInterval(40).build(Steelfront.ID + ":rotor"));
     public static final RegistryObject<EntityType<dev.timorousshadow.steelfront.scout.DroneEntity>> DRONE = ENTITIES.register("recon_drone", () -> EntityType.Builder.<dev.timorousshadow.steelfront.scout.DroneEntity>of(dev.timorousshadow.steelfront.scout.DroneEntity::new, MobCategory.MISC)
         .sized(0.9f, 0.5f).clientTrackingRange(12).updateInterval(1).build("recon_drone"));
+    public static final RegistryObject<EntityType<dev.timorousshadow.steelfront.air.ParcelEntity>> PARCEL = ENTITIES.register("parcel", () -> EntityType.Builder.<dev.timorousshadow.steelfront.air.ParcelEntity>of(dev.timorousshadow.steelfront.air.ParcelEntity::new, MobCategory.MISC)
+        .sized(0.98f, 0.98f).clientTrackingRange(12).updateInterval(1).build("parcel"));
     public static final RegistryObject<EntityType<BombEntity>> BOMB = ENTITIES.register("bomb", () -> EntityType.Builder.<BombEntity>of(BombEntity::new, MobCategory.MISC)
         .sized(0.5f, 0.4f).clientTrackingRange(14).updateInterval(1).fireImmune().build("bomb"));
     public static final RegistryObject<EntityType<dev.timorousshadow.steelfront.launch.MissileEntity>> MISSILE = ENTITIES.register("missile", () -> EntityType.Builder.<dev.timorousshadow.steelfront.launch.MissileEntity>of(dev.timorousshadow.steelfront.launch.MissileEntity::new, MobCategory.MISC)
@@ -93,7 +93,9 @@ public final class Content {
     public static final RegistryObject<Block> URANIUM_ORE = BLOCKS.register("uranium_ore", () -> new Block(net.minecraft.world.level.block.state.BlockBehaviour.Properties.copy(net.minecraft.world.level.block.Blocks.IRON_ORE)));
     public static final RegistryObject<Block> DEEP_URANIUM_ORE = BLOCKS.register("deepslate_uranium_ore", () -> new Block(net.minecraft.world.level.block.state.BlockBehaviour.Properties.copy(net.minecraft.world.level.block.Blocks.DEEPSLATE_IRON_ORE)));
     private static final DeferredRegister<net.minecraft.world.level.block.entity.BlockEntityType<?>> BLOCK_ENTITIES = DeferredRegister.create(ForgeRegistries.BLOCK_ENTITY_TYPES, Steelfront.ID);
-    public static final RegistryObject<net.minecraft.world.level.block.entity.BlockEntityType<ReactorEntity>> REACTOR_ENTITY = BLOCK_ENTITIES.register("reactor", () -> net.minecraft.world.level.block.entity.BlockEntityType.Builder.of(ReactorEntity::new, REACTOR.get()).build(null));
+    public static final RegistryObject<net.minecraft.world.level.block.entity.BlockEntityType<ReactorEntity>> REACTOR_ENTITY = BLOCK_ENTITIES.register("reactor", () -> net.minecraft.world.level.block.entity.BlockEntityType.Builder.of(ReactorEntity::new, REACTOR.get(), dev.timorousshadow.steelfront.industry.Industry.BLOCK.get("reactor_simulator").get()).build(null));
+    public static final Map<String, RegistryObject<Block>> CROPS = Map.of("coffee_beans", BLOCKS.register("coffee_crop", () -> new dev.timorousshadow.steelfront.farm.HotCropBlock("coffee_beans")), "tea_leaves", BLOCKS.register("tea_crop", () -> new dev.timorousshadow.steelfront.farm.HotCropBlock("tea_leaves")));
+    public static final RegistryObject<Block> LADDER = BLOCKS.register("folding_ladder", dev.timorousshadow.steelfront.tool.FoldingLadderBlock::new);
     public static final RegistryObject<Block> FABRICATOR = BLOCKS.register("fabricator", FabricatorBlock::new);
     public static final RegistryObject<MenuType<FabricatorMenu>> FABRICATOR_MENU = MENUS.register("fabricator", () -> IForgeMenuType.create((id, inventory, buf) -> new FabricatorMenu(id, inventory, buf.readBlockPos())));
 
@@ -115,7 +117,7 @@ public final class Content {
         });
         Gear.SPECS.keySet().forEach(id -> item(id, () -> new GearItem(id)));
         dev.timorousshadow.steelfront.industry.Industry.items();
-        ITEM_SPECS.forEach((id, spec) -> item(id, () -> id.equals("iodine_tablets") ? new TabletItem(spec) : id.equals("oil_prospector") ? new dev.timorousshadow.steelfront.item.ProspectorItem(spec) : id.equals("recon_drone") ? new dev.timorousshadow.steelfront.scout.DroneItem(spec) : id.equals("binoculars") ? new dev.timorousshadow.steelfront.item.BinocularsItem(spec) : dev.timorousshadow.steelfront.medical.Medical.CARE.containsKey(id) ? new dev.timorousshadow.steelfront.medical.MedicalItem(id, spec) : new InfoItem(spec)));
+        ITEM_SPECS.forEach((id, spec) -> item(id, () -> id.equals("delivery_drone") ? new dev.timorousshadow.steelfront.air.DeliveryItem(spec) : id.equals("weather_balloon") || id.equals("camera_drone") ? new dev.timorousshadow.steelfront.air.SkyItem(id, spec) : id.equals("newspaper") || id.equals("poster") ? new dev.timorousshadow.steelfront.works.PrintItem(id.equals("poster"), spec) : CROPS.containsKey(id) ? new dev.timorousshadow.steelfront.farm.SeedItem(CROPS.get(id).get(), spec) : dev.timorousshadow.steelfront.tool.ToolItem.IDS.contains(id) ? new dev.timorousshadow.steelfront.tool.ToolItem(id, spec) : dev.timorousshadow.steelfront.body.BodyItem.IDS.contains(id) ? new dev.timorousshadow.steelfront.body.BodyItem(id, spec) : id.equals("iodine_tablets") ? new TabletItem(spec) : id.equals("oil_prospector") ? new dev.timorousshadow.steelfront.item.ProspectorItem(spec) : id.equals("recon_drone") ? new dev.timorousshadow.steelfront.scout.DroneItem(spec) : id.equals("binoculars") ? new dev.timorousshadow.steelfront.item.BinocularsItem(spec) : dev.timorousshadow.steelfront.medical.Medical.CARE.containsKey(id) ? new dev.timorousshadow.steelfront.medical.MedicalItem(id, spec) : new InfoItem(spec)));
         Map<String, Object> sounds = Specs.sounds();
         sounds.keySet().stream().filter(id -> !SOUND.containsKey(id)).toList().forEach(Content::register);
         TABS.register("main", () -> CreativeModeTab.builder().title(Component.translatable("itemGroup.steelfront")).icon(() -> new ItemStack(item("m16a2")))
@@ -135,6 +137,10 @@ public final class Content {
         TABS.register(bus);
         dev.timorousshadow.steelfront.medical.Medical.register(bus);
         dev.timorousshadow.steelfront.industry.Industry.register(bus);
+    }
+
+    public static Block block(String id) {
+        return dev.timorousshadow.steelfront.industry.Industry.BLOCK.get(id).get();
     }
 
     public static Item item(String id) {

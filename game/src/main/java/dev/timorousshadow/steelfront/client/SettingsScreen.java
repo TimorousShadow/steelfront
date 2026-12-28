@@ -16,10 +16,12 @@ public class SettingsScreen extends PaperScreen {
 
     private static final List<Toggle> TOGGLES = List.of(
         new Toggle("Steelfront hotbar and health", "Off brings back Minecraft's own", s -> s.footHud, s -> s.footHud = !s.footHud),
-        new Toggle("Damage labels", "Shown on vehicles you look at", s -> s.callouts, s -> s.callouts = !s.callouts));
+        new Toggle("Damage labels", "Shown on vehicles you look at", s -> s.callouts, s -> s.callouts = !s.callouts),
+        new Toggle("Chat bubbles", "Messages above players near you", s -> s.bubbles, s -> s.bubbles = !s.bubbles),
+        new Toggle("GIFs from links", "Loads them from GIPHY, Tenor or KLIPY", s -> s.gifs, s -> s.gifs = !s.gifs));
 
     public SettingsScreen() {
-        super(Component.literal("Display"), 330, 256);
+        super(Component.literal("Display"), 330, 314);
     }
 
     @Override
@@ -47,10 +49,10 @@ public class SettingsScreen extends PaperScreen {
             Draw.text(g, Face.TEXT, t.detail, x + 35, ry + 16, 6.2f, Theme.MUTED);
             Theme.label(g, on ? "On" : "Off", x + 272, ry + 7, 32, on ? 0xFF1E8A4C : Theme.FRAME, on ? Theme.WHITE : Theme.MUTED);
         }
-        Theme.solid(g, "HUD editor", x + 18, y + 188, 144, 22, Theme.RED, true, over(x + 18, y + 188, 144, 22), false);
-        Theme.solid(g, "Keybinds", x + 168, y + 188, 144, 22, 0xFF5B5A67, true, over(x + 168, y + 188, 144, 22), false);
-        Theme.button(g, "Reset", x + 18, y + 220, 90, 20, true, over(x + 18, y + 220, 90, 20));
-        Theme.solid(g, "Done", x + 212, y + 220, 100, 20, 0xFF5B5A67, true, over(x + 212, y + 220, 100, 20), false);
+        Theme.solid(g, "HUD editor", x + 18, y + 246, 144, 22, Theme.RED, true, over(x + 18, y + 246, 144, 22), false);
+        Theme.solid(g, "Keybinds", x + 168, y + 246, 144, 22, 0xFF5B5A67, true, over(x + 168, y + 246, 144, 22), false);
+        Theme.button(g, "Reset", x + 18, y + 278, 90, 20, true, over(x + 18, y + 278, 90, 20));
+        Theme.solid(g, "Done", x + 212, y + 278, 100, 20, 0xFF5B5A67, true, over(x + 212, y + 278, 100, 20), false);
     }
 
     private void stepper(GuiGraphics g, String name, String value, float sx) {
@@ -88,17 +90,17 @@ public class SettingsScreen extends PaperScreen {
                 return done();
             }
         }
-        if (over(x + 18, y + 188, 294, 22)) {
+        if (over(x + 18, y + 246, 294, 22)) {
             click(1);
-            minecraft.setScreen(over(x + 18, y + 188, 147, 22) ? new LayoutScreen(this) : new KeysScreen(this));
+            minecraft.setScreen(over(x + 18, y + 246, 147, 22) ? new LayoutScreen(this) : new KeysScreen(this));
             return true;
         }
-        if (over(x + 18, y + 220, 90, 20)) {
+        if (over(x + 18, y + 278, 90, 20)) {
             Settings.reset();
             click(1);
             return true;
         }
-        if (over(x + 212, y + 220, 100, 20)) {
+        if (over(x + 212, y + 278, 100, 20)) {
             click(1);
             onClose();
             return true;

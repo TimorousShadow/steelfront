@@ -2411,5 +2411,1011 @@
    "nitric_acid": 500
   },
   "fluid_out": {}
+ },
+ {
+  "machine": "seed_press",
+  "time": 80,
+  "in": {
+   "minecraft:wheat_seeds": 8
+  },
+  "out": {},
+  "fluid_in": {},
+  "fluid_out": {
+   "vegetable_oil": 40
+  }
+ },
+ {
+  "machine": "seed_press",
+  "time": 80,
+  "in": {
+   "minecraft:beetroot_seeds": 8
+  },
+  "out": {},
+  "fluid_in": {},
+  "fluid_out": {
+   "vegetable_oil": 40
+  }
+ },
+ {
+  "machine": "seed_press",
+  "time": 80,
+  "in": {
+   "minecraft:melon_seeds": 8
+  },
+  "out": {},
+  "fluid_in": {},
+  "fluid_out": {
+   "vegetable_oil": 40
+  }
+ },
+ {
+  "machine": "seed_press",
+  "time": 80,
+  "in": {
+   "minecraft:pumpkin_seeds": 6
+  },
+  "out": {},
+  "fluid_in": {},
+  "fluid_out": {
+   "vegetable_oil": 40
+  }
+ },
+ {
+  "machine": "biofuel_still",
+  "time": 60,
+  "in": {},
+  "out": {},
+  "fluid_in": {
+   "vegetable_oil": 100
+  },
+  "fluid_out": {
+   "biofuel": 100
+  }
+ },
+ {
+  "machine": "biofuel_still",
+  "time": 80,
+  "in": {
+   "minecraft:potato": 8
+  },
+  "out": {},
+  "fluid_in": {
+   "water": 100
+  },
+  "fluid_out": {
+   "biofuel": 60
+  }
+ },
+ {
+  "machine": "biofuel_still",
+  "time": 80,
+  "in": {
+   "minecraft:sugar_cane": 8
+  },
+  "out": {},
+  "fluid_in": {
+   "water": 100
+  },
+  "fluid_out": {
+   "biofuel": 50
+  }
+ },
+ {
+  "machine": "fish_farm",
+  "time": 300,
+  "in": {
+   "minecraft:wheat_seeds": 4
+  },
+  "out": {
+   "minecraft:cod": 2
+  },
+  "fluid_in": {
+   "water": 400
+  },
+  "fluid_out": {}
+ },
+ {
+  "machine": "fish_farm",
+  "time": 300,
+  "in": {
+   "minecraft:kelp": 3
+  },
+  "out": {
+   "minecraft:salmon": 2
+  },
+  "fluid_in": {
+   "water": 400
+  },
+  "fluid_out": {}
+ },
+ {
+  "machine": "hydroponic_rack",
+  "time": 800,
+  "in": {
+   "minecraft:wheat_seeds": 1,
+   "fertilizer": 1
+  },
+  "out": {
+   "minecraft:wheat": 4,
+   "minecraft:wheat_seeds": 1
+  },
+  "fluid_in": {
+   "water": 400
+  },
+  "fluid_out": {}
+ },
+ {
+  "machine": "hydroponic_rack",
+  "time": 800,
+  "in": {
+   "minecraft:beetroot_seeds": 1,
+   "fertilizer": 1
+  },
+  "out": {
+   "minecraft:beetroot": 3,
+   "minecraft:beetroot_seeds": 1
+  },
+  "fluid_in": {
+   "water": 400
+  },
+  "fluid_out": {}
+ },
+ {
+  "machine": "hydroponic_rack",
+  "time": 800,
+  "in": {
+   "minecraft:potato": 1,
+   "fertilizer": 1
+  },
+  "out": {
+   "minecraft:potato": 4
+  },
+  "fluid_in": {
+   "water": 400
+  },
+  "fluid_out": {}
+ },
+ {
+  "machine": "hydroponic_rack",
+  "time": 800,
+  "in": {
+   "minecraft:carrot": 1,
+   "fertilizer": 1
+  },
+  "out": {
+   "minecraft:carrot": 4
+  },
+  "fluid_in": {
+   "water": 400
+  },
+  "fluid_out": {}
+ },
+ {
+  "machine": "hydroponic_rack",
+  "time": 800,
+  "in": {
+   "coffee_beans": 1,
+   "fertilizer": 1
+  },
+  "out": {
+   "coffee_beans": 4
+  },
+  "fluid_in": {
+   "water": 400
+  },
+  "fluid_out": {}
+ },
+ {
+  "machine": "hydroponic_rack",
+  "time": 800,
+  "in": {
+   "tea_leaves": 1,
+   "fertilizer": 1
+  },
+  "out": {
+   "tea_leaves": 4
+  },
+  "fluid_in": {
+   "water": 400
+  },
+  "fluid_out": {}
+ },
+ {
+  "machine": "mushroom_cellar",
+  "time": 400,
+  "in": {
+   "minecraft:brown_mushroom": 1,
+   "biomass": 1
+  },
+  "out": {
+   "minecraft:brown_mushroom": 5
+  },
+  "fluid_in": {},
+  "fluid_out": {}
+ },
+ {
+  "machine": "mushroom_cellar",
+  "time": 400,
+  "in": {
+   "minecraft:red_mushroom": 1,
+   "biomass": 1
+  },
+  "out": {
+   "minecraft:red_mushroom": 5
+  },
+  "fluid_in": {},
+  "fluid_out": {}
+ },
+ {
+  "machine": "canning_machine",
+  "time": 60,
+  "in": {
+   "minecraft:cooked_beef": 2,
+   "aluminium_plate": 1
+  },
+  "out": {
+   "canned_meat": 2
+  },
+  "fluid_in": {},
+  "fluid_out": {}
+ },
+ {
+  "machine": "canning_machine",
+  "time": 60,
+  "in": {
+   "minecraft:cooked_porkchop": 2,
+   "aluminium_plate": 1
+  },
+  "out": {
+   "canned_meat": 2
+  },
+  "fluid_in": {},
+  "fluid_out": {}
+ },
+ {
+  "machine": "canning_machine",
+  "time": 60,
+  "in": {
+   "minecraft:cooked_mutton": 2,
+   "aluminium_plate": 1
+  },
+  "out": {
+   "canned_meat": 2
+  },
+  "fluid_in": {},
+  "fluid_out": {}
+ },
+ {
+  "machine": "canning_machine",
+  "time": 60,
+  "in": {
+   "minecraft:cooked_chicken": 2,
+   "aluminium_plate": 1
+  },
+  "out": {
+   "canned_meat": 2
+  },
+  "fluid_in": {},
+  "fluid_out": {}
+ },
+ {
+  "machine": "canning_machine",
+  "time": 60,
+  "in": {
+   "minecraft:cooked_cod": 2,
+   "aluminium_plate": 1
+  },
+  "out": {
+   "canned_fish": 2
+  },
+  "fluid_in": {},
+  "fluid_out": {}
+ },
+ {
+  "machine": "canning_machine",
+  "time": 60,
+  "in": {
+   "minecraft:cooked_salmon": 2,
+   "aluminium_plate": 1
+  },
+  "out": {
+   "canned_fish": 2
+  },
+  "fluid_in": {},
+  "fluid_out": {}
+ },
+ {
+  "machine": "canning_machine",
+  "time": 60,
+  "in": {
+   "minecraft:carrot": 2,
+   "minecraft:potato": 2,
+   "aluminium_plate": 1
+  },
+  "out": {
+   "canned_vegetables": 2
+  },
+  "fluid_in": {},
+  "fluid_out": {}
+ },
+ {
+  "machine": "honey_extractor",
+  "time": 80,
+  "in": {
+   "minecraft:honeycomb": 2,
+   "minecraft:glass_bottle": 2
+  },
+  "out": {
+   "honey_jar": 2
+  },
+  "fluid_in": {},
+  "fluid_out": {}
+ },
+ {
+  "machine": "cheese_press",
+  "time": 200,
+  "in": {
+   "minecraft:milk_bucket": 1,
+   "salt": 1
+  },
+  "out": {
+   "cheese": 2,
+   "minecraft:bucket": 1
+  },
+  "fluid_in": {},
+  "fluid_out": {}
+ },
+ {
+  "machine": "bakery_oven",
+  "time": 100,
+  "in": {
+   "minecraft:wheat": 10
+  },
+  "out": {
+   "minecraft:bread": 4
+  },
+  "fluid_in": {},
+  "fluid_out": {}
+ },
+ {
+  "machine": "bakery_oven",
+  "time": 120,
+  "in": {
+   "minecraft:pumpkin": 2,
+   "minecraft:sugar": 2,
+   "minecraft:egg": 2
+  },
+  "out": {
+   "minecraft:pumpkin_pie": 3
+  },
+  "fluid_in": {},
+  "fluid_out": {}
+ },
+ {
+  "machine": "bakery_oven",
+  "time": 120,
+  "in": {
+   "minecraft:wheat": 4,
+   "cheese": 1,
+   "minecraft:beetroot": 2
+  },
+  "out": {
+   "pizza": 2
+  },
+  "fluid_in": {},
+  "fluid_out": {}
+ },
+ {
+  "machine": "coffee_machine",
+  "time": 60,
+  "in": {
+   "coffee_beans": 2
+  },
+  "out": {
+   "coffee": 1
+  },
+  "fluid_in": {
+   "water": 250
+  },
+  "fluid_out": {}
+ },
+ {
+  "machine": "coffee_machine",
+  "time": 60,
+  "in": {
+   "tea_leaves": 2
+  },
+  "out": {
+   "tea": 1
+  },
+  "fluid_in": {
+   "water": 250
+  },
+  "fluid_out": {}
+ },
+ {
+  "machine": "field_kitchen",
+  "time": 200,
+  "in": {
+   "minecraft:beef": 5,
+   "minecraft:potato": 5,
+   "minecraft:carrot": 5
+  },
+  "out": {
+   "hot_meal": 10
+  },
+  "fluid_in": {
+   "water": 500
+  },
+  "fluid_out": {}
+ },
+ {
+  "machine": "field_kitchen",
+  "time": 200,
+  "in": {
+   "minecraft:porkchop": 5,
+   "minecraft:potato": 5,
+   "minecraft:carrot": 5
+  },
+  "out": {
+   "hot_meal": 10
+  },
+  "fluid_in": {
+   "water": 500
+  },
+  "fluid_out": {}
+ },
+ {
+  "machine": "field_kitchen",
+  "time": 200,
+  "in": {
+   "minecraft:mutton": 5,
+   "minecraft:potato": 5,
+   "minecraft:carrot": 5
+  },
+  "out": {
+   "hot_meal": 10
+  },
+  "fluid_in": {
+   "water": 500
+  },
+  "fluid_out": {}
+ },
+ {
+  "machine": "field_kitchen",
+  "time": 200,
+  "in": {
+   "minecraft:chicken": 5,
+   "minecraft:potato": 5,
+   "minecraft:carrot": 5
+  },
+  "out": {
+   "hot_meal": 10
+  },
+  "fluid_in": {
+   "water": 500
+  },
+  "fluid_out": {}
+ },
+ {
+  "machine": "compost_heap",
+  "time": 300,
+  "in": {
+   "spoiled_food": 2
+  },
+  "out": {
+   "fertilizer": 1
+  },
+  "fluid_in": {},
+  "fluid_out": {}
+ },
+ {
+  "machine": "compost_heap",
+  "time": 300,
+  "in": {
+   "minecraft:rotten_flesh": 4
+  },
+  "out": {
+   "fertilizer": 1
+  },
+  "fluid_in": {},
+  "fluid_out": {}
+ },
+ {
+  "machine": "compost_heap",
+  "time": 300,
+  "in": {
+   "minecraft:wheat_seeds": 12
+  },
+  "out": {
+   "fertilizer": 1
+  },
+  "fluid_in": {},
+  "fluid_out": {}
+ },
+ {
+  "machine": "compost_heap",
+  "time": 300,
+  "in": {
+   "minecraft:oak_leaves": 12
+  },
+  "out": {
+   "fertilizer": 1
+  },
+  "fluid_in": {},
+  "fluid_out": {}
+ },
+ {
+  "machine": "compost_heap",
+  "time": 300,
+  "in": {
+   "minecraft:kelp": 12
+  },
+  "out": {
+   "fertilizer": 1
+  },
+  "fluid_in": {},
+  "fluid_out": {}
+ },
+ {
+  "machine": "compost_heap",
+  "time": 300,
+  "in": {
+   "biomass": 2
+  },
+  "out": {
+   "fertilizer": 1
+  },
+  "fluid_in": {},
+  "fluid_out": {}
+ },
+ {
+  "machine": "plastic_moulder",
+  "time": 60,
+  "in": {
+   "plastic_pellets": 3
+  },
+  "out": {
+   "plastic_sheet": 2
+  },
+  "fluid_in": {},
+  "fluid_out": {}
+ },
+ {
+  "machine": "plastic_moulder",
+  "time": 40,
+  "in": {
+   "synthetic_rubber": 1
+  },
+  "out": {
+   "gasket": 6
+  },
+  "fluid_in": {},
+  "fluid_out": {}
+ },
+ {
+  "machine": "plastic_moulder",
+  "time": 40,
+  "in": {
+   "synthetic_rubber": 1,
+   "plastic_pellets": 1
+  },
+  "out": {
+   "rubber_pad": 6
+  },
+  "fluid_in": {},
+  "fluid_out": {}
+ },
+ {
+  "machine": "printer_3d",
+  "time": 400,
+  "in": {
+   "plastic_pellets": 2,
+   "copper_wire": 2
+  },
+  "out": {
+   "relay": 2
+  },
+  "fluid_in": {},
+  "fluid_out": {}
+ },
+ {
+  "machine": "printer_3d",
+  "time": 400,
+  "in": {
+   "plastic_pellets": 4,
+   "steel_wire": 1
+  },
+  "out": {
+   "filter": 1
+  },
+  "fluid_in": {},
+  "fluid_out": {}
+ },
+ {
+  "machine": "laser_cutter",
+  "time": 60,
+  "in": {
+   "steel_plate": 2
+  },
+  "out": {
+   "steel_gear": 1
+  },
+  "fluid_in": {
+   "argon": 20
+  },
+  "fluid_out": {}
+ },
+ {
+  "machine": "laser_cutter",
+  "time": 30,
+  "in": {
+   "steel_rod": 2
+  },
+  "out": {
+   "steel_bolt": 10
+  },
+  "fluid_in": {
+   "argon": 10
+  },
+  "fluid_out": {}
+ },
+ {
+  "machine": "glass_furnace",
+  "time": 80,
+  "in": {
+   "minecraft:sand": 8
+  },
+  "out": {
+   "minecraft:glass": 8
+  },
+  "fluid_in": {},
+  "fluid_out": {}
+ },
+ {
+  "machine": "brick_kiln",
+  "time": 80,
+  "in": {
+   "minecraft:clay_ball": 8
+  },
+  "out": {
+   "minecraft:brick": 8
+  },
+  "fluid_in": {},
+  "fluid_out": {}
+ },
+ {
+  "machine": "brick_kiln",
+  "time": 80,
+  "in": {
+   "minecraft:brick": 6,
+   "minecraft:quartz": 1
+  },
+  "out": {
+   "ceramic_tile": 4
+  },
+  "fluid_in": {},
+  "fluid_out": {}
+ },
+ {
+  "machine": "concrete_mixer",
+  "time": 60,
+  "in": {
+   "minecraft:gravel": 2,
+   "minecraft:sand": 2,
+   "minecraft:clay_ball": 1
+  },
+  "out": {
+   "concrete_mix": 6
+  },
+  "fluid_in": {
+   "water": 100
+  },
+  "fluid_out": {}
+ },
+ {
+  "machine": "concrete_mixer",
+  "time": 80,
+  "in": {
+   "concrete_mix": 4,
+   "rebar": 2
+  },
+  "out": {
+   "reinforced_concrete": 12
+  },
+  "fluid_in": {
+   "water": 100
+  },
+  "fluid_out": {}
+ },
+ {
+  "machine": "paint_mixer",
+  "time": 40,
+  "in": {
+   "reinforced_concrete": 8,
+   "minecraft:white_dye": 1
+  },
+  "out": {
+   "panel_white": 8
+  },
+  "fluid_in": {},
+  "fluid_out": {}
+ },
+ {
+  "machine": "paint_mixer",
+  "time": 40,
+  "in": {
+   "reinforced_concrete": 8,
+   "minecraft:gray_dye": 1
+  },
+  "out": {
+   "panel_grey": 8
+  },
+  "fluid_in": {},
+  "fluid_out": {}
+ },
+ {
+  "machine": "paint_mixer",
+  "time": 40,
+  "in": {
+   "reinforced_concrete": 8,
+   "minecraft:red_dye": 1
+  },
+  "out": {
+   "panel_red": 8
+  },
+  "fluid_in": {},
+  "fluid_out": {}
+ },
+ {
+  "machine": "paint_mixer",
+  "time": 40,
+  "in": {
+   "reinforced_concrete": 8,
+   "minecraft:blue_dye": 1
+  },
+  "out": {
+   "panel_blue": 8
+  },
+  "fluid_in": {},
+  "fluid_out": {}
+ },
+ {
+  "machine": "paint_mixer",
+  "time": 40,
+  "in": {
+   "reinforced_concrete": 8,
+   "minecraft:green_dye": 1
+  },
+  "out": {
+   "panel_green": 8
+  },
+  "fluid_in": {},
+  "fluid_out": {}
+ },
+ {
+  "machine": "paint_mixer",
+  "time": 40,
+  "in": {
+   "reinforced_concrete": 8,
+   "minecraft:yellow_dye": 1
+  },
+  "out": {
+   "panel_yellow": 8
+  },
+  "fluid_in": {},
+  "fluid_out": {}
+ },
+ {
+  "machine": "textile_loom",
+  "time": 60,
+  "in": {
+   "minecraft:white_wool": 1
+  },
+  "out": {
+   "minecraft:string": 4
+  },
+  "fluid_in": {},
+  "fluid_out": {}
+ },
+ {
+  "machine": "textile_loom",
+  "time": 80,
+  "in": {
+   "minecraft:string": 4,
+   "plastic_pellets": 1
+  },
+  "out": {
+   "minecraft:leather": 1
+  },
+  "fluid_in": {},
+  "fluid_out": {}
+ },
+ {
+  "machine": "paper_mill",
+  "time": 80,
+  "in": {
+   "minecraft:oak_log": 1
+  },
+  "out": {
+   "minecraft:paper": 6
+  },
+  "fluid_in": {
+   "water": 200
+  },
+  "fluid_out": {}
+ },
+ {
+  "machine": "paper_mill",
+  "time": 60,
+  "in": {
+   "minecraft:paper": 3,
+   "minecraft:leather": 1
+  },
+  "out": {
+   "minecraft:book": 2
+  },
+  "fluid_in": {
+   "water": 50
+  },
+  "fluid_out": {}
+ },
+ {
+  "machine": "paper_mill",
+  "time": 60,
+  "in": {
+   "minecraft:paper": 6,
+   "minecraft:redstone": 1
+  },
+  "out": {
+   "minecraft:map": 1
+  },
+  "fluid_in": {
+   "water": 50
+  },
+  "fluid_out": {}
+ },
+ {
+  "machine": "printing_press",
+  "time": 60,
+  "in": {
+   "minecraft:paper": 2,
+   "minecraft:black_dye": 1
+  },
+  "out": {
+   "newspaper": 4
+  },
+  "fluid_in": {},
+  "fluid_out": {}
+ },
+ {
+  "machine": "printing_press",
+  "time": 60,
+  "in": {
+   "minecraft:paper": 4,
+   "minecraft:red_dye": 1
+  },
+  "out": {
+   "poster": 2
+  },
+  "fluid_in": {},
+  "fluid_out": {}
+ },
+ {
+  "machine": "freezer_unit",
+  "time": 100,
+  "in": {},
+  "out": {
+   "minecraft:ice": 1
+  },
+  "fluid_in": {
+   "water": 1000
+  },
+  "fluid_out": {}
+ },
+ {
+  "machine": "freezer_unit",
+  "time": 100,
+  "in": {
+   "minecraft:ice": 9
+  },
+  "out": {
+   "minecraft:packed_ice": 1
+  },
+  "fluid_in": {
+   "water": 100
+  },
+  "fluid_out": {}
+ },
+ {
+  "machine": "air_separator",
+  "time": 100,
+  "in": {},
+  "out": {},
+  "fluid_in": {},
+  "fluid_out": {
+   "oxygen": 60,
+   "nitrogen": 200,
+   "argon": 10
+  }
+ },
+ {
+  "machine": "desalination_plant",
+  "time": 100,
+  "in": {},
+  "out": {
+   "sea_salt": 1
+  },
+  "fluid_in": {
+   "water": 1000
+  },
+  "fluid_out": {
+   "water": 800
+  }
+ },
+ {
+  "machine": "freezer_unit",
+  "time": 60,
+  "in": {},
+  "out": {
+   "minecraft:packed_ice": 1
+  },
+  "fluid_in": {
+   "water": 1000,
+   "nitrogen": 200
+  },
+  "fluid_out": {}
+ },
+ {
+  "machine": "cheese_press",
+  "time": 200,
+  "in": {
+   "minecraft:milk_bucket": 1,
+   "sea_salt": 1
+  },
+  "out": {
+   "cheese": 2,
+   "minecraft:bucket": 1
+  },
+  "fluid_in": {},
+  "fluid_out": {}
+ },
+ {
+  "machine": "arc_furnace",
+  "time": 120,
+  "in": {
+   "scrap": 8
+  },
+  "out": {
+   "minecraft:iron_ingot": 1
+  },
+  "fluid_in": {},
+  "fluid_out": {}
+ },
+ {
+  "machine": "research_reactor",
+  "time": 2400,
+  "in": {
+   "leu_pellet": 1,
+   "isotope_target": 1
+  },
+  "out": {
+   "medical_isotope": 1,
+   "research_sample": 1
+  },
+  "fluid_in": {
+   "water": 2000
+  },
+  "fluid_out": {}
+ },
+ {
+  "machine": "laboratory",
+  "time": 600,
+  "in": {
+   "research_sample": 1
+  },
+  "out": {},
+  "fluid_in": {},
+  "fluid_out": {}
  }
 ]

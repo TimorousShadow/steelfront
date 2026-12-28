@@ -1,0 +1,111 @@
+{
+ "id": "plough",
+ "name": "Plough",
+ "class": "Implement",
+ "info": "Makes farmland in a strip five blocks wide behind a tractor.",
+ "mesh": "plough",
+ "width": 2.58,
+ "height": 1.0,
+ "wheelbase": 1.2,
+ "track": 1.8,
+ "mass": 1,
+ "power": 0,
+ "max_speed": 0,
+ "max_reverse": 0,
+ "turn_rate": 0,
+ "fuel": 0,
+ "fuel_burn": 0,
+ "camera_distance": 10.3,
+ "plan": 0.9,
+ "wheeled": true,
+ "turret": {
+  "pivot": [
+   0,
+   12,
+   0
+  ],
+  "rate": 0,
+  "gun_pivot": [
+   0,
+   12,
+   0
+  ],
+  "gun_rate": 0,
+  "elevation": 0,
+  "depression": 0,
+  "muzzle": [
+   0,
+   12,
+   0
+  ],
+  "coax": [
+   0,
+   12,
+   0
+  ],
+  "sight": [
+   0,
+   12,
+   0
+  ]
+ },
+ "seats": [],
+ "armor": [
+  {
+   "name": "body",
+   "from": [
+    -18,
+    5,
+    -55.0
+   ],
+   "to": [
+    18,
+    12.0,
+    14.0
+   ],
+   "turret": false,
+   "front": 4,
+   "side": 4,
+   "rear": 4,
+   "top": 4,
+   "bottom": 4,
+   "slope": 0
+  }
+ ],
+ "modules": [
+  {
+   "name": "left_track",
+   "from": [
+    -18,
+    0,
+    -16
+   ],
+   "to": [
+    -8,
+    11,
+    -4
+   ],
+   "turret": false,
+   "hp": 35
+  },
+  {
+   "name": "right_track",
+   "from": [
+    8,
+    0,
+    -16
+   ],
+   "to": [
+    18,
+    11,
+    -4
+   ],
+   "turret": false,
+   "hp": 35
+  }
+ ],
+ "hitch": 0.88,
+ "nose": 3.44,
+ "towed": true,
+ "job": "plough"
+}

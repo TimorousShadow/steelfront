@@ -1,0 +1,1 @@
+{"variants": {"facing=north": {"model": "steelfront:block/power_meter", "y": 0}, "facing=east": {"model": "steelfront:block/power_meter", "y": 90}, "facing=south": {"model": "steelfront:block/power_meter", "y": 180}, "facing=west": {"model": "steelfront:block/power_meter", "y": 270}}}

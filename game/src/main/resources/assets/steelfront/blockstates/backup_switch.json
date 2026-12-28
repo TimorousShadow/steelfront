@@ -1,0 +1,1 @@
+{"variants": {"facing=north": {"model": "steelfront:block/backup_switch", "y": 0}, "facing=east": {"model": "steelfront:block/backup_switch", "y": 90}, "facing=south": {"model": "steelfront:block/backup_switch", "y": 180}, "facing=west": {"model": "steelfront:block/backup_switch", "y": 270}}}

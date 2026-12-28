@@ -153,9 +153,23 @@ public class MapScreen extends PaperScreen {
                 claims(g);
             }
             if (marks) {
+                for (var light : dev.timorousshadow.steelfront.net.LightPacket.live) {
+                    float px = sx(light.x() + 0.5);
+                    float py = sy(light.z() + 0.5);
+                    Draw.diamond(g, px, py, light.tower() ? 5.4f : 3.6f, 0xFF101115);
+                    Draw.diamond(g, px, py, light.tower() ? 4 : 2.4f, light.tower() ? 0xFFFFE9A8 : Theme.RED);
+                    if (light.tower()) {
+                        tag(g, "Lighthouse", px, py, Theme.WHITE);
+                    }
+                }
                 for (EventPacket.Mark m : EventPacket.live) {
                     float px = sx(m.x() + 0.5);
                     float py = sy(m.z() + 0.5);
+                    if (m.kind() == EventPacket.Kind.RADIATION) {
+                        Draw.disc(g, px, py, sx(m.x() + 0.5 + m.part()) - px, 0x40000000 | m.colour());
+                        tag(g, m.name(), px, py, 0xFF000000 | m.colour());
+                        continue;
+                    }
                     boolean post = m.kind() == EventPacket.Kind.OUTPOST;
                     Draw.rect(g, px - 4.4f, py - 4.4f, 8.8f, 8.8f, 0xFF101115);
                     Draw.rect(g, px - 3.2f, py - 3.2f, 6.4f, 6.4f, post ? 0xFF000000 | m.colour() : Theme.YELLOW);

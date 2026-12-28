@@ -62,6 +62,21 @@ public class Fallout extends SavedData {
         setDirty();
     }
 
+    public boolean scrub(double x, double z, double range, double part, long now) {
+        boolean any = false;
+        for (int i = 0; i < zones.size(); i++) {
+            Zone o = zones.get(i);
+            if (o.end == 0 && Math.hypot(o.x + o.drift(now) - x, o.z - z) < range + o.radius * 0.5) {
+                zones.set(i, new Zone(o.x, o.z, o.radius, o.strength * (1 - part), o.start, o.y, 0));
+                any = true;
+            }
+        }
+        if (any) {
+            setDirty();
+        }
+        return any;
+    }
+
     public int lift() {
         int before = zones.size();
         zones.removeIf(z -> z.end != 0);

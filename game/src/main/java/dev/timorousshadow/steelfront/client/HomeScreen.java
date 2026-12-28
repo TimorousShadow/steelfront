@@ -1,5 +1,6 @@
 package dev.timorousshadow.steelfront.client;
 
+import dev.timorousshadow.steelfront.net.StaffPacket;
 import dev.timorousshadow.steelfront.Steelfront;
 import dev.timorousshadow.steelfront.client.ui.Draw;
 import dev.timorousshadow.steelfront.client.ui.Draw.Face;
@@ -160,7 +161,42 @@ public class HomeScreen extends Screen {
         }
     }
 
+    public static boolean dev;
+
+    public static void move(dev.timorousshadow.steelfront.net.MovePacket packet) {
+        Minecraft mc = Minecraft.getInstance();
+        ServerData now = mc.getCurrentServer();
+        if (now == null) {
+            return;
+        }
+        String to = ServerAddress.parseString(now.ip).getHost() + ":" + packet.port();
+        mc.tell(() -> {
+            if (mc.level != null) {
+                mc.level.disconnect();
+            }
+            mc.clearLevel();
+            dev = packet.dev();
+            Screen home = on() ? new HomeScreen() : new net.minecraft.client.gui.screens.TitleScreen();
+            ConnectScreen.startConnecting(home, mc, ServerAddress.parseString(to), new ServerData(packet.dev() ? "Steelfront dev" : "Steelfront", to, false), false);
+        });
+    }
+
+    public static void tag(net.minecraft.client.gui.GuiGraphics g, float w) {
+        if (dev && Minecraft.getInstance().getCurrentServer() != null) {
+            Draw.rect(g, w - 72, 6, 66, 14, Theme.RED);
+            Draw.centre(g, Face.PIXEL, "DEV SERVER", w - 39, 10, 6.4f, Theme.WHITE);
+        }
+        var staff = StaffPacket.now;
+        if (staff.duty() || staff.hidden()) {
+            String text = !staff.watching().isEmpty() ? "WATCHING " + staff.watching().toUpperCase(java.util.Locale.ROOT) + "   SNEAK TO STOP" : staff.duty() ? "STAFF MODE" + (staff.hidden() ? "   HIDDEN" : "   VISIBLE") : "HIDDEN";
+            float tw = Draw.width(Face.PIXEL, text, 6.4f) + 16;
+            Draw.rect(g, w / 2 - tw / 2, 40, tw, 14, 0xF02F5FA8);
+            Draw.centre(g, Face.PIXEL, text, w / 2, 47 - Draw.half(Face.PIXEL, 6.4f), 6.4f, Theme.WHITE);
+        }
+    }
+
     public static void join(Screen from) {
+        dev = false;
         ConnectScreen.startConnecting(from, Minecraft.getInstance(), ServerAddress.parseString(address()), new ServerData("Steelfront", address(), false), false);
     }
 

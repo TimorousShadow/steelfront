@@ -5,4 +5,4 @@ Battle at sea (cannon sounds), 25 CC0 bang sfx, Rocket launch, Rocket Engine, He
 Engine/Mechanic working sound, Sirens and Alarm Noise, 100 CC0 SFX, 100 CC0 SFX #2, Breaking and falling SFX,
 SFX loops, Metal interactions, Equipment clicks.
 
-Geiger counter, ricochet, tracks, jet, wind and a few short interface sounds were made for Steelfront.
+Geiger counter, wind and a few short interface sounds were made for Steelfront.

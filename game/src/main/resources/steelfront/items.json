@@ -195,6 +195,256 @@
   "name": "Avionics",
   "stack": 16
  },
+ "electric_drill": {
+  "name": "Electric drill",
+  "info": "Mines very fast. Sneak and use it on a machine with power to charge it.",
+  "stack": 1
+ },
+ "chainsaw": {
+  "name": "Chainsaw",
+  "info": "Cuts down a whole tree. Sneak and use it on a machine with power to charge it.",
+  "stack": 1
+ },
+ "angle_grinder": {
+  "name": "Angle grinder",
+  "info": "Takes machines and metal blocks apart quickly. Charge it on a machine with power.",
+  "stack": 1
+ },
+ "welding_torch": {
+  "name": "Welding torch",
+  "info": "Use it on a vehicle to repair the most damaged part. Charge it on a machine with power.",
+  "stack": 1
+ },
+ "multimeter": {
+  "name": "Multimeter",
+  "info": "Use it on a cable or machine to see the power on that line.",
+  "stack": 1
+ },
+ "pipe_inspector": {
+  "name": "Pipe inspector",
+  "info": "Use it on a pipe to see what flows in it and where it stops.",
+  "stack": 1
+ },
+ "laser_rangefinder": {
+  "name": "Laser rangefinder",
+  "info": "Shows the distance and position of the block you aim at, up to 256 blocks.",
+  "stack": 1
+ },
+ "surveyors_level": {
+  "name": "Surveyor's level",
+  "info": "Use it on the ground to see how flat the 15 by 15 blocks around it are.",
+  "stack": 1
+ },
+ "core_sampler": {
+  "name": "Core sampler",
+  "info": "Use it on the ground to list the ores under this chunk.",
+  "stack": 1
+ },
+ "metal_detector": {
+  "name": "Metal detector",
+  "info": "Beeps near chests, barrels and crates. Faster means closer.",
+  "stack": 1
+ },
+ "handheld_radio": {
+  "name": "Handheld radio",
+  "info": "Type /radio and a message. Players on the same channel within 1,500 blocks hear it. Use it to change channel.",
+  "stack": 1
+ },
+ "crowbar": {
+  "name": "Crowbar",
+  "info": "Pries planks, glass, doors and crates apart quickly.",
+  "stack": 1
+ },
+ "bolt_cutters": {
+  "name": "Bolt cutters",
+  "info": "Cuts iron bars, chains and fences at once.",
+  "stack": 1
+ },
+ "paint_sprayer": {
+  "name": "Paint sprayer",
+  "info": "Colours vehicles, wool, concrete, glass and terracotta. Sneak and use it to change colour.",
+  "stack": 1
+ },
+ "stencil_set": {
+  "name": "Stencil set",
+  "info": "Paints a letter, number or symbol on a wall. Use it in the air to change it. Sneak and use it to clean one off.",
+  "stack": 1
+ },
+ "block_mover": {
+  "name": "Block mover",
+  "info": "Picks up a machine with everything inside, then puts it down somewhere else.",
+  "stack": 1
+ },
+ "head_torch": {
+  "name": "Head torch",
+  "info": "Wear it on your head for light with free hands.",
+  "stack": 1
+ },
+ "grappling_hook": {
+  "name": "Grappling hook",
+  "info": "Aim at a block up to 32 blocks away to pull yourself there.",
+  "stack": 1
+ },
+ "folding_ladder": {
+  "name": "Folding ladder",
+  "info": "Use it on a wall to unfold up to 12 rungs. Use it on the ladder to take it back.",
+  "stack": 1
+ },
+ "label_maker": {
+  "name": "Label maker",
+  "info": "Type /label and a text, then use it on a chest, tank or cable. Sneak and use it to remove a label.",
+  "stack": 1
+ },
+ "tool_belt": {
+  "name": "Tool belt",
+  "info": "Swaps the first four slots of your hotbar with four more tools.",
+  "stack": 1
+ },
+ "magnet": {
+  "name": "Magnet",
+  "info": "Pulls dropped items from 10 blocks away. Use it to turn it on or off.",
+  "stack": 1
+ },
+ "flare": {
+  "name": "Flare",
+  "info": "Rises above you and marks the place for everyone within 500 blocks.",
+  "stack": 16
+ },
+ "measuring_wheel": {
+  "name": "Measuring wheel",
+  "info": "Use it to start, walk, then use it again to see the distance.",
+  "stack": 1
+ },
+ "blueprint_tablet": {
+  "name": "Blueprint tablet",
+  "info": "Use it on two corners to copy a building, then use it on the ground to build it from blocks you carry. Sneak and use it to clear it.",
+  "stack": 1
+ },
+ "canteen": {
+  "name": "Canteen",
+  "info": "Fill it at water. Dirty water can make you ill, so use it on a lit furnace or campfire to boil it, or use a water filter. Holds 4 drinks.",
+  "stack": 1
+ },
+ "water_filter": {
+  "name": "Water filter",
+  "info": "Use it with a canteen in your other hand to clean the water. Lasts 32 times.",
+  "uses": 32
+ },
+ "stretcher": {
+  "name": "Stretcher",
+  "info": "Use it on a downed teammate to carry them. Sneak to put them down.",
+  "stack": 1
+ },
+ "defibrillator": {
+  "name": "Defibrillator",
+  "info": "Revives a downed player at once. Charge it on a machine with power.",
+  "stack": 1
+ },
+ "saline_bag": {
+  "name": "Saline bag",
+  "info": "Restores water and stops slow bleeding.",
+  "stack": 8
+ },
+ "antibiotics": {
+  "name": "Antibiotics",
+  "info": "Cures an infection.",
+  "stack": 16
+ },
+ "antiseptic_spray": {
+  "name": "Antiseptic spray",
+  "info": "Cleans a wound so it can't get infected. Lasts 12 times.",
+  "uses": 12
+ },
+ "burn_cream": {
+  "name": "Burn cream",
+  "info": "Puts out fire on you and heals burns over 20 seconds.",
+  "stack": 16
+ },
+ "eye_wash": {
+  "name": "Eye wash",
+  "info": "Clears blindness, darkness and nausea.",
+  "stack": 16
+ },
+ "radiation_blocker": {
+  "name": "Radiation blocker shot",
+  "info": "Halves the radiation you take for 3 minutes.",
+  "stack": 8
+ },
+ "chelation_kit": {
+  "name": "Chelation kit",
+  "info": "Removes old radiation from the body. Only works on a sick bay bed or operating table.",
+  "stack": 4
+ },
+ "vitamin_tablets": {
+  "name": "Vitamin tablets",
+  "info": "You get hungry and thirsty more slowly for 20 minutes.",
+  "stack": 16
+ },
+ "oxygen_bottle": {
+  "name": "Oxygen bottle",
+  "info": "Keep it with you. It gives air under water and on high mountains for 5 minutes. Use it at a machine with power to refill it.",
+  "stack": 1
+ },
+ "surgical_kit": {
+  "name": "Surgical kit",
+  "info": "Heals everything. The patient must be on an operating table. Lasts 6 times.",
+  "uses": 6
+ },
+ "cast": {
+  "name": "Cast",
+  "info": "Sets a broken leg. You walk almost normally, and it heals in 2 minutes.",
+  "stack": 8
+ },
+ "medical_scanner": {
+  "name": "Medical scanner",
+  "info": "Shows everything wrong with a player.",
+  "stack": 1
+ },
+ "triage_tag": {
+  "name": "Triage tag",
+  "info": "Marks a patient green, yellow or red. Use it in the air to change colour.",
+  "stack": 1
+ },
+ "crutches": {
+  "name": "Crutches",
+  "info": "Hold them to walk faster on a broken leg.",
+  "stack": 1
+ },
+ "thermal_blanket": {
+  "name": "Thermal blanket",
+  "info": "Warms you up at once and stops freezing for 3 minutes.",
+  "stack": 4
+ },
+ "hand_warmer": {
+  "name": "Hand warmer",
+  "info": "Ten minutes of warmth.",
+  "stack": 16
+ },
+ "painkillers": {
+  "name": "Painkillers",
+  "info": "Hides a limp for 1 minute.",
+  "stack": 16
+ },
+ "delivery_drone": {
+  "name": "Delivery drone",
+  "info": "Use it on a delivery pad to link it. Then use it on a chest under open sky to send up to 9 stacks.",
+  "stack": 1
+ },
+ "weather_balloon": {
+  "name": "Weather balloon",
+  "info": "Release it under open sky to read the weather and the wind.",
+  "stack": 16
+ },
+ "camera_drone": {
+  "name": "Camera drone",
+  "info": "Uses one paper to take a picture of the land around you. Hang it in an item frame.",
+  "stack": 1
+ },
+ "flight_recorder": {
+  "name": "Flight recorder",
+  "info": "Use it on an aircraft to fit it. After a crash it shows what happened.",
+  "stack": 1
+ },
  "iron_dust": {
   "name": "Iron dust"
  },
@@ -1089,5 +1339,141 @@
   "name": "Dosimeter",
   "info": "Shows your radiation dose while carried.",
   "stack": 1
+ },
+ "coffee_beans": {
+  "name": "Coffee beans",
+  "info": "Plant them on farmland in a hot biome or beside a greenhouse controller. Found in grass and leaves in hot biomes."
+ },
+ "tea_leaves": {
+  "name": "Tea leaves",
+  "info": "Plant them on farmland in a hot biome or beside a greenhouse controller. Found in grass and leaves in hot biomes."
+ },
+ "coffee": {
+  "name": "Coffee",
+  "info": "You work faster for 2 minutes. Also gives water.",
+  "stack": 16,
+  "food": 1,
+  "sat": 0.2,
+  "drink": true
+ },
+ "tea": {
+  "name": "Tea",
+  "info": "Heals slowly for 10 seconds. Also gives water.",
+  "stack": 16,
+  "food": 1,
+  "sat": 0.2,
+  "drink": true
+ },
+ "honey_jar": {
+  "name": "Honey jar",
+  "info": "Heals a little. Never spoils.",
+  "stack": 16,
+  "food": 5,
+  "sat": 0.6
+ },
+ "cheese": {
+  "name": "Cheese",
+  "info": "Never spoils.",
+  "stack": 64,
+  "food": 5,
+  "sat": 0.8
+ },
+ "pizza": {
+  "name": "Pizza",
+  "info": "Never spoils.",
+  "stack": 16,
+  "food": 10,
+  "sat": 0.8
+ },
+ "canned_meat": {
+  "name": "Canned meat",
+  "info": "Never spoils.",
+  "stack": 64,
+  "food": 8,
+  "sat": 0.8
+ },
+ "canned_fish": {
+  "name": "Canned fish",
+  "info": "Never spoils.",
+  "stack": 64,
+  "food": 6,
+  "sat": 0.8
+ },
+ "canned_vegetables": {
+  "name": "Canned vegetables",
+  "info": "Never spoils.",
+  "stack": 64,
+  "food": 6,
+  "sat": 0.6
+ },
+ "hot_meal": {
+  "name": "Hot meal",
+  "info": "A full plate from the field kitchen. Also gives water.",
+  "stack": 16,
+  "food": 12,
+  "sat": 0.9
+ },
+ "ration_pack": {
+  "name": "Ration pack",
+  "info": "A whole day of food in one pack. Never spoils.",
+  "stack": 64,
+  "food": 14,
+  "sat": 1.0
+ },
+ "spoiled_food": {
+  "name": "Spoiled food",
+  "info": "Not safe to eat. Put it in a compost heap."
+ },
+ "scrap": {
+  "name": "Scrap",
+  "info": "Pressed waste. Melt 8 of them into an iron ingot."
+ },
+ "sea_salt": {
+  "name": "Sea salt",
+  "info": "Use it to make cheese."
+ },
+ "upgrade_speed": {
+  "name": "Speed upgrade",
+  "info": "Use it on a machine. 25% faster, 35% more power. Up to 3 per machine.",
+  "stack": 16
+ },
+ "upgrade_saving": {
+  "name": "Saving upgrade",
+  "info": "Use it on a machine. 8% less power. Up to 3 per machine.",
+  "stack": 16
+ },
+ "upgrade_silence": {
+  "name": "Silence upgrade",
+  "info": "Use it on a machine to stop its sounds and smoke.",
+  "stack": 16
+ },
+ "newspaper": {
+  "name": "Newspaper",
+  "info": "Read it to see what is happening on the server.",
+  "stack": 16
+ },
+ "poster": {
+  "name": "Poster",
+  "info": "Name it in an anvil, then put it on a wall.",
+  "stack": 16
+ },
+ "research_sample": {
+  "name": "Research sample",
+  "info": "Spend it in a laboratory for faction research points.",
+  "stack": 16
+ },
+ "isotope_target": {
+  "name": "Isotope target",
+  "info": "Put it in a research reactor to make a medical isotope."
+ },
+ "medical_isotope": {
+  "name": "Medical isotope",
+  "info": "Made in a research reactor. Used in isotope therapy.",
+  "stack": 16
+ },
+ "isotope_therapy": {
+  "name": "Isotope therapy",
+  "info": "Use it on a sick bay bed. Removes the lasting damage of old radiation doses.",
+  "stack": 4
  }
 }

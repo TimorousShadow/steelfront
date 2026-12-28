@@ -594,5 +594,808 @@
   "info": "Stores radioactive items safely. Nothing gets out.",
   "kind": "CASK",
   "in": 9
+ },
+ "seed_press": {
+  "name": "Seed press",
+  "info": "Presses seeds into vegetable oil.",
+  "kind": "PROCESS",
+  "buffer": 8000,
+  "use": 12,
+  "out": 1,
+  "tanks": [
+   {
+    "capacity": 8000,
+    "fluids": [
+     "vegetable_oil"
+    ],
+    "out": true
+   }
+  ],
+  "in": 1
+ },
+ "biofuel_still": {
+  "name": "Biofuel still",
+  "info": "Turns vegetable oil, potatoes or sugar cane into biofuel for diesel engines.",
+  "kind": "PROCESS",
+  "buffer": 8000,
+  "use": 14,
+  "out": 0,
+  "tanks": [
+   {
+    "capacity": 8000,
+    "fluids": [
+     "vegetable_oil"
+    ],
+    "out": false
+   },
+   {
+    "capacity": 8000,
+    "fluids": [
+     "water"
+    ],
+    "out": false
+   },
+   {
+    "capacity": 8000,
+    "fluids": [
+     "biofuel"
+    ],
+    "out": true
+   }
+  ],
+  "in": 1
+ },
+ "fish_farm": {
+  "name": "Fish farm",
+  "info": "Breeds fish. Feed it seeds or kelp and keep it full of water.",
+  "kind": "PROCESS",
+  "buffer": 8000,
+  "use": 10,
+  "out": 1,
+  "tanks": [
+   {
+    "capacity": 8000,
+    "fluids": [
+     "water"
+    ],
+    "out": false
+   }
+  ],
+  "in": 1
+ },
+ "hydroponic_rack": {
+  "name": "Hydroponic rack",
+  "info": "Grows crops anywhere, even underground. Needs water, power and fertiliser.",
+  "kind": "PROCESS",
+  "buffer": 8000,
+  "use": 40,
+  "out": 2,
+  "tanks": [
+   {
+    "capacity": 8000,
+    "fluids": [
+     "water"
+    ],
+    "out": false
+   }
+  ],
+  "in": 2
+ },
+ "mushroom_cellar": {
+  "name": "Mushroom cellar",
+  "info": "Grows mushrooms in the dark from biomass.",
+  "kind": "PROCESS",
+  "buffer": 8000,
+  "use": 4,
+  "out": 1,
+  "tanks": [],
+  "in": 2
+ },
+ "canning_machine": {
+  "name": "Canning machine",
+  "info": "Seals food in cans so it never spoils.",
+  "kind": "PROCESS",
+  "buffer": 8000,
+  "use": 14,
+  "out": 1,
+  "tanks": [],
+  "in": 3
+ },
+ "honey_extractor": {
+  "name": "Honey extractor",
+  "info": "Spins honeycomb into jars of honey.",
+  "kind": "PROCESS",
+  "buffer": 8000,
+  "use": 8,
+  "out": 1,
+  "tanks": [],
+  "in": 2
+ },
+ "cheese_press": {
+  "name": "Cheese press",
+  "info": "Turns milk and salt into cheese. Gives the buckets back.",
+  "kind": "PROCESS",
+  "buffer": 8000,
+  "use": 8,
+  "out": 2,
+  "tanks": [],
+  "in": 3
+ },
+ "bakery_oven": {
+  "name": "Bakery oven",
+  "info": "Bakes bread, pies and pizza in batches.",
+  "kind": "PROCESS",
+  "buffer": 8000,
+  "use": 20,
+  "out": 1,
+  "tanks": [],
+  "in": 3
+ },
+ "coffee_machine": {
+  "name": "Coffee machine",
+  "info": "Makes coffee and tea.",
+  "kind": "PROCESS",
+  "buffer": 8000,
+  "use": 6,
+  "out": 1,
+  "tanks": [
+   {
+    "capacity": 4000,
+    "fluids": [
+     "water"
+    ],
+    "out": false
+   }
+  ],
+  "in": 1
+ },
+ "field_kitchen": {
+  "name": "Field kitchen",
+  "info": "Cooks ten hot meals at once.",
+  "kind": "PROCESS",
+  "buffer": 8000,
+  "use": 24,
+  "out": 1,
+  "tanks": [
+   {
+    "capacity": 4000,
+    "fluids": [
+     "water"
+    ],
+    "out": false
+   }
+  ],
+  "in": 3
+ },
+ "compost_heap": {
+  "name": "Compost heap",
+  "info": "Turns plant waste and spoiled food into fertiliser. Needs no power.",
+  "kind": "PROCESS",
+  "out": 1,
+  "in": 1
+ },
+ "greenhouse_controller": {
+  "name": "Greenhouse controller",
+  "info": "Crops within 6 blocks grow much faster if there is a roof above them. Coffee and tea grow in any biome.",
+  "kind": "FARM",
+  "buffer": 8000,
+  "use": 20
+ },
+ "drip_irrigator": {
+  "name": "Drip irrigator",
+  "info": "Keeps farmland within 6 blocks wet. Give it water through pipes.",
+  "kind": "FARM",
+  "flow": 2,
+  "tanks": [
+   {
+    "capacity": 4000,
+    "fluids": [
+     "water"
+    ],
+    "out": false
+   }
+  ]
+ },
+ "livestock_station": {
+  "name": "Livestock station",
+  "info": "Collects meat, leather and wool from animals within 5 blocks. It always leaves two adults of each kind.",
+  "kind": "FARM",
+  "buffer": 8000,
+  "use": 12,
+  "out": 9
+ },
+ "refrigerator": {
+  "name": "Refrigerator",
+  "info": "Food inside stays fresh while it has power.",
+  "kind": "COLD",
+  "buffer": 8000,
+  "use": 2,
+  "in": 9
+ },
+ "cold_store": {
+  "name": "Cold store unit",
+  "info": "Keeps food fresh in every chest and barrel within 5 blocks.",
+  "kind": "COLD",
+  "buffer": 20000,
+  "use": 20
+ },
+ "plastic_moulder": {
+  "name": "Plastic moulder",
+  "info": "Shapes plastic and rubber into sheets, gaskets and pads.",
+  "kind": "PROCESS",
+  "buffer": 8000,
+  "use": 12,
+  "out": 1,
+  "tanks": [],
+  "in": 2
+ },
+ "printer_3d": {
+  "name": "3D printer",
+  "info": "Prints small parts slowly from plastic pellets.",
+  "kind": "PROCESS",
+  "buffer": 8000,
+  "use": 10,
+  "out": 1,
+  "tanks": [],
+  "in": 2
+ },
+ "laser_cutter": {
+  "name": "Laser cutter",
+  "info": "Cuts gears and bolts with less waste. Uses a little argon.",
+  "kind": "PROCESS",
+  "buffer": 12000,
+  "use": 60,
+  "out": 1,
+  "tanks": [
+   {
+    "capacity": 4000,
+    "fluids": [
+     "argon"
+    ],
+    "out": false
+   }
+  ],
+  "in": 1
+ },
+ "glass_furnace": {
+  "name": "Glass furnace",
+  "info": "Melts sand into glass in batches.",
+  "kind": "PROCESS",
+  "buffer": 8000,
+  "use": 16,
+  "out": 1,
+  "tanks": [],
+  "in": 1
+ },
+ "brick_kiln": {
+  "name": "Brick kiln",
+  "info": "Fires clay into bricks and ceramic tiles.",
+  "kind": "PROCESS",
+  "buffer": 8000,
+  "use": 16,
+  "out": 1,
+  "tanks": [],
+  "in": 2
+ },
+ "concrete_mixer": {
+  "name": "Concrete mixer",
+  "info": "Makes more concrete from the same gravel and sand.",
+  "kind": "PROCESS",
+  "buffer": 8000,
+  "use": 14,
+  "out": 1,
+  "tanks": [
+   {
+    "capacity": 4000,
+    "fluids": [
+     "water"
+    ],
+    "out": false
+   }
+  ],
+  "in": 3
+ },
+ "paint_mixer": {
+  "name": "Paint mixer",
+  "info": "Paints concrete panels in six colours.",
+  "kind": "PROCESS",
+  "buffer": 8000,
+  "use": 8,
+  "out": 1,
+  "tanks": [],
+  "in": 2
+ },
+ "textile_loom": {
+  "name": "Textile loom",
+  "info": "Weaves wool and plastic into string and leather.",
+  "kind": "PROCESS",
+  "buffer": 8000,
+  "use": 10,
+  "out": 1,
+  "tanks": [],
+  "in": 2
+ },
+ "paper_mill": {
+  "name": "Paper mill",
+  "info": "Turns logs into paper, then books and maps.",
+  "kind": "PROCESS",
+  "buffer": 8000,
+  "use": 12,
+  "out": 1,
+  "tanks": [
+   {
+    "capacity": 4000,
+    "fluids": [
+     "water"
+    ],
+    "out": false
+   }
+  ],
+  "in": 2
+ },
+ "printing_press": {
+  "name": "Printing press",
+  "info": "Prints newspapers and posters.",
+  "kind": "PROCESS",
+  "buffer": 8000,
+  "use": 10,
+  "out": 1,
+  "tanks": [],
+  "in": 2
+ },
+ "freezer_unit": {
+  "name": "Freezer unit",
+  "info": "Freezes water into ice. Nitrogen makes packed ice.",
+  "kind": "PROCESS",
+  "buffer": 8000,
+  "use": 20,
+  "out": 1,
+  "tanks": [
+   {
+    "capacity": 4000,
+    "fluids": [
+     "water"
+    ],
+    "out": false
+   },
+   {
+    "capacity": 4000,
+    "fluids": [
+     "nitrogen"
+    ],
+    "out": false
+   }
+  ],
+  "in": 1
+ },
+ "air_separator": {
+  "name": "Air separator",
+  "info": "Takes oxygen, nitrogen and argon out of the air.",
+  "kind": "PROCESS",
+  "buffer": 12000,
+  "use": 60,
+  "out": 0,
+  "tanks": [
+   {
+    "capacity": 8000,
+    "fluids": [
+     "oxygen"
+    ],
+    "out": true
+   },
+   {
+    "capacity": 8000,
+    "fluids": [
+     "nitrogen"
+    ],
+    "out": true
+   },
+   {
+    "capacity": 4000,
+    "fluids": [
+     "argon"
+    ],
+    "out": true
+   }
+  ],
+  "in": 0
+ },
+ "desalination_plant": {
+  "name": "Desalination plant",
+  "info": "Boils sea water into fresh water and leaves salt.",
+  "kind": "PROCESS",
+  "buffer": 8000,
+  "use": 30,
+  "out": 1,
+  "tanks": [
+   {
+    "capacity": 8000,
+    "fluids": [
+     "water"
+    ],
+    "out": false
+   },
+   {
+    "capacity": 8000,
+    "fluids": [
+     "water"
+    ],
+    "out": true
+   }
+  ],
+  "in": 0
+ },
+ "water_treatment": {
+  "name": "Water treatment plant",
+  "info": "Fills canteens with clean water.",
+  "kind": "WORKS",
+  "buffer": 8000,
+  "use": 8,
+  "out": 3,
+  "tanks": [
+   {
+    "capacity": 8000,
+    "fluids": [
+     "water"
+    ],
+    "out": false
+   }
+  ],
+  "in": 3
+ },
+ "robotic_arm": {
+  "name": "Robotic arm",
+  "info": "Moves items from the block behind it to the block in front. Put items inside to move only those.",
+  "kind": "WORKS",
+  "buffer": 4000,
+  "use": 2,
+  "flow": 4,
+  "in": 3
+ },
+ "item_counter": {
+  "name": "Item counter",
+  "info": "Passes items from the block behind it to the block in front, and shows how many per minute.",
+  "kind": "WORKS",
+  "buffer": 4000,
+  "use": 2,
+  "flow": 16
+ },
+ "item_sorter": {
+  "name": "Item sorter",
+  "info": "Takes items from behind. Left slot goes left, middle slot goes to the front, right slot goes right. The rest goes down.",
+  "kind": "WORKS",
+  "buffer": 4000,
+  "use": 2,
+  "flow": 8,
+  "in": 3
+ },
+ "automatic_crafter": {
+  "name": "Automatic crafter",
+  "info": "Repeats a crafting table recipe. Put the item you want in the slot and a chest behind it.",
+  "kind": "WORKS",
+  "buffer": 8000,
+  "use": 10,
+  "out": 3,
+  "in": 1
+ },
+ "assembly_table": {
+  "name": "Assembly table",
+  "info": "Builds fabricator items from a chest behind it. Put the item you want in the slot.",
+  "kind": "WORKS",
+  "buffer": 20000,
+  "use": 40,
+  "out": 3,
+  "in": 1
+ },
+ "vacuum_hopper": {
+  "name": "Vacuum hopper",
+  "info": "Collects dropped items within 5 blocks.",
+  "kind": "WORKS",
+  "buffer": 8000,
+  "use": 6,
+  "out": 9
+ },
+ "trash_compactor": {
+  "name": "Trash compactor",
+  "info": "Presses any 64 items into 1 scrap. You can't get them back.",
+  "kind": "WORKS",
+  "buffer": 8000,
+  "use": 12,
+  "out": 1,
+  "in": 3
+ },
+ "recycler": {
+  "name": "Recycler",
+  "info": "Takes a fabricator item apart and gives back half of its materials.",
+  "kind": "WORKS",
+  "buffer": 16000,
+  "use": 30,
+  "out": 9,
+  "in": 1
+ },
+ "hydro_dam": {
+  "name": "Hydroelectric turbine",
+  "info": "Put it at the foot of a dam with water behind it. Up to 200 FE/t with 16 blocks of water.",
+  "kind": "GRID",
+  "buffer": 100000,
+  "make": 200
+ },
+ "tidal_turbine": {
+  "name": "Tidal turbine",
+  "info": "Place it under water in a sea or river. Makes up to 70 FE/t with the tide.",
+  "kind": "GRID",
+  "buffer": 20000,
+  "make": 70
+ },
+ "geothermal_plant": {
+  "name": "Geothermal plant",
+  "info": "Needs 9 lava blocks under it. Makes 150 FE/t.",
+  "kind": "GRID",
+  "buffer": 100000,
+  "make": 150
+ },
+ "biomass_boiler": {
+  "name": "Biomass boiler",
+  "info": "Burns plants, seeds and spoiled food to make steam.",
+  "kind": "BOILER",
+  "flow": 60,
+  "tanks": [
+   {
+    "capacity": 8000,
+    "fluids": [
+     "water"
+    ],
+    "out": false
+   },
+   {
+    "capacity": 16000,
+    "fluids": [
+     "steam"
+    ],
+    "out": true
+   }
+  ],
+  "in": 1
+ },
+ "portable_generator": {
+  "name": "Portable generator",
+  "info": "A small generator for solid fuel. Heavy: you need both hands and walk slowly. Makes 20 FE/t.",
+  "kind": "BURNER",
+  "buffer": 8000,
+  "make": 20,
+  "in": 1
+ },
+ "fuel_cell": {
+  "name": "Fuel cell",
+  "info": "Turns hydrogen into power with no smoke. Makes 120 FE/t.",
+  "kind": "BURNER",
+  "buffer": 60000,
+  "make": 120,
+  "tanks": [
+   {
+    "capacity": 8000,
+    "fluids": [
+     "hydrogen"
+    ],
+    "out": false
+   }
+  ],
+  "fuels": {
+   "hydrogen": 8
+  }
+ },
+ "solar_tracker": {
+  "name": "Sun tracker",
+  "info": "Raises solar panels and arrays within 6 blocks by 25%. One tracker counts per panel.",
+  "kind": "GRID",
+  "buffer": 4000,
+  "use": 2
+ },
+ "flywheel": {
+  "name": "Flywheel store",
+  "info": "Stores 200,000 FE and gives it back very fast. Loses a little over time.",
+  "kind": "BATTERY",
+  "buffer": 200000,
+  "flow": 8000
+ },
+ "transformer_station": {
+  "name": "Transformer station",
+  "info": "Joins cables to overhead lines. Passes 4,000 FE/t from back to front. Open lines can fail in a storm.",
+  "kind": "GRID",
+  "buffer": 16000,
+  "flow": 4000
+ },
+ "circuit_breaker": {
+  "name": "Circuit breaker",
+  "info": "Passes power from back to front. Turns itself off for 30 seconds above 2,000 FE/t.",
+  "kind": "GRID",
+  "buffer": 8000,
+  "flow": 2000
+ },
+ "power_meter": {
+  "name": "Power meter",
+  "info": "Passes power from back to front and counts it. Can bill another faction.",
+  "kind": "GRID",
+  "buffer": 8000,
+  "flow": 2000
+ },
+ "load_priority": {
+  "name": "Load priority",
+  "info": "Power goes to the front first. The left and right only get what is left.",
+  "kind": "GRID",
+  "buffer": 8000,
+  "flow": 2000
+ },
+ "backup_switch": {
+  "name": "Backup switch",
+  "info": "Passes power from the back. If that stops, it takes power from the left side.",
+  "kind": "GRID",
+  "buffer": 8000,
+  "flow": 2000
+ },
+ "solar_tile": {
+  "name": "Solar roof tile",
+  "info": "A roof tile that makes 4 FE/t in full sun. Tiles that touch pass power along.",
+  "kind": "SOLAR",
+  "buffer": 1000,
+  "make": 4
+ },
+ "street_light": {
+  "name": "Street light",
+  "info": "Turns on by itself at night. Uses 1 FE/t.",
+  "kind": "GRID",
+  "buffer": 2000,
+  "use": 1
+ },
+ "lake_condenser": {
+  "name": "Lake condenser",
+  "info": "Turns steam back into water. Needs 60 water blocks around it. Cheaper than a cooling tower.",
+  "kind": "LAB",
+  "flow": 600,
+  "tanks": [
+   {
+    "capacity": 32000,
+    "fluids": [
+     "steam"
+    ],
+    "out": false
+   },
+   {
+    "capacity": 8000,
+    "fluids": [
+     "water"
+    ],
+    "out": true
+   }
+  ]
+ },
+ "dome_kit": {
+  "name": "Containment dome kit",
+  "info": "Builds a concrete dome around itself, 8 blocks wide each way. Fill it with reinforced concrete.",
+  "kind": "LAB",
+  "buffer": 8000,
+  "use": 10,
+  "in": 3
+ },
+ "emergency_tank": {
+  "name": "Emergency cooling tank",
+  "info": "Cools reactors within 6 blocks when they pass 750 °C. Needs no power.",
+  "kind": "LAB",
+  "tanks": [
+   {
+    "capacity": 64000,
+    "fluids": [
+     "water"
+    ],
+    "out": false
+   }
+  ]
+ },
+ "cleaner_robot": {
+  "name": "Robot cleaner",
+  "info": "Slowly clears contaminated ground within 48 blocks.",
+  "kind": "LAB",
+  "buffer": 40000,
+  "use": 60
+ },
+ "waste_vault": {
+  "name": "Waste vault",
+  "info": "Store nuclear waste below Y 0 behind 20 concrete blocks. Your faction is paid every day.",
+  "kind": "LAB",
+  "in": 9
+ },
+ "research_reactor": {
+  "name": "Research reactor",
+  "info": "Small and safe. Makes medical isotopes and research samples.",
+  "kind": "PROCESS",
+  "buffer": 8000,
+  "use": 40,
+  "out": 2,
+  "tanks": [
+   {
+    "capacity": 8000,
+    "fluids": [
+     "water"
+    ],
+    "out": false
+   }
+  ],
+  "in": 2
+ },
+ "laboratory": {
+  "name": "Laboratory",
+  "info": "Turns research samples into 15 faction research points each.",
+  "kind": "PROCESS",
+  "buffer": 8000,
+  "use": 30,
+  "out": 1,
+  "tanks": [],
+  "in": 1
+ },
+ "fusion_core": {
+  "name": "Fusion test core",
+  "info": "A project for a whole faction. Needs 12 magnets in a ring, 5 million FE and 8,000 mB of hydrogen. One test a day.",
+  "kind": "LAB",
+  "buffer": 5000000,
+  "use": 1,
+  "tanks": [
+   {
+    "capacity": 8000,
+    "fluids": [
+     "hydrogen"
+    ],
+    "out": false
+   }
+  ]
+ },
+ "particle_detector": {
+  "name": "Particle detector",
+  "info": "Works below Y 0. Finds a research sample every 10 minutes.",
+  "kind": "LAB",
+  "buffer": 40000,
+  "use": 80,
+  "out": 1
+ },
+ "weather_station": {
+  "name": "Weather station",
+  "info": "Warns your faction about storms up to 10 minutes ahead.",
+  "kind": "LAB",
+  "buffer": 8000,
+  "use": 4
+ },
+ "observatory": {
+  "name": "Observatory",
+  "info": "Sees supply drops and crashes up to 10 minutes early. Needs a clear night sky.",
+  "kind": "LAB",
+  "buffer": 20000,
+  "use": 20
+ },
+ "soil_lab": {
+  "name": "Soil lab",
+  "info": "Shows how good the soil is. Stand near it and type /soil.",
+  "kind": "LAB",
+  "buffer": 8000,
+  "use": 4
+ },
+ "harbour_crane": {
+  "name": "Harbour crane",
+  "info": "Unloads ships, trucks and wagons within 8 blocks by itself. Take the items out by hand or with tubes.",
+  "kind": "WORKS",
+  "buffer": 20000,
+  "use": 40,
+  "out": 9
+ },
+ "delivery_pad": {
+  "name": "Delivery pad",
+  "info": "Delivery drones land here and put their load inside.",
+  "kind": "WORKS",
+  "out": 9
+ },
+ "control_tower": {
+  "name": "Control tower",
+  "info": "Tells pilots within 200 blocks who lands first.",
+  "kind": "WORKS",
+  "buffer": 20000,
+  "use": 10
  }
 }

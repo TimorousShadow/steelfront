@@ -1,0 +1,1 @@
+{"variants": {"facing=north": {"model": "steelfront:block/bakery_oven", "y": 0}, "facing=east": {"model": "steelfront:block/bakery_oven", "y": 90}, "facing=south": {"model": "steelfront:block/bakery_oven", "y": 180}, "facing=west": {"model": "steelfront:block/bakery_oven", "y": 270}}}

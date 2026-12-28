@@ -25,7 +25,7 @@ import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
 
 public final class Industry {
-    public enum Kind { SOLAR, WIND, BURNER, BOILER, TURBINE, BATTERY, TANK, PUMP, PUMPJACK, PROCESS, EXTRACTOR, CASK, DEFENSE, RADAR }
+    public enum Kind { SOLAR, WIND, BURNER, BOILER, TURBINE, BATTERY, TANK, PUMP, PUMPJACK, PROCESS, EXTRACTOR, CASK, DEFENSE, RADAR, FARM, COLD, WORKS, GRID, LAB }
 
     public static class Tank {
         public List<String> fluids = List.of();
@@ -69,6 +69,7 @@ public final class Industry {
     public static final RegistryObject<BlockEntityType<dev.timorousshadow.steelfront.tech.ScreenEntity>> SCREEN = ENTITIES.register("info_screen", () -> BlockEntityType.Builder.of(dev.timorousshadow.steelfront.tech.ScreenEntity::new, BLOCK.get("info_screen").get()).build(null));
     public static final RegistryObject<BlockEntityType<dev.timorousshadow.steelfront.tech.ComputerEntity>> COMPUTER = ENTITIES.register("computer", () -> BlockEntityType.Builder.of(dev.timorousshadow.steelfront.tech.ComputerEntity::new, BLOCK.get("computer").get()).build(null));
     public static final RegistryObject<BlockEntityType<dev.timorousshadow.steelfront.trade.CrateEntity>> CRATE = ENTITIES.register("supply_crate", () -> BlockEntityType.Builder.of(dev.timorousshadow.steelfront.trade.CrateEntity::new, BLOCK.get("supply_crate").get()).build(null));
+    public static final RegistryObject<BlockEntityType<dev.timorousshadow.steelfront.power.PylonEntity>> PYLON = ENTITIES.register("power_pylon", () -> BlockEntityType.Builder.of(dev.timorousshadow.steelfront.power.PylonEntity::new, BLOCK.get("power_pylon").get()).build(null));
     public static final RegistryObject<BlockEntityType<dev.timorousshadow.steelfront.trade.ShopEntity>> SHOP = ENTITIES.register("shop_stand", () -> BlockEntityType.Builder.of(dev.timorousshadow.steelfront.trade.ShopEntity::new, BLOCK.get("shop_stand").get()).build(null));
     public static final RegistryObject<BlockEntityType<dev.timorousshadow.steelfront.tech.RackEntity>> RACK = ENTITIES.register("server_rack", () -> BlockEntityType.Builder.of(dev.timorousshadow.steelfront.tech.RackEntity::new, BLOCK.get("server_rack").get()).build(null));
     public static final RegistryObject<MenuType<MachineMenu>> MENU = MENUS.register("machine", () -> IForgeMenuType.create((id, inventory, buf) -> new MachineMenu(id, inventory, buf.readBlockPos())));
@@ -95,6 +96,22 @@ public final class Industry {
         block("supply_crate", dev.timorousshadow.steelfront.trade.CrateBlock::new);
         block("shop_stand", dev.timorousshadow.steelfront.trade.ShopBlock::new);
         block("steel_desk", () -> new dev.timorousshadow.steelfront.tech.DecorBlock(Block.box(0, 0, 0, 16, 16, 16), 0));
+        block("sick_bay_bed", () -> new dev.timorousshadow.steelfront.tech.DecorBlock(Block.box(1, 0, 0, 15, 9, 16), 0));
+        block("operating_table", () -> new dev.timorousshadow.steelfront.tech.DecorBlock(Block.box(1, 0, 0, 15, 14, 16), 0));
+        block("decon_shower", () -> new dev.timorousshadow.steelfront.tech.DecorBlock(Block.box(0, 0, 0, 16, 2, 16), 0));
+        for (String colour : List.of("white", "grey", "red", "blue", "green", "yellow")) {
+            block("panel_" + colour, () -> new Block(concrete));
+        }
+        block("runway_light", dev.timorousshadow.steelfront.air.RunwayLight::new);
+        block("race_ring", dev.timorousshadow.steelfront.air.GateBlock::new);
+        block("lighthouse", () -> new dev.timorousshadow.steelfront.sea.LightBlock(Block.box(1, 0, 1, 15, 30, 15), true));
+        block("buoy", () -> new dev.timorousshadow.steelfront.sea.LightBlock(Block.box(3, 0, 3, 13, 17, 13), false));
+        block("railway_signal", dev.timorousshadow.steelfront.sea.SignalBlock::new);
+        block("overhead_line", () -> new ConduitBlock(Links.Type.POWER));
+        block("fusion_magnet", () -> new dev.timorousshadow.steelfront.tech.DecorBlock(Block.box(1, 0, 1, 15, 14, 15), 0));
+        block("reactor_simulator", dev.timorousshadow.steelfront.nuclear.ReactorBlock::new);
+        block("power_pylon", dev.timorousshadow.steelfront.power.PylonBlock::new);
+        block("conveyor_belt", dev.timorousshadow.steelfront.works.ConveyorBlock::new);
         block("office_chair", () -> new dev.timorousshadow.steelfront.tech.DecorBlock(Block.box(2, 0, 2, 14, 16, 14), 0));
         block("light_panel", () -> new dev.timorousshadow.steelfront.tech.DecorBlock(Block.box(0, 14, 0, 16, 16, 16), 15));
         block("catwalk", () -> new dev.timorousshadow.steelfront.tech.DecorBlock(Block.box(0, 14, 0, 16, 16, 16), 0));
@@ -116,7 +133,7 @@ public final class Industry {
     }
 
     public static void items() {
-        BLOCK.forEach((id, block) -> Content.item(id, () -> new BlockItem(block.get(), new Item.Properties())));
+        BLOCK.forEach((id, block) -> Content.item(id, () -> id.equals("buoy") ? new net.minecraft.world.item.PlaceOnWaterBlockItem(block.get(), new Item.Properties()) : new BlockItem(block.get(), new Item.Properties())));
     }
 
     public static void register(IEventBus bus) {

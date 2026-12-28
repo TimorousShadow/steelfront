@@ -1,0 +1,1 @@
+{"variants": {"facing=north": {"model": "steelfront:block/lake_condenser", "y": 0}, "facing=east": {"model": "steelfront:block/lake_condenser", "y": 90}, "facing=south": {"model": "steelfront:block/lake_condenser", "y": 180}, "facing=west": {"model": "steelfront:block/lake_condenser", "y": 270}}}

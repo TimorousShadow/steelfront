@@ -1,0 +1,165 @@
+{
+ "id": "speedboat",
+ "name": "Speedboat",
+ "class": "Boat",
+ "info": "Quick along the coast.",
+ "mesh": "speedboat",
+ "width": 1.52,
+ "height": 1.31,
+ "wheelbase": 2.51,
+ "track": 1.22,
+ "mass": 1.2,
+ "power": 300,
+ "max_speed": 95,
+ "max_reverse": 28,
+ "turn_rate": 75,
+ "fuel": 80,
+ "fuel_burn": 0.08,
+ "camera_distance": 10.2,
+ "plan": 0.93,
+ "wheeled": true,
+ "turret": {
+  "pivot": [
+   0,
+   12,
+   0
+  ],
+  "rate": 0,
+  "gun_pivot": [
+   0,
+   12,
+   0
+  ],
+  "gun_rate": 0,
+  "elevation": 0,
+  "depression": 0,
+  "muzzle": [
+   0,
+   12,
+   0
+  ],
+  "coax": [
+   0,
+   12,
+   0
+  ],
+  "sight": [
+   0,
+   12,
+   0
+  ]
+ },
+ "seats": [
+  {
+   "role": "driver",
+   "pos": [
+    4,
+    17,
+    3
+   ],
+   "eye": [
+    4,
+    31,
+    3
+   ]
+  },
+  {
+   "role": "passenger",
+   "pos": [
+    -4,
+    17,
+    3
+   ],
+   "eye": [
+    -4,
+    31,
+    3
+   ]
+  },
+  {
+   "role": "passenger",
+   "pos": [
+    4,
+    17,
+    15
+   ],
+   "eye": [
+    4,
+    31,
+    15
+   ]
+  },
+  {
+   "role": "passenger",
+   "pos": [
+    -4,
+    17,
+    15
+   ],
+   "eye": [
+    -4,
+    31,
+    15
+   ]
+  }
+ ],
+ "armor": [
+  {
+   "name": "body",
+   "from": [
+    -12.2,
+    5,
+    -34.0
+   ],
+   "to": [
+    12.2,
+    21.0,
+    33.0
+   ],
+   "turret": false,
+   "front": 4,
+   "side": 4,
+   "rear": 4,
+   "top": 4,
+   "bottom": 4,
+   "slope": 0
+  }
+ ],
+ "modules": [
+  {
+   "name": "engine",
+   "from": [
+    -6,
+    8,
+    -32.0
+   ],
+   "to": [
+    6,
+    18,
+    -16.0
+   ],
+   "turret": false,
+   "hp": 45
+  },
+  {
+   "name": "fuel_tank",
+   "from": [
+    -8,
+    5,
+    -5.5
+   ],
+   "to": [
+    8,
+    11,
+    4.5
+   ],
+   "turret": false,
+   "hp": 40
+  }
+ ],
+ "hitch": 2.06,
+ "nose": 2.12,
+ "boat": true,
+ "draft": 0.25,
+ "open": true
+}

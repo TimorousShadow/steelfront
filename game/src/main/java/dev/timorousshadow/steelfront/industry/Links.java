@@ -47,18 +47,51 @@ public final class Links {
         return be != null && be.getCapability(type.capability(), side).isPresent();
     }
 
+    private static boolean tile(BlockGetter level, BlockPos pos, Type type) {
+        return type == Type.POWER && level.getBlockState(pos).getBlock() instanceof MachineBlock block && block == Industry.BLOCK.get("solar_tile").get();
+    }
+
+    private static boolean station(BlockGetter level, BlockPos pos) {
+        return level.getBlockState(pos).getBlock() == Industry.BLOCK.get("transformer_station").get();
+    }
+
     public static List<End> find(Level level, BlockPos from, Type type) {
+        return find(level, from, type, null);
+    }
+
+    public static List<End> find(Level level, BlockPos from, Type type, Direction only) {
         List<End> ends = new ArrayList<>();
         Set<BlockPos> seen = new HashSet<>(Set.of(from));
         ArrayDeque<BlockPos> open = new ArrayDeque<>(List.of(from));
         while (!open.isEmpty() && seen.size() < LIMIT) {
             BlockPos at = open.poll();
+            boolean pylon = type == Type.POWER && level.getBlockEntity(at) instanceof dev.timorousshadow.steelfront.power.PylonEntity;
+            if (pylon) {
+                for (BlockPos far : ((dev.timorousshadow.steelfront.power.PylonEntity) level.getBlockEntity(at)).lines) {
+                    if (level.isLoaded(far) && level.getBlockEntity(far) instanceof dev.timorousshadow.steelfront.power.PylonEntity && seen.add(far)) {
+                        open.add(far);
+                    }
+                }
+            }
             for (Direction side : Direction.values()) {
+                if (only != null && at.equals(from) && side != only) {
+                    continue;
+                }
                 BlockPos next = at.relative(side);
                 if (seen.contains(next) || !level.isLoaded(next)) {
                     continue;
                 }
-                if (level.getBlockState(next).getBlock() instanceof ConduitBlock conduit) {
+                if (type == Type.POWER && level.getBlockEntity(next) instanceof dev.timorousshadow.steelfront.power.PylonEntity) {
+                    if (at.equals(from) && station(level, at)) {
+                        seen.add(next);
+                        open.add(next);
+                    }
+                } else if (pylon && !station(level, next)) {
+                    continue;
+                } else if (tile(level, next, type)) {
+                    seen.add(next);
+                    open.add(next);
+                } else if (level.getBlockState(next).getBlock() instanceof ConduitBlock conduit) {
                     if (conduit.type == type) {
                         seen.add(next);
                         open.add(next);

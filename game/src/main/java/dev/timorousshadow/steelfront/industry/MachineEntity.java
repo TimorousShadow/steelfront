@@ -39,10 +39,15 @@ public class MachineEntity extends BlockEntity {
     public final String id;
     public final ItemStackHandler items;
     public final List<FluidTank> tanks = new ArrayList<>();
-    public int energy, burn, burnTotal, rate;
+    public int energy, burn, burnTotal, rate, tally, shown, speed, saving, worn;
+    public boolean quiet;
     public float progress;
     public boolean off;
-    public long jammed, dark;
+    public long jammed, dark, fed, tracked, counted;
+    public int reach, price;
+    public java.util.UUID buyer;
+    private final java.util.Map<Direction, LazyOptional<IEnergyStorage>> gates = new java.util.EnumMap<>(Direction.class);
+    private final java.util.Map<Direction, List<Links.End>> sides = new java.util.EnumMap<>(Direction.class);
     public Status status = Status.IDLE;
     public boolean bombs = true;
     public int planes = 1, wait, hold;
@@ -91,10 +96,12 @@ public class MachineEntity extends BlockEntity {
 
     public boolean accepts(ItemStack stack) {
         return switch (spec.kind) {
-            case BOILER -> ForgeHooks.getBurnTime(stack, null) > 0;
+            case BOILER -> id.equals("biomass_boiler") ? stack.is(dev.timorousshadow.steelfront.Content.item("spoiled_food")) || net.minecraft.world.level.block.ComposterBlock.COMPOSTABLES.getFloat(stack.getItem()) > 0 : ForgeHooks.getBurnTime(stack, null) > 0;
             case BURNER -> spec.fuels.isEmpty() && ForgeHooks.getBurnTime(stack, null) > 0;
             case DEFENSE -> stack.is(dev.timorousshadow.steelfront.Content.item(patriot() ? "pac3_missile" : "interceptor"));
             case CASK -> dev.timorousshadow.steelfront.nuclear.Radiation.hot(stack);
+            case COLD -> stack.isEdible();
+            case LAB -> stack.is(dev.timorousshadow.steelfront.Content.item(id.equals("dome_kit") ? "reinforced_concrete" : "nuclear_waste"));
             case PROCESS -> Industry.PROCESSES.stream().anyMatch(p -> p.machine.equals(id) && p.in.keySet().stream().anyMatch(i -> stack.is(Blueprint.resolve(i))));
             default -> true;
         };
@@ -176,7 +183,14 @@ public class MachineEntity extends BlockEntity {
         return ItemHandlerHelper.calcRedstoneFromInventory(items);
     }
 
-    private Status generate(float base) {
+    public List<Links.End> ends(Direction side) {
+        return sides.getOrDefault(side, List.of());
+    }
+
+    public void link(ServerLevel level) {
+    }
+
+    public Status generate(float base) {
         return null;
     }
 
@@ -296,6 +310,12 @@ public class MachineEntity extends BlockEntity {
 
     @Override
     public <T> LazyOptional<T> getCapability(Capability<T> cap, Direction side) {
+        if (cap == ForgeCapabilities.ENERGY && dev.timorousshadow.steelfront.power.Gate.is(id)) {
+            if (side == null || !dev.timorousshadow.steelfront.power.Gate.takes(this, side) && !dev.timorousshadow.steelfront.power.Gate.gives(this, side)) {
+                return LazyOptional.empty();
+            }
+            return gates.computeIfAbsent(side, s -> LazyOptional.of(() -> new dev.timorousshadow.steelfront.power.Gate(this, s))).cast();
+        }
         if (cap == ForgeCapabilities.ENERGY && spec.buffer > 0) {
             return energyPort.cast();
         }
@@ -311,6 +331,8 @@ public class MachineEntity extends BlockEntity {
     @Override
     public void invalidateCaps() {
         super.invalidateCaps();
+        gates.values().forEach(LazyOptional::invalidate);
+        gates.clear();
         energyPort.invalidate();
         itemPort.invalidate();
         fluidPort.invalidate();
@@ -324,6 +346,15 @@ public class MachineEntity extends BlockEntity {
         tag.putFloat("Progress", progress);
         tag.putInt("Rate", rate);
         tag.putBoolean("Off", off);
+        tag.putInt("Price", price);
+        tag.putLong("Counted", counted);
+        if (buyer != null) {
+            tag.putUUID("Buyer", buyer);
+        }
+        tag.putInt("Speed", speed);
+        tag.putInt("Saving", saving);
+        tag.putInt("Worn", worn);
+        tag.putBoolean("Quiet", quiet);
         tag.putLong("Jammed", jammed);
         tag.putLong("Dark", dark);
         tag.putInt("Status", status.ordinal());
@@ -350,6 +381,13 @@ public class MachineEntity extends BlockEntity {
         progress = tag.getFloat("Progress");
         rate = tag.getInt("Rate");
         off = tag.getBoolean("Off");
+        price = tag.getInt("Price");
+        counted = tag.getLong("Counted");
+        buyer = tag.hasUUID("Buyer") ? tag.getUUID("Buyer") : null;
+        speed = tag.getInt("Speed");
+        saving = tag.getInt("Saving");
+        worn = tag.getInt("Worn");
+        quiet = tag.getBoolean("Quiet");
         jammed = tag.getLong("Jammed");
         dark = tag.getLong("Dark");
         bombs = !tag.contains("Bombs") || tag.getBoolean("Bombs");

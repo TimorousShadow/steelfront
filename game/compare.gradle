@@ -115,6 +115,10 @@ tasks.register('compare') {
                 leftovers << label + ': empty type marker left by removed server code'
                 return
             }
+            if (!ours[name] && name ==~ /.*\$\d+/ && !theirs.any { other, node -> other != name && describe(node).values().any { it.contains(name + '.') || it.contains(name + '\n') || it.contains('L' + name + ';') } }) {
+                leftovers << label + ': only in the download, left by removed server code, and nothing in the download uses it'
+                return
+            }
             if (!ours[name] || !theirs[name]) {
                 different << label + (ours[name] ? ' is only in this source' : ' is only in the download')
                 return

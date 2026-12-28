@@ -31,7 +31,7 @@ public class MachineBlock extends HorizontalDirectionalBlock implements EntityBl
     public final Industry.Machine spec;
 
     public MachineBlock(Industry.Machine spec) {
-        super(Properties.of().mapColor(MapColor.METAL).strength(4, 10).requiresCorrectToolForDrops().sound(SoundType.METAL).noOcclusion().lightLevel(s -> s.getValue(LIT) ? 7 : 0));
+        super(Properties.of().mapColor(MapColor.METAL).strength(4, 10).requiresCorrectToolForDrops().sound(SoundType.METAL).noOcclusion().lightLevel(s -> s.getValue(LIT) ? spec.name.equals("Street light") ? 15 : 7 : 0));
         this.spec = spec;
         registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH).setValue(LIT, false));
     }
@@ -62,6 +62,9 @@ public class MachineBlock extends HorizontalDirectionalBlock implements EntityBl
         if (!spec.tanks.isEmpty() && FluidUtil.interactWithFluidHandler(player, hand, level, pos, null)) {
             return InteractionResult.sidedSuccess(level.isClientSide);
         }
+        if (player instanceof ServerPlayer server && level.getBlockEntity(pos) instanceof MachineEntity m && dev.timorousshadow.steelfront.works.Works.touch(server, m, player.getItemInHand(hand))) {
+            return InteractionResult.CONSUME;
+        }
         if (player instanceof ServerPlayer server) {
             NetworkHooks.openScreen(server, new SimpleMenuProvider((id, inventory, p) -> new MachineMenu(id, inventory, pos), Component.translatable(getDescriptionId())), pos);
         }
@@ -74,6 +77,7 @@ public class MachineBlock extends HorizontalDirectionalBlock implements EntityBl
             for (int i = 0; i < machine.items.getSlots(); i++) {
                 popResource(level, pos, machine.items.getStackInSlot(i));
             }
+            dev.timorousshadow.steelfront.works.Works.drop(machine);
         }
         super.onRemove(state, level, pos, next, moving);
     }

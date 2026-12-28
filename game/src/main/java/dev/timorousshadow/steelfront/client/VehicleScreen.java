@@ -106,6 +106,9 @@ public class VehicleScreen extends PaperScreen {
     }
 
     private void ammunition(GuiGraphics g) {
+        if (!vehicle.spec.armed()) {
+            return;
+        }
         Theme.header(g, "Ammunition", "", x + 394, ammoY(), 190);
         List<String> rounds = vehicle.rounds();
         for (int i = 0; i < rounds.size(); i++) {

@@ -5,7 +5,7 @@ import java.util.List;
 import net.minecraft.network.FriendlyByteBuf;
 
 public record EventPacket(List<Mark> marks) {
-    public enum Kind { OUTPOST, DROP, CRASH, STORM }
+    public enum Kind { OUTPOST, DROP, CRASH, STORM, RADIATION }
 
     public record Mark(Kind kind, String name, String note, int x, int z, int colour, float part, int left) {
     }

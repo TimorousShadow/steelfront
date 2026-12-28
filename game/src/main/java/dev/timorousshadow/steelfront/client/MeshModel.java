@@ -149,6 +149,7 @@ public class MeshModel {
     }
 
     public static void reload(ResourceManager manager) {
+        Paint.clear();
         CACHE.clear();
     }
 

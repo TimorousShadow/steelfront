@@ -1,0 +1,1 @@
+{"variants": {"facing=north": {"model": "steelfront:block/dome_kit", "y": 0}, "facing=east": {"model": "steelfront:block/dome_kit", "y": 90}, "facing=south": {"model": "steelfront:block/dome_kit", "y": 180}, "facing=west": {"model": "steelfront:block/dome_kit", "y": 270}}}

@@ -105,8 +105,16 @@ public class Events extends SavedData {
         return null;
     }
 
+    public static BlockPos free(ServerLevel level, Kind kind) {
+        return null;
+    }
+
     private static BlockPos ground(ServerLevel level, int x, int z) {
         return null;
+    }
+
+    public long due(Kind kind) {
+        return 0;
     }
 
     public Outpost raise(ServerLevel level, String name, BlockPos pos) {

@@ -1,134 +1,145 @@
 {
- "guide": {
-  "name": "Ada Kessler",
-  "title": "Help desk",
-  "skin": "guide",
-  "colour": 9343135,
-  "lines": [
-   "New here? You are on the carrier, high above the front. Nobody can hurt you up here.",
-   "Down below you mine, build, trade and fight. Start with iron, coal and redstone, then craft a fabricator."
-  ],
-  "options": [
-   {
-    "text": "How do I get down?",
-    "run": "say:Walk to a yellow jump zone on either side of the deck and step off. Your parachute opens by itself. Steer with your movement keys."
-   },
-   {
-    "text": "How do I make money?",
-    "run": "say:Sell ores and crops in the supply shop, or put items up for auction. Your faction can lend money and earn interest."
-   },
-   {
-    "text": "Show me every command",
-    "run": "cmd:commands"
-   }
-  ]
- },
- "banker": {
-  "name": "Viktor Lang",
-  "title": "Central Bank",
-  "skin": "banker",
-  "colour": 7317724,
-  "lines": [
-   "Welcome to the Central Bank. Every account earns a little interest each day.",
-   "We lend to players and factions. Pay on time and your limit grows."
-  ],
-  "options": [
-   {
-    "text": "Open my account",
-    "run": "open:account"
-   },
-   {
-    "text": "Loans",
-    "run": "open:loans"
-   },
-   {
-    "text": "Faction account",
-    "run": "open:faction"
-   }
-  ]
- },
- "quartermaster": {
-  "name": "Omar Reyes",
-  "title": "Supply shop",
-  "skin": "quartermaster",
-  "colour": 2484340,
-  "lines": [
-   "Supplies, food and raw metal. I also buy what you dig up.",
-   "I can only buy a limited amount from each person every day."
-  ],
-  "options": [
-   {
-    "text": "Show me the shop",
-    "run": "open:shop"
-   },
-   {
-    "text": "Titles and cosmetics",
-    "run": "open:style"
-   },
-   {
-    "text": "Check my balance",
-    "run": "open:account"
-   }
-  ]
- },
- "auctioneer": {
-  "name": "Lena Moreau",
-  "title": "Auction house",
-  "skin": "auctioneer",
-  "colour": 16751165,
-  "lines": [
-   "Everything here comes from other players. Bid high or buy it right away.",
-   "To sell, hold the item in your hand and open the auction house."
-  ],
-  "options": [
-   {
-    "text": "Open the auction house",
-    "run": "open:auctions"
-   },
-   {
-    "text": "How does it work?",
-    "run": "say:Listing costs 2% of the starting bid, at least $5. When your item sells, the house keeps 5%. Won and returned items wait here for you."
-   }
-  ]
- },
- "recruiter": {
-  "name": "Sgt. Dana Holt",
-  "title": "Factions",
-  "skin": "recruiter",
-  "colour": 15743528,
-  "lines": [
-   "Alone you last a day. A faction gives you land, allies and a shared account.",
-   "Found your own or join one that invited you."
-  ],
-  "options": [
-   {
-    "text": "Open the faction page",
-    "run": "faction:0"
-   },
-   {
-    "text": "Show me every faction",
-    "run": "faction:2"
-   }
-  ]
- },
- "jumpmaster": {
-  "name": "Cpl. Finn Archer",
-  "title": "Jump master",
-  "skin": "jumpmaster",
-  "colour": 16761917,
-  "lines": [
-   "Parachutes are on the house. Walk to the edge, step off, and it opens by itself.",
-   "Steer on the way down. You are safe until you leave the zone on the ground."
-  ],
-  "options": [
-   {
-    "text": "I'm ready",
-    "run": "close"
-   },
-   {
-    "text": "Drop me somewhere random",
-    "run": "cmd:rtp"
-   }
-  ]
- }
+  "guide": {
+    "name": "Ada Kessler",
+    "title": "Help desk",
+    "skin": "guide",
+    "colour": 9343135,
+    "lines": [
+      "New here? You are on the carrier, high above the front. Nobody can hurt you up here.",
+      "Down below you mine, build, trade and fight. Start with iron, coal and redstone, then craft a fabricator."
+    ],
+    "options": [
+      {
+        "text": "How do I get down?",
+        "run": "say:Walk to a yellow jump zone on either side of the deck and step off. Your parachute opens by itself. Steer with your movement keys."
+      },
+      {
+        "text": "How do I make money?",
+        "run": "say:Sell ores and crops in the supply shop, or put items up for auction. Your faction can lend money and earn interest."
+      },
+      {
+        "text": "Show me every command",
+        "run": "cmd:commands"
+      }
+    ]
+  },
+  "banker": {
+    "name": "Viktor Lang",
+    "title": "Central Bank",
+    "skin": "banker",
+    "colour": 7317724,
+    "lines": [
+      "Welcome to the Central Bank. Every account earns a little interest each day.",
+      "We lend to players and factions. Pay on time and your limit grows."
+    ],
+    "options": [
+      {
+        "text": "Open my account",
+        "run": "open:account"
+      },
+      {
+        "text": "Loans",
+        "run": "open:loans"
+      },
+      {
+        "text": "Faction account",
+        "run": "open:faction"
+      }
+    ]
+  },
+  "quartermaster": {
+    "name": "Omar Reyes",
+    "title": "Supply shop",
+    "skin": "quartermaster",
+    "colour": 2484340,
+    "lines": [
+      "Supplies, food and raw metal. I also buy what you dig up.",
+      "I can only buy a limited amount from each person every day."
+    ],
+    "options": [
+      {
+        "text": "Show me the shop",
+        "run": "open:shop"
+      },
+      {
+        "text": "Titles and cosmetics",
+        "run": "open:style"
+      },
+      {
+        "text": "Check my balance",
+        "run": "open:account"
+      }
+    ]
+  },
+  "auctioneer": {
+    "name": "Lena Moreau",
+    "title": "Auction house",
+    "skin": "auctioneer",
+    "colour": 16751165,
+    "lines": [
+      "Everything here comes from other players. Bid high or buy it right away.",
+      "To sell, hold the item in your hand and open the auction house."
+    ],
+    "options": [
+      {
+        "text": "Open the auction house",
+        "run": "open:auctions"
+      },
+      {
+        "text": "How does it work?",
+        "run": "say:Listing costs 2% of the starting bid, at least $5. When your item sells, the house keeps 5%. Won and returned items wait here for you."
+      }
+    ]
+  },
+  "recruiter": {
+    "name": "Sgt. Dana Holt",
+    "title": "Factions",
+    "skin": "recruiter",
+    "colour": 15743528,
+    "lines": [
+      "Alone you last a day. A faction gives you land, allies and a shared account.",
+      "Found your own or join one that invited you."
+    ],
+    "options": [
+      {
+        "text": "Open the faction page",
+        "run": "faction:0"
+      },
+      {
+        "text": "Show me every faction",
+        "run": "faction:2"
+      }
+    ]
+  },
+  "jumpmaster": {
+    "name": "Cpl. Finn Archer",
+    "title": "Jump master",
+    "skin": "jumpmaster",
+    "colour": 16761917,
+    "lines": [
+      "Parachutes are on the house. Walk to the edge, step off, and it opens by itself.",
+      "Steer on the way down. You are safe until you leave the zone on the ground."
+    ],
+    "options": [
+      {
+        "text": "I'm ready",
+        "run": "close"
+      },
+      {
+        "text": "Drop me somewhere random",
+        "run": "cmd:rtp"
+      }
+    ]
+  },
+  "inspector": {
+    "name": "Safety inspector",
+    "title": "Reactor inspection",
+    "skin": "guide",
+    "colour": 14721566,
+    "lines": [
+      "I check that this plant is safe. A clean plant earns your faction $2,000 a day.",
+      "I look at the automatic shutdown, the core heat, the cooling water, radiation outside and the emergency cooling tank."
+    ],
+    "options": []
+  }
 }

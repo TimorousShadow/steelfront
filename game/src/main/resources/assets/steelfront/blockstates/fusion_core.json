@@ -1,0 +1,1 @@
+{"variants": {"facing=north": {"model": "steelfront:block/fusion_core", "y": 0}, "facing=east": {"model": "steelfront:block/fusion_core", "y": 90}, "facing=south": {"model": "steelfront:block/fusion_core", "y": 180}, "facing=west": {"model": "steelfront:block/fusion_core", "y": 270}}}

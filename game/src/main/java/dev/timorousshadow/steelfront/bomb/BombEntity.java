@@ -78,7 +78,6 @@ public class BombEntity extends Entity {
         bomb.entityData.set(FALLING, true);
         bomb.source = from == null ? -1 : from.getId();
         if (Specs.BOMBS.get(id).cluster > 0 || !id.equals("bomblet")) {
-            level.playSound(null, bomb, Content.sound("bomb_fall"), SoundSource.PLAYERS, 3, 1);
         }
         return bomb;
     }

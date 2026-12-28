@@ -123,6 +123,9 @@ public final class Hud {
                 reticle(g, player, partial, w, h);
             }
             GunKeys.draw(g, player, partial, w, h);
+            if (mc.screen == null) {
+                Holo.hud(g, player, w, h);
+            }
             final VehicleEntity looking = VehicleControl.looking;
             card = looking == null ? 0 : card + (1 - card) * ease;
             if (looking != null) {
@@ -143,12 +146,15 @@ public final class Hud {
                     Layout.draw(g, "events", w, h, () -> EventHud.draw(g, player, w, h));
                 }
                 Layout.draw(g, "vitals", w, h, () -> vitals(g, player, ease, w, h));
+                Vitals.draw(g, player, w, h);
                 Layout.draw(g, "hotbar", w, h, () -> belt(g, player, partial, ease, w, h));
                 if (mc.screen == null || mc.screen instanceof LayoutScreen) {
                     Layout.draw(g, "map", w, h, () -> Radar.draw(g, player, partial));
                 }
                 if (looking == null) {
-                    LookAt.render(g, player, w, h);
+                    if (!Vitals.down()) {
+                        LookAt.render(g, player, w, h);
+                    }
                 }
                 Layout.draw(g, "heading", w, h, () -> compass(g, null, player, partial, w));
             }
@@ -164,6 +170,7 @@ public final class Hud {
         Optics.marks(g, player, w, h);
         Alert.render(g, player, partial, w, h, Layout.ALL.get("alert").spot().at(w, h)[1]);
         Notice.render(g, partial, w, h);
+        HomeScreen.tag(g, w);
         Extras.render(g, player, partial, w, h);
         if (!Optics.on()) {
             Optics.health(g, player, partial, w / 2 - BELT / 2, w, h);
@@ -318,7 +325,7 @@ public final class Hud {
         Parts.bar(g, x + 9, y + 64, 115, 3.4f, share, 0xFF2A2B33, colour);
         Draw.text(g, Face.PIXEL, Math.round(fuel) + " / " + Math.round(vehicle.spec.fuel) + " L", x + 9, y + 71.6f, 6, 0xFFC9C8D2);
         boolean flash = Util.getMillis() / 350 % 2 == 0;
-        String[][] lamps = vehicle.spec.flight != null ? airLamps(vehicle) : new String[][]{{"left_track", "L track"}, {"right_track", "R track"}, {"gun", "Gun"}, {"turret_ring", "Turret"}, {"ammo_rack", "Ammo"}};
+        String[][] lamps = vehicle.spec.flight != null ? airLamps(vehicle) : vehicle.spec.boat || vehicle.spec.rail ? new String[][]{{"engine", "Engine"}, {"fuel_tank", "Tank"}} : !vehicle.spec.armed() ? new String[][]{{"engine", "Engine"}, {"fuel_tank", "Tank"}, {"left_track", vehicle.spec.wheeled ? "L wheels" : "L track"}, {"right_track", vehicle.spec.wheeled ? "R wheels" : "R track"}} : new String[][]{{"left_track", "L track"}, {"right_track", "R track"}, {"gun", "Gun"}, {"turret_ring", "Turret"}, {"ammo_rack", "Ammo"}};
         float ly = y + 7;
         float step = Math.min(14.4f, 72f / lamps.length);
         for (String[] lamp : lamps) {
@@ -361,7 +368,7 @@ public final class Hud {
         float y = h - 128;
         Theme.plate(g, 8, y, 204, 30, glass());
         float power = Mth.clamp((float) vehicle.throttle(), 0, 1);
-        Draw.text(g, Face.PIXEL, heli ? "Rotor" : "Throttle", 17, y + 7, 7, Theme.WHITE);
+        Draw.text(g, Face.PIXEL, vehicle.spec.flight.balloon() ? "Burner" : heli ? "Rotor" : "Throttle", 17, y + 7, 7, Theme.WHITE);
         Draw.right(g, Face.PIXEL, Math.round(power * 100) + " %", 168, y + 7, 7, Theme.WHITE);
         Parts.bar(g, 17, y + 17, 151, 4, power, 0xFF2A2B33, Theme.GREEN);
         float cx = 191;
@@ -483,8 +490,13 @@ public final class Hud {
         if (vehicle.spec.flight != null && vehicle.seatOf(player) == vehicle.seat("driver")) {
             net.minecraft.client.Options o = Minecraft.getInstance().options;
             boolean heli = vehicle.spec.flight.heli();
-            rows.add(new Hint(heli ? o.keyJump : o.keyUp, heli ? "Climb" : "More throttle"));
-            rows.add(new Hint(heli ? o.keySprint : o.keyDown, heli ? "Descend" : "Less throttle"));
+            rows.add(new Hint(heli ? o.keyJump : o.keyUp, heli ? "Climb" : vehicle.spec.flight.glide ? "Winch launch" : "More throttle"));
+            if (!vehicle.spec.flight.glide) {
+                rows.add(new Hint(heli ? o.keySprint : o.keyDown, heli ? "Descend" : "Less throttle"));
+            }
+            if (vehicle.spec.job.equals("dust") || vehicle.spec.job.equals("drop")) {
+                rows.add(new Hint(o.keyJump, vehicle.spec.job.equals("dust") ? "Spread bone meal" : "Drop a crate"));
+            }
         }
         if (vehicle.controlsGun(player)) {
             rows.add(new Hint(ClientSetup.RELOAD, vehicle.spec.flight != null ? "Next weapon" : "Next shell"));
@@ -732,6 +744,9 @@ public final class Hud {
             case LOAD -> "Load " + Specs.ROUNDS.get(vehicle.roundFor(player.getMainHandItem())).name;
             case SALVAGE -> "Strip for parts";
             case EXTINGUISH -> "Put out the fire";
+            case HITCH -> "Attach or release";
+            case FILL -> "Fill from a machine nearby";
+            case CARGO -> vehicle.spec.cargo > 0 ? "Open the hold" : vehicle.spec.stock > 0 ? "Load or let out animals" : "Load or set down a vehicle";
             default -> "";
         };
     }
@@ -778,9 +793,9 @@ public final class Hud {
         }
         String worst = vehicle.worst();
         String[][] rows = {
-            {"Crew", aboard + "/" + vehicle.spec.seats.size()},
-            {"Fuel", Math.round(vehicle.fuel() / vehicle.spec.fuel * 100) + "%"},
-            {"Ammo", String.valueOf(vehicle.totalShells())},
+            {vehicle.spec.armed() ? "Crew" : "Seats", vehicle.spec.seats.isEmpty() ? "None" : aboard + "/" + vehicle.spec.seats.size()},
+            {"Fuel", vehicle.spec.fuel <= 0 ? "None" : Math.round(vehicle.fuel() / vehicle.spec.fuel * 100) + "%"},
+            vehicle.spec.armed() ? new String[]{"Ammo", String.valueOf(vehicle.totalShells())} : new String[]{"Cargo", vehicle.spec.cargo > 0 ? vehicle.spec.cargo + " stacks" : vehicle.spec.tank > 0 ? vehicle.spec.tank / 1000 + " B" : "None"},
             {worst == null ? "State" : Theme.label(worst), worst == null ? "Good" : Math.round(vehicle.condition(worst) * 100) + "%"}};
         for (int i = 0; i < 4; i++) {
             float bx = x + 6 + i % 2 * 74.5f;

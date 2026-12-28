@@ -1,0 +1,3 @@
+Emoji artwork: Twemoji, copyright Twitter, Inc and other contributors.
+Licence: CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
+Changes: drawn from the Twemoji Mozilla font onto one sheet.

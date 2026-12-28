@@ -55,29 +55,6 @@
    }
   ]
  },
- "engine": {
-  "sounds": [
-   {
-    "name": "steelfront:engine",
-    "attenuation_distance": 48
-   }
-  ]
- },
- "starter": {
-  "sounds": [
-   {
-    "name": "steelfront:starter"
-   }
-  ]
- },
- "tracks": {
-  "sounds": [
-   {
-    "name": "steelfront:tracks",
-    "attenuation_distance": 40
-   }
-  ]
- },
  "breech": {
   "sounds": [
    {
@@ -118,14 +95,6 @@
    },
    {
     "name": "steelfront:ratchet_3"
-   }
-  ]
- },
- "ricochet": {
-  "sounds": [
-   {
-    "name": "steelfront:ricochet",
-    "attenuation_distance": 48
    }
   ]
  },
@@ -191,14 +160,6 @@
    {
     "name": "steelfront:rotor_loop",
     "attenuation_distance": 160
-   }
-  ]
- },
- "jet_loop": {
-  "sounds": [
-   {
-    "name": "steelfront:jet_loop",
-    "attenuation_distance": 200
    }
   ]
  },
@@ -351,14 +312,6 @@
    {
     "name": "steelfront:rotary_2",
     "attenuation_distance": 180
-   }
-  ]
- },
- "bomb_fall": {
-  "sounds": [
-   {
-    "name": "steelfront:bomb_fall",
-    "attenuation_distance": 90
    }
   ]
  },

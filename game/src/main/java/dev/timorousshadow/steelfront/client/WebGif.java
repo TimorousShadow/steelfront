@@ -1,0 +1,262 @@
+package dev.timorousshadow.steelfront.client;
+
+import com.mojang.blaze3d.platform.NativeImage;
+import dev.timorousshadow.steelfront.client.ui.Draw;
+import dev.timorousshadow.steelfront.net.Emotes;
+import java.awt.AlphaComposite;
+import java.awt.Graphics2D;
+import java.awt.RenderingHints;
+import java.awt.image.BufferedImage;
+import java.io.ByteArrayInputStream;
+import java.io.IOException;
+import java.net.HttpURLConnection;
+import java.net.URI;
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import javax.imageio.ImageIO;
+import javax.imageio.ImageReader;
+import javax.imageio.metadata.IIOMetadataNode;
+import net.minecraft.Util;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.renderer.texture.DynamicTexture;
+import net.minecraft.resources.ResourceLocation;
+import org.slf4j.LoggerFactory;
+
+public final class WebGif {
+    private static final int BYTES = 6 << 20, SIDE = 1000, FRAMES = 64, WIDE = 160, KEEP = 10;
+    private static final Map<String, WebGif> ALL = new LinkedHashMap<>(16, 0.75f, true);
+    private static final ExecutorService WORK = Executors.newSingleThreadExecutor(r -> {
+        Thread t = new Thread(r, "Steelfront GIFs");
+        t.setDaemon(true);
+        return t;
+    });
+    private static int next;
+
+    private record Film(int w, int h, int across, int down, int[] ends, BufferedImage sheet) {
+    }
+
+    private Film film;
+    private ResourceLocation at;
+    private boolean failed;
+
+    private WebGif() {
+    }
+
+    public static boolean shows(String url) {
+        if (url == null || !Settings.get().gifs) {
+            return false;
+        }
+        WebGif gif = ALL.get(url);
+        return gif == null || !gif.failed;
+    }
+
+    private static WebGif of(String url) {
+        WebGif have = ALL.get(url);
+        if (have != null) {
+            return have;
+        }
+        WebGif made = new WebGif();
+        ALL.put(url, made);
+        trim();
+        WORK.execute(() -> {
+            try {
+                made.ready(decode(fetch(url)));
+            } catch (IOException | RuntimeException e) {
+                LoggerFactory.getLogger("steelfront").info("GIF not shown: {}", e.toString());
+                Minecraft.getInstance().execute(() -> made.failed = true);
+            }
+        });
+        return made;
+    }
+
+    private static void trim() {
+        var it = ALL.entrySet().iterator();
+        while (ALL.size() > KEEP && it.hasNext()) {
+            WebGif old = it.next().getValue();
+            if (old.at != null) {
+                Minecraft.getInstance().getTextureManager().release(old.at);
+            }
+            it.remove();
+        }
+    }
+
+    public static void put(String url, byte[] data) throws IOException {
+        WebGif made = new WebGif();
+        ALL.put(url, made);
+        made.ready(decode(data));
+    }
+
+    public static void clear() {
+        ALL.values().forEach(g -> {
+            if (g.at != null) {
+                Minecraft.getInstance().getTextureManager().release(g.at);
+            }
+        });
+        ALL.clear();
+    }
+
+    private static byte[] fetch(String url) throws IOException {
+        for (int hop = 0; hop < 3; hop++) {
+            if (Emotes.web(url) == null) {
+                throw new IOException("address not allowed");
+            }
+            HttpURLConnection c = (HttpURLConnection) URI.create(url).toURL().openConnection();
+            c.setInstanceFollowRedirects(false);
+            c.setConnectTimeout(6000);
+            c.setReadTimeout(8000);
+            c.setRequestProperty("User-Agent", "Steelfront");
+            c.setRequestProperty("Accept", "image/gif");
+            try {
+                int code = c.getResponseCode();
+                if (code / 100 == 3) {
+                    url = URI.create(url).resolve(String.valueOf(c.getHeaderField("Location"))).toString();
+                    continue;
+                }
+                if (code != 200 || c.getContentLengthLong() > BYTES) {
+                    throw new IOException("answer " + code + ", " + c.getContentLengthLong() + " bytes");
+                }
+                try (var in = c.getInputStream()) {
+                    byte[] data = in.readNBytes(BYTES + 1);
+                    if (data.length > BYTES) {
+                        throw new IOException("too large");
+                    }
+                    return data;
+                }
+            } finally {
+                c.disconnect();
+            }
+        }
+        throw new IOException("too many redirects");
+    }
+
+    private static int number(org.w3c.dom.Node root, String name, String key) {
+        var all = ((IIOMetadataNode) root).getElementsByTagName(name);
+        return all.getLength() == 0 ? 0 : Integer.parseInt(((IIOMetadataNode) all.item(0)).getAttribute(key));
+    }
+
+    private static Film decode(byte[] data) throws IOException {
+        if (data.length < 13 || data[0] != 'G' || data[1] != 'I' || data[2] != 'F') {
+            throw new IOException("not a GIF");
+        }
+        int w = data[6] & 255 | (data[7] & 255) << 8;
+        int h = data[8] & 255 | (data[9] & 255) << 8;
+        if (w < 1 || h < 1 || w > SIDE || h > SIDE) {
+            throw new IOException("size " + w + " x " + h);
+        }
+        float shrink = Math.min(1, WIDE / (float) Math.max(w, h));
+        int sw = Math.max(1, Math.round(w * shrink));
+        int sh = Math.max(1, Math.round(h * shrink));
+        List<BufferedImage> frames = new ArrayList<>();
+        List<Integer> ends = new ArrayList<>();
+        ImageReader reader = ImageIO.getImageReadersByFormatName("gif").next();
+        try (var in = new javax.imageio.stream.MemoryCacheImageInputStream(new ByteArrayInputStream(data))) {
+            reader.setInput(in, false);
+            BufferedImage full = new BufferedImage(w, h, BufferedImage.TYPE_INT_ARGB);
+            int time = 0;
+            for (int i = 0; i < FRAMES; i++) {
+                BufferedImage part;
+                org.w3c.dom.Node meta;
+                try {
+                    if (reader.getWidth(i) > SIDE || reader.getHeight(i) > SIDE) {
+                        throw new IOException("frame too large");
+                    }
+                    part = reader.read(i);
+                    meta = reader.getImageMetadata(i).getAsTree("javax_imageio_gif_image_1.0");
+                } catch (IndexOutOfBoundsException end) {
+                    break;
+                }
+                var controls = ((IIOMetadataNode) meta).getElementsByTagName("GraphicControlExtension");
+                String after = controls.getLength() == 0 ? "" : ((IIOMetadataNode) controls.item(0)).getAttribute("disposalMethod");
+                int x = number(meta, "ImageDescriptor", "imageLeftPosition");
+                int y = number(meta, "ImageDescriptor", "imageTopPosition");
+                BufferedImage kept = null;
+                if (after.equals("restoreToPrevious")) {
+                    kept = new BufferedImage(w, h, BufferedImage.TYPE_INT_ARGB);
+                    kept.setData(full.getData());
+                }
+                Graphics2D g = full.createGraphics();
+                g.drawImage(part, x, y, null);
+                BufferedImage small = new BufferedImage(sw, sh, BufferedImage.TYPE_INT_ARGB);
+                Graphics2D s = small.createGraphics();
+                s.setRenderingHint(RenderingHints.KEY_INTERPOLATION, RenderingHints.VALUE_INTERPOLATION_BILINEAR);
+                s.drawImage(full, 0, 0, sw, sh, null);
+                s.dispose();
+                frames.add(small);
+                int wait = number(meta, "GraphicControlExtension", "delayTime") * 10;
+                time += wait < 20 ? 100 : wait;
+                ends.add(time);
+                if (after.equals("restoreToBackgroundColor")) {
+                    g.setComposite(AlphaComposite.Clear);
+                    g.fillRect(x, y, part.getWidth(), part.getHeight());
+                }
+                g.dispose();
+                if (kept != null) {
+                    full = kept;
+                }
+            }
+        } finally {
+            reader.dispose();
+        }
+        if (frames.isEmpty()) {
+            throw new IOException("no frames");
+        }
+        int across = (int) Math.ceil(Math.sqrt(frames.size()));
+        int down = (frames.size() + across - 1) / across;
+        BufferedImage sheet = new BufferedImage(across * sw, down * sh, BufferedImage.TYPE_INT_ARGB);
+        Graphics2D g = sheet.createGraphics();
+        for (int i = 0; i < frames.size(); i++) {
+            g.drawImage(frames.get(i), i % across * sw, i / across * sh, null);
+        }
+        g.dispose();
+        return new Film(sw, sh, across, down, ends.stream().mapToInt(Integer::intValue).toArray(), sheet);
+    }
+
+    private void ready(Film made) {
+        NativeImage pixels = new NativeImage(made.sheet.getWidth(), made.sheet.getHeight(), false);
+        for (int y = 0; y < pixels.getHeight(); y++) {
+            for (int x = 0; x < pixels.getWidth(); x++) {
+                int c = made.sheet.getRGB(x, y);
+                pixels.setPixelRGBA(x, y, c & 0xFF00FF00 | (c & 255) << 16 | c >> 16 & 255);
+            }
+        }
+        Minecraft.getInstance().execute(() -> {
+            if (!ALL.containsValue(this)) {
+                pixels.close();
+                return;
+            }
+            DynamicTexture texture = new DynamicTexture(pixels);
+            texture.setFilter(true, false);
+            at = new ResourceLocation("steelfront", "webgif/" + next++);
+            Minecraft.getInstance().getTextureManager().register(at, texture);
+            film = new Film(made.w, made.h, made.across, made.down, made.ends, null);
+        });
+    }
+
+    static float wide(String url, float high) {
+        WebGif gif = of(url);
+        return gif.film == null ? high * 1.6f : Math.min(high * 2.4f, high * gif.film.w / gif.film.h);
+    }
+
+    static void draw(GuiGraphics g, String url, float x, float y, float w, float h, float from, float part, float alpha) {
+        WebGif gif = of(url);
+        if (gif.film == null || gif.at == null) {
+            Draw.rect(g, x, y, w, h, Draw.fade(0xFF1B1C22, alpha));
+            if (from + part > 0.5f && from <= 0.5f) {
+                Draw.centre(g, Draw.Face.TEXT, gif.failed ? "GIF not available" : "Loading GIF", x + w / 2, y + h / 2 - Draw.half(Draw.Face.TEXT, 6), 6, Draw.fade(0xFF9A99A6, alpha));
+            }
+            return;
+        }
+        Film f = gif.film;
+        int time = (int) (Util.getMillis() % f.ends[f.ends.length - 1]);
+        int n = 0;
+        while (f.ends[n] <= time) {
+            n++;
+        }
+        ChatText.picture(g, gif.at, x, y, w, h, n % f.across / (float) f.across, (n / f.across + from) / f.down, 1f / f.across, part / f.down, alpha);
+    }
+}

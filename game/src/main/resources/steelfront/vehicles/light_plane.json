@@ -1,0 +1,198 @@
+{
+ "id": "light_plane",
+ "name": "Light plane",
+ "class": "Civil aircraft",
+ "info": "A cheap first aircraft with four seats.",
+ "mesh": "light_plane",
+ "width": 3.0,
+ "height": 2.38,
+ "wheelbase": 3.28,
+ "track": 1.8,
+ "mass": 1.1,
+ "power": 160,
+ "max_speed": 150,
+ "max_reverse": 45,
+ "turn_rate": 55,
+ "fuel": 160,
+ "fuel_burn": 0.12,
+ "camera_distance": 11.5,
+ "plan": 0.71,
+ "wheeled": false,
+ "turret": {
+  "pivot": [
+   0,
+   12,
+   0
+  ],
+  "rate": 0,
+  "gun_pivot": [
+   0,
+   12,
+   0
+  ],
+  "gun_rate": 0,
+  "elevation": 0,
+  "depression": 0,
+  "muzzle": [
+   0,
+   12,
+   0
+  ],
+  "coax": [
+   0,
+   12,
+   0
+  ],
+  "sight": [
+   0,
+   12,
+   0
+  ]
+ },
+ "seats": [
+  {
+   "role": "driver",
+   "pos": [
+    -3.6,
+    12,
+    -10
+   ],
+   "eye": [
+    -3.6,
+    26,
+    -10
+   ]
+  },
+  {
+   "role": "passenger",
+   "pos": [
+    3.6,
+    12,
+    -10
+   ],
+   "eye": [
+    3.6,
+    26,
+    -10
+   ]
+  },
+  {
+   "role": "passenger",
+   "pos": [
+    -3.6,
+    12,
+    2
+   ],
+   "eye": [
+    -3.6,
+    26,
+    2
+   ]
+  },
+  {
+   "role": "passenger",
+   "pos": [
+    3.6,
+    12,
+    2
+   ],
+   "eye": [
+    3.6,
+    26,
+    2
+   ]
+  }
+ ],
+ "armor": [
+  {
+   "name": "body",
+   "from": [
+    -18,
+    5,
+    -36.4
+   ],
+   "to": [
+    18,
+    38.0,
+    51.0
+   ],
+   "turret": false,
+   "front": 4,
+   "side": 4,
+   "rear": 4,
+   "top": 4,
+   "bottom": 4,
+   "slope": 0
+  }
+ ],
+ "modules": [
+  {
+   "name": "engine",
+   "from": [
+    -7,
+    8,
+    -36.4
+   ],
+   "to": [
+    7,
+    24,
+    -18.4
+   ],
+   "turret": false,
+   "hp": 50
+  },
+  {
+   "name": "fuel_tank",
+   "from": [
+    -7,
+    8,
+    -6
+   ],
+   "to": [
+    7,
+    16,
+    8
+   ],
+   "turret": false,
+   "hp": 45
+  },
+  {
+   "name": "wings",
+   "from": [
+    -72,
+    28,
+    -16
+   ],
+   "to": [
+    72,
+    34,
+    2
+   ],
+   "turret": false,
+   "hp": 60
+  },
+  {
+   "name": "tail",
+   "from": [
+    -14,
+    10,
+    33.0
+   ],
+   "to": [
+    14,
+    38.0,
+    51.0
+   ],
+   "turret": false,
+   "hp": 45
+  }
+ ],
+ "hitch": 3.19,
+ "nose": 2.27,
+ "flight": {
+  "type": "PLANE",
+  "stall": 0.42,
+  "thrust": 0.014
+ },
+ "open": false
+}

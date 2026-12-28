@@ -1,5 +1,57 @@
 [
  {
+  "version": "0.9.1",
+  "date": "December 2026",
+  "title": "Land, sea and air",
+  "notes": [
+   {
+    "icon": "steelfront:pickup",
+    "title": "46 new vehicles",
+    "text": "Trucks, diggers, boats, trains, planes and a hot air balloon. Build them in the fabricator."
+   },
+   {
+    "icon": "steelfront:tractor",
+    "title": "Farming and food",
+    "text": "New crops, kitchens and animals. Better food gives better effects."
+   },
+   {
+    "icon": "steelfront:bandage",
+    "title": "Survival and medicine",
+    "text": "Thirst, temperature, illness and a sick bay to treat them."
+   },
+   {
+    "icon": "steelfront:power_cable",
+    "title": "Bigger industry",
+    "text": "New machines, upgrades, power sources and research reactors."
+   },
+   {
+    "icon": "steelfront:geiger_counter",
+    "title": "Natural radiation",
+    "text": "Some places in the wild are radioactive. Wear a suit, and mine there for extra uranium."
+   },
+   {
+    "icon": "steelfront:wrench",
+    "title": "New tools",
+    "text": "25 tools for building, digging and repairs."
+   },
+   {
+    "icon": "minecraft:writable_book",
+    "title": "Chat",
+    "text": "Real emojis, GIF links, replies, reactions and speech bubbles."
+   },
+   {
+    "icon": "minecraft:filled_map",
+    "title": "Machine blueprints",
+    "text": "Press . to see a hologram of where each machine goes."
+   },
+   {
+    "icon": "minecraft:note_block",
+    "title": "Vehicle sounds",
+    "text": "The computer-made vehicle sounds are gone."
+   }
+  ]
+ },
+ {
   "version": "0.9.0",
   "date": "December 2026",
   "title": "A bigger world",

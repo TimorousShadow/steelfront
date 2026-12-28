@@ -20,7 +20,7 @@ public final class EventHud {
     }
 
     public static List<Mark> shown(LocalPlayer p) {
-        return EventPacket.live.stream().filter(m -> m.kind() != Kind.OUTPOST || far(p, m) < 40).sorted(java.util.Comparator.comparingDouble(m -> m.kind() == Kind.STORM ? -1 : far(p, m))).limit(3).toList();
+        return EventPacket.live.stream().filter(m -> m.kind() != Kind.RADIATION && (m.kind() != Kind.OUTPOST || far(p, m) < 40)).sorted(java.util.Comparator.comparingDouble(m -> m.kind() == Kind.STORM ? -1 : far(p, m))).limit(3).toList();
     }
 
     public static void draw(GuiGraphics g, LocalPlayer p, float w, float h) {

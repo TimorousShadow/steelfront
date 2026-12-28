@@ -28,7 +28,7 @@ public class VehicleSound extends AbstractTickableSoundInstance {
             if (entity instanceof VehicleEntity vehicle && loud(vehicle) > 0.02f) {
                 VehicleSound sound = PLAYING.get(vehicle);
                 if (sound == null || sound.isStopped() || !mc.getSoundManager().isActive(sound)) {
-                    String id = vehicle.spec.flight == null ? "engine_loop" : vehicle.spec.flight.heli() ? "rotor_loop" : "jet_loop";
+                    String id = vehicle.spec.flight != null && vehicle.spec.flight.heli() ? "rotor_loop" : "engine_loop";
                     sound = new VehicleSound(vehicle, id);
                     PLAYING.put(vehicle, sound);
                     mc.getSoundManager().play(sound);
@@ -43,6 +43,9 @@ public class VehicleSound extends AbstractTickableSoundInstance {
         }
         if (vehicle.spec.flight == null) {
             return vehicle.engineOn() ? 0.75f + Math.min(0.45f, Math.abs(vehicle.speed()) * 0.8f) : 0;
+        }
+        if (vehicle.spec.flight.balloon() || vehicle.spec.flight.glide) {
+            return 0;
         }
         return vehicle.spec.flight.heli() ? vehicle.throttle() * 1.6f : vehicle.engineOn() ? 0.5f + vehicle.throttle() * 1.5f : 0;
     }

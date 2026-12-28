@@ -76,6 +76,10 @@ public class ReactorEntity extends BlockEntity {
         return 0.06 + 0.5 * Math.min(1, sides / 4.0) + 0.7 * piped;
     }
 
+    public boolean drill() {
+        return getBlockState().is(dev.timorousshadow.steelfront.industry.Industry.BLOCK.get("reactor_simulator").get());
+    }
+
     public boolean insert(String id) {
         return false;
     }
@@ -96,7 +100,7 @@ public class ReactorEntity extends BlockEntity {
                 beta += fuel.beta;
             }
         }
-        core.fuel = count;
+        core.fuel = drill() ? 4 : count;
         core.boost = count == 0 ? 1 : boost / count;
         core.beta = count == 0 ? Core.BETA : beta / count;
     }
@@ -129,6 +133,9 @@ public class ReactorEntity extends BlockEntity {
     }
 
     public double leak() {
+        if (drill()) {
+            return 0;
+        }
         double rods = 0;
         for (int i = 0; i < 4; i++) {
             rods += spent(i) ? 0.4 : 0;
@@ -156,6 +163,9 @@ public class ReactorEntity extends BlockEntity {
 
     @Override
     public <T> LazyOptional<T> getCapability(Capability<T> cap, Direction side) {
+        if (drill()) {
+            return super.getCapability(cap, side);
+        }
         return cap == ForgeCapabilities.FLUID_HANDLER ? fluidPort.cast() : cap == ForgeCapabilities.ITEM_HANDLER ? itemPort.cast() : super.getCapability(cap, side);
     }
 

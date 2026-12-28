@@ -1,0 +1,1 @@
+{"variants": {"facing=north": {"model": "steelfront:block/mushroom_cellar", "y": 0}, "facing=east": {"model": "steelfront:block/mushroom_cellar", "y": 90}, "facing=south": {"model": "steelfront:block/mushroom_cellar", "y": 180}, "facing=west": {"model": "steelfront:block/mushroom_cellar", "y": 270}}}

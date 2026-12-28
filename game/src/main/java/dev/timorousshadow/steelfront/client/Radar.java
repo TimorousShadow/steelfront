@@ -183,7 +183,7 @@ public final class Radar {
                 boolean post = mark.kind() == dev.timorousshadow.steelfront.net.EventPacket.Kind.OUTPOST;
                 float sx = (float) (mark.x() + 0.5 - wx) * step;
                 float sy = (float) (mark.z() + 0.5 - wz) * step;
-                if (mark.kind() == dev.timorousshadow.steelfront.net.EventPacket.Kind.STORM || post && (sx < 0 || sy < 0 || sx > SIZE || sy > SIZE)) {
+                if (mark.kind() == dev.timorousshadow.steelfront.net.EventPacket.Kind.STORM || mark.kind() == dev.timorousshadow.steelfront.net.EventPacket.Kind.RADIATION || post && (sx < 0 || sy < 0 || sx > SIZE || sy > SIZE)) {
                     continue;
                 }
                 sx = x + Mth.clamp(sx, 5, SIZE - 5);

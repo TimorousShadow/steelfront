@@ -37,12 +37,26 @@ public class MedicalItem extends InfoItem {
     @Override
     public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
         ItemStack stack = player.getItemInHand(hand);
+        if (!care.self() && player.isShiftKeyDown()) {
+            if (player instanceof ServerPlayer donor) {
+                dev.timorousshadow.steelfront.body.Body.donate(donor, stack);
+            }
+            return InteractionResultHolder.sidedSuccess(stack, level.isClientSide);
+        }
         if (!care.self() && patient(player) == player) {
             player.displayClientMessage(Component.literal("Aim at a teammate within 3 blocks"), true);
             return InteractionResultHolder.fail(stack);
         }
         player.startUsingItem(hand);
         return InteractionResultHolder.consume(stack);
+    }
+
+    @Override
+    public void appendHoverText(ItemStack stack, Level level, java.util.List<Component> lines, net.minecraft.world.item.TooltipFlag flag) {
+        super.appendHoverText(stack, level, lines, flag);
+        if (!care.self()) {
+            lines.add(Component.literal(stack.getTag() != null && stack.getTag().contains("Blood") ? "Type " + stack.getTag().getString("Blood") : "Type O-, fits everyone").withStyle(net.minecraft.ChatFormatting.YELLOW));
+        }
     }
 
     @Override
@@ -68,6 +82,8 @@ public class MedicalItem extends InfoItem {
             ServerPlayer patient = (ServerPlayer) patient(medic);
             if (patient == medic && !care.self()) {
                 medic.displayClientMessage(Component.literal("Your patient moved away"), true);
+            } else if (!care.self() && !dev.timorousshadow.steelfront.body.Body.transfuse(medic, patient, stack)) {
+                medic.getCooldowns().addCooldown(this, 20);
             } else if (!Injuries.treat(care, patient)) {
                 medic.displayClientMessage(Component.literal("Nothing to treat with this"), true);
             } else {

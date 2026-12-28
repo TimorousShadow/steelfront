@@ -100,5 +100,23 @@
   "colour": "FF4A6AD0",
   "gas": false,
   "temperature": 300
+ },
+ "vegetable_oil": {
+  "name": "Vegetable oil",
+  "colour": "FFD9C24A",
+  "gas": false,
+  "temperature": 300
+ },
+ "nitrogen": {
+  "name": "Nitrogen",
+  "colour": "90B8C8E8",
+  "gas": true,
+  "temperature": 300
+ },
+ "argon": {
+  "name": "Argon",
+  "colour": "90C8A8E8",
+  "gas": true,
+  "temperature": 300
  }
 }

@@ -59,6 +59,10 @@ public final class FactionEvents {
         }
     }
 
+    public static String symbols(String text) {
+        return dev.timorousshadow.steelfront.net.Emotes.signs(text);
+    }
+
     public static MutableComponent said(ServerPlayer from, Component message) {
         return null;
     }

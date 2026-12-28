@@ -1,0 +1,1 @@
+{"variants": {"facing=north": {"model": "steelfront:block/sick_bay_bed", "y": 0}, "facing=east": {"model": "steelfront:block/sick_bay_bed", "y": 90}, "facing=south": {"model": "steelfront:block/sick_bay_bed", "y": 180}, "facing=west": {"model": "steelfront:block/sick_bay_bed", "y": 270}}}

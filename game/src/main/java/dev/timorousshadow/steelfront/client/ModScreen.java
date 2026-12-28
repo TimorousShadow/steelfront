@@ -64,8 +64,16 @@ public class ModScreen extends DeskScreen {
             int ink = i == 1 ? tps > 18 ? Theme.GREEN : tps > 14 ? Theme.YELLOW : Theme.RED : i == 5 && !rows("reports").isEmpty() ? Theme.YELLOW : Theme.WHITE;
             tile(g, tiles[i][0], tiles[i][1], ink, x + 20 + i % 4 * (w + 4), y + 34 + i / 4 * 38, w);
         }
-        Theme.divider(g, "Latest staff actions", "", x + 20, y + 156, 500);
-        lines(g, "log", y + 172, 6);
+        boolean duty = yes("duty");
+        boolean hidden = yes("hidden");
+        boolean locked = yes("locked");
+        long slow = whole("slow");
+        button(g, duty ? "Leave staff mode" : "Staff mode", x + 20, y + 152, 122, 20, duty ? STOP : GO, true, () -> ask("modtool", "", "duty", 0, 0, 0));
+        button(g, hidden ? "Show me" : "Hide me", x + 146, y + 152, 122, 20, hidden ? STOP : CALM, true, () -> ask("modtool", "", "vanish", 0, 0, 0));
+        button(g, locked ? "Open chat" : "Pause chat", x + 272, y + 152, 122, 20, locked ? STOP : PLAIN, true, () -> ask("modtool", "", "lock", 0, 0, 0));
+        button(g, slow > 0 ? "Slow mode " + slow + " s" : "Slow mode off", x + 398, y + 152, 122, 20, slow > 0 ? 0xFFB07A18 : PLAIN, true, () -> ask("modtool", "", "slow", slow == 0 ? 5 : slow == 5 ? 15 : slow == 15 ? 30 : 0, 0, 0));
+        Theme.divider(g, "Latest staff actions", "", x + 20, y + 182, 500);
+        lines(g, "log", y + 198, 5);
     }
 
     private void lines(GuiGraphics g, String id, float top, int shown) {
@@ -157,15 +165,22 @@ public class ModScreen extends DeskScreen {
         act(g, "Message", "message", rx + 83, y + 160, CALM, on, false);
         act(g, "To spawn", "spawn", rx + 166, y + 160, CALM, on, false);
         button(g, "Go to", rx + 249, y + 160, 72, 18, CALM, on, () -> ask("modgo", who, "", 0, 0, 0));
+        boolean me = who.equals(minecraft.player.getGameProfile().getName());
+        button(g, "Watch", rx, y + 182, 72, 18, 0xFF6B4FC0, on && !me, () -> {
+            ask("modtool", who, "watch", 0, 0, 0);
+            onClose();
+        });
+        button(g, "Inventory", rx + 83, y + 182, 72, 18, PLAIN, on && !me, () -> ask("modtool", who, "bag", 0, 0, 0));
+        button(g, "Ender chest", rx + 166, y + 182, 155, 18, PLAIN, on && !me, () -> ask("modtool", who, "ender", 0, 0, 0));
         JsonArray warnings = p.getAsJsonArray("warnings");
-        Theme.divider(g, "Warnings", String.valueOf(warnings.size()), rx, y + 190, 321);
-        for (int i = 0; i < Math.min(4, warnings.size()); i++) {
-            float ry = y + 206 + i * 17;
+        Theme.divider(g, "Warnings", String.valueOf(warnings.size()), rx, y + 208, 321);
+        for (int i = 0; i < Math.min(3, warnings.size()); i++) {
+            float ry = y + 224 + i * 17;
             well(g, rx, ry, 321, 15);
             Draw.text(g, Face.TEXT, Draw.clip(Face.TEXT, warnings.get(warnings.size() - 1 - i).getAsString(), 6.8f, 308), rx + 6, ry + 7.5f - Draw.half(Face.TEXT, 6.8f), 6.8f, Theme.WHITE);
         }
         if (warnings.isEmpty()) {
-            Draw.text(g, Face.TEXT, "No warnings", rx + 2, y + 210, 7, Theme.MUTED);
+            Draw.text(g, Face.TEXT, "No warnings", rx + 2, y + 228, 7, Theme.MUTED);
         }
     }
 

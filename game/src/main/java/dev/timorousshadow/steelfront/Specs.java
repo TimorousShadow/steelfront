@@ -21,7 +21,11 @@ public final class Specs {
     public static final Map<String, Gun> GUNS = new LinkedHashMap<>();
 
     static {
-        for (String id : List.of("vt2a1", "uh1", "ah1", "a10")) {
+        List<String> fleet = new java.util.ArrayList<>(List.of("vt2a1", "uh1", "ah1", "a10"));
+        for (String file : List.of("ground.json", "sea.json", "air.json")) {
+            fleet.addAll(Specs.<List<String>>read(file, new TypeToken<List<String>>() {}.getType()));
+        }
+        for (String id : fleet) {
             VEHICLES.put(id, read("vehicles/" + id + ".json", Vehicle.class));
         }
         for (String id : List.of("m16a2")) {
@@ -61,7 +65,10 @@ public final class Specs {
     }
 
     public static class Vehicle {
-        public String id, name, mesh;
+        public String id, name, mesh, info, job = "";
+        public boolean wheeled, open, towed, boat, hover, sub, rail, electric;
+        public int cargo, tank, stock, decks = 1;
+        public float road = 1, deck, hitch, nose, half, draft;
         @com.google.gson.annotations.SerializedName("class")
         public String type;
         public float width, height, wheelbase, track, mass, power, maxSpeed, maxReverse, turnRate, fuel, fuelBurn, cameraDistance, plan = 1;
@@ -72,6 +79,10 @@ public final class Specs {
         public List<Seat> seats;
         public List<Zone> armor;
         public List<Zone> modules;
+
+        public boolean armed() {
+            return gun != null;
+        }
 
         public float moduleHp(String module) {
             for (Zone zone : modules) {
@@ -87,9 +98,14 @@ public final class Specs {
         public String type;
         public float climb, radius, stall, thrust;
         public float[] rotor;
+        public boolean water, glide;
 
         public boolean heli() {
-            return type.equals("HELI");
+            return !type.equals("PLANE");
+        }
+
+        public boolean balloon() {
+            return type.equals("BALLOON");
         }
     }
 

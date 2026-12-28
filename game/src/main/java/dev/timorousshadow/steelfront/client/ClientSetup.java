@@ -59,6 +59,7 @@ public final class ClientSetup {
     public static final KeyMapping FACTION = key("faction", GLFW.GLFW_KEY_O);
     public static final KeyMapping DEV = key("dev", GLFW.GLFW_KEY_J);
     public static final KeyMapping MAP = key("map", GLFW.GLFW_KEY_COMMA);
+    public static final KeyMapping PLANS = key("plans", GLFW.GLFW_KEY_PERIOD);
     public static final KeyMapping BANK = key("bank", GLFW.GLFW_KEY_Y);
     public static final KeyMapping MOD = key("mod", GLFW.GLFW_KEY_U);
 
@@ -79,6 +80,7 @@ public final class ClientSetup {
         Vault.listen();
         HitReportPacket.listener = Hud::receive;
         dev.timorousshadow.steelfront.net.ChatPacket.listener = Chat::receive;
+        dev.timorousshadow.steelfront.net.ChatPacket.Marks.listener = Chat::marks;
         dev.timorousshadow.steelfront.net.DevPackets.Data.listener = DevPanel::receive;
         dev.timorousshadow.steelfront.net.DevPackets.Trace.listener = DevPanel::receive;
         dev.timorousshadow.steelfront.net.LaunchPackets.Desk.listener = LaunchScreen::receive;
@@ -97,6 +99,7 @@ public final class ClientSetup {
             }
         };
         dev.timorousshadow.steelfront.net.NoticePacket.listener = Notice::receive;
+        dev.timorousshadow.steelfront.net.MovePacket.listener = HomeScreen::move;
         dev.timorousshadow.steelfront.net.FxPacket.listener = Fx::play;
         dev.timorousshadow.steelfront.nuclear.ReactorBlock.open = pos -> Minecraft.getInstance().setScreen(new ReactorScreen(pos));
         dev.timorousshadow.steelfront.nuclear.ConsoleBlock.open = pos -> {
@@ -148,6 +151,8 @@ public final class ClientSetup {
         event.registerEntityRenderer(Content.ROUND.get(), RoundRenderer::new);
         event.registerEntityRenderer(Content.BOMB.get(), BombRenderer::new);
         event.registerEntityRenderer(Content.DRONE.get(), DroneRenderer::new);
+        event.registerEntityRenderer(Content.PARCEL.get(), ParcelRenderer::new);
+        event.registerBlockEntityRenderer(dev.timorousshadow.steelfront.industry.Industry.PYLON.get(), PylonRenderer::new);
         event.registerBlockEntityRenderer(dev.timorousshadow.steelfront.industry.Industry.SHOP.get(), ShopRenderer::new);
         event.registerEntityRenderer(Content.NPC.get(), NpcRenderer::new);
         event.registerEntityRenderer(Content.ROTOR.get(), RotorRenderer::new);
@@ -162,7 +167,7 @@ public final class ClientSetup {
 
     @SubscribeEvent
     public static void keys(RegisterKeyMappingsEvent event) {
-        for (KeyMapping key : new KeyMapping[]{MAP, RELOAD, MODE, SEAT, ENGINE, RANGE, COAX, WHEEL, PAGE, SETTINGS, LAYOUT, GEAR, NVG, FACTION, DEV, BANK, MOD}) {
+        for (KeyMapping key : new KeyMapping[]{PLANS, MAP, RELOAD, MODE, SEAT, ENGINE, RANGE, COAX, WHEEL, PAGE, SETTINGS, LAYOUT, GEAR, NVG, FACTION, DEV, BANK, MOD}) {
             event.register(key);
         }
     }
@@ -194,6 +199,8 @@ public final class ClientSetup {
                 return;
             }
             Fx.tick();
+            Torches.tick(mc);
+            Vitals.tick(mc, player);
             VehicleSound.update(mc);
             RadHud.tick(mc, player);
             Radar.tick(mc, player);
@@ -207,6 +214,10 @@ public final class ClientSetup {
                 }
             }
             DevPanel.tick(mc, player);
+            Holo.tick(player);
+            while (PLANS.consumeClick()) {
+                mc.setScreen(new HoloScreen());
+            }
             while (BANK.consumeClick()) {
                 if (mc.screen == null) {
                     mc.setScreen(new MoneyScreen("account"));
@@ -228,6 +239,7 @@ public final class ClientSetup {
                 if (mc.screen == null) {
                     DevPanel.refused = false;
                     mc.setScreen(new DevScreen());
+                    DeskScreen.ask("devlook", "", "", 0, 0, 0);
                 }
             }
             while (GEAR.consumeClick()) {
@@ -295,7 +307,9 @@ public final class ClientSetup {
         public static void click(InputEvent.InteractionKeyMappingTriggered event) {
             LocalPlayer player = Minecraft.getInstance().player;
             boolean gun = player.getMainHandItem().getItem() instanceof GunItem;
-            if (VehicleControl.riding() != null || gun && event.isAttack()) {
+            if (VehicleControl.riding() == null && (event.isAttack() || event.isUseItem()) && Holo.use(event.isAttack())) {
+                cancel(event);
+            } else if (VehicleControl.riding() != null || gun && event.isAttack()) {
                 cancel(event);
             } else if (event.isUseItem() && VehicleControl.looking != null) {
                 VehicleAction action = VehicleControl.looking.primary(player);
@@ -325,7 +339,7 @@ public final class ClientSetup {
 
         @SubscribeEvent
         public static void scroll(InputEvent.MouseScrollingEvent event) {
-            if (Optics.scroll(event.getScrollDelta())) {
+            if (Optics.scroll(event.getScrollDelta()) || Holo.scroll(event.getScrollDelta())) {
                 event.setCanceled(true);
             }
         }
@@ -379,6 +393,7 @@ public final class ClientSetup {
         public static void level(RenderLevelStageEvent event) {
             if (event.getStage() == RenderLevelStageEvent.Stage.AFTER_PARTICLES) {
                 Hud.remember(event.getProjectionMatrix(), event.getPoseStack().last().pose(), event.getCamera().getPosition());
+                Holo.world(event.getPoseStack(), event.getCamera().getPosition());
                 DevPanel.world(event.getPoseStack(), event.getCamera().getPosition(), event.getPartialTick());
             }
         }
@@ -431,6 +446,10 @@ public final class ClientSetup {
             event.getDispatcher().register(wiki);
             event.getDispatcher().register(net.minecraft.commands.Commands.literal("map").executes(c -> {
                 mc.tell(() -> mc.setScreen(new MapScreen()));
+                return 1;
+            }));
+            event.getDispatcher().register(net.minecraft.commands.Commands.literal("blueprint").executes(c -> {
+                mc.tell(() -> mc.setScreen(new HoloScreen()));
                 return 1;
             }));
             event.getDispatcher().register(net.minecraft.commands.Commands.literal("discord").executes(c -> {
@@ -513,7 +532,7 @@ public final class ClientSetup {
 
         @SubscribeEvent
         public static void player(RenderPlayerEvent.Pre event) {
-            if (event.getEntity().getVehicle() instanceof VehicleEntity) {
+            if (event.getEntity().getVehicle() instanceof VehicleEntity ride && !ride.spec.open) {
                 event.setCanceled(true);
             }
             if (GearLayer.covers(event.getEntity())) {
@@ -590,6 +609,8 @@ public final class ClientSetup {
         public static void leave(ClientPlayerNetworkEvent.LoggingOut event) {
             VehicleControl.looking = null;
             DevPanel.clear();
+            Holo.clear();
+            dev.timorousshadow.steelfront.net.StaffPacket.now = new dev.timorousshadow.steelfront.net.StaffPacket(false, false, "");
             Chat.clear();
             dev.timorousshadow.steelfront.net.FactionPacket.last = dev.timorousshadow.steelfront.net.FactionPacket.NONE;
             Fx.clear();
@@ -598,6 +619,7 @@ public final class ClientSetup {
             Trail.clear();
             TutorialScreen.forget();
             dev.timorousshadow.steelfront.net.EventPacket.live = java.util.List.of();
+            dev.timorousshadow.steelfront.net.LightPacket.live = java.util.List.of();
             QuestScreen.now = new net.minecraft.nbt.CompoundTag();
             dev.timorousshadow.steelfront.net.MarkPackets.Seen.LIVE.clear();
             dev.timorousshadow.steelfront.net.CardPacket.KNOWN.clear();

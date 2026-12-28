@@ -58,6 +58,8 @@ public class MachineScreen extends AbstractContainerScreen<MachineMenu> {
             case DEFENSE -> "";
             case RADAR -> m.rate + (m.rate == 1 ? " target" : " targets");
             case BOILER, PUMP, PUMPJACK -> count(m.rate) + " mB/t";
+            case GRID -> count(m.rate) + " FE/t";
+            case WORKS -> m.id.equals("item_counter") ? count(m.rate) + " per minute" : m.spec.use + " FE/t";
             default -> m.spec.use > 0 ? m.spec.use + " FE/t" : "";
         };
     }

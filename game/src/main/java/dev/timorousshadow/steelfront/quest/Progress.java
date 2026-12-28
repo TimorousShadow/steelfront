@@ -82,6 +82,9 @@ public class Progress extends SavedData {
     public static void work(ServerPlayer player, Job job, int amount) {
     }
 
+    public static void grant(MinecraftServer server, Faction mine, int amount) {
+    }
+
     private static void tell(MinecraftServer server, Faction f, String text) {
     }
 

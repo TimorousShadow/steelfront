@@ -47,10 +47,14 @@ public final class Tips {
             type = v.type;
             side = Math.round(v.mass) + " t";
             Specs.Zone hull = v.armor.get(0);
+            if (v.armed()) {
             rows.add(new Row("Front armour", hull.front / 250, Math.round(hull.front) + " mm"));
             rows.add(new Row("Side armour", hull.side / 250, Math.round(hull.side) + " mm"));
-            rows.add(new Row("Top speed", v.maxSpeed / 90, Math.round(v.maxSpeed) + " km/h"));
-            rows.add(new Row("Crew", v.seats.size() / 6f, String.valueOf(v.seats.size())));
+            }
+            if (!v.towed) rows.add(new Row("Top speed", v.maxSpeed / (v.armed() ? 90 : 165), Math.round(v.maxSpeed) + " km/h"));
+            if (!v.seats.isEmpty()) rows.add(new Row(v.armed() ? "Crew" : "Seats", v.seats.size() / (v.armed() ? 6f : 12f), String.valueOf(v.seats.size())));
+            if (v.cargo > 0) rows.add(new Row("Cargo", v.cargo / 54f, v.cargo + " stacks"));
+            if (v.tank > 0) rows.add(new Row("Tank", v.tank / 64000f, String.format("%,d mB", v.tank)));
         }
         String space = net.minecraftforge.registries.ForgeRegistries.ITEMS.getKey(stack.getItem()).getNamespace();
         ItemStack shown = stack;
@@ -176,6 +180,10 @@ public final class Tips {
                 float fill = food.getNutrition() * food.getSaturationModifier() * 2;
                 rows.add(new Row("Hunger", food.getNutrition() / 10f, number(food.getNutrition() / 2.0) + " of 10"));
                 rows.add(new Row("Saturation", fill / 15, number(fill)));
+                if (stack.getTag() != null && stack.getTag().contains("BestBefore") && Minecraft.getInstance().level != null) {
+                    long left = stack.getTag().getInt("BestBefore") - Minecraft.getInstance().level.getGameTime() / 24000 + 1;
+                    rows.add(new Row("Fresh for", Math.max(0, Math.min(1, left / 4f)), left <= 0 ? "Spoiled" : left == 1 ? "1 day" : left + " days"));
+                }
             }
             return false;
         }

@@ -79,6 +79,9 @@ public final class Gear {
     private Gear() {
     }
 
+    public static void lend(net.minecraft.server.level.ServerPlayer player) {
+    }
+
     public static String[] worn(Player player) {
         return WORN.getOrDefault(player.getUUID(), BARE);
     }

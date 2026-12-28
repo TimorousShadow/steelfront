@@ -1,0 +1,181 @@
+{
+ "id": "camper_van",
+ "name": "Camper van",
+ "class": "Light vehicle",
+ "info": "A small mobile home. The bed sets your spawn point.",
+ "mesh": "camper_van",
+ "width": 2.08,
+ "height": 2.5,
+ "wheelbase": 2.88,
+ "track": 1.66,
+ "mass": 3.2,
+ "power": 180,
+ "max_speed": 105,
+ "max_reverse": 32,
+ "turn_rate": 58,
+ "fuel": 100,
+ "fuel_burn": 0.06,
+ "camera_distance": 10.8,
+ "plan": 0.81,
+ "wheeled": true,
+ "turret": {
+  "pivot": [
+   0,
+   12,
+   0
+  ],
+  "rate": 0,
+  "gun_pivot": [
+   0,
+   12,
+   0
+  ],
+  "gun_rate": 0,
+  "elevation": 0,
+  "depression": 0,
+  "muzzle": [
+   0,
+   12,
+   0
+  ],
+  "coax": [
+   0,
+   12,
+   0
+  ],
+  "sight": [
+   0,
+   12,
+   0
+  ]
+ },
+ "seats": [
+  {
+   "role": "driver",
+   "pos": [
+    -6,
+    14,
+    -11
+   ],
+   "eye": [
+    -6,
+    28,
+    -11
+   ]
+  },
+  {
+   "role": "passenger",
+   "pos": [
+    6,
+    14,
+    -11
+   ],
+   "eye": [
+    6,
+    28,
+    -11
+   ]
+  },
+  {
+   "role": "bed",
+   "pos": [
+    0,
+    8,
+    20
+   ],
+   "eye": [
+    0,
+    22,
+    20
+   ]
+  }
+ ],
+ "armor": [
+  {
+   "name": "body",
+   "from": [
+    -16.6,
+    5,
+    -33.8
+   ],
+   "to": [
+    16.6,
+    40.0,
+    43.0
+   ],
+   "turret": false,
+   "front": 4,
+   "side": 4,
+   "rear": 4,
+   "top": 4,
+   "bottom": 4,
+   "slope": 0
+  }
+ ],
+ "modules": [
+  {
+   "name": "engine",
+   "from": [
+    -6,
+    8,
+    -31.8
+   ],
+   "to": [
+    6,
+    18,
+    -15.8
+   ],
+   "turret": false,
+   "hp": 45
+  },
+  {
+   "name": "fuel_tank",
+   "from": [
+    -8,
+    5,
+    -0.40000000000000036
+   ],
+   "to": [
+    8,
+    11,
+    9.6
+   ],
+   "turret": false,
+   "hp": 40
+  },
+  {
+   "name": "left_track",
+   "from": [
+    -16.6,
+    0,
+    -28
+   ],
+   "to": [
+    -8,
+    11,
+    30
+   ],
+   "turret": false,
+   "hp": 35
+  },
+  {
+   "name": "right_track",
+   "from": [
+    8,
+    0,
+    -28
+   ],
+   "to": [
+    16.6,
+    11,
+    30
+   ],
+   "turret": false,
+   "hp": 35
+  }
+ ],
+ "hitch": 2.69,
+ "nose": 2.11,
+ "job": "camp",
+ "cargo": 27
+}

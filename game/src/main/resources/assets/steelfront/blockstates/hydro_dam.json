@@ -1,0 +1,1 @@
+{"variants": {"facing=north": {"model": "steelfront:block/hydro_dam", "y": 0}, "facing=east": {"model": "steelfront:block/hydro_dam", "y": 90}, "facing=south": {"model": "steelfront:block/hydro_dam", "y": 180}, "facing=west": {"model": "steelfront:block/hydro_dam", "y": 270}}}

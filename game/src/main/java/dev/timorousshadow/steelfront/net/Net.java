@@ -37,6 +37,9 @@ public final class Net {
         client(FactionPacket.class, FactionPacket::write, FactionPacket::read, FactionPacket::handle);
         server(FactionPacket.Claim.class, FactionPacket.Claim::write, FactionPacket.Claim::read, FactionPacket.Claim::handle);
         client(ChatPacket.class, ChatPacket::write, ChatPacket::read, ChatPacket::handle);
+        server(ChatPacket.Answer.class, ChatPacket.Answer::write, ChatPacket.Answer::read, ChatPacket.Answer::handle);
+        server(ChatPacket.React.class, ChatPacket.React::write, ChatPacket.React::read, ChatPacket.React::handle);
+        client(ChatPacket.Marks.class, ChatPacket.Marks::write, ChatPacket.Marks::read, ChatPacket.Marks::handle);
         server(ChatPacket.Talk.class, ChatPacket.Talk::write, ChatPacket.Talk::read, ChatPacket.Talk::handle);
         server(MarkPackets.Point.class, MarkPackets.Point::write, MarkPackets.Point::read, MarkPackets.Point::handle);
         client(MarkPackets.Seen.class, MarkPackets.Seen::write, MarkPackets.Seen::read, MarkPackets.Seen::handle);
@@ -54,12 +57,16 @@ public final class Net {
         server(ProgressPackets.Order.class, ProgressPackets.Order::write, ProgressPackets.Order::read, ProgressPackets.Order::handle);
         client(ProgressPackets.View.class, ProgressPackets.View::write, ProgressPackets.View::read, ProgressPackets.View::handle);
         client(EventPacket.class, EventPacket::write, EventPacket::read, EventPacket::handle);
+        client(LightPacket.class, LightPacket::write, LightPacket::read, LightPacket::handle);
         server(TradePackets.Shop.class, TradePackets.Shop::write, TradePackets.Shop::read, TradePackets.Shop::handle);
         server(TradePackets.Order.class, TradePackets.Order::write, TradePackets.Order::read, TradePackets.Order::handle);
         client(TradePackets.View.class, TradePackets.View::write, TradePackets.View::read, TradePackets.View::handle);
+        client(StaffPacket.class, StaffPacket::write, StaffPacket::read, StaffPacket::handle);
+        client(MovePacket.class, MovePacket::write, MovePacket::read, MovePacket::handle);
         client(NoticePacket.class, NoticePacket::write, NoticePacket::read, NoticePacket::handle);
         client(StrikePacket.class, StrikePacket::write, StrikePacket::read, StrikePacket::handle);
         client(CardPacket.class, CardPacket::write, CardPacket::read, CardPacket::handle);
+        client(BodyPacket.class, BodyPacket::write, BodyPacket::read, BodyPacket::handle);
         client(DosePacket.class, DosePacket::write, DosePacket::read, DosePacket::handle);
         client(GearPackets.Worn.class, GearPackets.Worn::write, GearPackets.Worn::read, GearPackets.Worn::handle);
         CHANNEL.messageBuilder(HitReportPacket.class, next++, NetworkDirection.PLAY_TO_CLIENT).encoder(HitReportPacket::write).decoder(HitReportPacket::read)

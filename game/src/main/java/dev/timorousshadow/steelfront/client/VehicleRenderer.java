@@ -27,7 +27,7 @@ public class VehicleRenderer extends EntityRenderer<VehicleEntity> {
             return;
         }
         MeshModel mesh = MeshModel.get(vehicle.spec.mesh);
-        VertexConsumer out = buffers.getBuffer(mesh.layer);
+        VertexConsumer out = buffers.getBuffer(Paint.layer(mesh, vehicle.spec.mesh, vehicle.colour()));
         MeshModel.near(Math.sqrt(entityRenderDispatcher.distanceToSqr(vehicle)) - 5);
         float left = Mth.lerp(partial, vehicle.leftTrackO, vehicle.leftTrack);
         float right = Mth.lerp(partial, vehicle.rightTrackO, vehicle.rightTrack);
@@ -49,6 +49,8 @@ public class VehicleRenderer extends EntityRenderer<VehicleEntity> {
                 pose.mulPose(Axis.YP.rotationDegrees(-spin));
             } else if (part.equals("tail_rotor")) {
                 pose.mulPose(Axis.XP.rotationDegrees(spin * 1.7f));
+            } else if (part.startsWith("propeller")) {
+                pose.mulPose(Axis.ZP.rotationDegrees(spin));
             } else if (part.equals("gear")) {
                 pose.translate(0, (1 - gear) * 9, 0);
                 float s = Math.max(0.001f, gear);
@@ -83,6 +85,14 @@ public class VehicleRenderer extends EntityRenderer<VehicleEntity> {
             }
         }
         MeshModel.full();
+        var carried = vehicle.carried();
+        if (!carried.isAir()) {
+            stack.pushPose();
+            stack.scale(16, 16, 16);
+            stack.translate(-0.5, vehicle.spec.id.equals("mobile_crane") ? 0.3 : 0.24, -vehicle.spec.nose - (vehicle.spec.id.equals("mobile_crane") ? 0.4 : 0));
+            Minecraft.getInstance().getBlockRenderer().renderSingleBlock(carried, stack, buffers, light, OverlayTexture.NO_OVERLAY);
+            stack.popPose();
+        }
         stack.popPose();
         super.render(vehicle, yaw, partial, stack, buffers, light);
     }

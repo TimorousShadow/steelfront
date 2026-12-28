@@ -1,0 +1,139 @@
+{
+ "id": "diesel_locomotive",
+ "name": "Diesel locomotive",
+ "class": "Locomotive",
+ "info": "Pulls up to eight wagons along normal rails.",
+ "mesh": "diesel_locomotive",
+ "width": 1.8,
+ "height": 3.12,
+ "wheelbase": 4.45,
+ "track": 1.44,
+ "mass": 70,
+ "power": 1800,
+ "max_speed": 80,
+ "max_reverse": 24,
+ "turn_rate": 0,
+ "fuel": 1200,
+ "fuel_burn": 0.4,
+ "camera_distance": 12.2,
+ "plan": 0.62,
+ "wheeled": true,
+ "turret": {
+  "pivot": [
+   0,
+   12,
+   0
+  ],
+  "rate": 0,
+  "gun_pivot": [
+   0,
+   12,
+   0
+  ],
+  "gun_rate": 0,
+  "elevation": 0,
+  "depression": 0,
+  "muzzle": [
+   0,
+   12,
+   0
+  ],
+  "coax": [
+   0,
+   12,
+   0
+  ],
+  "sight": [
+   0,
+   12,
+   0
+  ]
+ },
+ "seats": [
+  {
+   "role": "driver",
+   "pos": [
+    -5,
+    24,
+    -32
+   ],
+   "eye": [
+    -5,
+    38,
+    -32
+   ]
+  },
+  {
+   "role": "passenger",
+   "pos": [
+    5,
+    24,
+    -32
+   ],
+   "eye": [
+    5,
+    38,
+    -32
+   ]
+  }
+ ],
+ "armor": [
+  {
+   "name": "body",
+   "from": [
+    -14.4,
+    5,
+    -50.0
+   ],
+   "to": [
+    14.4,
+    50.0,
+    50.0
+   ],
+   "turret": false,
+   "front": 4,
+   "side": 4,
+   "rear": 4,
+   "top": 4,
+   "bottom": 4,
+   "slope": 0
+  }
+ ],
+ "modules": [
+  {
+   "name": "engine",
+   "from": [
+    -6,
+    8,
+    -48.0
+   ],
+   "to": [
+    6,
+    18,
+    -32.0
+   ],
+   "turret": false,
+   "hp": 45
+  },
+  {
+   "name": "fuel_tank",
+   "from": [
+    -8,
+    5,
+    -5.0
+   ],
+   "to": [
+    8,
+    11,
+    5.0
+   ],
+   "turret": false,
+   "hp": 40
+  }
+ ],
+ "hitch": 3.12,
+ "nose": 3.12,
+ "rail": true,
+ "half": 3.12,
+ "towed": false
+}

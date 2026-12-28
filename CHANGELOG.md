@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.9.1, 28 December 2026
+
+- 46 civil vehicles: trucks, diggers, farm machines, trailers, boats, a submarine, trains, planes, a rescue helicopter and a hot air balloon.
+- Trains on normal rails with wagons, signals and overhead lines. Harbour crane, lighthouse and buoys.
+- Pilot licence, air races, control tower, runway lights, delivery drones, aerial pictures and flight recorders.
+- Farming and food, survival needs, illnesses and a sick bay.
+- 25 tools, many new machines and power sources, machine upgrades, and research reactors.
+- Machine blueprints shown as a hologram, and a faction base preset for builders.
+- Chat with real emojis, GIF links, replies, reactions, text styles and speech bubbles.
+- Natural radiation zones in the wild, marked on the map, with extra uranium in the rock. Claimed land stays clean.
+- New staff tools, including a larger dev panel, `/staff` and `/watch`.
+- The computer-made vehicle sounds are gone. Engines, rotors and guns use recordings.
+
 ## 0.9.0 (December 2026)
 
 - New chat with faces, ranks, one tab per channel, scrolling and `[item]` sharing, and a new player list grouped by faction.

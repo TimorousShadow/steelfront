@@ -1,0 +1,20 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "steelfront:block/folding_ladder",
+      "y": 0
+    },
+    "facing=east": {
+      "model": "steelfront:block/folding_ladder",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "steelfront:block/folding_ladder",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "steelfront:block/folding_ladder",
+      "y": 270
+    }
+  }
+}

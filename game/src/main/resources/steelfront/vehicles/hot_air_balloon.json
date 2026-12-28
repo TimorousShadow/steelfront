@@ -1,0 +1,167 @@
+{
+ "id": "hot_air_balloon",
+ "name": "Hot air balloon",
+ "class": "Civil aircraft",
+ "info": "Slow with a great view. Jump burns to rise, sprint lets air out. The wind does the rest.",
+ "mesh": "hot_air_balloon",
+ "width": 1.4,
+ "height": 1.6,
+ "wheelbase": 3.0,
+ "track": 1.8,
+ "mass": 0.6,
+ "power": 20,
+ "max_speed": 24,
+ "max_reverse": 7,
+ "turn_rate": 20,
+ "fuel": 60,
+ "fuel_burn": 0.04,
+ "camera_distance": 11.0,
+ "plan": 0.78,
+ "wheeled": false,
+ "turret": {
+  "pivot": [
+   0,
+   12,
+   0
+  ],
+  "rate": 0,
+  "gun_pivot": [
+   0,
+   12,
+   0
+  ],
+  "gun_rate": 0,
+  "elevation": 0,
+  "depression": 0,
+  "muzzle": [
+   0,
+   12,
+   0
+  ],
+  "coax": [
+   0,
+   12,
+   0
+  ],
+  "sight": [
+   0,
+   12,
+   0
+  ]
+ },
+ "seats": [
+  {
+   "role": "driver",
+   "pos": [
+    -5,
+    11,
+    -4
+   ],
+   "eye": [
+    -5,
+    25,
+    -4
+   ]
+  },
+  {
+   "role": "passenger",
+   "pos": [
+    5,
+    11,
+    -4
+   ],
+   "eye": [
+    5,
+    25,
+    -4
+   ]
+  },
+  {
+   "role": "passenger",
+   "pos": [
+    -5,
+    11,
+    5
+   ],
+   "eye": [
+    -5,
+    25,
+    5
+   ]
+  },
+  {
+   "role": "passenger",
+   "pos": [
+    5,
+    11,
+    5
+   ],
+   "eye": [
+    5,
+    25,
+    5
+   ]
+  }
+ ],
+ "armor": [
+  {
+   "name": "body",
+   "from": [
+    -18,
+    5,
+    -40.0
+   ],
+   "to": [
+    18,
+    146.0,
+    40.0
+   ],
+   "turret": false,
+   "front": 4,
+   "side": 4,
+   "rear": 4,
+   "top": 4,
+   "bottom": 4,
+   "slope": 0
+  }
+ ],
+ "modules": [
+  {
+   "name": "engine",
+   "from": [
+    -3,
+    38,
+    -3
+   ],
+   "to": [
+    3,
+    43,
+    3
+   ],
+   "turret": false,
+   "hp": 30
+  },
+  {
+   "name": "envelope",
+   "from": [
+    -40,
+    54,
+    -40
+   ],
+   "to": [
+    40,
+    146,
+    40
+   ],
+   "turret": false,
+   "hp": 60
+  }
+ ],
+ "hitch": 2.5,
+ "nose": 2.5,
+ "flight": {
+  "type": "BALLOON",
+  "climb": 0.16
+ },
+ "open": true
+}

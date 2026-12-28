@@ -1,0 +1,1 @@
+{"variants": {"facing=north": {"model": "steelfront:block/compost_heap", "y": 0}, "facing=east": {"model": "steelfront:block/compost_heap", "y": 90}, "facing=south": {"model": "steelfront:block/compost_heap", "y": 180}, "facing=west": {"model": "steelfront:block/compost_heap", "y": 270}}}

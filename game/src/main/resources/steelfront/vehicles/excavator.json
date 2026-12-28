@@ -1,0 +1,155 @@
+{
+ "id": "excavator",
+ "name": "Excavator",
+ "class": "Construction vehicle",
+ "info": "Hold the jump key to dig a pit ahead, 3 by 3 and 8 deep.",
+ "mesh": "excavator",
+ "width": 2.09,
+ "height": 2.81,
+ "wheelbase": 3.79,
+ "track": 1.7,
+ "mass": 20,
+ "power": 260,
+ "max_speed": 14,
+ "max_reverse": 4,
+ "turn_rate": 45,
+ "fuel": 300,
+ "fuel_burn": 0.14,
+ "camera_distance": 12.3,
+ "plan": 0.61,
+ "wheeled": true,
+ "turret": {
+  "pivot": [
+   0,
+   12,
+   0
+  ],
+  "rate": 0,
+  "gun_pivot": [
+   0,
+   12,
+   0
+  ],
+  "gun_rate": 0,
+  "elevation": 0,
+  "depression": 0,
+  "muzzle": [
+   0,
+   12,
+   0
+  ],
+  "coax": [
+   0,
+   12,
+   0
+  ],
+  "sight": [
+   0,
+   12,
+   0
+  ]
+ },
+ "seats": [
+  {
+   "role": "driver",
+   "pos": [
+    -1,
+    24,
+    -6
+   ],
+   "eye": [
+    -1,
+    38,
+    -6
+   ]
+  }
+ ],
+ "armor": [
+  {
+   "name": "body",
+   "from": [
+    -17.0,
+    5,
+    -72.0
+   ],
+   "to": [
+    17.0,
+    45.0,
+    29.0
+   ],
+   "turret": false,
+   "front": 4,
+   "side": 4,
+   "rear": 4,
+   "top": 4,
+   "bottom": 4,
+   "slope": 0
+  }
+ ],
+ "modules": [
+  {
+   "name": "engine",
+   "from": [
+    -6,
+    8,
+    -70.0
+   ],
+   "to": [
+    6,
+    18,
+    -54.0
+   ],
+   "turret": false,
+   "hp": 45
+  },
+  {
+   "name": "fuel_tank",
+   "from": [
+    -8,
+    5,
+    -26.5
+   ],
+   "to": [
+    8,
+    11,
+    -16.5
+   ],
+   "turret": false,
+   "hp": 40
+  },
+  {
+   "name": "left_track",
+   "from": [
+    -17.0,
+    0,
+    -49.199999999999996
+   ],
+   "to": [
+    -8,
+    11,
+    23.4
+   ],
+   "turret": false,
+   "hp": 35
+  },
+  {
+   "name": "right_track",
+   "from": [
+    8,
+    0,
+    -49.199999999999996
+   ],
+   "to": [
+    17.0,
+    11,
+    23.4
+   ],
+   "turret": false,
+   "hp": 35
+  }
+ ],
+ "hitch": 1.81,
+ "nose": 4.5,
+ "job": "dig",
+ "cargo": 27
+}

@@ -64,7 +64,19 @@ public final class Chat {
         final String plain, time = LocalTime.now().format(DateTimeFormatter.ofPattern("HH:mm"));
         final long born = Util.getMillis();
         long at = born;
+        int id;
+        String author = "", quote = "", web;
+        List<ChatPacket.Mark> marks = List.of();
         int times = 1;
+        private static int hue(Channel channel) {
+            return switch (channel) {
+                case GLOBAL -> 0xC9C8D2;
+                case LOCAL -> 0xF2C53D;
+                case FACTION -> 0x5BE08E;
+                case ALLY -> 0x7DB8F5;
+            };
+        }
+
         private String key = "";
         private List<FormattedCharSequence> rows = List.of();
 
@@ -76,6 +88,11 @@ public final class Chat {
             this.rank = rank;
             this.named = named;
             this.plain = (head == null ? "" : head.getString() + ": ") + body.getString();
+            this.web = head == null ? null : dev.timorousshadow.steelfront.net.Emotes.web(body.getString());
+        }
+
+        boolean picture() {
+            return WebGif.shows(web);
         }
 
         float pad(boolean follow) {
@@ -83,14 +100,24 @@ public final class Chat {
         }
 
         List<FormattedCharSequence> rows(float width, boolean follow) {
-            String now = width + " " + follow + " " + times;
+            boolean label = tab == Tab.GENERAL && channel != null && channel != Channel.GLOBAL;
+            String now = width + " " + follow + " " + times + " " + label + " " + picture();
             if (!now.equals(key)) {
                 key = now;
                 MutableComponent all = Component.empty();
                 if (head != null && !follow) {
-                    all.append(Component.literal(Character.toString(ChatText.PAD))).append(head).append("  ");
+                    all.append(Component.literal(Character.toString(ChatText.PAD)));
+                    if (label) {
+                        String word = channel == Channel.ALLY ? "Allies" : channel == Channel.FACTION ? "Faction" : "Local";
+                        all.append(Component.literal(word + "  ").withStyle(s -> s.withBold(true).withColor(hue(channel))));
+                    }
+                    all.append(head).append("  ");
                 }
-                all.append(body);
+                if (!picture()) {
+                    all.append(body);
+                } else if (follow) {
+                    all.append("GIF");
+                }
                 if (times > 1) {
                     all.append(Component.literal("  x" + times).withStyle(s -> s.withColor(0xFFC43D)));
                 }
@@ -100,22 +127,31 @@ public final class Chat {
         }
     }
 
-    private record Row(Line line, FormattedCharSequence text, boolean first, boolean follow) {
+    private enum Part { TEXT, QUOTE, GIF, MARKS }
+
+    private record Row(Line line, FormattedCharSequence text, boolean first, boolean follow, Part part, int slice) {
     }
 
-    private static final int KEEP = 300, STAY = 11000;
+    private static final int KEEP = 300, STAY = 11000, TALL = 5;
     private static final float HIGH = 14, INDENT = 15;
     private static final List<Line> LINES = new ArrayList<>();
     private static Tab tab = Tab.GENERAL;
     private static Object screen;
     private static int scroll, fresh, before;
     private static long copied;
+    private static Line answering, marking;
+    private static boolean picking;
 
     private Chat() {
     }
 
     public static void clear() {
         LINES.clear();
+        ChatText.SHOWN.clear();
+        WebGif.clear();
+        answering = marking = null;
+        picking = false;
+        Bubbles.clear();
         tab = Tab.GENERAL;
         scroll = fresh = before = 0;
         for (Tab t : Tab.values()) {
@@ -124,13 +160,14 @@ public final class Chat {
     }
 
     private static boolean fits(Line line, Tab in) {
-        return line.channel == null || Minecraft.getInstance().options.chatVisibility().get() == ChatVisiblity.FULL && in != Tab.SERVER && in.channel == line.channel;
+        return line.channel == null || Minecraft.getInstance().options.chatVisibility().get() == ChatVisiblity.FULL && in != Tab.SERVER && (in == Tab.GENERAL || in.channel == line.channel);
     }
 
     private static void store(Line line) {
         Line last = LINES.isEmpty() ? null : LINES.get(LINES.size() - 1);
-        if (last != null && last.plain.equals(line.plain) && last.channel == line.channel && line.born - last.at < 60_000) {
+        if (last != null && line.web == null && line.quote.isEmpty() && last.quote.isEmpty() && last.marks.isEmpty() && last.plain.equals(line.plain) && last.channel == line.channel && line.born - last.at < 60_000) {
             last.times++;
+            last.id = line.id;
             last.at = line.born;
             return;
         }
@@ -176,22 +213,231 @@ public final class Chat {
         String real = info == null ? name : info.getProfile().getName();
         head.withStyle(s -> s.withClickEvent(new ClickEvent(ClickEvent.Action.SUGGEST_COMMAND, "/msg " + real + " ")).withHoverEvent(new HoverEvent(HoverEvent.Action.SHOW_TEXT, Component.literal("Click to message " + real))));
         String me = mc.player.getGameProfile().getName();
-        boolean named = !packet.from().equals(mc.player.getUUID()) && Pattern.compile("(?<!\\w)" + Pattern.quote(me) + "(?!\\w)", Pattern.CASE_INSENSITIVE).matcher(said.getString()).find();
+        Pattern mine = Pattern.compile("(?<!\\w)@?" + Pattern.quote(me) + "(?!\\w)", Pattern.CASE_INSENSITIVE);
+        boolean called = mine.matcher(said.getString()).find();
+        boolean named = !packet.from().equals(mc.player.getUUID()) && (called || packet.author().equals(me));
+        if (named && called) {
+            said = mark(said, mine);
+        }
+        if (mc.options.chatVisibility().get() == ChatVisiblity.FULL) {
+            Bubbles.say(packet.from(), said, packet.channel());
+        }
         if (named) {
             mc.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.EXPERIENCE_ORB_PICKUP, 1.2f, 0.4f));
         }
         CardPacket.Card card = CardPacket.KNOWN.get(packet.from());
         Line line = new Line(head, said, packet.channel(), packet.from(), card == null ? Ranks.Rank.PLAYER : card.rank(), named);
+        line.id = packet.id();
+        line.author = packet.author();
+        line.quote = packet.quote();
         store(line);
-        LoggerFactory.getLogger("steelfront").info("[CHAT] {}", line.plain);
+        LoggerFactory.getLogger("steelfront").info("[CHAT] {}", dev.timorousshadow.steelfront.net.Emotes.words(line.plain));
         if (mc.options.chatVisibility().get() != ChatVisiblity.FULL) {
             return;
         }
-        mc.getNarrator().sayChat(Component.literal(line.plain));
+        mc.getNarrator().sayChat(Component.literal(dev.timorousshadow.steelfront.net.Emotes.words(line.plain)));
         if (!fits(line, tab)) {
             for (Tab t : Tab.values()) {
                 t.unread += t != Tab.SERVER && t.channel == packet.channel() ? 1 : 0;
             }
+        }
+    }
+
+    public static void marks(ChatPacket.Marks packet) {
+        for (int i = LINES.size() - 1; i >= 0; i--) {
+            if (LINES.get(i).id == packet.id() && packet.id() != 0) {
+                LINES.get(i).marks = packet.all();
+                LINES.get(i).at = Util.getMillis();
+                return;
+            }
+        }
+    }
+
+    private static Component mark(Component said, Pattern name) {
+        MutableComponent out = Component.empty();
+        said.visit((style, text) -> {
+            var m = name.matcher(text);
+            int from = 0;
+            while (m.find()) {
+                out.append(Component.literal(text.substring(from, m.start())).withStyle(style));
+                out.append(Component.literal(m.group()).withStyle(style.withColor(0xFFC43D).withBold(true)));
+                from = m.end();
+            }
+            out.append(Component.literal(text.substring(from)).withStyle(style));
+            return java.util.Optional.empty();
+        }, Style.EMPTY);
+        return out;
+    }
+
+    private static final String[] ACTS = {"React", "Reply", "Copy"};
+
+    private static float act(Box b, Line line, int i) {
+        return b.w - 5 - Draw.width(Face.TEXT, line.time, 5.8f) - (ACTS.length - i) * 27;
+    }
+
+    private static int act(Box b, Row r, double mouseX) {
+        for (int i = 0; r != null && r.first && r.line.from != null && i < ACTS.length; i++) {
+            if (b.mx(mouseX) >= act(b, r.line, i) && b.mx(mouseX) < act(b, r.line, i) + 25) {
+                return i;
+            }
+        }
+        return -1;
+    }
+
+    private static void answer(Line line) {
+        answering = line;
+        Net.toServer(new ChatPacket.Answer(line == null ? 0 : line.id));
+    }
+
+    private static EditBox input(Minecraft mc) {
+        return mc.screen == null ? null : (EditBox) mc.screen.children().stream().filter(c -> c instanceof EditBox).findFirst().orElse(null);
+    }
+
+    private static final int WIDE = 8, DEEP = 5;
+    private static final java.util.regex.Pattern HUNT = java.util.regex.Pattern.compile(":([a-z0-9_]{1,40})$");
+    private static List<Integer> found = List.of();
+    private static String sought;
+    private static int slid;
+
+    private static String hunt(Minecraft mc) {
+        EditBox box = marking != null ? null : input(mc);
+        var m = HUNT.matcher(box == null ? "" : box.getValue());
+        return m.find() ? m.group(1) : "";
+    }
+
+    private static List<Integer> found(Minecraft mc) {
+        String now = hunt(mc);
+        if (!now.equals(sought)) {
+            sought = now;
+            slid = 0;
+            found = dev.timorousshadow.steelfront.net.Emotes.find(now);
+        }
+        return found;
+    }
+
+    private static int last(Minecraft mc) {
+        return Math.max(0, (found(mc).size() + WIDE - 1) / WIDE - DEEP);
+    }
+
+    private static boolean slide(double mouseX, double mouseY, double by) {
+        Minecraft mc = Minecraft.getInstance();
+        float[] p = panel(mc);
+        if (!picking || off(mc) || !Theme.over((float) mouseX, (float) mouseY, p[0], p[1], p[2], p[3])) {
+            return false;
+        }
+        slid = Mth.clamp(slid - (int) Math.signum(by) * 2, 0, last(mc));
+        return true;
+    }
+
+    private static float[] panel(Minecraft mc) {
+        float h = 19 + DEEP * 20 + (marking != null ? 0 : 11);
+        return new float[]{mc.getWindow().getGuiScaledWidth() - 180, mc.getWindow().getGuiScaledHeight() - 20 - h, 176, h};
+    }
+
+    private static int at(Minecraft mc, double mouseX, double mouseY) {
+        float[] p = panel(mc);
+        int cx = Mth.floor((mouseX - p[0] - 6) / 20);
+        int cy = Mth.floor((mouseY - p[1] - 15) / 20);
+        int n = (slid + cy) * WIDE + cx;
+        return cx < 0 || cy < 0 || cx >= WIDE || cy >= DEEP || n >= found(mc).size() ? -1 : found(mc).get(n);
+    }
+
+    private static void picker(Minecraft mc, GuiGraphics g, double mouseX, double mouseY) {
+        float[] p = panel(mc);
+        Draw.vertical(g, p[0], p[1], p[2], p[3], 0xFF22232B, 0xFF121317);
+        Draw.frame(g, p[0], p[1], p[2], p[3], 0.8f, 0xFF43424F);
+        List<Integer> all = found(mc);
+        int on = at(mc, mouseX, mouseY);
+        for (int i = 0; i < WIDE * DEEP && slid * WIDE + i < all.size(); i++) {
+            int e = all.get(slid * WIDE + i);
+            float x = p[0] + 6 + i % WIDE * 20;
+            float y = p[1] + 15 + i / WIDE * 20;
+            if (e == on) {
+                Draw.rect(g, x, y, 20, 20, 0xFF43424F);
+                g.flush();
+            }
+            ChatText.emote(g, e, x + 2, y + 2, 16, 1);
+        }
+        int last = last(mc);
+        if (last > 0) {
+            float bar = Math.max(8, 100f * DEEP / (last + DEEP));
+            Draw.rect(g, p[0] + 169, p[1] + 15, 2, 100, 0xFF17171B);
+            Draw.rect(g, p[0] + 169, p[1] + 15 + (100 - bar) * slid / last, 2, bar, 0xFF75768A);
+        }
+        String title = on >= 0 ? ":" + dev.timorousshadow.steelfront.net.Emotes.ALL.get(on) + ":" : marking != null ? "Pick a reaction" : all.isEmpty() ? "No emoji found" : "Emojis";
+        Draw.text(g, Face.BOLD, Draw.clip(Face.BOLD, title, 6.4f, on < 0 && marking == null ? 60 : 162), p[0] + 7, p[1] + 5, 6.4f, Theme.WHITE);
+        if (marking == null) {
+            if (on < 0) {
+                Draw.right(g, Face.TEXT, "Type :name to search", p[0] + 169, p[1] + 5, 5.8f, 0xFF9A99A6);
+            }
+            Draw.centre(g, Face.TEXT, "For a GIF, paste a GIPHY, Tenor or KLIPY link", p[0] + p[2] / 2, p[1] + 119, 5.8f, 0xFF9A99A6);
+        }
+    }
+
+    private static boolean pick(Minecraft mc, double mouseX, double mouseY) {
+        float[] p = panel(mc);
+        if (!Theme.over((float) mouseX, (float) mouseY, p[0], p[1], p[2], p[3])) {
+            return false;
+        }
+        int e = at(mc, mouseX, mouseY);
+        EditBox box = input(mc);
+        if (e >= 0 && marking != null) {
+            Net.toServer(new ChatPacket.React(marking.id, e));
+            marking = null;
+            picking = false;
+        } else if (e >= 0 && box != null) {
+            String hunt = hunt(mc);
+            String had = box.getValue();
+            String name = ":" + dev.timorousshadow.steelfront.net.Emotes.ALL.get(e) + ": ";
+            if (had.length() + name.length() <= 256) {
+                box.setValue(hunt.isEmpty() ? had + name : had.substring(0, had.length() - hunt.length() - 1) + name);
+            }
+        }
+        return true;
+    }
+
+    private static float[] pill(Minecraft mc) {
+        String text = "Replying to " + name(answering) + "   x";
+        float w = Draw.width(Face.PIXEL, text, 6) + 14;
+        float low = picking ? panel(mc)[1] : mc.getWindow().getGuiScaledHeight() - 18;
+        return new float[]{mc.getWindow().getGuiScaledWidth() - w - 4, low - 15, w, 13};
+    }
+
+    private static String name(Line line) {
+        var mc = Minecraft.getInstance();
+        var info = mc.getConnection() == null ? null : mc.getConnection().getPlayerInfo(line.from);
+        return info != null ? info.getProfile().getName() : line.plain.contains(":") ? line.plain.substring(0, line.plain.indexOf(':')).replaceAll("^\\[[^\\]]*\\] ?", "") : "a message";
+    }
+
+    private static float smile(Minecraft mc) {
+        return mc.getWindow().getGuiScaledWidth() - 4 - channel(mc) - 16;
+    }
+
+    private static float channel(Minecraft mc) {
+        String text = typed(mc);
+        return Draw.width(Face.PIXEL, Util.getMillis() - copied < 1400 ? "Copied" : text.startsWith("/") ? "Command" : tab == Tab.SERVER ? "General" : tab.title, 6.2f) + 12;
+    }
+
+    private static int badge(Line line, float x) {
+        float at = INDENT;
+        for (int i = 0; i < line.marks.size(); i++) {
+            float w = 14 + Draw.width(Face.PIXEL, String.valueOf(line.marks.get(i).count()), 5.6f);
+            if (x >= at && x < at + w) {
+                return i;
+            }
+            at += w + 2;
+        }
+        return -1;
+    }
+
+    private static void reply(Minecraft mc, UUID who) {
+        var info = mc.getConnection() == null ? null : mc.getConnection().getPlayerInfo(who);
+        if (info != null && mc.screen != null) {
+            mc.screen.children().stream().filter(c -> c instanceof EditBox).map(c -> (EditBox) c).findFirst().ifPresent(box -> {
+                String at = "@" + info.getProfile().getName() + " ";
+                box.setValue(at + (box.getValue().startsWith("/") ? "" : box.getValue()));
+                box.moveCursorToEnd();
+            });
         }
     }
 
@@ -220,11 +466,20 @@ public final class Chat {
             if (!fits(line, tab)) {
                 continue;
             }
-            boolean follow = last != null && line.from != null && line.from.equals(last.from) && line.channel == last.channel && line.born - last.at < 60_000;
+            boolean follow = last != null && line.quote.isEmpty() && line.author.isEmpty() && line.from != null && line.from.equals(last.from) && line.channel == last.channel && line.born - last.at < 60_000;
             boolean first = true;
-            for (FormattedCharSequence text : line.rows(width - INDENT - 8, follow)) {
-                rows.add(new Row(line, text, first, follow));
+            if (!line.author.isEmpty()) {
+                rows.add(new Row(line, FormattedCharSequence.EMPTY, false, false, Part.QUOTE, 0));
+            }
+            for (FormattedCharSequence text : line.rows(width - INDENT - 27, follow)) {
+                rows.add(new Row(line, text, first, follow, Part.TEXT, 0));
                 first = false;
+            }
+            for (int i = 0; line.picture() && i < TALL; i++) {
+                rows.add(new Row(line, FormattedCharSequence.EMPTY, false, follow, Part.GIF, i));
+            }
+            if (!line.marks.isEmpty()) {
+                rows.add(new Row(line, FormattedCharSequence.EMPTY, false, follow, Part.MARKS, 0));
             }
             last = line;
         }
@@ -259,6 +514,34 @@ public final class Chat {
         Minecraft mc = Minecraft.getInstance();
         Line line = r.line;
         float mid = y + pitch / 2;
+        if (r.part == Part.QUOTE) {
+            Draw.rect(g, 7.6f, mid - 0.4f, 0.8f, pitch / 2, Draw.fade(0xFF8E8E96, alpha));
+            Draw.rect(g, 7.6f, mid - 0.4f, 5.4f, 0.8f, Draw.fade(0xFF8E8E96, alpha));
+            Draw.text(g, Face.BOLD, line.author, INDENT, mid - Draw.half(Face.BOLD, 5.8f), 5.8f, Draw.fade(0xFFC9C8D2, alpha));
+            float nw = Draw.width(Face.BOLD, line.author, 5.8f) + 4;
+            List<FormattedCharSequence> said = ChatText.wrap(Component.literal(dev.timorousshadow.steelfront.net.Emotes.signs(line.quote)), Minecraft.getInstance().gui.getChat().getWidth() / (float) Minecraft.getInstance().gui.getChat().getScale() - INDENT - nw - 34, 0);
+            if (!said.isEmpty()) {
+                ChatText.draw(g, said.get(0), INDENT + nw, mid - Draw.half(Face.TEXT, ChatText.SIZE), 0, 0x9A99A6, alpha);
+            }
+            return;
+        }
+        if (r.part == Part.GIF) {
+            WebGif.draw(g, line.web, INDENT, y, WebGif.wide(line.web, TALL * pitch), pitch, r.slice / (float) TALL, 1f / TALL, alpha);
+            return;
+        }
+        if (r.part == Part.MARKS) {
+            float at = INDENT;
+            for (ChatPacket.Mark m : line.marks) {
+                String n = String.valueOf(m.count());
+                float w = 14 + Draw.width(Face.PIXEL, n, 5.6f);
+                Draw.round(g, at, y + 0.5f, w, pitch - 1, 2.4f, Draw.fade(m.mine() ? 0xFF2F5FA8 : 0xFF33343F, alpha));
+                g.flush();
+                ChatText.emote(g, m.emote(), at + 1.6f, mid - 4, 8, alpha);
+                Draw.text(g, Face.PIXEL, n, at + 11, mid - Draw.half(Face.PIXEL, 5.6f), 5.6f, Draw.fade(Theme.WHITE, alpha));
+                at += w + 2;
+            }
+            return;
+        }
         if (r.first && line.head == null) {
             Integer tint = line.body.getStyle().getColor() == null ? null : line.body.getStyle().getColor().getValue();
             Draw.diamond(g, 8, mid, 1.9f, Draw.fade(tint == null ? 0xFF8E8E96 : 0xFF000000 | tint, alpha));
@@ -297,6 +580,11 @@ public final class Chat {
         Minecraft mc = Minecraft.getInstance();
         if (mc.screen instanceof ChatScreen || off(mc)) {
             return;
+        }
+        picking = false;
+        marking = null;
+        if (answering != null) {
+            answer(null);
         }
         check();
         ChatComponent chat = mc.gui.getChat();
@@ -427,14 +715,24 @@ public final class Chat {
         for (int i = 0; i < shown; i++) {
             Row r = rows.get(from + i);
             boolean hover = over != null && over.line == r.line;
+            if (r.line.head != null) {
+                float gap = r.first && !r.follow ? 1 : 0;
+                Draw.rect(g, 3, y + gap, b.w - 8, b.pitch - gap, 0x12FFFFFF);
+            }
             if (r.line.named || hover) {
                 Draw.rect(g, 1, y, b.w - 2, b.pitch, r.line.named ? 0x605A4410 : 0x24FFFFFF);
             }
             row(g, r, y, b.pitch, 1);
-            if (hover && r.first) {
-                float tw = Draw.width(Face.TEXT, r.line.time, 5.8f);
-                Draw.rect(g, b.w - tw - 11, y + 1, tw + 6, b.pitch - 2, 0xF02A2B35);
-                Draw.text(g, Face.TEXT, r.line.time, b.w - tw - 8, y + b.pitch / 2 - Draw.half(Face.TEXT, 5.8f), 5.8f, 0xFFC9C8D2);
+            if (r.first && (hover || !r.follow)) {
+                Draw.right(g, Face.TEXT, r.line.time, b.w - 7, y + b.pitch / 2 - Draw.half(Face.TEXT, 5.8f), 5.8f, hover ? 0xFFF1F0F5 : 0xFF777683);
+            }
+            if (r == over && r.first && r.line.from != null) {
+                int at = act(b, r, mouseX);
+                for (int j = 0; j < ACTS.length; j++) {
+                    float ax = act(b, r.line, j);
+                    Draw.round(g, ax, y + 0.8f, 25, b.pitch - 1.6f, 2, at == j ? 0xFFE8262A : 0xFF43424F);
+                    Draw.centre(g, Face.PIXEL, ACTS[j], ax + 12.5f, y + b.pitch / 2 - Draw.half(Face.PIXEL, 5.4f), 5.4f, Theme.WHITE);
+                }
             }
             y += b.pitch;
         }
@@ -480,13 +778,25 @@ public final class Chat {
         Draw.rect(g, w - tw - 4, h - 13, tw, 10, done ? 0xFF1E8A4C : text.startsWith("/") ? 0xFF5B5A67 : 0xFFE8262A);
         Draw.centre(g, Face.PIXEL, to, w - 4 - tw / 2, h - 8 - Draw.half(Face.PIXEL, 6.2f), 6.2f, Theme.WHITE);
         if (text.isEmpty()) {
-            Draw.text(g, Face.TEXT, Draw.clip(Face.TEXT, "Write a message. Tab completes a name, [item] shows what you hold, right-click copies a line.", 6.4f, w - tw - 24), 11, h - 8 - Draw.half(Face.TEXT, 6.4f), 6.4f, 0xFF8E8E9A);
+            Draw.text(g, Face.TEXT, Draw.clip(Face.TEXT, "Write a message. Tab completes a name, [item] shows what you hold, **bold** and *italic* work too.", 6.4f, w - tw - 44), 11, h - 8 - Draw.half(Face.TEXT, 6.4f), 6.4f, 0xFF8E8E9A);
         } else if (text.length() > 200) {
-            Draw.right(g, Face.TEXT, 256 - text.length() + " left", w - tw - 9, h - 8 - Draw.half(Face.TEXT, 6.2f), 6.2f, text.length() > 245 ? Theme.RED : Theme.YELLOW);
+            Draw.right(g, Face.TEXT, 256 - text.length() + " left", w - tw - 27, h - 8 - Draw.half(Face.TEXT, 6.2f), 6.2f, text.length() > 245 ? Theme.RED : Theme.YELLOW);
+        }
+        float sx = smile(mc);
+        Draw.rect(g, sx, h - 14, 14, 12, picking ? 0xFFE8262A : Theme.over(mouseX, mouseY, sx, h - 14, 14, 12) ? 0xFF5B5A67 : 0xFF33343F);
+        g.flush();
+        ChatText.emote(g, 0, sx + 2.2f, h - 12.8f, 9.6f, 1);
+        if (picking) {
+            picker(mc, g, mouseX, mouseY);
+        }
+        if (answering != null) {
+            float[] p = pill(mc);
+            Draw.rect(g, p[0], p[1], p[2], p[3], 0xFF2F5FA8);
+            Draw.centre(g, Face.PIXEL, "Replying to " + name(answering) + "   x", p[0] + p[2] / 2, p[1] + p[3] / 2 - Draw.half(Face.PIXEL, 6), 6, Theme.WHITE);
         }
         g.flush();
         Draw.scale = old;
-        Style style = busy(mc, mouseY) ? null : style(mc, mouseX, mouseY);
+        Style style = busy(mc, mouseY) || picking ? null : style(mc, mouseX, mouseY);
         if (style != null && style.getHoverEvent() != null) {
             g.renderComponentHoverEffect(mc.font, style, mouseX, mouseY);
         }
@@ -495,7 +805,7 @@ public final class Chat {
     private static Style style(Minecraft mc, double mouseX, double mouseY) {
         Box b = box(mc);
         Row r = under(rows(b.w), b, mouseX, mouseY);
-        return r == null ? null : ChatText.at(r.text, b.mx(mouseX) - INDENT, r.line.pad(r.follow));
+        return r == null || r.part != Part.TEXT ? null : ChatText.at(r.text, b.mx(mouseX) - INDENT, r.line.pad(r.follow));
     }
 
     public static boolean click(double mouseX, double mouseY, int button) {
@@ -503,7 +813,37 @@ public final class Chat {
         if (off(mc) || button > 1 || busy(mc, mouseY)) {
             return false;
         }
+        if (button == 0 && picking && pick(mc, mouseX, mouseY)) {
+            return true;
+        }
+        if (button == 0 && Theme.over((float) mouseX, (float) mouseY, smile(mc), mc.getWindow().getGuiScaledHeight() - 14, 14, 12)) {
+            picking = !picking;
+            marking = null;
+            return true;
+        }
+        if (button == 0 && answering != null) {
+            float[] p = pill(mc);
+            if (Theme.over((float) mouseX, (float) mouseY, p[0], p[1], p[2], p[3])) {
+                answer(null);
+                return true;
+            }
+        }
         Box b = box(mc);
+        Row hit = under(rows(b.w), b, mouseX, mouseY);
+        if (button == 0 && hit != null && hit.part == Part.MARKS) {
+            int i = badge(hit.line, b.mx(mouseX));
+            if (i >= 0) {
+                Net.toServer(new ChatPacket.React(hit.line.id, hit.line.marks.get(i).emote()));
+            }
+            return true;
+        }
+        Style touched = button == 0 ? style(mc, mouseX, mouseY) : null;
+        if (touched != null && touched.getInsertion() != null && touched.getInsertion().startsWith("sf:")) {
+            if (ChatText.secret(touched)) {
+                ChatText.SHOWN.add(touched.getInsertion());
+            }
+            return true;
+        }
         float x = 0;
         for (Tab t : tabs()) {
             float w = size(t);
@@ -519,10 +859,27 @@ public final class Chat {
             scroll = 0;
             return true;
         }
+        int act = button == 0 ? act(b, under(rows(b.w), b, mouseX, mouseY), mouseX) : -1;
+        if (act >= 0) {
+            Line line = under(rows(b.w), b, mouseX, mouseY).line;
+            if (act == 0) {
+                marking = line.id == 0 ? null : line;
+                picking = marking != null;
+            } else if (act == 1 && line.id != 0) {
+                answer(line);
+            } else if (act == 1) {
+                reply(mc, line.from);
+            } else {
+                mc.keyboardHandler.setClipboard(dev.timorousshadow.steelfront.net.Emotes.words(line.plain));
+                copied = Util.getMillis();
+            }
+            mc.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1.1f));
+            return true;
+        }
         if (button == 1) {
             Row r = under(rows(b.w), b, mouseX, mouseY);
             if (r != null) {
-                mc.keyboardHandler.setClipboard(r.line.plain);
+                mc.keyboardHandler.setClipboard(dev.timorousshadow.steelfront.net.Emotes.words(r.line.plain));
                 copied = Util.getMillis();
             }
             return r != null;
@@ -532,6 +889,9 @@ public final class Chat {
     }
 
     public static boolean wheel(double mouseX, double mouseY, double by) {
+        if (slide(mouseX, mouseY, by)) {
+            return true;
+        }
         Minecraft mc = Minecraft.getInstance();
         if (off(mc) || busy(mc, mouseY) || !box(mc).over(mouseX, mouseY)) {
             return false;

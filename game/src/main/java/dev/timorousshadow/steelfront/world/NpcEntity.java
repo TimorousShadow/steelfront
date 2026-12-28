@@ -92,6 +92,10 @@ public class NpcEntity extends Mob {
     public void tick() {
         super.tick();
         setDeltaMovement(Vec3.ZERO);
+        if (!level().isClientSide && id().equals("inspector") && tickCount > 2400) {
+            discard();
+            return;
+        }
         if (level().isClientSide) {
             float rest = entityData.get(REST);
             Player near = level().getNearestPlayer(this, 7);

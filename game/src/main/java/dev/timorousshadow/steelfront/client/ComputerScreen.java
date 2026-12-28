@@ -25,7 +25,7 @@ import net.minecraft.world.item.ItemStack;
 import org.lwjgl.glfw.GLFW;
 
 public class ComputerScreen extends PaperScreen {
-    private static final String[] TABS = {"Overview", "Machines", "Reactors", "Automation", "Notes", "Intrusion"};
+    private static final String[] TABS = {"Overview", "Machines", "Reactors", "Automation", "Notes", "Intrusion", "Grid"};
     private static final int ROWS = 8;
     private static int tab;
     private final BlockPos desk;
@@ -94,7 +94,7 @@ public class ComputerScreen extends PaperScreen {
     }
 
     private float tabX(int i) {
-        return x + 18 + i * 73;
+        return x + 18 + i * 62.5f;
     }
 
     @Override
@@ -107,13 +107,14 @@ public class ComputerScreen extends PaperScreen {
         boolean alert = data.getBoolean("Alert");
         Theme.tag(g, alert ? "Alarm" : allowed ? "Online" : "View only", x + 28 + Draw.width(Face.TITLE, "Computer", 18), y + 18, alert ? Theme.RED : allowed ? 0xFF1E8A4C : Theme.FRAME, Theme.WHITE);
         for (int i = 0; i < TABS.length; i++) {
-            Theme.solid(g, TABS[i], tabX(i), y + 40, 69, 18, tab == i ? Theme.RED : 0xFF5B5A67, true, over(tabX(i), y + 40, 69, 18), false);
+            Theme.solid(g, TABS[i], tabX(i), y + 40, 59, 18, tab == i ? Theme.RED : 0xFF5B5A67, true, over(tabX(i), y + 40, 59, 18), false);
         }
         switch (tab) {
             case 0 -> overview(g);
             case 1 -> machines(g);
             case 2 -> reactors(g);
             case 3 -> automation(g);
+            case 6 -> grid(g);
             default -> notes(g);
         }
     }
@@ -181,6 +182,39 @@ public class ComputerScreen extends PaperScreen {
         Theme.button(g, "Turn all on", x + 18, y + 258, 104, 20, allowed, over(x + 18, y + 258, 104, 20));
         Theme.button(g, "Turn all off", x + 130, y + 258, 104, 20, allowed, over(x + 130, y + 258, 104, 20));
         Draw.right(g, Face.TEXT, "Air defences are left out", x + 452, y + 265, 6.6f, Theme.DIM);
+    }
+
+    private void grid(GuiGraphics g) {
+        float left = x + 18, top = y + 86, wide = 434, high = 190;
+        Theme.header(g, "Network", machines.size() + " machines", x + 18, y + 68, 434);
+        Draw.rect(g, left, top, wide, high, 0xFF16151B);
+        int lowX = desk.getX() - 8, highX = desk.getX() + 8, lowZ = desk.getZ() - 8, highZ = desk.getZ() + 8;
+        for (int i = 0; i < machines.size(); i++) {
+            BlockPos at = BlockPos.of(machines.getCompound(i).getLong("At"));
+            lowX = Math.min(lowX, at.getX());
+            highX = Math.max(highX, at.getX());
+            lowZ = Math.min(lowZ, at.getZ());
+            highZ = Math.max(highZ, at.getZ());
+        }
+        float scale = Math.min((wide - 24) / (highX - lowX + 1), (high - 24) / (highZ - lowZ + 1));
+        float size = Mth.clamp(scale * 0.8f, 3, 12);
+        float midX = left + wide / 2 - (lowX + highX) / 2f * scale, midZ = top + high / 2 - (lowZ + highZ) / 2f * scale;
+        Draw.rect(g, midX + desk.getX() * scale - 1, top + 4, 2, high - 8, 0x18FFFFFF);
+        Draw.rect(g, left + 4, midZ + desk.getZ() * scale - 1, wide - 8, 2, 0x18FFFFFF);
+        String shown = null;
+        for (int i = 0; i < machines.size(); i++) {
+            CompoundTag m = machines.getCompound(i);
+            BlockPos at = BlockPos.of(m.getLong("At"));
+            float px = midX + at.getX() * scale - size / 2, pz = midZ + at.getZ() * scale - size / 2;
+            MachineEntity.Status status = MachineEntity.Status.values()[Mth.clamp(m.getInt("Status"), 0, MachineEntity.Status.values().length - 1)];
+            int colour = status == MachineEntity.Status.RUNNING ? 0xFF3FB56B : status == MachineEntity.Status.NO_POWER || status == MachineEntity.Status.STOPPED ? Theme.RED : 0xFFE0A21E;
+            Draw.rect(g, px, pz, size, size, colour);
+            if (over(px, pz, size, size)) {
+                float energy = m.getFloat("Energy");
+                shown = Component.translatable("block.steelfront." + m.getString("Id")).getString() + (energy < 0 ? "" : ", " + Math.round(energy * 100) + "% charged") + ", at " + at.toShortString();
+            }
+        }
+        Draw.text(g, Face.TEXT, shown == null ? "Green is running, yellow is waiting, red has no power or is off. Point at a machine for details." : shown, left + 2, top + high + 7, 6.4f, Theme.MUTED);
     }
 
     private void reactors(GuiGraphics g) {
@@ -253,7 +287,7 @@ public class ComputerScreen extends PaperScreen {
     @Override
     protected boolean press(int button) {
         for (int i = 0; i < TABS.length; i++) {
-            if (over(tabX(i), y + 40, 69, 18)) {
+            if (over(tabX(i), y + 40, 59, 18)) {
                 store();
                 if (i == 5) {
                     click(1.1f);

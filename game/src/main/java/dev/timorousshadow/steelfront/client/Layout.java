@@ -43,6 +43,7 @@ public final class Layout {
         add("weapon", "Weapon", "Rounds, spare ammo and fire mode", When.FOOT, true, false, (w, h) -> new float[]{w - 158, h - 72, 150, 64});
         add("armour", "Armour", "What you wear and its wear", When.FOOT, true, false, (w, h) -> new float[]{w / 2 - 240, h - 26, 98, 24});
         add("conditions", "Injuries", "Bleeding, broken leg, painkiller", When.FOOT, true, false, (w, h) -> new float[]{w / 2 - 106, h - 74, 150, 11});
+        add("body", "Water and warmth", "Thirst and body temperature", When.FOOT, true, false, (w, h) -> new float[]{w / 2 + 112, h - 29, 92, 28});
         add("look", "Looking at", "Name, tool and live state of what you look at", When.FOOT, true, false, (w, h) -> new float[]{w / 2 - 75, 8 + (strip() ? 23 : 0) + (moved("alert") ? 0 : Alert.used), 150, 42});
         add("quest", "Tutorial", "Your current step", When.FOOT, true, false, (w, h) -> new float[]{w - 146, 165, 138, 67});
         add("events", "Events", "Drops, crashes, storms and outposts", When.FOOT, true, false, (w, h) -> new float[]{w - 146, QuestScreen.active() ? 236 : 165, 138, 79});
