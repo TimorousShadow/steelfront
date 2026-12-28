@@ -1,5 +1,22 @@
 [
  {
+  "version": "0.9.2",
+  "date": "December 2026",
+  "title": "Pictures and land",
+  "notes": [
+   {
+    "icon": "minecraft:painting",
+    "title": "Pictures and videos in chat",
+    "text": "Paste a link from GIPHY, Tenor, KLIPY, Discord or Imgur. Videos play for up to 10 seconds, without sound."
+   },
+   {
+    "icon": "minecraft:filled_map",
+    "title": "Real land map",
+    "text": "The Land tab of your faction now shows the terrain."
+   }
+  ]
+ },
+ {
   "version": "0.9.1",
   "date": "December 2026",
   "title": "Land, sea and air",

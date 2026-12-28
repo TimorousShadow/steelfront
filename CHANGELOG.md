@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.9.2, 28 December 2026
+
+- Pictures, GIFs and short videos from GIPHY, Tenor, KLIPY, Discord and Imgur links play in the chat. They come through the Steelfront server, so those sites don't see your internet address.
+- The Land tab shows the real terrain.
+- Staff can lift the land limit of a faction, and visit a separate dev server.
+
 ## 0.9.1, 28 December 2026
 
 - 46 civil vehicles: trucks, diggers, farm machines, trailers, boats, a submarine, trains, planes, a rescue helicopter and a hot air balloon.

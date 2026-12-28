@@ -28,13 +28,14 @@ import net.minecraft.resources.ResourceLocation;
 import org.slf4j.LoggerFactory;
 
 public final class WebGif {
-    private static final int BYTES = 6 << 20, SIDE = 1000, FRAMES = 64, WIDE = 160, KEEP = 10;
+    private static final int BYTES = 6 << 20, SIDE = 1000, FRAMES = 80, WIDE = 160, KEEP = 10;
     private static final Map<String, WebGif> ALL = new LinkedHashMap<>(16, 0.75f, true);
-    private static final ExecutorService WORK = Executors.newSingleThreadExecutor(r -> {
+    private static final ExecutorService WORK = Executors.newFixedThreadPool(3, r -> {
         Thread t = new Thread(r, "Steelfront GIFs");
         t.setDaemon(true);
         return t;
     });
+    private static final String FROM = System.getProperty("steelfront.media", "https://mc.timorousshadow.xyz/media/");
     private static int next;
 
     private record Film(int w, int h, int across, int down, int[] ends, BufferedImage sheet) {
@@ -100,38 +101,49 @@ public final class WebGif {
         ALL.clear();
     }
 
+    private static String key(String url) {
+        try {
+            return java.util.HexFormat.of().formatHex(java.security.MessageDigest.getInstance("SHA-256").digest(url.getBytes(java.nio.charset.StandardCharsets.UTF_8)));
+        } catch (java.security.NoSuchAlgorithmException e) {
+            throw new IllegalStateException(e);
+        }
+    }
+
     private static byte[] fetch(String url) throws IOException {
-        for (int hop = 0; hop < 3; hop++) {
-            if (Emotes.web(url) == null) {
-                throw new IOException("address not allowed");
-            }
-            HttpURLConnection c = (HttpURLConnection) URI.create(url).toURL().openConnection();
+        if (Emotes.web(url) == null) {
+            throw new IOException("address not allowed");
+        }
+        long end = Util.getMillis() + 45000;
+        for (int missing = 0; Util.getMillis() < end;) {
+            HttpURLConnection c = (HttpURLConnection) URI.create(FROM + key(url) + ".gif").toURL().openConnection();
             c.setInstanceFollowRedirects(false);
             c.setConnectTimeout(6000);
             c.setReadTimeout(8000);
             c.setRequestProperty("User-Agent", "Steelfront");
-            c.setRequestProperty("Accept", "image/gif");
             try {
                 int code = c.getResponseCode();
-                if (code / 100 == 3) {
-                    url = URI.create(url).resolve(String.valueOf(c.getHeaderField("Location"))).toString();
-                    continue;
-                }
-                if (code != 200 || c.getContentLengthLong() > BYTES) {
-                    throw new IOException("answer " + code + ", " + c.getContentLengthLong() + " bytes");
-                }
-                try (var in = c.getInputStream()) {
-                    byte[] data = in.readNBytes(BYTES + 1);
-                    if (data.length > BYTES) {
-                        throw new IOException("too large");
+                if (code == 200) {
+                    try (var in = c.getInputStream()) {
+                        byte[] data = in.readNBytes(BYTES + 1);
+                        if (data.length > BYTES) {
+                            throw new IOException("too large");
+                        }
+                        return data;
                     }
-                    return data;
+                }
+                if (code != 202 && (code != 404 || ++missing > 3)) {
+                    throw new IOException("answer " + code);
                 }
             } finally {
                 c.disconnect();
             }
+            try {
+                Thread.sleep(1200);
+            } catch (InterruptedException e) {
+                throw new IOException("stopped");
+            }
         }
-        throw new IOException("too many redirects");
+        throw new IOException("took too long");
     }
 
     private static int number(org.w3c.dom.Node root, String name, String key) {
@@ -247,7 +259,7 @@ public final class WebGif {
         if (gif.film == null || gif.at == null) {
             Draw.rect(g, x, y, w, h, Draw.fade(0xFF1B1C22, alpha));
             if (from + part > 0.5f && from <= 0.5f) {
-                Draw.centre(g, Draw.Face.TEXT, gif.failed ? "GIF not available" : "Loading GIF", x + w / 2, y + h / 2 - Draw.half(Draw.Face.TEXT, 6), 6, Draw.fade(0xFF9A99A6, alpha));
+                Draw.centre(g, Draw.Face.TEXT, gif.failed ? "Not available" : "Loading", x + w / 2, y + h / 2 - Draw.half(Draw.Face.TEXT, 6), 6, Draw.fade(0xFF9A99A6, alpha));
             }
             return;
         }

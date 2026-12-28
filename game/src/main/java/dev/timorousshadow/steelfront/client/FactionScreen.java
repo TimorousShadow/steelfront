@@ -120,8 +120,8 @@ public class FactionScreen extends PaperScreen {
         long online = f.people().stream().filter(FactionPacket.Person::online).count();
         Draw.disc(g, cx + 3, y + 67, 2.6f, 0xFF1EDC6E);
         Draw.text(g, Face.TEXT, online + (online == 1 ? " member online" : " members online"), cx + 9, y + 64.4f, 6.4f, 0xFFB9B8C4);
-        stat(g, "POWER", String.format("%.0f/%.0f", f.power(), f.limit()), f.power() < f.land() ? Theme.RED : Theme.WHITE, cx, y + 82, 66);
-        stat(g, "CLAIMED LAND", f.land() + "/" + (int) f.power(), Theme.WHITE, cx + 72, y + 82, 66);
+        stat(g, "POWER", f.limit() > 1e6f ? String.format("%.0f", f.power()) : String.format("%.0f/%.0f", f.power(), f.limit()), f.limit() < 1e6f && f.power() < f.land() ? Theme.RED : Theme.WHITE, cx, y + 82, 66);
+        stat(g, "CLAIMED LAND", held(f), Theme.WHITE, cx + 72, y + 82, 66);
         stat(g, "YOUR ROLE", Theme.label(Faction.Role.values()[f.role()].name().toLowerCase()), Theme.YELLOW, cx + 144, y + 82, 66);
         stat(g, "ALLIES", String.valueOf(allies), 0xFF6FA8DC, cx, y + 118, 102);
         stat(g, "ENEMIES", String.valueOf(wars), wars > 0 ? 0xFFF03A28 : Theme.WHITE, cx + 108, y + 118, 102);
@@ -178,6 +178,7 @@ public class FactionScreen extends PaperScreen {
         float my0 = y + 40;
         float size = CELL * FactionPacket.SIDE;
         Draw.rect(g, mx0 - 2, my0 - 2, size + 4, size + 4, Theme.WELL);
+        ground(g, f, mx0, my0, size);
         int hot = -1;
         for (int i = 0; i < f.claims().length; i++) {
             float cx = mx0 + i % FactionPacket.SIDE * CELL;
@@ -185,7 +186,25 @@ public class FactionScreen extends PaperScreen {
             int c = f.claims()[i];
             boolean on = over(cx, cy, CELL, CELL);
             hot = on ? i : hot;
-            Draw.rect(g, cx + 0.4f, cy + 0.4f, CELL - 0.8f, CELL - 0.8f, c == 0 ? on ? 0xFF3A3945 : 0xFF1B1C22 : on ? Draw.mix(c | 0xFF000000, 0xFFFFFFFF, 0.3f) : Draw.mix(c | 0xFF000000, 0xFF101115, c >>> 24 == 0xFF ? 0.08f : 0.4f));
+            if (c != 0) {
+                int line = c | 0xFF000000;
+                Draw.rect(g, cx, cy, CELL, CELL, c & 0xFFFFFF | (c >>> 24 == 0xFF ? 0x70000000 : 0x58000000));
+                if (i < FactionPacket.SIDE || f.claims()[i - FactionPacket.SIDE] != c) {
+                    Draw.rect(g, cx, cy, CELL, 1, line);
+                }
+                if (i + FactionPacket.SIDE >= f.claims().length || f.claims()[i + FactionPacket.SIDE] != c) {
+                    Draw.rect(g, cx, cy + CELL - 1, CELL, 1, line);
+                }
+                if (i % FactionPacket.SIDE == 0 || f.claims()[i - 1] != c) {
+                    Draw.rect(g, cx, cy, 1, CELL, line);
+                }
+                if (i % FactionPacket.SIDE == FactionPacket.SIDE - 1 || f.claims()[i + 1] != c) {
+                    Draw.rect(g, cx + CELL - 1, cy, 1, CELL, line);
+                }
+            }
+            if (on) {
+                Draw.rect(g, cx, cy, CELL, CELL, 0x50FFFFFF);
+            }
         }
         float mid = FactionPacket.REACH * CELL + CELL / 2;
         Draw.rhomb(g, mx0 + mid, my0 + mid, 5.4f, 1.5f, Theme.WHITE);
@@ -200,13 +219,44 @@ public class FactionScreen extends PaperScreen {
             ty += 10.4f;
         }
         if (f.role() >= 0) {
-            stat(g, "CLAIMED LAND", f.land() + "/" + (int) f.power(), Theme.WHITE, rx, y + 122, rw);
+            stat(g, "CLAIMED LAND", held(f), Theme.WHITE, rx, y + 122, rw);
         }
         if (hot >= 0) {
             int c = f.claims()[hot];
             String owner = c == 0 ? "Wilderness" : c >>> 24 == 0xFF ? f.name() : f.others().stream().filter(o -> (o.colour() & 0xFFFFFF) == (c & 0xFFFFFF)).map(FactionPacket.Other::name).findFirst().orElse("Claimed");
             stat(g, "CHUNK " + (f.cx() - FactionPacket.REACH + hot % FactionPacket.SIDE) + ", " + (f.cz() - FactionPacket.REACH + hot / FactionPacket.SIDE), owner, c == 0 ? Theme.MUTED : c | 0xFF000000, rx, y + 160, rw);
         }
+    }
+
+    private static String held(FactionPacket f) {
+        return f.limit() > 1e6f ? f.land() + " (no limit)" : f.land() + "/" + (int) f.power();
+    }
+
+    private void ground(GuiGraphics g, FactionPacket f, float x0, float y0, float size) {
+        float zoom = CELL / 16;
+        int bx = (f.cx() - FactionPacket.REACH) * 16;
+        int bz = (f.cz() - FactionPacket.REACH) * 16;
+        int span = FactionPacket.SIDE * 16;
+        Draw.window(g, x0, y0, size, size);
+        for (int tx = Math.floorDiv(bx, Atlas.SIDE); tx <= Math.floorDiv(bx + span - 1, Atlas.SIDE); tx++) {
+            for (int tz = Math.floorDiv(bz, Atlas.SIDE); tz <= Math.floorDiv(bz + span - 1, Atlas.SIDE); tz++) {
+                Atlas.Tile tile = Atlas.tile(tx, tz, false);
+                if (tile != null) {
+                    Atlas.ready(tile);
+                    g.flush();
+                    g.pose().pushPose();
+                    g.pose().translate(x0 + (tx * Atlas.SIDE - bx) * zoom, y0 + (tz * Atlas.SIDE - bz) * zoom, 0);
+                    g.pose().scale(zoom, zoom, 1);
+                    g.blit(tile.id, 0, 0, 0, 0, Atlas.SIDE, Atlas.SIDE, Atlas.SIDE, Atlas.SIDE);
+                    g.pose().popPose();
+                }
+            }
+        }
+        for (int i = 1; i < FactionPacket.SIDE; i++) {
+            Draw.rect(g, x0 + i * CELL - 0.25f, y0, 0.5f, size, 0x38101115);
+            Draw.rect(g, x0, y0 + i * CELL - 0.25f, size, 0.5f, 0x38101115);
+        }
+        Draw.unwindow(g);
     }
 
     private void directory(GuiGraphics g, FactionPacket f) {

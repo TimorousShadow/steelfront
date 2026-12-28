@@ -18,7 +18,7 @@ public class SettingsScreen extends PaperScreen {
         new Toggle("Steelfront hotbar and health", "Off brings back Minecraft's own", s -> s.footHud, s -> s.footHud = !s.footHud),
         new Toggle("Damage labels", "Shown on vehicles you look at", s -> s.callouts, s -> s.callouts = !s.callouts),
         new Toggle("Chat bubbles", "Messages above players near you", s -> s.bubbles, s -> s.bubbles = !s.bubbles),
-        new Toggle("GIFs from links", "Loads them from GIPHY, Tenor or KLIPY", s -> s.gifs, s -> s.gifs = !s.gifs));
+        new Toggle("Pictures from links", "GIFs, pictures and videos in the chat", s -> s.gifs, s -> s.gifs = !s.gifs));
 
     public SettingsScreen() {
         super(Component.literal("Display"), 330, 314);

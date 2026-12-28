@@ -370,7 +370,7 @@ public final class Chat {
             if (on < 0) {
                 Draw.right(g, Face.TEXT, "Type :name to search", p[0] + 169, p[1] + 5, 5.8f, 0xFF9A99A6);
             }
-            Draw.centre(g, Face.TEXT, "For a GIF, paste a GIPHY, Tenor or KLIPY link", p[0] + p[2] / 2, p[1] + 119, 5.8f, 0xFF9A99A6);
+            Draw.centre(g, Face.TEXT, "Paste a link to a GIF, picture or video", p[0] + p[2] / 2, p[1] + 119, 5.8f, 0xFF9A99A6);
         }
     }
 

@@ -20,7 +20,8 @@ public final class Emotes {
     private static final Map<String, Integer> BY_NAME = new HashMap<>();
     private static final Pattern CODE = Pattern.compile(":([a-z0-9_]{2,80}):");
     private static final Pattern PAGE = Pattern.compile("https://(?:www\\.)?giphy\\.com/gifs/(?:[A-Za-z0-9-]*-)?([A-Za-z0-9]{8,32})/?");
-    private static final Pattern FILE = Pattern.compile("https://(?:i\\.giphy\\.com|media[0-9]?\\.giphy\\.com|media[0-9]?\\.tenor\\.com|c\\.tenor\\.com|static\\.klipy\\.com)/[A-Za-z0-9/_.%=-]{1,200}\\.gif(?:\\?[A-Za-z0-9&=_.%-]{0,200})?");
+    private static final Pattern FILE = Pattern.compile("https://(?:(?:i|media[0-9]{0,2})\\.giphy\\.com|(?:c|media[0-9]{0,2})\\.tenor\\.com|static[0-9]{0,2}\\.klipy\\.com|cdn\\.discordapp\\.com|media\\.discordapp\\.net|i\\.imgur\\.com)/[A-Za-z0-9/_.%=-]{1,240}\\.(?i:gif|png|jpg|jpeg|webp|mp4|webm|gifv)(?:\\?[A-Za-z0-9&=_.%-]{0,240})?");
+    private static final Pattern SITE = Pattern.compile("https://(?:www\\.)?(?:klipy\\.com|tenor\\.com|imgur\\.com)/\\S+");
 
     static {
         List<String> names = new ArrayList<>();
@@ -69,7 +70,11 @@ public final class Emotes {
     public static String web(String text) {
         String all = text.trim();
         Matcher page = PAGE.matcher(all);
-        return page.matches() ? "https://i.giphy.com/" + page.group(1) + ".gif" : FILE.matcher(all).matches() ? all : null;
+        return page.matches() ? "https://i.giphy.com/" + page.group(1) + ".gif" : !FILE.matcher(all).matches() ? null : all.endsWith(".gifv") ? all.substring(0, all.length() - 4) + "mp4" : all;
+    }
+
+    public static boolean page(String text) {
+        return SITE.matcher(text.trim()).matches();
     }
 
     private static boolean letter(int c) {

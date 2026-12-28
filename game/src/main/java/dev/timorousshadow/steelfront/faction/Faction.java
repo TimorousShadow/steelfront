@@ -24,6 +24,7 @@ public class Faction {
     public String name, tag, motto = "";
     public int colour;
     public double power = 10;
+    public boolean boundless;
     public int xp, points;
     public final int[] research = new int[dev.timorousshadow.steelfront.quest.Research.values().length];
     public BlockPos home;
@@ -37,6 +38,10 @@ public class Faction {
         this.name = name;
         this.tag = tag;
         this.colour = colour;
+    }
+
+    public double reach() {
+        return boundless ? 1e9 : Math.floor(power);
     }
 
     public double limit() {
@@ -64,6 +69,7 @@ public class Faction {
         tag.putString("Motto", motto);
         tag.putInt("Colour", colour);
         tag.putDouble("Power", power);
+        tag.putBoolean("Boundless", boundless);
         tag.putInt("Xp", xp);
         tag.putInt("Points", points);
         tag.putIntArray("Research", research);
@@ -102,6 +108,7 @@ public class Faction {
         Faction f = new Faction(tag.getUUID("Id"), tag.getString("Name"), tag.getString("Tag"), tag.getInt("Colour"));
         f.motto = tag.getString("Motto");
         f.power = tag.getDouble("Power");
+        f.boundless = tag.getBoolean("Boundless");
         f.xp = tag.getInt("Xp");
         f.points = tag.getInt("Points");
         int[] done = tag.getIntArray("Research");

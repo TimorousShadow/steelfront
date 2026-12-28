@@ -191,6 +191,8 @@ essentials/DevServer.pass
 essentials/DevServer.read
 essentials/DevServer.tick
 essentials/DevServer.write
+essentials/Media.posted
+essentials/Media.tell
 essentials/Panel.act
 essentials/Panel.commands
 essentials/Panel.folder
