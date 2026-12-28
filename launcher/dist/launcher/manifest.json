@@ -1,5 +1,5 @@
 {
- "version": "0.9.4",
+ "version": "0.9.5",
  "forge": "1.20.1-forge-47.4.20",
  "installer": {
   "url": "https://maven.minecraftforge.net/net/minecraftforge/forge/1.20.1-47.4.20/forge-1.20.1-47.4.20-installer.jar",
@@ -14,9 +14,9 @@
  "files": [
   {
    "path": "mods/steelfront.jar",
-   "url": "https://mc.timorousshadow.xyz/launcher/steelfront-0.9.4-30ecba7b.jar",
-   "sha256": "30ecba7bca4fd509187c35adfb7c15abd82705bbf08af324dc558d674c18c0a9",
-   "size": 14843378
+   "url": "https://mc.timorousshadow.xyz/launcher/steelfront-0.9.5-2197699d.jar",
+   "sha256": "2197699dd728de413df77ea3a24dbb13835d3eedf8342af0c3351296cae59121",
+   "size": 14866179
   },
   {
    "path": "mods/embeddium.jar",

@@ -85,11 +85,12 @@ public final class Roster {
         String points = c.points() > 0 ? c.points() + " pts" : "";
         float pw = Draw.width(Face.TEXT, points, 6);
         Draw.right(g, Face.TEXT, points, end, mid - Draw.half(Face.TEXT, 6), 6, Theme.YELLOW);
-        float room = end - pw - 6 - at - (c.away() ? 26 : 0);
+        float room = end - pw - 6 - at - (c.away() ? 24 : 0);
         String name = Draw.clip(Face.TEXT, e.player.getProfile().getName(), 7, room);
         at += Draw.text(g, me ? Face.BOLD : Face.TEXT, name, at, mid - Draw.half(Face.TEXT, 7), 7, c.away() ? Theme.MUTED : Theme.WHITE) + 5;
         if (c.away()) {
-            Draw.text(g, Face.TEXT, "away", at, mid - Draw.half(Face.TEXT, 6), 6, Theme.DIM);
+            Draw.rect(g, at, mid - 3.8f, 18, 7.6f, 0xFF5B5A67);
+            Draw.centre(g, Face.PIXEL, "AFK", at + 9, mid - Draw.half(Face.PIXEL, 5.4f), 5.4f, Theme.WHITE);
         }
         int ping = e.player.getLatency();
         int bars = ping < 80 ? 4 : ping < 150 ? 3 : ping < 280 ? 2 : 1;

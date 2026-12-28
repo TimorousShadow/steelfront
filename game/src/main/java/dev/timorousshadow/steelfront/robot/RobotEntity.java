@@ -45,6 +45,21 @@ public class RobotEntity extends PathfinderMob {
     public int radius = 12, wait, tried, owed, grown, back;
     public long last;
     public final java.util.Map<String, Integer> gains = new java.util.HashMap<>();
+    public int loading;
+    final java.util.Map<Long, Integer> avoid = new java.util.HashMap<>();
+    final java.util.Map<UUID, Integer> shun = new java.util.HashMap<>();
+    final java.util.List<BlockPos> veins = new java.util.ArrayList<>();
+    double nearest = Double.MAX_VALUE;
+    int stuck, asked, errands, binned, lost, idle, chase, corner, leg = -1;
+    public int scan;
+    public int far;
+    boolean storing, resting;
+    BlockPos fetch, dug, bin;
+    public BlockPos trek;
+    UUID mate, called;
+    net.minecraft.world.item.Item carry = net.minecraft.world.item.Items.AIR;
+    public String shot = "";
+    final java.util.Map<Long, Integer> opened = new java.util.HashMap<>();
     public final SimpleContainer bag = new SimpleContainer(SLOTS);
 
     public RobotEntity(EntityType<? extends RobotEntity> type, Level level) {
@@ -64,8 +79,18 @@ public class RobotEntity extends PathfinderMob {
     @Override
     protected void registerGoals() {
         goalSelector.addGoal(0, new FloatGoal(this));
-        goalSelector.addGoal(1, new MeleeAttackGoal(this, 1.15, true));
+        goalSelector.addGoal(1, new Arms.Shoot(this));
+        goalSelector.addGoal(2, new MeleeAttackGoal(this, 1.15, true));
         goalSelector.addGoal(8, new LookAtPlayerGoal(this, Player.class, 6));
+    }
+
+    @Override
+    protected net.minecraft.world.entity.ai.navigation.PathNavigation createNavigation(Level level) {
+        return new Doors.Walk(this, level);
+    }
+
+    ItemStack tool() {
+        return trade() == null ? ItemStack.EMPTY : new ItemStack(ForgeRegistries.ITEMS.getValue(new ResourceLocation(trade().tool)));
     }
 
     @Override
@@ -123,12 +148,12 @@ public class RobotEntity extends PathfinderMob {
         for (int i = 0; i < Trade.NODES; i++) {
             spent += knows(i) ? Trade.COST[i] : 0;
         }
-        return grade() - 1 - spent;
+        return grade() - spent;
     }
 
     public void job(Trade trade) {
         entityData.set(TRADE, trade == null ? -1 : trade.ordinal());
-        setItemSlot(EquipmentSlot.MAINHAND, trade == null ? ItemStack.EMPTY : new ItemStack(ForgeRegistries.ITEMS.getValue(new ResourceLocation(trade.tool))));
+        setItemSlot(EquipmentSlot.MAINHAND, tool());
         status(trade == null ? "Choose a job" : "Ready");
     }
 
@@ -196,6 +221,7 @@ public class RobotEntity extends PathfinderMob {
         tag.putBoolean("Land", land);
         tag.putLong("Last", last);
         tag.putInt("Owed", owed);
+        tag.putInt("Scan", scan);
         tag.putInt("Grown", grown);
     }
 
@@ -213,12 +239,17 @@ public class RobotEntity extends PathfinderMob {
         land = tag.getBoolean("Land");
         last = tag.getLong("Last");
         owed = tag.getInt("Owed");
+        scan = Math.max(0, tag.getInt("Scan"));
         grown = tag.getInt("Grown");
         setHealth(Math.min(getMaxHealth(), tag.getFloat("Health")));
     }
 
     @Override
     protected void customServerAiStep() {
+        Arms.hold(this);
+        if (tickCount % 4 == 0) {
+            Doors.step(this);
+        }
         Robots.tick(this);
     }
 

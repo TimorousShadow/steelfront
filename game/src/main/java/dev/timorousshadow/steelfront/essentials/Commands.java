@@ -49,7 +49,7 @@ import net.minecraft.world.item.Items;
 import net.minecraftforge.fml.loading.FMLPaths;
 
 public final class Commands {
-    private interface Act {
+    interface Act {
         String run(ServerPlayer player, Records records, CommandContext<CommandSourceStack> context) throws CommandSyntaxException;
     }
 
@@ -89,28 +89,28 @@ public final class Commands {
         return null;
     }
 
-    private static void tell(ServerPlayer player, String text) {
+    static void tell(ServerPlayer player, String text) {
     }
 
-    private static void line(ServerPlayer player, String name, String text) {
+    static void line(ServerPlayer player, String name, String text) {
     }
 
-    private static void team(MinecraftServer server, String text) {
+    static void team(MinecraftServer server, String text) {
     }
 
-    private static com.mojang.brigadier.Command<CommandSourceStack> act(Act act) {
+    static com.mojang.brigadier.Command<CommandSourceStack> act(Act act) {
         return null;
     }
 
-    private static LiteralArgumentBuilder<CommandSourceStack> word(String name) {
+    static LiteralArgumentBuilder<CommandSourceStack> word(String name) {
         return null;
     }
 
-    private static LiteralArgumentBuilder<CommandSourceStack> word(String name, Ranks.Rank least) {
+    static LiteralArgumentBuilder<CommandSourceStack> word(String name, Ranks.Rank least) {
         return null;
     }
 
-    private static RequiredArgumentBuilder<CommandSourceStack, ?> who() {
+    static RequiredArgumentBuilder<CommandSourceStack, ?> who() {
         return null;
     }
 
@@ -118,7 +118,7 @@ public final class Commands {
         return null;
     }
 
-    private static RequiredArgumentBuilder<CommandSourceStack, String> text() {
+    static RequiredArgumentBuilder<CommandSourceStack, String> text() {
         return null;
     }
 
@@ -126,11 +126,11 @@ public final class Commands {
         return null;
     }
 
-    private static ServerPlayer target(CommandContext<CommandSourceStack> c) throws CommandSyntaxException {
+    static ServerPlayer target(CommandContext<CommandSourceStack> c) throws CommandSyntaxException {
         return null;
     }
 
-    private static String text(CommandContext<CommandSourceStack> c) {
+    static String text(CommandContext<CommandSourceStack> c) {
         return null;
     }
 
@@ -138,7 +138,7 @@ public final class Commands {
         return 0;
     }
 
-    private static String called(ServerPlayer player) {
+    static String called(ServerPlayer player) {
         return null;
     }
 
@@ -189,7 +189,7 @@ public final class Commands {
         return null;
     }
 
-    private static void help(boolean staff, String use, String what) {
+    static void help(boolean staff, String use, String what) {
     }
 
     public static void register(CommandDispatcher<CommandSourceStack> d) {

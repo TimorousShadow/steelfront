@@ -165,11 +165,16 @@ public class RobotScreen extends PaperScreen {
             int at = i;
             push(g, modes[i], tx + i * 116, ty + 14, 110, num("mode") == i ? GREEN : GREY, may && t != null, () -> send("robot_mode", "", 0, at));
         }
-        Theme.header(g, "Its area", d.get("home").getAsString(), tx, ty + 46, 342);
-        push(g, "Smaller", tx, ty + 60, 62, GREY, may && num("radius") > 4, () -> send("robot_size", "", 0, 0));
-        Draw.centre(g, Face.BOLD, num("reach") + " blocks around", tx + 119, ty + 66, 8, Theme.WHITE);
-        push(g, "Bigger", tx + 176, ty + 60, 62, GREY, may && num("radius") < 24, () -> send("robot_size", "", 0, 1));
-        push(g, "Set it here", tx + 244, ty + 60, 98, BLUE, may, () -> send("robot_home", "", 0, 0));
+        if (t == Trade.FINANCIER) {
+            Theme.header(g, "Its area", "", tx, ty + 46, 342);
+            Draw.centre(g, Face.BOLD, "It trades from anywhere", tx + 171, ty + 66, 8, Theme.WHITE);
+        } else {
+            Theme.header(g, t == Trade.MINER ? "Its post" : "Its area", d.get("home").getAsString(), tx, ty + 46, 342);
+            push(g, "Smaller", tx, ty + 60, 62, GREY, may && num("radius") > 4, () -> send("robot_size", "", 0, 0));
+            Draw.centre(g, Face.BOLD, t == Trade.MINER ? "Chests: " + num("reach") + " blocks" : num("reach") + " blocks around", tx + 119, ty + 66, 8, Theme.WHITE);
+            push(g, "Bigger", tx + 176, ty + 60, 62, GREY, may && num("radius") < 24, () -> send("robot_size", "", 0, 1));
+            push(g, "Set it here", tx + 244, ty + 60, 98, BLUE, may, () -> send("robot_home", "", 0, 0));
+        }
         Theme.header(g, "More", "", tx, ty + 92, 342);
         push(g, "Open its bag", tx, ty + 106, 110, BLUE, may, () -> send("robot_bag", "", 0, 0));
         push(g, typing == null ? "Rename" : "Save name", tx + 116, ty + 106, 110, BLUE, may, this::name);
@@ -231,7 +236,7 @@ public class RobotScreen extends PaperScreen {
                 float size = Math.min(6.6f, 6.6f * 73 / Math.max(1, Draw.width(Face.BOLD, label, 6.6f)));
                 Draw.centre(g, Face.BOLD, label, nx + 40.5f, ny + 6.5f, size, known || open ? Theme.WHITE : 0xFF77767F);
                 Draw.centre(g, Face.TEXT, known ? "Learned" : Trade.COST[node] + (Trade.COST[node] == 1 ? " point" : " points"), nx + 40.5f, ny + 17, 5.8f, known ? 0xFF6FE39A : can ? 0xFFF2C53D : 0xFF8D8C9A);
-                if (can) {
+                if (!known && d.get("manages").getAsBoolean()) {
                     spot(nx, ny, 81, 28, () -> send("robot_learn", "", 0, node));
                 }
             }

@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.9.5, 28 December 2026
+
+- Robots are much smarter: they use the nearest chest right away, open doors, avoid places they can't reach, run from danger and call a Protector.
+- Protectors attack monsters properly and use the guns and ammo in their bag.
+- Robots work together: miners fill chests, operators smelt from them, haulers bring supplies to the others.
+- Miners search as far as they need to, with no distance limit. Financiers work from anywhere. Farmers and lumberjacks use composters.
+- New robots start with one skill point, and a locked skill says what is missing.
+- Right-click a chair to sit.
+- Type @ in the chat to mention a player.
+- `/afk` takes a reason, stops hunger and thirst, shows in the player list and tells people who mention you. It doesn't work during a fight.
+- New commands: `/craft`, `/hat`, `/trash`, `/suicide`, `/m`, `/bal`, `/tpy`, `/tpn`, and staff shortcuts such as `/gm 1` and `/top`.
+- The kill feed shows the real names of guns.
+
 ## 0.9.4, 28 December 2026
 
 - Robots that belong to a faction, with 14 jobs, levels, a skill tree and a made-up stock exchange. Only officers control them. They pause while the faction is offline and catch up on up to 8 hours when someone returns.

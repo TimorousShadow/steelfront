@@ -112,7 +112,7 @@ public final class Industry {
         block("reactor_simulator", dev.timorousshadow.steelfront.nuclear.ReactorBlock::new);
         block("power_pylon", dev.timorousshadow.steelfront.power.PylonBlock::new);
         block("conveyor_belt", dev.timorousshadow.steelfront.works.ConveyorBlock::new);
-        block("office_chair", () -> new dev.timorousshadow.steelfront.tech.DecorBlock(Block.box(2, 0, 2, 14, 16, 14), 0));
+        block("office_chair", () -> new dev.timorousshadow.steelfront.build.SeatBlock(Block.box(2, 0, 2, 14, 16, 14), 0.3));
         block("light_panel", () -> new dev.timorousshadow.steelfront.tech.DecorBlock(Block.box(0, 14, 0, 16, 16, 16), 15));
         block("catwalk", () -> new dev.timorousshadow.steelfront.tech.DecorBlock(Block.box(0, 14, 0, 16, 16, 16), 0));
         block("blast_door", () -> new dev.timorousshadow.steelfront.build.SlideBlock(40, 1200, 14, false, 6));
@@ -131,7 +131,7 @@ public final class Industry {
         block("whiteboard", () -> new dev.timorousshadow.steelfront.tech.DecorBlock(Block.box(0, 0, 13, 16, 16, 16), 0));
         block("kitchen_cupboard", () -> new dev.timorousshadow.steelfront.tech.DecorBlock(Block.box(0, 0, 1, 16, 16, 16), 0));
         block("kitchen_table", () -> new dev.timorousshadow.steelfront.tech.DecorBlock(Block.box(0, 0, 0, 16, 15, 16), 0));
-        block("toilet", () -> new dev.timorousshadow.steelfront.tech.DecorBlock(Block.box(3, 0, 2, 13, 16, 16), 0));
+        block("toilet", () -> new dev.timorousshadow.steelfront.build.SeatBlock(Block.box(3, 0, 2, 13, 16, 16), 0.25));
         block("barbed_fence", () -> new dev.timorousshadow.steelfront.tech.DecorBlock(Block.box(0, 0, 0, 16, 16, 16), 0));
         block("road_barrier", () -> new dev.timorousshadow.steelfront.tech.DecorBlock(Block.box(0, 0, 0, 16, 14, 16), 0));
         block("desk_lamp", () -> new dev.timorousshadow.steelfront.tech.DecorBlock(Block.box(5, 0, 2, 11, 11, 12), 13));

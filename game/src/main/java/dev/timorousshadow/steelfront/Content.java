@@ -79,8 +79,10 @@ public final class Content {
         .sized(0.1f, 0.1f).clientTrackingRange(16).updateInterval(200).setShouldReceiveVelocityUpdates(false).fireImmune().noSave().build("round"));
     public static final RegistryObject<EntityType<dev.timorousshadow.steelfront.world.NpcEntity>> NPC = ENTITIES.register("npc", () -> EntityType.Builder.<dev.timorousshadow.steelfront.world.NpcEntity>of(dev.timorousshadow.steelfront.world.NpcEntity::new, MobCategory.MISC)
         .sized(0.6f, 1.8f).clientTrackingRange(6).updateInterval(20).build(Steelfront.ID + ":npc"));
+    public static final RegistryObject<EntityType<dev.timorousshadow.steelfront.build.SeatEntity>> SEAT = ENTITIES.register("seat", () -> EntityType.Builder.<dev.timorousshadow.steelfront.build.SeatEntity>of(dev.timorousshadow.steelfront.build.SeatEntity::new, MobCategory.MISC)
+        .sized(0.2f, 0.1f).clientTrackingRange(6).updateInterval(20).noSummon().build(Steelfront.ID + ":seat"));
     public static final RegistryObject<EntityType<dev.timorousshadow.steelfront.robot.RobotEntity>> ROBOT = ENTITIES.register("robot", () -> EntityType.Builder.<dev.timorousshadow.steelfront.robot.RobotEntity>of(dev.timorousshadow.steelfront.robot.RobotEntity::new, MobCategory.MISC)
-        .sized(0.7f, 1.55f).clientTrackingRange(8).updateInterval(3).build(Steelfront.ID + ":robot"));
+        .sized(0.6f, 1.55f).clientTrackingRange(8).updateInterval(3).build(Steelfront.ID + ":robot"));
     public static final RegistryObject<EntityType<dev.timorousshadow.steelfront.world.RotorEntity>> ROTOR = ENTITIES.register("rotor", () -> EntityType.Builder.<dev.timorousshadow.steelfront.world.RotorEntity>of(dev.timorousshadow.steelfront.world.RotorEntity::new, MobCategory.MISC)
         .sized(1, 1).fireImmune().clientTrackingRange(16).updateInterval(40).build(Steelfront.ID + ":rotor"));
     public static final RegistryObject<EntityType<dev.timorousshadow.steelfront.scout.DroneEntity>> DRONE = ENTITIES.register("recon_drone", () -> EntityType.Builder.<dev.timorousshadow.steelfront.scout.DroneEntity>of(dev.timorousshadow.steelfront.scout.DroneEntity::new, MobCategory.MISC)

@@ -30,6 +30,7 @@ import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.saveddata.SavedData;
 
+@net.minecraftforge.fml.common.Mod.EventBusSubscriber(modid = dev.timorousshadow.steelfront.Steelfront.ID)
 public class Robots extends SavedData {
     public static final int MOST = 12;
     public final Map<UUID, UUID> all = new HashMap<>();
@@ -126,6 +127,10 @@ public class Robots extends SavedData {
 
     public static boolean awake(Faction f, MinecraftServer server) {
         return false;
+    }
+
+    @net.minecraftforge.eventbus.api.SubscribeEvent
+    public static void stopping(net.minecraftforge.event.server.ServerStoppingEvent event) {
     }
 
     public static void tick(RobotEntity r) {

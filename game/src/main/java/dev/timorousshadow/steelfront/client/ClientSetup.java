@@ -157,6 +157,7 @@ public final class ClientSetup {
         event.registerBlockEntityRenderer(dev.timorousshadow.steelfront.industry.Industry.SHOP.get(), ShopRenderer::new);
         event.registerEntityRenderer(Content.NPC.get(), NpcRenderer::new);
         event.registerEntityRenderer(Content.ROBOT.get(), RobotRenderer::new);
+        event.registerEntityRenderer(Content.SEAT.get(), net.minecraft.client.renderer.entity.NoopRenderer::new);
         event.registerEntityRenderer(Content.ROTOR.get(), RotorRenderer::new);
         event.registerEntityRenderer(Content.MISSILE.get(), MissileRenderer::new);
     }

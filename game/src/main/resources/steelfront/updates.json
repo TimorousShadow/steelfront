@@ -1,5 +1,52 @@
 [
  {
+  "version": "0.9.5",
+  "date": "December 2026",
+  "title": "Smarter robots",
+  "notes": [
+   {
+    "icon": "steelfront:robot",
+    "title": "Smarter robots",
+    "text": "Robots store items in the nearest chest, open doors, run from danger and work together. New robots start with one skill point."
+   },
+   {
+    "icon": "minecraft:iron_sword",
+    "title": "Protectors fight properly",
+    "text": "They go after monsters, use the gun and ammo you put in their bag, and never shoot their own side."
+   },
+   {
+    "icon": "minecraft:furnace",
+    "title": "Robots share supplies",
+    "text": "Miners go as far as they need. They fill a chest, the operator smelts from it, and the hauler brings what the others need."
+   },
+   {
+    "icon": "minecraft:composter",
+    "title": "Composting farmers",
+    "text": "Farmers replant empty fields, compost spare seeds and use the bone meal on their crops."
+   },
+   {
+    "icon": "steelfront:office_chair",
+    "title": "Sit down",
+    "text": "Right-click a chair to sit. Sneak to stand up."
+   },
+   {
+    "icon": "minecraft:name_tag",
+    "title": "Mention players",
+    "text": "Type @ in the chat and pick a name. That player hears a sound and sees the message highlighted."
+   },
+   {
+    "icon": "minecraft:clock",
+    "title": "A useful /afk",
+    "text": "Add a reason, stop getting hungry and thirsty, and let people who mention you know. Not during a fight."
+   },
+   {
+    "icon": "minecraft:crafting_table",
+    "title": "More commands",
+    "text": "/craft, /hat, /trash, /m, /bal and more. Type /commands for the list."
+   }
+  ]
+ },
+ {
   "version": "0.9.4",
   "date": "December 2026",
   "title": "Robots and ruins",

@@ -37,7 +37,9 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.CropBlock;
 import net.minecraft.world.level.block.SaplingBlock;
+import net.minecraft.world.level.block.entity.AbstractFurnaceBlockEntity;
 import net.minecraft.world.level.block.entity.BarrelBlockEntity;
+import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.ChestBlockEntity;
 import net.minecraft.world.level.block.entity.HopperBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
@@ -52,7 +54,6 @@ import net.minecraftforge.common.Tags;
 import net.minecraftforge.common.capabilities.ForgeCapabilities;
 
 public final class Work {
-    private static final int LOOKS = 1500;
     private static final Map<UUID, Map<UUID, Long>> TOLD = new HashMap<>();
 
     private Work() {
@@ -76,15 +77,12 @@ public final class Work {
     static void shear(RobotEntity r, Sheep sheep) {
     }
 
-    private static String doing(Trade t) {
+    static String doing(Trade t) {
         return null;
     }
 
-    private static String idle(RobotEntity r, Trade t) {
+    static String idle(RobotEntity r, Trade t) {
         return null;
-    }
-
-    private static void stroll(RobotEntity r) {
     }
 
     static int free(RobotEntity r) {
@@ -95,7 +93,7 @@ public final class Work {
         return false;
     }
 
-    private static void keep(RobotEntity r, ItemStack stack) {
+    static void keep(RobotEntity r, ItemStack stack) {
     }
 
     private static AABB area(RobotEntity r, int more) {
@@ -118,7 +116,31 @@ public final class Work {
         return null;
     }
 
-    private static boolean ore(BlockState s) {
+    private static int seed(RobotEntity r) {
+        return 0;
+    }
+
+    private static boolean shore(ServerLevel level, BlockPos p) {
+        return false;
+    }
+
+    private static int hunger(MachineEntity m) {
+        return 0;
+    }
+
+    private static BlockPos furnace(RobotEntity r) {
+        return null;
+    }
+
+    private static boolean smelts(ServerLevel level, AbstractFurnaceBlockEntity f, ItemStack s) {
+        return false;
+    }
+
+    private static boolean tend(RobotEntity r, AbstractFurnaceBlockEntity f, List<Container> chests, boolean test) {
+        return false;
+    }
+
+    public static boolean ore(BlockState s) {
         return false;
     }
 
@@ -173,7 +195,15 @@ public final class Work {
         return false;
     }
 
-    private static boolean hostile(RobotEntity r, LivingEntity e) {
+    static boolean hostile(RobotEntity r, LivingEntity e) {
+        return false;
+    }
+
+    private static boolean pressed(RobotEntity r, LivingEntity e) {
+        return false;
+    }
+
+    private static boolean chased(RobotEntity r, LivingEntity e) {
         return false;
     }
 

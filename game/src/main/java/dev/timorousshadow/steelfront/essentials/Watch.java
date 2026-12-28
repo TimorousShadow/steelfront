@@ -5,6 +5,7 @@ import dev.timorousshadow.steelfront.essentials.Records.Place;
 import dev.timorousshadow.steelfront.faction.FactionEvents;
 import java.util.HashMap;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
@@ -41,12 +42,32 @@ public final class Watch {
     static final Map<UUID, Vec3> FROZEN = new HashMap<>();
     static final Map<UUID, UUID> REPLY = new HashMap<>();
     static final Set<UUID> AWAY = new HashSet<>();
+    private static final Map<UUID, Integer> HIT = new HashMap<>(), LEFT = new HashMap<>(), CRIED = new HashMap<>();
+    private static final Map<UUID, String> REASON = new HashMap<>();
 
     private Watch() {
     }
 
     public static boolean fighting(ServerPlayer player) {
         return false;
+    }
+
+    public static boolean busy(ServerPlayer player) {
+        return false;
+    }
+
+    public static String leave(ServerPlayer player, String reason) {
+        return null;
+    }
+
+    private static void notice(ServerPlayer from, ServerPlayer to) {
+    }
+
+    public static boolean mentions(String text, String name) {
+        return false;
+    }
+
+    public static void mentioned(ServerPlayer from, String text) {
     }
 
     public static String travel(ServerPlayer player, Supplier<Place> to, String label) {

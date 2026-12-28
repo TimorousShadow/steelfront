@@ -217,7 +217,11 @@ public final class Chat {
         boolean called = mine.matcher(said.getString()).find();
         boolean named = !packet.from().equals(mc.player.getUUID()) && (called || packet.author().equals(me));
         if (named && called) {
-            said = mark(said, mine);
+            said = mark(said, mine, 0xFFC43D);
+        }
+        String others = mc.getConnection() == null ? "" : mc.getConnection().getOnlinePlayers().stream().map(p -> p.getProfile().getName()).filter(n -> !n.equals(me)).map(Pattern::quote).collect(java.util.stream.Collectors.joining("|"));
+        if (!others.isEmpty() && said.getString().indexOf('@') >= 0) {
+            said = mark(said, Pattern.compile("(?<!\\w)@(?:" + others + ")(?!\\w)", Pattern.CASE_INSENSITIVE), 0x6FB1FF);
         }
         if (mc.options.chatVisibility().get() == ChatVisiblity.FULL) {
             Bubbles.say(packet.from(), said, packet.channel());
@@ -253,14 +257,14 @@ public final class Chat {
         }
     }
 
-    private static Component mark(Component said, Pattern name) {
+    private static Component mark(Component said, Pattern name, int colour) {
         MutableComponent out = Component.empty();
         said.visit((style, text) -> {
             var m = name.matcher(text);
             int from = 0;
             while (m.find()) {
                 out.append(Component.literal(text.substring(from, m.start())).withStyle(style));
-                out.append(Component.literal(m.group()).withStyle(style.withColor(0xFFC43D).withBold(true)));
+                out.append(Component.literal(m.group()).withStyle(style.withColor(colour).withBold(true)));
                 from = m.end();
             }
             out.append(Component.literal(text.substring(from)).withStyle(style));
@@ -313,6 +317,71 @@ public final class Chat {
             found = dev.timorousshadow.steelfront.net.Emotes.find(now);
         }
         return found;
+    }
+
+    private static final Pattern CALL = Pattern.compile("(?:^|\\s)@(\\w{0,16})$");
+    private static int chosen;
+    private static String called = "";
+
+    private static List<net.minecraft.client.multiplayer.PlayerInfo> names(Minecraft mc) {
+        EditBox box = input(mc);
+        if (box == null || mc.getConnection() == null || box.getValue().startsWith("/")) {
+            return List.of();
+        }
+        var m = CALL.matcher(box.getValue().substring(0, box.getCursorPosition()));
+        if (!m.find()) {
+            return List.of();
+        }
+        String part = m.group(1).toLowerCase(Locale.ROOT);
+        if (!part.equals(called)) {
+            called = part;
+            chosen = 0;
+        }
+        java.util.function.Function<net.minecraft.client.multiplayer.PlayerInfo, String> name = p -> p.getProfile().getName().toLowerCase(Locale.ROOT);
+        return mc.getConnection().getOnlinePlayers().stream().filter(p -> !p.getProfile().getId().equals(mc.player.getUUID()) && name.apply(p).contains(part) && !name.apply(p).equals(part))
+            .sorted(java.util.Comparator.comparing((net.minecraft.client.multiplayer.PlayerInfo p) -> !name.apply(p).startsWith(part)).thenComparing(name)).limit(6).toList();
+    }
+
+    private static void mention(Minecraft mc, int i) {
+        EditBox box = input(mc);
+        String all = box.getValue();
+        String before = all.substring(0, box.getCursorPosition());
+        String head = before.substring(0, before.lastIndexOf('@') + 1) + names(mc).get(i).getProfile().getName() + " ";
+        box.setValue(head + all.substring(before.length()));
+        box.moveCursorTo(Math.min(head.length(), box.getValue().length()));
+    }
+
+    private static int named(Minecraft mc, double mouseX, double mouseY) {
+        int n = names(mc).size();
+        double y = mouseY - (mc.getWindow().getGuiScaledHeight() - 19 - n * 13);
+        return n == 0 || mouseX < 4 || mouseX > 154 || y < 0 || y >= n * 13 ? -1 : (int) (y / 13);
+    }
+
+    private static void callers(Minecraft mc, GuiGraphics g, double mouseX, double mouseY) {
+        var all = names(mc);
+        if (all.isEmpty()) {
+            return;
+        }
+        chosen = Mth.clamp(chosen, 0, all.size() - 1);
+        int over = named(mc, mouseX, mouseY);
+        float top = mc.getWindow().getGuiScaledHeight() - 19 - all.size() * 13;
+        g.flush();
+        g.pose().pushPose();
+        g.pose().translate(0, 0, 300);
+        Draw.rect(g, 3, top - 1, 152, all.size() * 13 + 2, 0xFF5B5A67);
+        for (int i = 0; i < all.size(); i++) {
+            float y = top + i * 13;
+            var id = all.get(i).getProfile().getId();
+            CardPacket.Card card = CardPacket.KNOWN.get(id);
+            Draw.rect(g, 4, y, 150, 13, i == over || over < 0 && i == chosen ? 0xFF3D3C4B : 0xFF23232D);
+            g.flush();
+            net.minecraft.client.gui.components.PlayerFaceRenderer.draw(g, all.get(i).getSkinLocation(), 7, (int) y + 2, 9);
+            boolean away = card != null && card.away();
+            Draw.text(g, Face.TEXT, Draw.clip(Face.TEXT, all.get(i).getProfile().getName(), 7, 84), 20, y + 6.5f - Draw.half(Face.TEXT, 7), 7, away ? Theme.MUTED : Theme.WHITE);
+            Draw.right(g, Face.PIXEL, away ? "AFK" : card == null ? "" : card.tag(), 150, y + 6.5f - Draw.half(Face.PIXEL, 6), 6, away || card == null ? Theme.MUTED : 0xFF000000 | card.colour());
+        }
+        g.flush();
+        g.pose().popPose();
     }
 
     private static int last(Minecraft mc) {
@@ -778,7 +847,7 @@ public final class Chat {
         Draw.rect(g, w - tw - 4, h - 13, tw, 10, done ? 0xFF1E8A4C : text.startsWith("/") ? 0xFF5B5A67 : 0xFFE8262A);
         Draw.centre(g, Face.PIXEL, to, w - 4 - tw / 2, h - 8 - Draw.half(Face.PIXEL, 6.2f), 6.2f, Theme.WHITE);
         if (text.isEmpty()) {
-            Draw.text(g, Face.TEXT, Draw.clip(Face.TEXT, "Write a message. Tab completes a name, [item] shows what you hold, **bold** and *italic* work too.", 6.4f, w - tw - 44), 11, h - 8 - Draw.half(Face.TEXT, 6.4f), 6.4f, 0xFF8E8E9A);
+            Draw.text(g, Face.TEXT, Draw.clip(Face.TEXT, "Write a message. Type @ to mention someone, [item] shows what you hold, **bold** and *italic* work too.", 6.4f, w - tw - 44), 11, h - 8 - Draw.half(Face.TEXT, 6.4f), 6.4f, 0xFF8E8E9A);
         } else if (text.length() > 200) {
             Draw.right(g, Face.TEXT, 256 - text.length() + " left", w - tw - 27, h - 8 - Draw.half(Face.TEXT, 6.2f), 6.2f, text.length() > 245 ? Theme.RED : Theme.YELLOW);
         }
@@ -789,6 +858,7 @@ public final class Chat {
         if (picking) {
             picker(mc, g, mouseX, mouseY);
         }
+        callers(mc, g, mouseX, mouseY);
         if (answering != null) {
             float[] p = pill(mc);
             Draw.rect(g, p[0], p[1], p[2], p[3], 0xFF2F5FA8);
@@ -812,6 +882,10 @@ public final class Chat {
         Minecraft mc = Minecraft.getInstance();
         if (off(mc) || button > 1 || busy(mc, mouseY)) {
             return false;
+        }
+        if (button == 0 && named(mc, mouseX, mouseY) >= 0) {
+            mention(mc, named(mc, mouseX, mouseY));
+            return true;
         }
         if (button == 0 && picking && pick(mc, mouseX, mouseY)) {
             return true;
@@ -908,6 +982,15 @@ public final class Chat {
 
     public static boolean key(int key) {
         Minecraft mc = Minecraft.getInstance();
+        int many = off(mc) ? 0 : names(mc).size();
+        if (many > 0 && (key == GLFW.GLFW_KEY_TAB || key == GLFW.GLFW_KEY_UP || key == GLFW.GLFW_KEY_DOWN)) {
+            if (key == GLFW.GLFW_KEY_TAB) {
+                mention(mc, Mth.clamp(chosen, 0, many - 1));
+            } else {
+                chosen = Math.floorMod(chosen + (key == GLFW.GLFW_KEY_UP ? -1 : 1), many);
+            }
+            return true;
+        }
         if (off(mc) || key != GLFW.GLFW_KEY_PAGE_UP && key != GLFW.GLFW_KEY_PAGE_DOWN) {
             return false;
         }
