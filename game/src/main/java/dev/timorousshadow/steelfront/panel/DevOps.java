@@ -70,6 +70,10 @@ public final class DevOps {
     public static void order(ServerPlayer player, DeskPackets.Order o) {
     }
 
+    public static String outside(MinecraftServer server, String by, DeskPackets.Order o) {
+        return null;
+    }
+
     private static boolean later(String act) {
         return false;
     }

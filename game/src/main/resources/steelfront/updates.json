@@ -1,5 +1,37 @@
 [
  {
+  "version": "0.9.6",
+  "date": "December 2026",
+  "title": "Jukeboxes and random teleport",
+  "notes": [
+   {
+    "icon": "minecraft:jukebox",
+    "title": "Shared music",
+    "text": "Right-click a jukebox to play songs for everyone within 48 blocks. Add your own with /music upload."
+   },
+   {
+    "icon": "steelfront:speaker",
+    "title": "Speakers play along",
+    "text": "Speakers within 48 blocks of a jukebox on the same land play the same song."
+   },
+   {
+    "icon": "minecraft:ender_pearl",
+    "title": "Random teleport",
+    "text": "/rtp takes you to a free place 600 to 4,000 blocks from spawn, once every 5 minutes."
+   },
+   {
+    "icon": "steelfront:fabricator",
+    "title": "Fabricator fix",
+    "text": "Your items now update right away when you build something."
+   },
+   {
+    "icon": "minecraft:red_bed",
+    "title": "Sleeping",
+    "text": "Players who are away no longer count when the others want to skip the night."
+   }
+  ]
+ },
+ {
   "version": "0.9.5",
   "date": "December 2026",
   "title": "Smarter robots",

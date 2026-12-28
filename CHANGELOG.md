@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.9.6, 28 December 2026
+
+- Jukeboxes play songs from a shared library, in time for everyone within 48 blocks. Speakers on the same land join in. Music discs still work.
+- `/music upload` opens a web page where players add their own songs. New songs need no restart or launcher update.
+- `/rtp` and `/wild` take you to a random free place.
+- Fixed the fabricator showing old item counts, so it looked like nothing was built.
+- Players who are away no longer count for skipping the night.
+
 ## 0.9.5, 28 December 2026
 
 - Robots are much smarter: they use the nearest chest right away, open doors, avoid places they can't reach, run from danger and call a Protector.

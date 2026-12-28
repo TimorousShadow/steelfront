@@ -82,6 +82,14 @@ public final class Panel {
     public static void commands(RegisterCommandsEvent event) {
     }
 
+    @SubscribeEvent
+    public static void tools(RegisterCommandsEvent event) {
+    }
+
+    public static String tool(MinecraftServer server, String order) {
+        return null;
+    }
+
     static GameProfile profile(MinecraftServer server, String name) {
         return null;
     }
