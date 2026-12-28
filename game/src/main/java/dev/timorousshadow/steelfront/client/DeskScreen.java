@@ -55,6 +55,10 @@ public abstract class DeskScreen extends PaperScreen {
             }
             return;
         }
+        if (v.kind().equals("robot")) {
+            RobotScreen.take(v);
+            return;
+        }
         if (v.kind().equals("faction")) {
             mc.setScreen(new FactionScreen());
             return;

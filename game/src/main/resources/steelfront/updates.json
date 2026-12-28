@@ -1,5 +1,62 @@
 [
  {
+  "version": "0.9.4",
+  "date": "December 2026",
+  "title": "Robots and ruins",
+  "notes": [
+   {
+    "icon": "steelfront:robot",
+    "title": "Robots",
+    "text": "Build robots for your faction, with 14 jobs from miner to financier. Officers control them, and they learn skills as they work."
+   },
+   {
+    "icon": "steelfront:rusty_plate",
+    "title": "Abandoned places",
+    "text": "Old ore lines, oil sites, power houses, helipads and hangars, rusting across the map."
+   },
+   {
+    "icon": "steelfront:flare_gun",
+    "title": "Flares and a kill feed",
+    "text": "Light up the night with a flare gun, and see who beat whom, and with what, at the bottom right."
+   },
+   {
+    "icon": "steelfront:cola",
+    "title": "Drinks, snacks and new bars",
+    "text": "18 new things to eat and drink. Food, water and temperature now stack above your XP bar."
+   },
+   {
+    "icon": "steelfront:flagpole",
+    "title": "Land deals",
+    "text": "Share a chunk, open an embassy or rent out land by the day. Stand on it and type /land."
+   },
+   {
+    "icon": "steelfront:guard_post",
+    "title": "Capital and protection",
+    "text": "Choose a capital nobody can take, protect a small faction, and get warned when strangers cross your border."
+   },
+   {
+    "icon": "steelfront:faction_vault",
+    "title": "Faction vault",
+    "text": "54 shared slots, with a log of every item that goes in or out."
+   },
+   {
+    "icon": "steelfront:parcel",
+    "title": "Deliveries",
+    "text": "Type /delivery take and bring a parcel across the map. Longer trips pay a bonus, up to 5 a day."
+   },
+   {
+    "icon": "minecraft:emerald",
+    "title": "Two new jobs",
+    "text": "Merchants pay less auction tax and scientists can double their research. The best player in each job wins a title every season."
+   },
+   {
+    "icon": "steelfront:supply_crate",
+    "title": "Events at the top",
+    "text": "Supply drops, crash sites, storms and outpost fights now show a banner with a timer at the top of the screen."
+   }
+  ]
+ },
+ {
   "version": "0.9.3",
   "date": "December 2026",
   "title": "Your base, your rules",

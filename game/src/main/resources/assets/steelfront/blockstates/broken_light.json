@@ -1,0 +1,1 @@
+{"variants": {"facing=north": {"model": "steelfront:block/broken_light", "y": 0}, "facing=east": {"model": "steelfront:block/broken_light", "y": 90}, "facing=south": {"model": "steelfront:block/broken_light", "y": 180}, "facing=west": {"model": "steelfront:block/broken_light", "y": 270}}}

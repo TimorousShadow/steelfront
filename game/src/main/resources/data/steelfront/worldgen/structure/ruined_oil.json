@@ -1,0 +1,10 @@
+{
+ "type": "steelfront:ruin",
+ "biomes": "#steelfront:has_structure/ruin",
+ "step": "surface_structures",
+ "terrain_adaptation": "beard_thin",
+ "spawn_overrides": {},
+ "start_pool": "steelfront:ruins/oil",
+ "down": 1,
+ "slope": 10
+}

@@ -536,5 +536,115 @@
   "b": "7FA6D6",
   "stat": "season",
   "need": 3
+ },
+ {
+  "kind": "TITLE",
+  "id": "master_miner",
+  "name": "Master miner",
+  "price": 0,
+  "info": "Best miner of a season",
+  "a": "D8A46A",
+  "b": "8C6A48",
+  "stat": "season",
+  "need": 1
+ },
+ {
+  "kind": "TITLE",
+  "id": "master_engineer",
+  "name": "Master engineer",
+  "price": 0,
+  "info": "Best engineer of a season",
+  "a": "F2C53D",
+  "b": "D8772C",
+  "stat": "season",
+  "need": 1
+ },
+ {
+  "kind": "TITLE",
+  "id": "master_pilot",
+  "name": "Master pilot",
+  "price": 0,
+  "info": "Best pilot of a season",
+  "a": "8CC8FF",
+  "b": "4F8FE8",
+  "stat": "season",
+  "need": 1
+ },
+ {
+  "kind": "TITLE",
+  "id": "master_medic",
+  "name": "Master medic",
+  "price": 0,
+  "info": "Best medic of a season",
+  "a": "FF9A9A",
+  "b": "E04848",
+  "stat": "season",
+  "need": 1
+ },
+ {
+  "kind": "TITLE",
+  "id": "master_farmer",
+  "name": "Master farmer",
+  "price": 0,
+  "info": "Best farmer of a season",
+  "a": "D9E07A",
+  "b": "6FA83C",
+  "stat": "season",
+  "need": 1
+ },
+ {
+  "kind": "TITLE",
+  "id": "master_fisher",
+  "name": "Master fisher",
+  "price": 0,
+  "info": "Best fisher of a season",
+  "a": "7FE0E0",
+  "b": "2F8CB8",
+  "stat": "season",
+  "need": 1
+ },
+ {
+  "kind": "TITLE",
+  "id": "master_mechanic",
+  "name": "Master mechanic",
+  "price": 0,
+  "info": "Best mechanic of a season",
+  "a": "C9D3E0",
+  "b": "7C90A8",
+  "stat": "season",
+  "need": 1
+ },
+ {
+  "kind": "TITLE",
+  "id": "master_driver",
+  "name": "Master driver",
+  "price": 0,
+  "info": "Best driver of a season",
+  "a": "FFB46A",
+  "b": "C8503C",
+  "stat": "season",
+  "need": 1
+ },
+ {
+  "kind": "TITLE",
+  "id": "master_merchant",
+  "name": "Master merchant",
+  "price": 0,
+  "info": "Best merchant of a season",
+  "a": "8CF0A8",
+  "b": "2FA860",
+  "stat": "season",
+  "need": 1
+ },
+ {
+  "kind": "TITLE",
+  "id": "master_scientist",
+  "name": "Master scientist",
+  "price": 0,
+  "info": "Best scientist of a season",
+  "a": "CBA6FF",
+  "b": "8A5CF0",
+  "stat": "season",
+  "need": 1
  }
 ]

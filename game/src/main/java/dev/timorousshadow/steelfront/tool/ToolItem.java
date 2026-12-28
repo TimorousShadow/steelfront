@@ -31,9 +31,11 @@ public class ToolItem extends InfoItem {
     public static final int ROOM = 200_000;
     public static final Map<String, Integer> COST = Map.of("electric_drill", 100, "chainsaw", 100, "angle_grinder", 200, "welding_torch", 4000);
     public static final Set<String> IDS = Set.of("electric_drill", "chainsaw", "angle_grinder", "welding_torch", "multimeter", "pipe_inspector", "laser_rangefinder", "surveyors_level", "core_sampler", "metal_detector",
-        "handheld_radio", "crowbar", "bolt_cutters", "paint_sprayer", "stencil_set", "block_mover", "head_torch", "grappling_hook", "folding_ladder", "label_maker", "tool_belt", "magnet", "flare", "measuring_wheel", "blueprint_tablet");
+        "handheld_radio", "crowbar", "bolt_cutters", "paint_sprayer", "stencil_set", "flare_gun", "block_mover", "head_torch", "grappling_hook", "folding_ladder", "label_maker", "tool_belt", "magnet", "flare", "measuring_wheel", "blueprint_tablet");
     public static final String[] COLOURS = {"white", "light_gray", "gray", "black", "brown", "red", "orange", "yellow", "lime", "green", "cyan", "light_blue", "blue", "purple", "magenta", "pink"};
     public static final String SIGNS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!?+-/<>^#*";
+    public static final String[] FLARES = {"Red", "Green", "White", "Yellow", "Blue"};
+    public static final int[] TINTS = {0xFF3A20, 0x3CF06A, 0xFFF6E0, 0xFFD23C, 0x4AA8FF};
     public final String id;
 
     public ToolItem(String id, Content.ItemSpec spec) {
@@ -59,6 +61,10 @@ public class ToolItem extends InfoItem {
 
     public static String sign(ItemStack stack) {
         return String.valueOf(SIGNS.charAt(Math.floorMod(stack.getTag() == null ? 0 : stack.getTag().getInt("Sign"), SIGNS.length())));
+    }
+
+    public static int flare(ItemStack stack) {
+        return Math.floorMod(stack.getTag() == null ? 0 : stack.getTag().getInt("Flare"), FLARES.length);
     }
 
     private boolean ready(ItemStack stack) {
@@ -188,6 +194,7 @@ public class ToolItem extends InfoItem {
         super.appendHoverText(stack, level, lines, flag);
         String more = powered() ? String.format("Power: %,d of %,d FE", power(stack), ROOM) : stack.getTag() == null ? null : switch (id) {
             case "paint_sprayer" -> "Colour: " + colour(stack).replace('_', ' ');
+            case "flare_gun" -> "Colour: " + FLARES[flare(stack)].toLowerCase(java.util.Locale.ROOT);
             case "stencil_set" -> "Stencil: " + sign(stack);
             case "label_maker" -> stack.getTag().contains("Text") ? "Label: " + stack.getTag().getString("Text") : null;
             case "handheld_radio" -> "Channel " + (stack.getTag().getInt("Channel") + 1);

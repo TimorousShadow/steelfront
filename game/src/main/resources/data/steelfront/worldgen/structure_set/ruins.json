@@ -1,0 +1,30 @@
+{
+ "structures": [
+  {
+   "structure": "steelfront:ruined_ore_line",
+   "weight": 5
+  },
+  {
+   "structure": "steelfront:ruined_oil",
+   "weight": 3
+  },
+  {
+   "structure": "steelfront:ruined_power",
+   "weight": 4
+  },
+  {
+   "structure": "steelfront:ruined_helipad",
+   "weight": 3
+  },
+  {
+   "structure": "steelfront:ruined_hangar",
+   "weight": 3
+  }
+ ],
+ "placement": {
+  "type": "minecraft:random_spread",
+  "spacing": 14,
+  "separation": 6,
+  "salt": 90417326
+ }
+}

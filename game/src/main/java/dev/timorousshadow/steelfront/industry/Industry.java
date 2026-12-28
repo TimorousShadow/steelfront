@@ -135,6 +135,13 @@ public final class Industry {
         block("barbed_fence", () -> new dev.timorousshadow.steelfront.tech.DecorBlock(Block.box(0, 0, 0, 16, 16, 16), 0));
         block("road_barrier", () -> new dev.timorousshadow.steelfront.tech.DecorBlock(Block.box(0, 0, 0, 16, 14, 16), 0));
         block("desk_lamp", () -> new dev.timorousshadow.steelfront.tech.DecorBlock(Block.box(5, 0, 2, 11, 11, 12), 13));
+        block("rusty_plate", () -> new dev.timorousshadow.steelfront.tech.DecorBlock(Block.box(0, 0, 0, 16, 16, 16), 0));
+        block("rusty_beam", () -> new dev.timorousshadow.steelfront.tech.DecorBlock(Block.box(3, 0, 1, 13, 16, 15), 0));
+        block("broken_light", () -> new dev.timorousshadow.steelfront.tech.DecorBlock(Block.box(1, 13, 1, 15, 16, 15), 0));
+        block("gutted_machine", () -> new dev.timorousshadow.steelfront.tech.DecorBlock(Block.box(0, 0, 0, 16, 16, 16), 0));
+        block("cut_cable", () -> new dev.timorousshadow.steelfront.tech.DecorBlock(Block.box(6, 0, 3, 10, 3, 16), 0));
+        block("faction_vault", () -> new dev.timorousshadow.steelfront.faction.GuardBlock(true));
+        block("guard_post", () -> new dev.timorousshadow.steelfront.faction.GuardBlock(false));
         block("cash_machine", dev.timorousshadow.steelfront.economy.CashBlock::new);
         block("inventory_terminal", dev.timorousshadow.steelfront.tech.TerminalBlock::new);
         block("motion_sensor", dev.timorousshadow.steelfront.tech.SensorBlock::new);

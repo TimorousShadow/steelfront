@@ -118,6 +118,9 @@ public final class Body {
     private static void modify(ServerPlayer p, Attribute attribute, UUID id, double amount, AttributeModifier.Operation how) {
     }
 
+    public static void soothe(ServerPlayer p, float amount) {
+    }
+
     public static void drink(Player p, float amount) {
     }
 

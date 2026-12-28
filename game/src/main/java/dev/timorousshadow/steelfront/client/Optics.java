@@ -167,7 +167,7 @@ public final class Optics {
         if (player.hasEffect(Medical.BLEEDING.get()) || player.hasEffect(Medical.BROKEN_LEG.get()) || player.hasEffect(Medical.PAINKILLER.get()) || Vitals.sick()) {
             Layout.draw(g, "conditions", w, h, () -> {
                 float x = left;
-                float y = h - 73;
+                float y = h - 84;
                 if (player.hasEffect(Medical.BLEEDING.get())) {
                     x += Theme.tag(g, "Bleeding", x, y, Theme.RED, Theme.WHITE) + 3;
                 }

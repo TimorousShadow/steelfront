@@ -99,6 +99,7 @@ public final class ClientSetup {
             }
         };
         dev.timorousshadow.steelfront.net.NoticePacket.listener = Notice::receive;
+        dev.timorousshadow.steelfront.net.FeedPacket.listener = KillFeed::receive;
         dev.timorousshadow.steelfront.net.MovePacket.listener = HomeScreen::move;
         dev.timorousshadow.steelfront.net.FxPacket.listener = Fx::play;
         dev.timorousshadow.steelfront.nuclear.ReactorBlock.open = pos -> Minecraft.getInstance().setScreen(new ReactorScreen(pos));
@@ -155,8 +156,14 @@ public final class ClientSetup {
         event.registerBlockEntityRenderer(dev.timorousshadow.steelfront.industry.Industry.PYLON.get(), PylonRenderer::new);
         event.registerBlockEntityRenderer(dev.timorousshadow.steelfront.industry.Industry.SHOP.get(), ShopRenderer::new);
         event.registerEntityRenderer(Content.NPC.get(), NpcRenderer::new);
+        event.registerEntityRenderer(Content.ROBOT.get(), RobotRenderer::new);
         event.registerEntityRenderer(Content.ROTOR.get(), RotorRenderer::new);
         event.registerEntityRenderer(Content.MISSILE.get(), MissileRenderer::new);
+    }
+
+    @SubscribeEvent
+    public static void layers(net.minecraftforge.client.event.EntityRenderersEvent.RegisterLayerDefinitions event) {
+        event.registerLayerDefinition(RobotModel.LAYER, RobotModel::build);
     }
 
     @SubscribeEvent
@@ -612,6 +619,7 @@ public final class ClientSetup {
             Holo.clear();
             dev.timorousshadow.steelfront.net.StaffPacket.now = new dev.timorousshadow.steelfront.net.StaffPacket(false, false, "");
             Chat.clear();
+            KillFeed.clear();
             dev.timorousshadow.steelfront.net.FactionPacket.last = dev.timorousshadow.steelfront.net.FactionPacket.NONE;
             Fx.clear();
             dev.timorousshadow.steelfront.net.StrikePacket.LIVE.clear();

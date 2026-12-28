@@ -10,6 +10,7 @@ public record EventPacket(List<Mark> marks) {
     public record Mark(Kind kind, String name, String note, int x, int z, int colour, float part, int left) {
     }
 
+    public static final String OVER = "Finished";
     public static List<Mark> live = List.of();
     public static long at;
 

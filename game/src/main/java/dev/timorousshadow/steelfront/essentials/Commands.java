@@ -81,7 +81,7 @@ public final class Commands {
         return false;
     }
 
-    static boolean staff(ServerPlayer player) {
+    public static boolean staff(ServerPlayer player) {
         return false;
     }
 

@@ -48,6 +48,7 @@ public class Progress extends SavedData {
         public final int[] xp = new int[Job.values().length];
         public int season;
         public double air, road;
+        public final int[] term = new int[Job.values().length];
     }
 
     public static final long SEASON = 30 * Bank.DAY;
@@ -93,6 +94,23 @@ public class Progress extends SavedData {
 
     public static String learn(ServerPlayer player, int node) {
         return null;
+    }
+
+    public static final int MASTER = 200;
+
+    public UUID master(Job job) {
+        return null;
+    }
+
+    public static float skill(MinecraftServer server, UUID who, Job job) {
+        return 0;
+    }
+
+    public static void sold(MinecraftServer server, UUID seller, long tax) {
+    }
+
+    public static int studied(ServerLevel level, BlockPos pos, Faction mine) {
+        return 0;
     }
 
     public static float bonus(ServerLevel level, BlockPos pos, Research kind) {

@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.9.4, 28 December 2026
+
+- Robots that belong to a faction, with 14 jobs, levels, a skill tree and a made-up stock exchange. Only officers control them. They pause while the faction is offline and catch up on up to 8 hours when someone returns.
+- Click a picture, GIF or video in the chat to open it large.
+- Abandoned ore lines, oil sites, power houses, helipads and hangars in new areas of the map.
+- A flare gun, and a kill feed that shows the weapon or tool.
+- 12 drinks and 6 snacks, and a fuller shop with a Drinks category.
+- Food, water and temperature stack above the XP bar.
+- Events show at the top of the screen, and finished ones disappear after 30 seconds.
+- Factions: shared, rented and embassy land, a capital, protection, alliances, reputation, peace terms, role rules, a vault and a guard post. Officers can visit allied factions.
+- Deliveries, two new jobs and season titles.
+
 ## 0.9.3, 28 December 2026
 
 - Monsters are back, at night and in dark places. The carrier stays safe.

@@ -2834,6 +2834,268 @@
   "fluid_out": {}
  },
  {
+  "machine": "coffee_machine",
+  "time": 40,
+  "in": {
+   "minecraft:glass_bottle": 1
+  },
+  "out": {
+   "water_bottle": 1
+  },
+  "fluid_in": {
+   "water": 250
+  },
+  "fluid_out": {}
+ },
+ {
+  "machine": "coffee_machine",
+  "time": 40,
+  "in": {
+   "minecraft:glass_bottle": 2,
+   "coal_dust": 1
+  },
+  "out": {
+   "sparkling_water": 2
+  },
+  "fluid_in": {
+   "water": 500
+  },
+  "fluid_out": {}
+ },
+ {
+  "machine": "coffee_machine",
+  "time": 60,
+  "in": {
+   "minecraft:apple": 2,
+   "minecraft:glass_bottle": 1
+  },
+  "out": {
+   "apple_juice": 1
+  },
+  "fluid_in": {
+   "water": 150
+  },
+  "fluid_out": {}
+ },
+ {
+  "machine": "coffee_machine",
+  "time": 60,
+  "in": {
+   "minecraft:sweet_berries": 4,
+   "minecraft:glass_bottle": 1
+  },
+  "out": {
+   "berry_juice": 1
+  },
+  "fluid_in": {
+   "water": 150
+  },
+  "fluid_out": {}
+ },
+ {
+  "machine": "coffee_machine",
+  "time": 60,
+  "in": {
+   "minecraft:melon_slice": 4,
+   "minecraft:glass_bottle": 1
+  },
+  "out": {
+   "melon_juice": 1
+  },
+  "fluid_in": {
+   "water": 150
+  },
+  "fluid_out": {}
+ },
+ {
+  "machine": "coffee_machine",
+  "time": 60,
+  "in": {
+   "minecraft:carrot": 3,
+   "minecraft:glass_bottle": 1
+  },
+  "out": {
+   "carrot_juice": 1
+  },
+  "fluid_in": {
+   "water": 150
+  },
+  "fluid_out": {}
+ },
+ {
+  "machine": "coffee_machine",
+  "time": 60,
+  "in": {
+   "minecraft:glow_berries": 2,
+   "minecraft:sugar": 1,
+   "minecraft:glass_bottle": 1
+  },
+  "out": {
+   "lemonade": 1
+  },
+  "fluid_in": {
+   "water": 250
+  },
+  "fluid_out": {}
+ },
+ {
+  "machine": "coffee_machine",
+  "time": 60,
+  "in": {
+   "tea_leaves": 2,
+   "minecraft:sugar": 1,
+   "minecraft:glass_bottle": 1
+  },
+  "out": {
+   "iced_tea": 1
+  },
+  "fluid_in": {
+   "water": 250
+  },
+  "fluid_out": {}
+ },
+ {
+  "machine": "coffee_machine",
+  "time": 60,
+  "in": {
+   "coffee_beans": 1,
+   "minecraft:sugar": 2,
+   "minecraft:glass_bottle": 1
+  },
+  "out": {
+   "cola": 1
+  },
+  "fluid_in": {
+   "water": 250
+  },
+  "fluid_out": {}
+ },
+ {
+  "machine": "coffee_machine",
+  "time": 80,
+  "in": {
+   "coffee_beans": 3,
+   "minecraft:sugar": 2,
+   "minecraft:glass_bottle": 1
+  },
+  "out": {
+   "energy_drink": 1
+  },
+  "fluid_in": {
+   "water": 250
+  },
+  "fluid_out": {}
+ },
+ {
+  "machine": "coffee_machine",
+  "time": 60,
+  "in": {
+   "minecraft:cocoa_beans": 2,
+   "minecraft:sugar": 1
+  },
+  "out": {
+   "hot_chocolate": 1
+  },
+  "fluid_in": {
+   "water": 250
+  },
+  "fluid_out": {}
+ },
+ {
+  "machine": "coffee_machine",
+  "time": 80,
+  "in": {
+   "minecraft:milk_bucket": 1,
+   "minecraft:sugar": 2
+  },
+  "out": {
+   "milkshake": 2,
+   "minecraft:bucket": 1
+  },
+  "fluid_in": {},
+  "fluid_out": {}
+ },
+ {
+  "machine": "bakery_oven",
+  "time": 80,
+  "in": {
+   "minecraft:bread": 2,
+   "cheese": 1,
+   "minecraft:carrot": 1
+  },
+  "out": {
+   "sandwich": 2
+  },
+  "fluid_in": {},
+  "fluid_out": {}
+ },
+ {
+  "machine": "bakery_oven",
+  "time": 100,
+  "in": {
+   "minecraft:bread": 1,
+   "minecraft:cooked_beef": 1,
+   "cheese": 1
+  },
+  "out": {
+   "burger": 1
+  },
+  "fluid_in": {},
+  "fluid_out": {}
+ },
+ {
+  "machine": "bakery_oven",
+  "time": 80,
+  "in": {
+   "minecraft:potato": 3,
+   "salt": 1
+  },
+  "out": {
+   "fries": 2
+  },
+  "fluid_in": {},
+  "fluid_out": {}
+ },
+ {
+  "machine": "bakery_oven",
+  "time": 80,
+  "in": {
+   "minecraft:potato": 4,
+   "salt": 1
+  },
+  "out": {
+   "crisps": 3
+  },
+  "fluid_in": {},
+  "fluid_out": {}
+ },
+ {
+  "machine": "bakery_oven",
+  "time": 80,
+  "in": {
+   "minecraft:cocoa_beans": 3,
+   "minecraft:sugar": 2
+  },
+  "out": {
+   "chocolate_bar": 2
+  },
+  "fluid_in": {},
+  "fluid_out": {}
+ },
+ {
+  "machine": "bakery_oven",
+  "time": 80,
+  "in": {
+   "minecraft:wheat": 2,
+   "honey_jar": 1
+  },
+  "out": {
+   "energy_bar": 3
+  },
+  "fluid_in": {},
+  "fluid_out": {}
+ },
+ {
   "machine": "field_kitchen",
   "time": 200,
   "in": {

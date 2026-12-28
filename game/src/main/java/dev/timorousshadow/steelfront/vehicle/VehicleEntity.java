@@ -661,6 +661,10 @@ public class VehicleEntity extends Entity {
     private void hazards() {
     }
 
+    public void mend(String module, float amount) {
+        edit(t -> t.putFloat(module, Math.min(spec.moduleHp(module), t.getFloat(module) + amount)));
+    }
+
     public void damageModule(String module, float amount) {
     }
 

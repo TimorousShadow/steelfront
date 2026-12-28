@@ -98,5 +98,15 @@
   "text": "Radiation nearby? A roof and thick walls protect you.",
   "command": null,
   "when": ""
+ },
+ {
+  "text": "A robot can mine, farm, guard or run your machines while you are away from the keyboard.",
+  "command": null,
+  "when": ""
+ },
+ {
+  "text": "Allied officers can visit your faction home. Change who may come with /frule visit.",
+  "command": null,
+  "when": "faction"
  }
 ]

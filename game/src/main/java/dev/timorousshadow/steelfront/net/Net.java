@@ -69,6 +69,7 @@ public final class Net {
         client(BodyPacket.class, BodyPacket::write, BodyPacket::read, BodyPacket::handle);
         client(DosePacket.class, DosePacket::write, DosePacket::read, DosePacket::handle);
         client(GearPackets.Worn.class, GearPackets.Worn::write, GearPackets.Worn::read, GearPackets.Worn::handle);
+        client(FeedPacket.class, FeedPacket::write, FeedPacket::read, FeedPacket::handle);
         CHANNEL.messageBuilder(HitReportPacket.class, next++, NetworkDirection.PLAY_TO_CLIENT).encoder(HitReportPacket::write).decoder(HitReportPacket::read)
             .consumerMainThread((packet, context) -> packet.handle()).add();
     }

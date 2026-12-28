@@ -193,6 +193,183 @@
    "count": 2,
    "buy": 20,
    "sell": 0
+  },
+  {
+   "item": "steelfront:sandwich",
+   "count": 2,
+   "buy": 60
+  },
+  {
+   "item": "steelfront:burger",
+   "count": 1,
+   "buy": 60
+  },
+  {
+   "item": "steelfront:pizza",
+   "count": 1,
+   "buy": 70
+  },
+  {
+   "item": "steelfront:fries",
+   "count": 2,
+   "buy": 40
+  },
+  {
+   "item": "steelfront:crisps",
+   "count": 2,
+   "buy": 30
+  },
+  {
+   "item": "steelfront:chocolate_bar",
+   "count": 2,
+   "buy": 40
+  },
+  {
+   "item": "steelfront:energy_bar",
+   "count": 2,
+   "buy": 60
+  },
+  {
+   "item": "steelfront:cheese",
+   "count": 2,
+   "buy": 50
+  },
+  {
+   "item": "steelfront:canned_meat",
+   "count": 4,
+   "buy": 120
+  },
+  {
+   "item": "steelfront:canned_fish",
+   "count": 4,
+   "buy": 100
+  },
+  {
+   "item": "steelfront:canned_vegetables",
+   "count": 4,
+   "buy": 90
+  },
+  {
+   "item": "steelfront:hot_meal",
+   "count": 1,
+   "buy": 80
+  },
+  {
+   "item": "steelfront:ration_pack",
+   "count": 1,
+   "buy": 140
+  },
+  {
+   "item": "minecraft:apple",
+   "count": 4,
+   "buy": 30
+  },
+  {
+   "item": "minecraft:cooked_chicken",
+   "count": 4,
+   "buy": 50
+  },
+  {
+   "item": "minecraft:cooked_salmon",
+   "count": 4,
+   "buy": 50
+  },
+  {
+   "item": "minecraft:pumpkin_pie",
+   "count": 2,
+   "buy": 40
+  },
+  {
+   "item": "minecraft:cookie",
+   "count": 8,
+   "buy": 30
+  },
+  {
+   "item": "minecraft:egg",
+   "count": 8,
+   "buy": 40
+  },
+  {
+   "item": "minecraft:sugar",
+   "count": 8,
+   "buy": 30
+  },
+  {
+   "item": "minecraft:cocoa_beans",
+   "count": 4,
+   "buy": 40
+  }
+ ],
+ "Drinks": [
+  {
+   "item": "steelfront:water_bottle",
+   "count": 4,
+   "buy": 40
+  },
+  {
+   "item": "steelfront:sparkling_water",
+   "count": 4,
+   "buy": 48
+  },
+  {
+   "item": "steelfront:apple_juice",
+   "count": 2,
+   "buy": 40
+  },
+  {
+   "item": "steelfront:berry_juice",
+   "count": 2,
+   "buy": 40
+  },
+  {
+   "item": "steelfront:melon_juice",
+   "count": 2,
+   "buy": 40
+  },
+  {
+   "item": "steelfront:carrot_juice",
+   "count": 2,
+   "buy": 56
+  },
+  {
+   "item": "steelfront:lemonade",
+   "count": 2,
+   "buy": 44
+  },
+  {
+   "item": "steelfront:iced_tea",
+   "count": 2,
+   "buy": 44
+  },
+  {
+   "item": "steelfront:cola",
+   "count": 2,
+   "buy": 60
+  },
+  {
+   "item": "steelfront:energy_drink",
+   "count": 1,
+   "buy": 80
+  },
+  {
+   "item": "steelfront:coffee",
+   "count": 1,
+   "buy": 50
+  },
+  {
+   "item": "steelfront:tea",
+   "count": 1,
+   "buy": 50
+  },
+  {
+   "item": "steelfront:hot_chocolate",
+   "count": 1,
+   "buy": 40
+  },
+  {
+   "item": "steelfront:milkshake",
+   "count": 1,
+   "buy": 50
   }
  ],
  "Building": [
@@ -285,6 +462,131 @@
    "count": 16,
    "buy": 24,
    "sell": 0
+  },
+  {
+   "item": "minecraft:bricks",
+   "count": 32,
+   "buy": 60
+  },
+  {
+   "item": "minecraft:polished_andesite",
+   "count": 32,
+   "buy": 50
+  },
+  {
+   "item": "minecraft:quartz_block",
+   "count": 16,
+   "buy": 120
+  },
+  {
+   "item": "minecraft:red_concrete",
+   "count": 32,
+   "buy": 64
+  },
+  {
+   "item": "minecraft:blue_concrete",
+   "count": 32,
+   "buy": 64
+  },
+  {
+   "item": "minecraft:green_concrete",
+   "count": 32,
+   "buy": 64
+  },
+  {
+   "item": "minecraft:yellow_concrete",
+   "count": 32,
+   "buy": 64
+  },
+  {
+   "item": "minecraft:birch_log",
+   "count": 16,
+   "buy": 48
+  },
+  {
+   "item": "minecraft:dark_oak_log",
+   "count": 16,
+   "buy": 48
+  },
+  {
+   "item": "minecraft:sand",
+   "count": 32,
+   "buy": 40
+  },
+  {
+   "item": "minecraft:gravel",
+   "count": 32,
+   "buy": 40
+  },
+  {
+   "item": "minecraft:dirt",
+   "count": 32,
+   "buy": 24
+  },
+  {
+   "item": "minecraft:tinted_glass",
+   "count": 8,
+   "buy": 80
+  },
+  {
+   "item": "minecraft:iron_door",
+   "count": 1,
+   "buy": 90
+  },
+  {
+   "item": "minecraft:iron_bars",
+   "count": 16,
+   "buy": 90
+  },
+  {
+   "item": "minecraft:chain",
+   "count": 8,
+   "buy": 60
+  },
+  {
+   "item": "minecraft:scaffolding",
+   "count": 16,
+   "buy": 60
+  },
+  {
+   "item": "minecraft:white_wool",
+   "count": 16,
+   "buy": 60
+  },
+  {
+   "item": "minecraft:red_carpet",
+   "count": 16,
+   "buy": 40
+  },
+  {
+   "item": "minecraft:bookshelf",
+   "count": 4,
+   "buy": 90
+  },
+  {
+   "item": "minecraft:painting",
+   "count": 2,
+   "buy": 30
+  },
+  {
+   "item": "minecraft:item_frame",
+   "count": 4,
+   "buy": 40
+  },
+  {
+   "item": "minecraft:flower_pot",
+   "count": 4,
+   "buy": 24
+  },
+  {
+   "item": "minecraft:chest",
+   "count": 2,
+   "buy": 30
+  },
+  {
+   "item": "minecraft:barrel",
+   "count": 2,
+   "buy": 30
   }
  ],
  "Tools": [
@@ -365,6 +667,76 @@
    "count": 1,
    "buy": 600,
    "sell": 0
+  },
+  {
+   "item": "minecraft:iron_pickaxe",
+   "count": 1,
+   "buy": 140
+  },
+  {
+   "item": "minecraft:iron_axe",
+   "count": 1,
+   "buy": 140
+  },
+  {
+   "item": "minecraft:iron_shovel",
+   "count": 1,
+   "buy": 60
+  },
+  {
+   "item": "minecraft:fishing_rod",
+   "count": 1,
+   "buy": 60
+  },
+  {
+   "item": "minecraft:flint_and_steel",
+   "count": 1,
+   "buy": 50
+  },
+  {
+   "item": "minecraft:spyglass",
+   "count": 1,
+   "buy": 120
+  },
+  {
+   "item": "minecraft:shield",
+   "count": 1,
+   "buy": 80
+  },
+  {
+   "item": "minecraft:oak_boat",
+   "count": 1,
+   "buy": 40
+  },
+  {
+   "item": "steelfront:flare_gun",
+   "count": 1,
+   "buy": 700
+  },
+  {
+   "item": "steelfront:flare",
+   "count": 4,
+   "buy": 120
+  },
+  {
+   "item": "steelfront:canteen",
+   "count": 1,
+   "buy": 160
+  },
+  {
+   "item": "steelfront:handheld_radio",
+   "count": 1,
+   "buy": 900
+  },
+  {
+   "item": "steelfront:crowbar",
+   "count": 1,
+   "buy": 160
+  },
+  {
+   "item": "steelfront:head_torch",
+   "count": 1,
+   "buy": 500
   }
  ],
  "Medical": [
@@ -397,6 +769,41 @@
    "count": 1,
    "buy": 160,
    "sell": 0
+  },
+  {
+   "item": "steelfront:painkillers",
+   "count": 1,
+   "buy": 120
+  },
+  {
+   "item": "steelfront:antiseptic_spray",
+   "count": 1,
+   "buy": 140
+  },
+  {
+   "item": "steelfront:antibiotics",
+   "count": 1,
+   "buy": 220
+  },
+  {
+   "item": "steelfront:vitamin_tablets",
+   "count": 1,
+   "buy": 90
+  },
+  {
+   "item": "steelfront:burn_cream",
+   "count": 1,
+   "buy": 110
+  },
+  {
+   "item": "steelfront:thermal_blanket",
+   "count": 1,
+   "buy": 150
+  },
+  {
+   "item": "steelfront:hand_warmer",
+   "count": 1,
+   "buy": 60
   }
  ],
  "Vehicle care": [

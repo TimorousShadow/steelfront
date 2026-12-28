@@ -310,6 +310,11 @@
   "info": "Rises above you and marks the place for everyone within 500 blocks.",
   "stack": 16
  },
+ "flare_gun": {
+  "name": "Flare gun",
+  "info": "Fires the flares you carry. They light the ground for 30 seconds and mark the place. Sneak and use it to change the colour.",
+  "stack": 1
+ },
  "measuring_wheel": {
   "name": "Measuring wheel",
   "info": "Use it to start, walk, then use it again to see the distance.",
@@ -424,6 +429,16 @@
   "name": "Painkillers",
   "info": "Hides a limp for 1 minute.",
   "stack": 16
+ },
+ "robot": {
+  "name": "Robot",
+  "info": "Officers can place it for their faction and choose one of 14 jobs. It learns skills as it works.",
+  "stack": 1
+ },
+ "parcel": {
+  "name": "Parcel",
+  "info": "Bring it to the address and use it there. Type /delivery to see where it goes.",
+  "stack": 1
  },
  "remote_control": {
   "name": "Remote control",
@@ -1428,6 +1443,144 @@
   "food": 1,
   "sat": 0.2,
   "drink": true
+ },
+ "water_bottle": {
+  "name": "Bottled water",
+  "info": "Clean water. Gives a lot of water.",
+  "stack": 16,
+  "food": 1,
+  "sat": 0.3,
+  "drink": true
+ },
+ "sparkling_water": {
+  "name": "Sparkling water",
+  "info": "Clean water with bubbles.",
+  "stack": 16,
+  "food": 1,
+  "sat": 0.3,
+  "drink": true
+ },
+ "apple_juice": {
+  "name": "Apple juice",
+  "info": "Gives water and a little food.",
+  "stack": 16,
+  "food": 2,
+  "sat": 0.3,
+  "drink": true
+ },
+ "berry_juice": {
+  "name": "Berry juice",
+  "info": "Gives water and a little food.",
+  "stack": 16,
+  "food": 2,
+  "sat": 0.3,
+  "drink": true
+ },
+ "melon_juice": {
+  "name": "Melon juice",
+  "info": "Gives a lot of water and a little food.",
+  "stack": 16,
+  "food": 2,
+  "sat": 0.3,
+  "drink": true
+ },
+ "carrot_juice": {
+  "name": "Carrot juice",
+  "info": "You see better in the dark for 1 minute. Also gives water.",
+  "stack": 16,
+  "food": 2,
+  "sat": 0.3,
+  "drink": true
+ },
+ "lemonade": {
+  "name": "Lemonade",
+  "info": "Cools you down and gives water.",
+  "stack": 16,
+  "food": 1,
+  "sat": 0.3,
+  "drink": true
+ },
+ "iced_tea": {
+  "name": "Iced tea",
+  "info": "Cools you down and gives water.",
+  "stack": 16,
+  "food": 1,
+  "sat": 0.3,
+  "drink": true
+ },
+ "cola": {
+  "name": "Cola",
+  "info": "You run faster for 30 seconds. Also gives water.",
+  "stack": 16,
+  "food": 1,
+  "sat": 0.3,
+  "drink": true
+ },
+ "energy_drink": {
+  "name": "Energy drink",
+  "info": "You run and work faster for 1 minute, then get hungry. Also gives water.",
+  "stack": 16,
+  "food": 1,
+  "sat": 0.3,
+  "drink": true
+ },
+ "hot_chocolate": {
+  "name": "Hot chocolate",
+  "info": "Warms you up and gives water.",
+  "stack": 16,
+  "food": 1,
+  "sat": 0.3,
+  "drink": true
+ },
+ "milkshake": {
+  "name": "Milkshake",
+  "info": "Gives water and food.",
+  "stack": 16,
+  "food": 4,
+  "sat": 0.3,
+  "drink": true
+ },
+ "sandwich": {
+  "name": "Sandwich",
+  "info": "Never spoils.",
+  "stack": 16,
+  "food": 8,
+  "sat": 0.7
+ },
+ "burger": {
+  "name": "Burger",
+  "info": "Never spoils.",
+  "stack": 16,
+  "food": 11,
+  "sat": 0.8
+ },
+ "fries": {
+  "name": "Fries",
+  "info": "Never spoils.",
+  "stack": 16,
+  "food": 6,
+  "sat": 0.5
+ },
+ "chocolate_bar": {
+  "name": "Chocolate bar",
+  "info": "A quick snack. Never spoils.",
+  "stack": 16,
+  "food": 4,
+  "sat": 0.4
+ },
+ "energy_bar": {
+  "name": "Energy bar",
+  "info": "You run faster for 20 seconds. Never spoils.",
+  "stack": 16,
+  "food": 5,
+  "sat": 0.6
+ },
+ "crisps": {
+  "name": "Crisps",
+  "info": "A quick snack. Never spoils.",
+  "stack": 16,
+  "food": 4,
+  "sat": 0.3
  },
  "honey_jar": {
   "name": "Honey jar",

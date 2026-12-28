@@ -837,6 +837,12 @@ public final class Chat {
             }
             return true;
         }
+        if (button == 0 && hit != null && hit.part == Part.GIF && act(b, hit, mouseX) < 0 && WebGif.ready(hit.line.web)
+            && b.mx(mouseX) >= INDENT && b.mx(mouseX) <= INDENT + WebGif.wide(hit.line.web, TALL * b.pitch)) {
+            mc.setScreen(new PictureScreen(mc.screen, hit.line.web));
+            mc.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1.1f));
+            return true;
+        }
         Style touched = button == 0 ? style(mc, mouseX, mouseY) : null;
         if (touched != null && touched.getInsertion() != null && touched.getInsertion().startsWith("sf:")) {
             if (ChatText.secret(touched)) {

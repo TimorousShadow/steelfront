@@ -21,7 +21,17 @@ public final class Notice {
     private Notice() {
     }
 
+    private static boolean shown(NoticePacket packet) {
+        return Layout.on("alert") && (packet.kind() == NoticePacket.Kind.EVENT && (packet.title().equals("Supply drop") || packet.title().equals("Aircraft down"))
+            || packet.kind() == NoticePacket.Kind.WARNING && packet.title().equals("Radiation storm") && packet.text().startsWith("It starts"));
+    }
+
     public static void receive(NoticePacket packet) {
+        if (shown(packet)) {
+            boolean storm = packet.kind() == NoticePacket.Kind.WARNING;
+            Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(storm ? SoundEvents.NOTE_BLOCK_BELL.value() : SoundEvents.NOTE_BLOCK_CHIME.value(), storm ? 0.7f : 1.1f, 0.8f));
+            return;
+        }
         if (QUEUE.size() < 5) {
             QUEUE.add(packet);
         }

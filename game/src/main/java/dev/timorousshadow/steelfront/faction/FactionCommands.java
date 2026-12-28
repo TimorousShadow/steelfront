@@ -35,6 +35,10 @@ public final class FactionCommands {
     private FactionCommands() {
     }
 
+    private static com.mojang.brigadier.Command<CommandSourceStack> ruled(String rule, Act act) {
+        return null;
+    }
+
     private static com.mojang.brigadier.Command<CommandSourceStack> act(Role least, Act act) {
         return null;
     }
@@ -43,6 +47,10 @@ public final class FactionCommands {
     }
 
     private static void everyone(ServerPlayer player, Faction faction, String text) {
+    }
+
+    private static String homeward(ServerPlayer player, Factions factions, Faction to, String label) {
+        return null;
     }
 
     private static LiteralArgumentBuilder<CommandSourceStack> stance(String word, Relation relation) {

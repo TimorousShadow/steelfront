@@ -58,17 +58,19 @@ public class Events extends SavedData {
         public int hold;
         public long paid;
         public boolean fight;
+        public long won;
     }
 
     public static class Happening {
         public Kind kind;
         public BlockPos pos;
         public long start, end;
-        public boolean landed;
+        public boolean landed, done;
     }
 
     public static final int HOLD = 60, REACH = 8, PAY = 50;
-    private static final long MINUTE = 60_000, WAGE = 10 * MINUTE;
+    private static final String OVER = dev.timorousshadow.steelfront.net.EventPacket.OVER;
+    private static final long DONE = 30_000, MINUTE = 60_000, WAGE = 10 * MINUTE;
     private static final String[] NAMES = {"Radar Hill", "Old Depot", "River Post"};
     private static final Object[][] LOOT = {{"steel_plate", 12, 32}, {"circuit_board", 2, 6}, {"electronics", 2, 5}, {"copper_wire", 8, 24}, {"titanium_ingot", 2, 6}, {"aluminium_ingot", 8, 20}, {"armor_plate", 2, 6}, {"optics", 1, 2},
         {"control_unit", 1, 2}, {"jerrycan", 1, 1}, {"first_aid_kit", 1, 1}, {"bandage", 3, 8}, {"morphine", 1, 2}, {"rounds_556", 30, 60}, {"diesel_engine", 1, 1}, {"minecraft:golden_apple", 1, 2}, {"minecraft:diamond", 1, 3}};
@@ -135,6 +137,13 @@ public class Events extends SavedData {
     }
 
     private static void crash(ServerLevel level, Happening h) {
+    }
+
+    public void finish(Happening h, long now) {
+    }
+
+    private static boolean cargo(ServerLevel level, BlockPos pos) {
+        return false;
     }
 
     public void land(ServerLevel level, Happening h) {

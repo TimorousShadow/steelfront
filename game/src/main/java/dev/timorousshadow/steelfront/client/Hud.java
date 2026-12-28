@@ -170,6 +170,9 @@ public final class Hud {
         Optics.marks(g, player, w, h);
         Alert.render(g, player, partial, w, h, Layout.ALL.get("alert").spot().at(w, h)[1]);
         Notice.render(g, partial, w, h);
+        if (KillFeed.any()) {
+            Layout.draw(g, "feed", w, h, () -> KillFeed.draw(g, w - 8, KillFeed.base(h)));
+        }
         HomeScreen.tag(g, w);
         Extras.render(g, player, partial, w, h);
         if (!Optics.on()) {
@@ -543,6 +546,29 @@ public final class Hud {
         Draw.disc(g, cx, cy, 0.8f, Draw.fade(0xFFFFFFFF, alpha));
     }
 
+    private static float fed = 20;
+
+    static void slim(GuiGraphics g, float x, float y, float w, float part, int colour) {
+        Draw.rect(g, x, y, w, 3, 0xD0101115);
+        Draw.rect(g, x + 0.4f, y + 0.5f, (w - 0.8f) * Mth.clamp(part, 0, 1), 2, colour);
+    }
+
+    private static void drop(GuiGraphics g, float x, float y) {
+        Draw.rect(g, x + 1.9f, y, 1.2f, 1.2f, 0xFF9AD0FF);
+        Draw.rect(g, x + 1.3f, y + 1.2f, 2.4f, 1.2f, 0xFF6FB8FF);
+        Draw.rect(g, x + 0.7f, y + 2.4f, 3.6f, 2.2f, 0xFF4AA3FF);
+        Draw.rect(g, x + 1.3f, y + 4.6f, 2.4f, 0.9f, 0xFF2F7FD6);
+        Draw.rect(g, x + 1.3f, y + 2.7f, 0.8f, 1.2f, 0xFFD6EEFF);
+    }
+
+    private static void small(GuiGraphics g, float x, float y, int u, int v) {
+        g.pose().pushPose();
+        g.pose().translate(x, y, 0);
+        g.pose().scale(0.64f, 0.64f, 1);
+        g.blit(ICONS, 0, 0, u, v, 9, 9);
+        g.pose().popPose();
+    }
+
     private static void sprite(GuiGraphics g, float x, float y, int u, int v) {
         g.pose().pushPose();
         g.pose().translate(x, y, 0);
@@ -575,7 +601,7 @@ public final class Hud {
         lastHealth = health;
         hurt = Math.max(0, hurt - ease * 0.25f);
         float left = w / 2 - BELT / 2;
-        float y = h - 43.5f;
+        float y = h - (dev.timorousshadow.steelfront.net.BodyPacket.last.on() ? 61 : 48);
         int shift = player.hasEffect(MobEffects.POISON) ? 36 : player.hasEffect(MobEffects.WITHER) ? 72 : 0;
         int hearts = Mth.clamp(Mth.ceil(player.getMaxHealth() / 2), 1, 20);
         int rows = (hearts + 9) / 10;
@@ -589,28 +615,27 @@ public final class Hud {
             up -= 9.6f;
         }
         if (player.getArmorValue() > 0) {
-            row(g, left, up, 9.3f, player.getArmorValue(), 10, 16, 9, 34, 25, 9);
+            row(g, left + BELT - 93, y, 9.3f, player.getArmorValue(), 10, 16, 9, 34, 25, 9);
         }
         boolean hungry = player.hasEffect(MobEffects.HUNGER);
         int food = player.getFoodData().getFoodLevel();
-        for (int i = 0; i < 10; i++) {
-            float at = left + BELT - 10.3f - i * 9.3f;
-            sprite(g, at, y, hungry ? 133 : 16, 27);
-            if (food >= i * 2 + 2) {
-                sprite(g, at, y, hungry ? 88 : 52, 27);
-            } else if (food > i * 2) {
-                sprite(g, at, y, hungry ? 97 : 61, 27);
-            }
+        var body = dev.timorousshadow.steelfront.net.BodyPacket.last;
+        float low = body.on() ? h - 43 : h - 37;
+        fed += (food - fed) * Math.min(1, ease * 0.5f);
+        small(g, left - 0.5f, low - 1.4f, hungry ? 88 : 52, 27);
+        slim(g, left + 7, low, BELT - 7, fed / 20, food <= 6 ? Theme.RED : hungry ? 0xFF7A8A2A : 0xFFE0912F);
+        if (body.on()) {
+            drop(g, left, h - 38.4f);
+            slim(g, left + 7, h - 37, BELT - 7, Vitals.water() / 20, body.water() < 4 ? Theme.RED : 0xFF4AA3FF);
         }
         if (player.getAirSupply() < player.getMaxAirSupply()) {
             int bubbles = Mth.ceil(Math.max(0, player.getAirSupply()) * 10f / player.getMaxAirSupply());
             for (int i = 0; i < bubbles; i++) {
-                sprite(g, left + BELT - 10.3f - i * 9.3f, y - 9.6f, 16, 18);
+                sprite(g, left + BELT - 10.3f - i * 9.3f, y - (player.getArmorValue() > 0 ? 9.6f : 0), 16, 18);
             }
         }
         float by = h - 31;
-        Draw.rect(g, left, by, BELT, 3, 0xD0101115);
-        Draw.rect(g, left + 0.4f, by + 0.5f, (BELT - 0.8f) * player.experienceProgress, 2, Theme.GREEN);
+        slim(g, left, by, BELT, player.experienceProgress, Theme.GREEN);
         String level = "Lv." + player.experienceLevel;
         float half = Draw.width(Face.TITLE, level, 7) / 2;
         Draw.rect(g, w / 2 - half - 3, by - 2.4f, half * 2 + 6, 8.6f, 0xE0101115);
@@ -647,7 +672,7 @@ public final class Hud {
         float age = (Util.getMillis() - namedAt) / 1000f;
         if (!held.isEmpty() && age < 2.2f) {
             String text = held.getHoverName().getString();
-            Draw.shaded(g, Face.PIXEL, text, w / 2 - Draw.width(Face.PIXEL, text, 9) / 2, h - (player.getAbilities().instabuild ? 40 : 70), 9, Draw.fade(Theme.WHITE, (2.2f - age) * 3));
+            Draw.shaded(g, Face.PIXEL, text, w / 2 - Draw.width(Face.PIXEL, text, 9) / 2, h - (player.getAbilities().instabuild ? 40 : 92), 9, Draw.fade(Theme.WHITE, (2.2f - age) * 3));
         }
     }
 

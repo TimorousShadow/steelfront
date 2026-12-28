@@ -57,16 +57,21 @@ public final class WebGif {
     }
 
     private static WebGif of(String url) {
-        WebGif have = ALL.get(url);
+        return of(url, false);
+    }
+
+    private static WebGif of(String url, boolean big) {
+        String name = big ? url + "#big" : url;
+        WebGif have = ALL.get(name);
         if (have != null) {
             return have;
         }
         WebGif made = new WebGif();
-        ALL.put(url, made);
+        ALL.put(name, made);
         trim();
         WORK.execute(() -> {
             try {
-                made.ready(decode(fetch(url)));
+                made.ready(decode(fetch(url, big), big ? 800 : WIDE));
             } catch (IOException | RuntimeException e) {
                 LoggerFactory.getLogger("steelfront").info("GIF not shown: {}", e.toString());
                 Minecraft.getInstance().execute(() -> made.failed = true);
@@ -89,7 +94,10 @@ public final class WebGif {
     public static void put(String url, byte[] data) throws IOException {
         WebGif made = new WebGif();
         ALL.put(url, made);
-        made.ready(decode(data));
+        made.ready(decode(data, WIDE));
+        WebGif large = new WebGif();
+        ALL.put(url + "#big", large);
+        large.ready(decode(data, 800));
     }
 
     public static void clear() {
@@ -109,13 +117,13 @@ public final class WebGif {
         }
     }
 
-    private static byte[] fetch(String url) throws IOException {
+    private static byte[] fetch(String url, boolean big) throws IOException {
         if (Emotes.web(url) == null) {
             throw new IOException("address not allowed");
         }
         long end = Util.getMillis() + 45000;
         for (int missing = 0; Util.getMillis() < end;) {
-            HttpURLConnection c = (HttpURLConnection) URI.create(FROM + key(url) + ".gif").toURL().openConnection();
+            HttpURLConnection c = (HttpURLConnection) URI.create(FROM + key(url) + (big ? "-big.gif" : ".gif")).toURL().openConnection();
             c.setInstanceFollowRedirects(false);
             c.setConnectTimeout(6000);
             c.setReadTimeout(8000);
@@ -131,7 +139,7 @@ public final class WebGif {
                         return data;
                     }
                 }
-                if (code != 202 && (code != 404 || ++missing > 3)) {
+                if (code != 202 && (code != 404 || ++missing > (big ? 0 : 3))) {
                     throw new IOException("answer " + code);
                 }
             } finally {
@@ -151,7 +159,7 @@ public final class WebGif {
         return all.getLength() == 0 ? 0 : Integer.parseInt(((IIOMetadataNode) all.item(0)).getAttribute(key));
     }
 
-    private static Film decode(byte[] data) throws IOException {
+    private static Film decode(byte[] data, int wide) throws IOException {
         if (data.length < 13 || data[0] != 'G' || data[1] != 'I' || data[2] != 'F') {
             throw new IOException("not a GIF");
         }
@@ -160,7 +168,7 @@ public final class WebGif {
         if (w < 1 || h < 1 || w > SIDE || h > SIDE) {
             throw new IOException("size " + w + " x " + h);
         }
-        float shrink = Math.min(1, WIDE / (float) Math.max(w, h));
+        float shrink = Math.min(1, wide / (float) Math.max(w, h));
         int sw = Math.max(1, Math.round(w * shrink));
         int sh = Math.max(1, Math.round(h * shrink));
         List<BufferedImage> frames = new ArrayList<>();
@@ -168,6 +176,13 @@ public final class WebGif {
         ImageReader reader = ImageIO.getImageReadersByFormatName("gif").next();
         try (var in = new javax.imageio.stream.MemoryCacheImageInputStream(new ByteArrayInputStream(data))) {
             reader.setInput(in, false);
+            int many = Math.min(FRAMES, reader.getNumImages(true));
+            int limit = 4096 / (int) Math.ceil(Math.sqrt(Math.max(1, many)));
+            if (Math.max(sw, sh) > limit) {
+                float less = limit / (float) Math.max(sw, sh);
+                sw = Math.max(1, (int) (sw * less));
+                sh = Math.max(1, (int) (sh * less));
+            }
             BufferedImage full = new BufferedImage(w, h, BufferedImage.TYPE_INT_ARGB);
             int time = 0;
             for (int i = 0; i < FRAMES; i++) {
@@ -254,6 +269,38 @@ public final class WebGif {
         return gif.film == null ? high * 1.6f : Math.min(high * 2.4f, high * gif.film.w / gif.film.h);
     }
 
+    static boolean ready(String url) {
+        WebGif gif = ALL.get(url);
+        return gif != null && gif.film != null;
+    }
+
+    static boolean large(GuiGraphics g, String url, float cx, float cy, float w, float h) {
+        WebGif gif = of(url, true);
+        if (gif.film == null || gif.at == null) {
+            gif = of(url);
+        }
+        if (gif.film == null || gif.at == null) {
+            return false;
+        }
+        float k = Math.min(w / gif.film.w, h / gif.film.h);
+        float pw = gif.film.w * k;
+        float ph = gif.film.h * k;
+        Draw.rect(g, cx - pw / 2 - 2, cy - ph / 2 - 2, pw + 4, ph + 4, 0xFF3A3D49);
+        show(g, gif, cx - pw / 2, cy - ph / 2, pw, ph, 0, 1, 1);
+        SHOWN[0] = pw;
+        SHOWN[1] = ph;
+        return true;
+    }
+
+    static final float[] SHOWN = new float[2];
+
+    static void drop(String url) {
+        WebGif gif = ALL.remove(url + "#big");
+        if (gif != null && gif.at != null) {
+            Minecraft.getInstance().getTextureManager().release(gif.at);
+        }
+    }
+
     static void draw(GuiGraphics g, String url, float x, float y, float w, float h, float from, float part, float alpha) {
         WebGif gif = of(url);
         if (gif.film == null || gif.at == null) {
@@ -263,6 +310,10 @@ public final class WebGif {
             }
             return;
         }
+        show(g, gif, x, y, w, h, from, part, alpha);
+    }
+
+    private static void show(GuiGraphics g, WebGif gif, float x, float y, float w, float h, float from, float part, float alpha) {
         Film f = gif.film;
         int time = (int) (Util.getMillis() % f.ends[f.ends.length - 1]);
         int n = 0;

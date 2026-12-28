@@ -1,0 +1,1 @@
+{"variants": {"facing=north": {"model": "steelfront:block/rusty_plate", "y": 0}, "facing=east": {"model": "steelfront:block/rusty_plate", "y": 90}, "facing=south": {"model": "steelfront:block/rusty_plate", "y": 180}, "facing=west": {"model": "steelfront:block/rusty_plate", "y": 270}}}

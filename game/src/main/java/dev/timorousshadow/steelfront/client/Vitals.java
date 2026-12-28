@@ -64,27 +64,42 @@ final class Vitals {
     static void draw(GuiGraphics g, LocalPlayer player, float w, float h) {
         BodyPacket b = BodyPacket.last;
         if (b.on() && !player.getAbilities().instabuild) {
-            Layout.draw(g, "body", w, h, () -> panel(g, w / 2 + 112, h - 29, b));
+            Layout.draw(g, "body", w, h, () -> panel(g, w / 2 - 106, h - 51, b));
         }
         if (down()) {
             fallen(g, b, w, h);
         }
     }
 
-    private static void panel(GuiGraphics g, float x, float y, BodyPacket b) {
-        Theme.plate(g, x, y, 92, 28, Layout.glass());
-        int ink = b.water() < 4 ? Theme.RED : Theme.WHITE;
-        Draw.text(g, Face.PIXEL, "Water", x + 7, y + 5, 6, ink);
-        Draw.rect(g, x + 41, y + 6, 44, 4, 0xFF101115);
-        Draw.rect(g, x + 41, y + 6, 44 * Mth.clamp(shown / 20, 0, 1), 4, b.water() < 4 ? Theme.RED : 0xFF4AA3FF);
-        float t = b.warmth();
-        boolean fine = Math.abs(t) < 0.3f;
-        Draw.text(g, Face.PIXEL, fine ? "Warm" : t < 0 ? "Cold" : "Hot", x + 7, y + 16, 6, fine ? Theme.WHITE : t < 0 ? 0xFF8FD0FF : 0xFFFF9A3C);
-        Draw.rect(g, x + 41, y + 17, 44, 4, 0xFF101115);
-        float at = x + 63 + t * 20;
-        Draw.rect(g, x + 62.5f, y + 16, 1, 6, 0xFF55565F);
-        Draw.rect(g, at - 1.5f, y + 15.5f, 3, 7, fine ? Theme.GREEN : t < 0 ? 0xFF8FD0FF : 0xFFFF9A3C);
+    static float water() {
+        return shown;
     }
+
+    private static void face(GuiGraphics g, String name, float x, float y) {
+        var sprite = Minecraft.getInstance().getTextureAtlas(net.minecraft.world.inventory.InventoryMenu.BLOCK_ATLAS).apply(new net.minecraft.resources.ResourceLocation(name));
+        g.pose().pushPose();
+        g.pose().translate(x, y, 0);
+        g.pose().scale(0.43f, 0.43f, 1);
+        g.blit(0, 0, 0, 14, 14, sprite);
+        g.pose().popPose();
+    }
+
+    private static void panel(GuiGraphics g, float x, float y, BodyPacket b) {
+        needle += (Mth.clamp(b.warmth(), -1, 1) - needle) * 0.06f;
+        boolean fine = Math.abs(b.warmth()) < 0.3f;
+        face(g, "minecraft:block/ice", x, y + 0.5f);
+        face(g, "minecraft:block/campfire_fire", x + 206, y);
+        float bx = x + 8;
+        float bw = 196;
+        Draw.rect(g, bx, y + 2, bw, 3, 0xD0101115);
+        Draw.sideways(g, bx + 0.4f, y + 2.5f, bw / 2 - 0.4f, 2, 0xFF5CC4FF, 0xFF3A3D46);
+        Draw.sideways(g, bx + bw / 2, y + 2.5f, bw / 2 - 0.4f, 2, 0xFF3A3D46, 0xFFFF7A2C);
+        float at = bx + bw / 2 + needle * (bw / 2 - 2);
+        Draw.rect(g, at - 1.5f, y, 3, 7, 0xE0101115);
+        Draw.rect(g, at - 0.8f, y + 0.7f, 1.6f, 5.6f, fine ? Theme.WHITE : b.warmth() < 0 ? 0xFF8FD0FF : 0xFFFF9A3C);
+    }
+
+    private static float needle;
 
     private static void fallen(GuiGraphics g, BodyPacket b, float w, float h) {
         float edge = h * 0.26f;

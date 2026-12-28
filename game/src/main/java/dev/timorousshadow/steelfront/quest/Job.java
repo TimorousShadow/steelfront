@@ -8,7 +8,9 @@ public enum Job {
     FARMER("Farmer", "Harvest ripe crops", "chance of a double harvest", "minecraft:wheat", 1),
     FISHER("Fisher", "Catch things with a rod", "chance of a second catch", "minecraft:fishing_rod", 1),
     MECHANIC("Mechanic", "Repair vehicles with kits", "chance to keep the kit", "repair_kit", 1),
-    DRIVER("Driver", "Drive ground vehicles", "less ground fuel used", "jerrycan", 0.6f);
+    DRIVER("Driver", "Drive ground vehicles", "less ground fuel used", "jerrycan", 0.6f),
+    MERCHANT("Merchant", "Sell in the auction house", "less auction tax paid", "minecraft:emerald", 2),
+    SCIENTIST("Scientist", "Stay near a working laboratory", "chance of double research", "laboratory", 1);
 
     public static final int TOP = 25;
     public final String label, how, perk, icon;

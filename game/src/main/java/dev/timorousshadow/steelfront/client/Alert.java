@@ -52,7 +52,7 @@ public final class Alert {
         return s / 60 + ":" + String.format("%02d", s % 60);
     }
 
-    private static void strip(GuiGraphics g, float x, float y, float w, float h, int colour) {
+    static void strip(GuiGraphics g, float x, float y, float w, float h, int colour) {
         Draw.sideways(g, x - 40, y, 40, h, 0, colour);
         Draw.rect(g, x, y, w, h, colour);
         Draw.sideways(g, x + w, y, 40, h, colour, 0);
@@ -60,7 +60,8 @@ public final class Alert {
 
     public static void render(GuiGraphics g, LocalPlayer player, float partial, float w, float h, float top) {
         used = 0;
-        if (StrikePacket.LIVE.isEmpty()) {
+        EventBar.clear();
+        if (StrikePacket.LIVE.isEmpty() && dev.timorousshadow.steelfront.net.EventPacket.live.isEmpty()) {
             return;
         }
         Layout.draw(g, "alert", w, h, () -> bars(g, player, partial, w, top));
@@ -138,6 +139,7 @@ public final class Alert {
             }
             y += (high + 8) * ease;
         }
+        y += EventBar.render(g, player, partial, w, y, !StrikePacket.LIVE.isEmpty());
         used = y - top;
     }
 

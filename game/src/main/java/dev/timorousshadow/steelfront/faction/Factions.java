@@ -117,6 +117,11 @@ public class Factions extends SavedData {
         return null;
     }
 
+    public UUID holder(String at) {
+        String[] p = at.split(" ");
+        return world(p[0]).get(ChunkPos.asLong(Integer.parseInt(p[1]), Integer.parseInt(p[2])));
+    }
+
     public String give(Faction f, Level level, ChunkPos chunk) {
         if (dev.timorousshadow.steelfront.world.SafeZone.guards(level, chunk.x, chunk.z)) {
             return "Land in the safe zone can't be claimed";

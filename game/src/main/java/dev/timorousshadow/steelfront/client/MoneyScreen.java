@@ -162,15 +162,17 @@ public class MoneyScreen extends DeskScreen {
 
     private void shop(GuiGraphics g) {
         float ty = y + 34;
+        float step = Math.min(23, 186f / Ware.SHOP.size());
+        float tall = step - Math.min(4, step * 0.17f);
         for (String name : Ware.SHOP.keySet()) {
             boolean on = name.equals(shelf);
-            Theme.solid(g, name, x + 20, ty, 96, 19, on ? CALM : PLAIN, true, over(x + 20, ty, 96, 19), false);
-            area(x + 20, ty, 96, 19, () -> {
+            Theme.solid(g, name, x + 20, ty, 96, tall, on ? CALM : PLAIN, true, over(x + 20, ty, 96, tall), false);
+            area(x + 20, ty, 96, tall, () -> {
                 shelf = name;
                 scroll.remove("shop");
                 click(1);
             });
-            ty += 23;
+            ty += step;
         }
         Draw.text(g, Face.TEXT, "Balance", x + 20, y + 226, 5.8f, 0xFFB9B8C4);
         Draw.text(g, Face.BOLD, cash(whole("balance")), x + 20, y + 235, 9, Theme.WHITE);
@@ -312,16 +314,18 @@ public class MoneyScreen extends DeskScreen {
         List<String> owned = ids("owned");
         List<String> worn = ids("worn");
         float ty = y + 34;
+        float step = Math.min(23, 172f / Look.Kind.values().length);
+        float tall = step - Math.min(4, step * 0.17f);
         for (Look.Kind kind : Look.Kind.values()) {
             boolean on = kind == rack;
-            Theme.solid(g, kind.label, x + 20, ty, 96, 19, on ? CALM : PLAIN, true, over(x + 20, ty, 96, 19), false);
-            area(x + 20, ty, 96, 19, () -> {
+            Theme.solid(g, kind.label, x + 20, ty, 96, tall, on ? CALM : PLAIN, true, over(x + 20, ty, 96, tall), false);
+            area(x + 20, ty, 96, tall, () -> {
                 rack = kind;
                 chosen = "";
                 scroll.remove("style");
                 click(1);
             });
-            ty += 23;
+            ty += step;
         }
         Draw.text(g, Face.TEXT, "Balance", x + 20, y + 212, 5.8f, 0xFFB9B8C4);
         Draw.text(g, Face.BOLD, cash(whole("balance")), x + 20, y + 221, 9, Theme.WHITE);

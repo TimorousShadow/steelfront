@@ -4208,6 +4208,85 @@
   }
  },
  {
+  "result": "faction_vault",
+  "count": 1,
+  "category": "Machines",
+  "ingredients": {
+   "steel_plate": 8,
+   "control_unit": 1,
+   "minecraft:chest": 1
+  }
+ },
+ {
+  "result": "guard_post",
+  "count": 1,
+  "category": "Machines",
+  "ingredients": {
+   "steel_plate": 4,
+   "optics": 1,
+   "circuit_board": 1,
+   "copper_wire": 4
+  }
+ },
+ {
+  "result": "robot",
+  "count": 1,
+  "category": "Machines",
+  "ingredients": {
+   "steel_plate": 12,
+   "electric_motor": 4,
+   "control_unit": 2,
+   "circuit_board": 4,
+   "battery_pack": 1,
+   "optics": 1
+  }
+ },
+ {
+  "result": "rusty_plate",
+  "count": 4,
+  "category": "Machines",
+  "ingredients": {
+   "scrap": 4,
+   "steel_plate": 1
+  }
+ },
+ {
+  "result": "rusty_beam",
+  "count": 2,
+  "category": "Machines",
+  "ingredients": {
+   "scrap": 3,
+   "steel_plate": 1
+  }
+ },
+ {
+  "result": "broken_light",
+  "count": 1,
+  "category": "Machines",
+  "ingredients": {
+   "scrap": 2,
+   "minecraft:glass_pane": 1
+  }
+ },
+ {
+  "result": "gutted_machine",
+  "count": 1,
+  "category": "Machines",
+  "ingredients": {
+   "scrap": 6,
+   "steel_plate": 3
+  }
+ },
+ {
+  "result": "cut_cable",
+  "count": 2,
+  "category": "Machines",
+  "ingredients": {
+   "scrap": 1,
+   "copper_wire": 2
+  }
+ },
+ {
   "result": "blast_door",
   "count": 2,
   "category": "Machines",
@@ -5359,6 +5438,16 @@
    "minecraft:paper": 1,
    "minecraft:gunpowder": 1,
    "minecraft:red_dye": 1
+  }
+ },
+ {
+  "result": "flare_gun",
+  "count": 1,
+  "category": "Tools",
+  "ingredients": {
+   "steel_plate": 2,
+   "steel_rod": 1,
+   "plastic_sheet": 1
   }
  },
  {

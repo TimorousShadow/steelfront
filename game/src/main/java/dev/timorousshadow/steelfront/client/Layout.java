@@ -39,15 +39,15 @@ public final class Layout {
     static {
         add("map", "Map", "Terrain and faction land", When.FOOT, true, false, (w, h) -> new float[]{6, 6, 108, 135});
         add("hotbar", "Hotbar", "Your nine slots and offhand", When.FOOT, true, false, (w, h) -> new float[]{w / 2 - 107, h - 29, 214, 28});
-        add("vitals", "Health and food", "Hearts, armour, food and level", When.FOOT, true, false, (w, h) -> new float[]{w / 2 - 106, h - 54, 212, 26});
+        add("vitals", "Health and food", "Hearts, armour, food, water and level", When.FOOT, true, false, (w, h) -> new float[]{w / 2 - 106, h - 62, 212, 34});
         add("weapon", "Weapon", "Rounds, spare ammo and fire mode", When.FOOT, true, false, (w, h) -> new float[]{w - 158, h - 72, 150, 64});
         add("armour", "Armour", "What you wear and its wear", When.FOOT, true, false, (w, h) -> new float[]{w / 2 - 240, h - 26, 98, 24});
-        add("conditions", "Injuries", "Bleeding, broken leg, painkiller", When.FOOT, true, false, (w, h) -> new float[]{w / 2 - 106, h - 74, 150, 11});
-        add("body", "Water and warmth", "Thirst and body temperature", When.FOOT, true, false, (w, h) -> new float[]{w / 2 + 112, h - 29, 92, 28});
+        add("conditions", "Injuries", "Bleeding, broken leg, painkiller", When.FOOT, true, false, (w, h) -> new float[]{w / 2 - 106, h - 85, 150, 11});
+        add("body", "Temperature", "How cold or hot you are", When.FOOT, true, false, (w, h) -> new float[]{w / 2 - 107, h - 52, 214, 9});
         add("look", "Looking at", "Name, tool and live state of what you look at", When.FOOT, true, false, (w, h) -> new float[]{w / 2 - 75, 8 + (strip() ? 23 : 0) + (moved("alert") ? 0 : Alert.used), 150, 42});
         add("quest", "Tutorial", "Your current step", When.FOOT, true, false, (w, h) -> new float[]{w - 146, 165, 138, 67});
         add("events", "Events", "Drops, crashes, storms and outposts", When.FOOT, true, false, (w, h) -> new float[]{w - 146, QuestScreen.active() ? 236 : 165, 138, 79});
-        add("notice", "Announcements", "Messages from the staff", When.ALWAYS, true, false, (w, h) -> new float[]{w / 2 - Notice.WIDE / 2, Math.max(64, h * 0.2f), Notice.WIDE, Notice.HIGH});
+        add("notice", "Announcements", "Messages from the staff", When.ALWAYS, true, false, (w, h) -> new float[]{w / 2 - Notice.WIDE / 2, Math.max(moved("alert") ? 64 : Math.max(64, 14 + (strip() ? 23 : 0) + Alert.used), h * 0.2f), Notice.WIDE, Notice.HIGH});
         add("card", "Target card", "The vehicle you look at", When.FOOT, true, false, (w, h) -> new float[]{w - 166, 69, 158, 92});
         add("heading", "Compass", "A compass strip on foot", When.FOOT, false, false, (w, h) -> new float[]{w / 2 - 114, 7, 228, 20});
         add("compass", "Vehicle compass", "With the hull direction", When.VEHICLE, true, false, (w, h) -> new float[]{w / 2 - 114, 5, 228, 35});
@@ -56,8 +56,9 @@ public final class Layout {
         add("shells", "Ammunition", "Shells and loading bar", When.VEHICLE, true, false, (w, h) -> new float[]{Math.max(220, w / 2 - 95), h - 62, 190, 55});
         add("crew", "Vehicle view", "Damage plan and crew seats", When.VEHICLE, true, false, (w, h) -> new float[]{w - 172, h - 108, 164, 100});
         add("hints", "Key hints", "Which keys do what", When.VEHICLE, true, false, (w, h) -> new float[]{w - 128, h - 213, 120, 98});
-        add("alert", "Strike alert", "Who is attacking whom", When.ALWAYS, true, false, (w, h) -> new float[]{w / 2 - 116, strip() ? riding() ? 43 : 31 : 8, 232, 53});
+        add("alert", "Top banner", "Strikes and events happening now", When.ALWAYS, true, false, (w, h) -> new float[]{w / 2 - 116, strip() ? riding() ? 43 : 31 : 8, 232, 53});
         add("strike", "Strike details", "When your land is the target", When.ALWAYS, true, false, (w, h) -> riding() ? new float[]{6, 6, 114, 124} : new float[]{w - 122, 163, 114, 124});
+        add("feed", "Kill feed", "Who killed whom, and with what", When.ALWAYS, true, false, (w, h) -> new float[]{w - 8 - KillFeed.WIDE, KillFeed.base(h) - KillFeed.TALL, KillFeed.WIDE, KillFeed.TALL});
         add("hits", "Hit report", "What your shot did", When.ALWAYS, true, false, (w, h) -> new float[]{w / 2 - 103, strip() ? riding() ? 100 : 88 : 66, 206, 66});
         add("radiation", "Radiation", "Geiger counter and dose", When.ALWAYS, true, false, (w, h) -> new float[]{w - 142, 8, 134, 58});
         add("effects", "Effects", "Active effects and time left", When.ALWAYS, true, false, (w, h) -> new float[]{8, 147, 98, 48});
@@ -184,7 +185,7 @@ public final class Layout {
     }
 
     public static void preset(int which) {
-        Set<String> small = Set.of("hotbar", "vitals", "weapon", "conditions", "engine", "flight", "shells", "alert", "notice", "strike", "radiation");
+        Set<String> small = Set.of("hotbar", "vitals", "weapon", "conditions", "engine", "flight", "shells", "alert", "notice", "strike", "radiation", "feed");
         Set<String> more = Set.of("fps", "ping", "position", "facing", "biome", "time", "online", "durability", "keys", "heading");
         for (Element e : ALL.values()) {
             item(e.id).shown = which == 0 ? small.contains(e.id) : which == 1 ? e.standard : e.standard || more.contains(e.id);

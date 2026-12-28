@@ -60,6 +60,9 @@ public class GunBridge {
         if (target != null && (SafeZone.guards(target) || SafeZone.guards(event.getAttacker()) || target.getVehicle() instanceof VehicleEntity)) {
             event.setCanceled(true);
         }
+        if (event.isHeadShot() && !event.isCanceled() && target instanceof LivingEntity living && living.level().getServer() != null) {
+            dev.timorousshadow.steelfront.essentials.Feed.head(living);
+        }
     }
 
     @SubscribeEvent

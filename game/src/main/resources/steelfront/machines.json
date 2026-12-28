@@ -723,7 +723,7 @@
  },
  "bakery_oven": {
   "name": "Bakery oven",
-  "info": "Bakes bread, pies and pizza in batches.",
+  "info": "Bakes bread, pies, pizza and snacks in batches.",
   "kind": "PROCESS",
   "buffer": 8000,
   "use": 20,
@@ -733,11 +733,11 @@
  },
  "coffee_machine": {
   "name": "Coffee machine",
-  "info": "Makes coffee and tea.",
+  "info": "Makes coffee, tea, juice and other drinks.",
   "kind": "PROCESS",
   "buffer": 8000,
   "use": 6,
-  "out": 1,
+  "out": 2,
   "tanks": [
    {
     "capacity": 4000,
@@ -747,7 +747,7 @@
     "out": false
    }
   ],
-  "in": 1
+  "in": 3
  },
  "field_kitchen": {
   "name": "Field kitchen",

@@ -20,7 +20,7 @@ public final class EventHud {
     }
 
     public static List<Mark> shown(LocalPlayer p) {
-        return EventPacket.live.stream().filter(m -> m.kind() != Kind.RADIATION && (m.kind() != Kind.OUTPOST || far(p, m) < 40)).sorted(java.util.Comparator.comparingDouble(m -> m.kind() == Kind.STORM ? -1 : far(p, m))).limit(3).toList();
+        return EventPacket.live.stream().filter(m -> m.kind() != Kind.RADIATION && !EventBar.has(m) && (m.kind() != Kind.OUTPOST || far(p, m) < 40)).sorted(java.util.Comparator.comparingDouble(m -> m.kind() == Kind.STORM ? -1 : far(p, m))).limit(3).toList();
     }
 
     public static void draw(GuiGraphics g, LocalPlayer p, float w, float h) {
@@ -43,7 +43,7 @@ public final class EventHud {
                 Draw.rect(g, x + 8, y + 17, b[2] - 16, 3, Theme.WELL);
                 Draw.rect(g, x + 8, y + 17, (b[2] - 16) * Mth.clamp(m.part(), 0, 1), 3, Theme.RED);
             } else {
-                Draw.text(g, Face.TEXT, m.kind() == Kind.STORM || m.kind() == Kind.OUTPOST ? m.note() : (int) far(p, m) + " m, X " + m.x() + " Z " + m.z(), x + 18, y + 15.2f, 6, Theme.MUTED);
+                Draw.text(g, Face.TEXT, m.kind() == Kind.STORM || m.kind() == Kind.OUTPOST || m.note().equals(EventPacket.OVER) ? m.note() : (int) far(p, m) + " m, X " + m.x() + " Z " + m.z(), x + 18, y + 15.2f, 6, Theme.MUTED);
             }
         }
     }
