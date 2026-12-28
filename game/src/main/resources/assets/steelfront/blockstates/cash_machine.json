@@ -1,0 +1,1 @@
+{"variants": {"facing=north": {"model": "steelfront:block/cash_machine", "y": 0}, "facing=east": {"model": "steelfront:block/cash_machine", "y": 90}, "facing=south": {"model": "steelfront:block/cash_machine", "y": 180}, "facing=west": {"model": "steelfront:block/cash_machine", "y": 270}}}

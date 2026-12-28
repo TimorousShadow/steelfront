@@ -123,6 +123,8 @@ public class VehicleEntity extends Entity {
             state.putInt("seat" + i, -1);
         }
         state.putInt("crate", 0);
+        state.putFloat("tread", 1);
+        state.putString("plate", "");
         entityData.set(STATE, state);
         entityData.set(FUEL, spec.fuel * 0.25f);
     }
@@ -177,11 +179,38 @@ public class VehicleEntity extends Entity {
         }
     }
 
+    public CompoundTag care = new CompoundTag();
+    private float worn;
+
+    public float tread() {
+        return Math.max(0, entityData.get(STATE).getFloat("tread") - worn);
+    }
+
+    public void tread(float value) {
+        worn = entityData.get(STATE).getFloat("tread") - value;
+        if (worn < 0 || worn > 0.01f || value == 0 && worn > 0) {
+            worn = 0;
+            edit(t -> t.putFloat("tread", value));
+        }
+    }
+
+    public String plate() {
+        return entityData.get(STATE).getString("plate");
+    }
+
+    public void plate(String text) {
+        edit(t -> t.putString("plate", text));
+    }
+
     public int colour() {
         return entityData.get(PAINT);
     }
 
     public void paint(int rgb) {
+    }
+
+    public void wear(String part, float amount) {
+        edit(t -> t.putFloat(part, Math.max(Math.min(t.getFloat(part), spec.moduleHp(part) * 0.6f), t.getFloat(part) - amount)));
     }
 
     public void weld(float amount) {
@@ -447,10 +476,14 @@ public class VehicleEntity extends Entity {
                 }
             }
             if (spec.armed()) {
+                if (trailer != null) {
+                    Duty.tow(this);
+                }
                 traverse();
                 weapons();
             }
             hazards();
+            Care.tick(this);
         }
         if (spec.flight != null || spec.boat || spec.rail) {
             float ease = level().isClientSide ? 0.45f : 1;
@@ -736,6 +769,24 @@ public class VehicleEntity extends Entity {
     @Override
     public InteractionResult interact(Player player, InteractionHand hand) {
         ItemStack box = player.getItemInHand(hand);
+        if (box.is(Content.item("clean_fuel")) || box.is(Content.item("used_wheel")) || box.is(Content.item("used_parts"))) {
+            if (!level().isClientSide) {
+                Care.apply(this, player, box);
+            }
+            return InteractionResult.sidedSuccess(level().isClientSide);
+        }
+        if (box.is(Content.item("tow_rope"))) {
+            if (!level().isClientSide) {
+                Care.rope(this, player, box);
+            }
+            return InteractionResult.sidedSuccess(level().isClientSide);
+        }
+        if (spec.wheeled && !wrecked() && box.is(Content.item("road_wheel"))) {
+            if (!level().isClientSide) {
+                Care.wheel(this, player, box);
+            }
+            return InteractionResult.sidedSuccess(level().isClientSide);
+        }
         if (box.is(Content.item("flight_recorder")) && spec.flight != null && !recorder && !wrecked() && !box.hasTag()) {
             if (!level().isClientSide) {
                 recorder = true;
@@ -888,7 +939,9 @@ public class VehicleEntity extends Entity {
                 tag.put("Crate", crate);
             }
         }
+        state.putFloat("tread", tread());
         tag.put("State", state);
+        tag.put("Care", care);
         tag.putFloat("Fuel", fuel());
         tag.putFloat("Turret", entityData.get(TURRET));
         tag.putFloat("Elevation", entityData.get(ELEVATION));
@@ -937,6 +990,7 @@ public class VehicleEntity extends Entity {
             lifted = tag.hasUUID("Lifted") ? tag.getUUID("Lifted") : null;
             crate = tag.contains("Crate") ? tag.getCompound("Crate") : null;
         }
+        care = tag.getCompound("Care").copy();
         if (tag.contains("State")) {
             CompoundTag saved = tag.getCompound("State");
             edit(t -> saved.getAllKeys().stream().filter(t::contains).forEach(k -> t.put(k, saved.get(k).copy())));

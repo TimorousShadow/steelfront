@@ -117,6 +117,29 @@ public class Factions extends SavedData {
         return null;
     }
 
+    public String give(Faction f, Level level, ChunkPos chunk) {
+        if (dev.timorousshadow.steelfront.world.SafeZone.guards(level, chunk.x, chunk.z)) {
+            return "Land in the safe zone can't be claimed";
+        }
+        if (dev.timorousshadow.steelfront.world.Events.near(level, chunk.x, chunk.z)) {
+            return "Land around an outpost can't be claimed";
+        }
+        Faction owner = at(level, chunk);
+        if (owner != null) {
+            return owner == f ? f.name + " already owns this chunk" : owner.name + " owns this chunk. Unclaim it first";
+        }
+        world(world(level)).put(chunk.toLong(), f.id);
+        setDirty();
+        return null;
+    }
+
+    public long release(Faction f) {
+        long n = land(f);
+        claims.values().forEach(m -> m.values().removeIf(f.id::equals));
+        setDirty();
+        return n;
+    }
+
     public boolean unclaim(Faction f, Level level, ChunkPos chunk) {
         return false;
     }

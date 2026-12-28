@@ -247,15 +247,15 @@ public class DevScreen extends DeskScreen {
             stats.add(new String[]{job.name(), job.label + " XP"});
         }
         Theme.divider(g, "Stats", "Write a value, then press Set", rx, y + 88, 360);
-        for (int i = 0; i < Math.min(8, stats.size()); i++) {
+        for (int i = 0; i < Math.min(12, stats.size()); i++) {
             String id = stats.get(i)[0];
-            float sx = rx + i % 4 * 90.7f;
-            float sy = y + 104 + i / 4 * 50;
+            float sx = rx + i % 6 * 60.4f;
+            float sy = y + 104 + i / 6 * 50;
             if (!typed.containsKey("s:" + who + id)) {
                 typed.put("s:" + who + id, p.get(id).getAsString());
             }
-            field(g, "s:" + who + id, stats.get(i)[1], "0", sx, sy, 87.7f, true, 7);
-            button(g, "Set", sx, sy + 28, 87.7f, 14, PLAIN, true, () -> ask("devstat", who, id, number("s:" + who + id), 0, 0));
+            field(g, "s:" + who + id, stats.get(i)[1], "0", sx, sy, 58, true, 7);
+            button(g, "Set", sx, sy + 28, 58, 14, PLAIN, true, () -> ask("devstat", who, id, number("s:" + who + id), 0, 0));
         }
         field(g, "money", "Money", "0", rx, y + 208, 70, true, 9);
         button(g, "Give", rx + 73, y + 216.6f, 36, 17, GO, number("money") > 0, () -> ask("devmoney", who, "", number("money"), 0, 0));

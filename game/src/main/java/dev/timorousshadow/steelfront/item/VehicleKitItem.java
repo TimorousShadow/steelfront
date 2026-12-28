@@ -63,6 +63,9 @@ public class VehicleKitItem extends Item {
             return InteractionResult.FAIL;
         }
         level.addFreshEntity(vehicle);
+        if (context.getPlayer() != null) {
+            dev.timorousshadow.steelfront.vehicle.Care.claim(vehicle, context.getPlayer());
+        }
         if (context.getPlayer() == null || !context.getPlayer().getAbilities().instabuild) {
             context.getItemInHand().shrink(1);
         }
@@ -93,6 +96,7 @@ public class VehicleKitItem extends Item {
             return net.minecraft.world.InteractionResultHolder.fail(stack);
         }
         level.addFreshEntity(vehicle);
+        dev.timorousshadow.steelfront.vehicle.Care.claim(vehicle, player);
         if (!player.getAbilities().instabuild) {
             stack.shrink(1);
         }

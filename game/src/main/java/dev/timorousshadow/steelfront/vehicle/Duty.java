@@ -82,6 +82,9 @@ public final class Duty {
     private static void follow(VehicleEntity v, ServerLevel level) {
     }
 
+    public static void tow(VehicleEntity v) {
+    }
+
     public static void release(VehicleEntity v, VehicleEntity trailer) {
     }
 

@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.9.3, 28 December 2026
+
+- Monsters are back, at night and in dark places. The carrier stays safe.
+- The wiki inside the game has the new text about pictures in the chat.
+- Vehicle care: locks, keys, plates, horns, paint patterns, tyre wear, clean fuel, a tow rope, a garage lift, a car wash and insurance.
+- Building: blast doors, sliding gates, keycard doors, lifts, prefab kits, furniture, curtains, neon signs and faction flags.
+- Smart base: inventory terminal, low stock alerts, motion sensors, speakers, firewall units, decoy servers, a remote control and a base tablet.
+- Factions: tax, salaries, join requests, a recruitment list, elections, messages, a calendar, player news and a weekly goal.
+- Economy: cash machines and banknotes, buy orders, a credit score and a free daily lottery ticket.
+- Four new jobs: farmer, fisher, mechanic and driver. Existing job levels stay the same.
+- Friends list, backpack and chest sorting, and a statistics command.
+- Staff can manage every faction with `/fadmin`. Every change is written to the staff log.
+
 ## 0.9.2, 28 December 2026
 
 - Pictures, GIFs and short videos from GIPHY, Tenor, KLIPY, Discord and Imgur links play in the chat. They come through the Steelfront server, so those sites don't see your internet address.

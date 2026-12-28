@@ -47,7 +47,7 @@ public class Progress extends SavedData {
         public String name = "";
         public final int[] xp = new int[Job.values().length];
         public int season;
-        public double air;
+        public double air, road;
     }
 
     public static final long SEASON = 30 * Bank.DAY;
@@ -111,6 +111,22 @@ public class Progress extends SavedData {
 
     @SubscribeEvent(priority = EventPriority.LOWEST)
     public static void dug(BlockEvent.BreakEvent event) {
+    }
+
+    public static boolean ripe(net.minecraft.world.level.block.state.BlockState state) {
+        return false;
+    }
+
+    @SubscribeEvent(priority = EventPriority.LOWEST)
+    public static void harvest(BlockEvent.BreakEvent event) {
+    }
+
+    @SubscribeEvent(priority = EventPriority.LOWEST)
+    public static void fished(net.minecraftforge.event.entity.player.ItemFishedEvent event) {
+    }
+
+    public static boolean repaired(ServerPlayer player) {
+        return false;
     }
 
     @SubscribeEvent

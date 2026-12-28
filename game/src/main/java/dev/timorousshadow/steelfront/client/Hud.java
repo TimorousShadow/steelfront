@@ -327,9 +327,13 @@ public final class Hud {
         boolean flash = Util.getMillis() / 350 % 2 == 0;
         String[][] lamps = vehicle.spec.flight != null ? airLamps(vehicle) : vehicle.spec.boat || vehicle.spec.rail ? new String[][]{{"engine", "Engine"}, {"fuel_tank", "Tank"}} : !vehicle.spec.armed() ? new String[][]{{"engine", "Engine"}, {"fuel_tank", "Tank"}, {"left_track", vehicle.spec.wheeled ? "L wheels" : "L track"}, {"right_track", vehicle.spec.wheeled ? "R wheels" : "R track"}} : new String[][]{{"left_track", "L track"}, {"right_track", "R track"}, {"gun", "Gun"}, {"turret_ring", "Turret"}, {"ammo_rack", "Ammo"}};
         float ly = y + 7;
+        if (vehicle.spec.wheeled) {
+            lamps = java.util.Arrays.copyOf(lamps, lamps.length + 1);
+            lamps[lamps.length - 1] = new String[]{"tread", "Tyres"};
+        }
         float step = Math.min(14.4f, 72f / lamps.length);
         for (String[] lamp : lamps) {
-            float c = vehicle.condition(lamp[0]);
+            float c = lamp[0].equals("tread") ? Math.min(1, 0.05f + vehicle.tread() * 2) : vehicle.condition(lamp[0]);
             boolean lit = c < 0.7f && (c > 0 || flash);
             Draw.rect(g, x + 134, ly, 63, step - 1.8f, Draw.fade(lit ? c <= 0 ? 0xFF5A1712 : 0xFF4B3A12 : 0xFF23242C, glass()));
             Draw.diamond(g, x + 141, ly + step / 2 - 0.9f, 2.6f, Theme.lamp(c));

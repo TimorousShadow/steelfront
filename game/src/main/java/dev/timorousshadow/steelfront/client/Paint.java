@@ -69,6 +69,16 @@ final class Paint {
         }
     }
 
+    private static boolean dark(int pattern, int x, int y) {
+        return switch (pattern) {
+            case 1 -> Math.floorMod(x + y, 16) < 6;
+            case 2 -> Math.sin(x * 0.31 + Math.sin(y * 0.23) * 2.1) + Math.sin(y * 0.37 + Math.sin(x * 0.17) * 1.8) > 0.35;
+            case 3 -> (x / 6 + y / 6) % 2 == 0;
+            case 4 -> Math.floorMod(y, 20) < 5;
+            default -> false;
+        };
+    }
+
     private static float light(int c) {
         return ((c & 255) + (c >> 8 & 255) + (c >> 16 & 255)) / 3f;
     }
@@ -97,7 +107,7 @@ final class Paint {
                     off = Math.max(off, Math.abs((c >> s & 255) / at - (base >> s & 255) / mean));
                 }
                 if (off < 0.09f) {
-                    float shade = 0.82f * at / mean;
+                    float shade = (dark(rgb >> 24 & 7, x, y) ? 0.5f : 0.82f) * at / mean;
                     int r = Math.min(255, Math.round((12 + (rgb >> 16 & 255) * 0.95f) * shade));
                     int g = Math.min(255, Math.round((12 + (rgb >> 8 & 255) * 0.95f) * shade));
                     int b = Math.min(255, Math.round((12 + (rgb & 255) * 0.95f) * shade));

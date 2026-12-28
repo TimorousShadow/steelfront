@@ -4,7 +4,11 @@ public enum Job {
     MINER("Miner", "Mine ores", "chance of double ore", "minecraft:iron_pickaxe", 1),
     ENGINEER("Engineer", "Make things in a fabricator", "chance to get a part back", "fabricator", 0.4f),
     PILOT("Pilot", "Fly an aircraft", "less aircraft fuel used", "minecraft:elytra", 1),
-    MEDIC("Medic", "Treat other players", "extra healing for others", "first_aid_kit", 4);
+    MEDIC("Medic", "Treat other players", "extra healing for others", "first_aid_kit", 4),
+    FARMER("Farmer", "Harvest ripe crops", "chance of a double harvest", "minecraft:wheat", 1),
+    FISHER("Fisher", "Catch things with a rod", "chance of a second catch", "minecraft:fishing_rod", 1),
+    MECHANIC("Mechanic", "Repair vehicles with kits", "chance to keep the kit", "repair_kit", 1),
+    DRIVER("Driver", "Drive ground vehicles", "less ground fuel used", "jerrycan", 0.6f);
 
     public static final int TOP = 25;
     public final String label, how, perk, icon;

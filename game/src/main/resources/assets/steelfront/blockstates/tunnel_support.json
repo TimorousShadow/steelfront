@@ -1,0 +1,1 @@
+{"variants": {"facing=north": {"model": "steelfront:block/tunnel_support", "y": 0}, "facing=east": {"model": "steelfront:block/tunnel_support", "y": 90}, "facing=south": {"model": "steelfront:block/tunnel_support", "y": 180}, "facing=west": {"model": "steelfront:block/tunnel_support", "y": 270}}}

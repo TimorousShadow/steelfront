@@ -1055,6 +1055,78 @@
   }
  },
  {
+  "result": "remote_control",
+  "count": 1,
+  "category": "Tools",
+  "ingredients": {
+   "circuit_board": 1,
+   "lead_battery": 1,
+   "steel_plate": 1
+  }
+ },
+ {
+  "result": "base_tablet",
+  "count": 1,
+  "category": "Tools",
+  "ingredients": {
+   "display_panel": 1,
+   "circuit_board": 2,
+   "lead_battery": 1
+  }
+ },
+ {
+  "result": "tow_rope",
+  "count": 1,
+  "category": "Field gear",
+  "ingredients": {
+   "minecraft:string": 8,
+   "steel_rod": 2
+  }
+ },
+ {
+  "result": "clean_fuel",
+  "count": 2,
+  "category": "Field gear",
+  "ingredients": {
+   "jerrycan": 2,
+   "filter": 1
+  }
+ },
+ {
+  "result": "prefab_wall",
+  "count": 1,
+  "category": "Machines",
+  "ingredients": {
+   "reinforced_concrete": 20
+  }
+ },
+ {
+  "result": "road_kit",
+  "count": 1,
+  "category": "Machines",
+  "ingredients": {
+   "panel_grey": 36,
+   "panel_yellow": 4
+  }
+ },
+ {
+  "result": "bridge_kit",
+  "count": 1,
+  "category": "Machines",
+  "ingredients": {
+   "reinforced_concrete": 36,
+   "panel_yellow": 24
+  }
+ },
+ {
+  "result": "scaffold_kit",
+  "count": 1,
+  "category": "Machines",
+  "ingredients": {
+   "minecraft:scaffolding": 8
+  }
+ },
+ {
   "result": "weather_balloon",
   "count": 2,
   "category": "Field gear",
@@ -4052,6 +4124,431 @@
    "steel_plate": 2,
    "electronics": 1,
    "minecraft:yellow_dye": 1
+  }
+ },
+ {
+  "result": "garage_lift",
+  "count": 1,
+  "category": "Machines",
+  "ingredients": {
+   "machine_frame": 1,
+   "hydraulic_cylinder": 2,
+   "steel_plate": 6
+  }
+ },
+ {
+  "result": "car_wash",
+  "count": 1,
+  "category": "Machines",
+  "ingredients": {
+   "machine_frame": 1,
+   "steel_pipe": 4,
+   "valve": 2,
+   "rubber_pad": 4
+  }
+ },
+ {
+  "result": "cash_machine",
+  "count": 1,
+  "category": "Machines",
+  "ingredients": {
+   "display_panel": 1,
+   "circuit_board": 2,
+   "steel_plate": 4
+  }
+ },
+ {
+  "result": "inventory_terminal",
+  "count": 1,
+  "category": "Machines",
+  "ingredients": {
+   "display_panel": 1,
+   "circuit_board": 2,
+   "steel_plate": 2
+  }
+ },
+ {
+  "result": "motion_sensor",
+  "count": 2,
+  "category": "Machines",
+  "ingredients": {
+   "optics": 1,
+   "circuit_board": 1,
+   "minecraft:redstone": 1
+  }
+ },
+ {
+  "result": "speaker",
+  "count": 1,
+  "category": "Machines",
+  "ingredients": {
+   "steel_plate": 1,
+   "copper_wire": 4,
+   "circuit_board": 1
+  }
+ },
+ {
+  "result": "firewall_unit",
+  "count": 1,
+  "category": "Machines",
+  "ingredients": {
+   "control_unit": 1,
+   "circuit_board": 2,
+   "steel_plate": 2
+  }
+ },
+ {
+  "result": "decoy_server",
+  "count": 1,
+  "category": "Machines",
+  "ingredients": {
+   "steel_plate": 3,
+   "circuit_board": 1,
+   "copper_wire": 2
+  }
+ },
+ {
+  "result": "blast_door",
+  "count": 2,
+  "category": "Machines",
+  "ingredients": {
+   "steel_plate": 8,
+   "tungsten_plate": 1,
+   "hydraulic_cylinder": 1
+  }
+ },
+ {
+  "result": "sliding_gate",
+  "count": 4,
+  "category": "Machines",
+  "ingredients": {
+   "steel_plate": 4,
+   "steel_gear": 1
+  }
+ },
+ {
+  "result": "keycard_door",
+  "count": 2,
+  "category": "Machines",
+  "ingredients": {
+   "steel_plate": 4,
+   "circuit_board": 1
+  }
+ },
+ {
+  "result": "lift_platform",
+  "count": 1,
+  "category": "Machines",
+  "ingredients": {
+   "steel_plate": 4,
+   "electric_motor": 1,
+   "steel_gear": 2
+  }
+ },
+ {
+  "result": "vehicle_lift",
+  "count": 1,
+  "category": "Machines",
+  "ingredients": {
+   "steel_plate": 12,
+   "hydraulic_cylinder": 2,
+   "electric_motor": 1
+  }
+ },
+ {
+  "result": "tunnel_support",
+  "count": 2,
+  "category": "Machines",
+  "ingredients": {
+   "minecraft:oak_planks": 4,
+   "steel_plate": 1
+  }
+ },
+ {
+  "result": "steel_beam",
+  "count": 4,
+  "category": "Machines",
+  "ingredients": {
+   "steel_plate": 4
+  }
+ },
+ {
+  "result": "corrugated_roof",
+  "count": 8,
+  "category": "Machines",
+  "ingredients": {
+   "steel_plate": 3
+  }
+ },
+ {
+  "result": "filing_cabinet",
+  "count": 1,
+  "category": "Machines",
+  "ingredients": {
+   "steel_plate": 3
+  }
+ },
+ {
+  "result": "desk_lamp",
+  "count": 2,
+  "category": "Machines",
+  "ingredients": {
+   "steel_plate": 1,
+   "minecraft:glowstone_dust": 2
+  }
+ },
+ {
+  "result": "whiteboard",
+  "count": 1,
+  "category": "Machines",
+  "ingredients": {
+   "aluminium_plate": 2,
+   "minecraft:white_dye": 1
+  }
+ },
+ {
+  "result": "kitchen_sink",
+  "count": 1,
+  "category": "Machines",
+  "ingredients": {
+   "steel_plate": 2,
+   "steel_pipe": 1,
+   "valve": 1
+  }
+ },
+ {
+  "result": "kitchen_cupboard",
+  "count": 1,
+  "category": "Machines",
+  "ingredients": {
+   "minecraft:oak_planks": 6
+  }
+ },
+ {
+  "result": "kitchen_table",
+  "count": 1,
+  "category": "Machines",
+  "ingredients": {
+   "minecraft:oak_planks": 4,
+   "steel_plate": 1
+  }
+ },
+ {
+  "result": "toilet",
+  "count": 1,
+  "category": "Machines",
+  "ingredients": {
+   "minecraft:quartz": 3,
+   "steel_pipe": 1
+  }
+ },
+ {
+  "result": "bathtub",
+  "count": 1,
+  "category": "Machines",
+  "ingredients": {
+   "minecraft:quartz": 4,
+   "steel_pipe": 1,
+   "valve": 1
+  }
+ },
+ {
+  "result": "wash_basin",
+  "count": 1,
+  "category": "Machines",
+  "ingredients": {
+   "minecraft:quartz": 2,
+   "steel_pipe": 1,
+   "valve": 1
+  }
+ },
+ {
+  "result": "bunk_bed",
+  "count": 1,
+  "category": "Machines",
+  "ingredients": {
+   "steel_plate": 3,
+   "minecraft:white_wool": 6
+  }
+ },
+ {
+  "result": "barbed_fence",
+  "count": 4,
+  "category": "Machines",
+  "ingredients": {
+   "steel_plate": 2,
+   "minecraft:iron_bars": 4
+  }
+ },
+ {
+  "result": "road_barrier",
+  "count": 4,
+  "category": "Machines",
+  "ingredients": {
+   "reinforced_concrete": 4
+  }
+ },
+ {
+  "result": "neon_sign",
+  "count": 1,
+  "category": "Machines",
+  "ingredients": {
+   "minecraft:glass": 2,
+   "copper_wire": 2,
+   "minecraft:glowstone_dust": 1
+  }
+ },
+ {
+  "result": "flagpole",
+  "count": 1,
+  "category": "Machines",
+  "ingredients": {
+   "steel_rod": 3,
+   "minecraft:white_wool": 1
+  }
+ },
+ {
+  "result": "curtain_white",
+  "count": 4,
+  "category": "Machines",
+  "ingredients": {
+   "minecraft:white_wool": 2,
+   "steel_rod": 1
+  }
+ },
+ {
+  "result": "curtain_orange",
+  "count": 4,
+  "category": "Machines",
+  "ingredients": {
+   "minecraft:orange_wool": 2,
+   "steel_rod": 1
+  }
+ },
+ {
+  "result": "curtain_magenta",
+  "count": 4,
+  "category": "Machines",
+  "ingredients": {
+   "minecraft:magenta_wool": 2,
+   "steel_rod": 1
+  }
+ },
+ {
+  "result": "curtain_light_blue",
+  "count": 4,
+  "category": "Machines",
+  "ingredients": {
+   "minecraft:light_blue_wool": 2,
+   "steel_rod": 1
+  }
+ },
+ {
+  "result": "curtain_yellow",
+  "count": 4,
+  "category": "Machines",
+  "ingredients": {
+   "minecraft:yellow_wool": 2,
+   "steel_rod": 1
+  }
+ },
+ {
+  "result": "curtain_lime",
+  "count": 4,
+  "category": "Machines",
+  "ingredients": {
+   "minecraft:lime_wool": 2,
+   "steel_rod": 1
+  }
+ },
+ {
+  "result": "curtain_pink",
+  "count": 4,
+  "category": "Machines",
+  "ingredients": {
+   "minecraft:pink_wool": 2,
+   "steel_rod": 1
+  }
+ },
+ {
+  "result": "curtain_gray",
+  "count": 4,
+  "category": "Machines",
+  "ingredients": {
+   "minecraft:gray_wool": 2,
+   "steel_rod": 1
+  }
+ },
+ {
+  "result": "curtain_light_gray",
+  "count": 4,
+  "category": "Machines",
+  "ingredients": {
+   "minecraft:light_gray_wool": 2,
+   "steel_rod": 1
+  }
+ },
+ {
+  "result": "curtain_cyan",
+  "count": 4,
+  "category": "Machines",
+  "ingredients": {
+   "minecraft:cyan_wool": 2,
+   "steel_rod": 1
+  }
+ },
+ {
+  "result": "curtain_purple",
+  "count": 4,
+  "category": "Machines",
+  "ingredients": {
+   "minecraft:purple_wool": 2,
+   "steel_rod": 1
+  }
+ },
+ {
+  "result": "curtain_blue",
+  "count": 4,
+  "category": "Machines",
+  "ingredients": {
+   "minecraft:blue_wool": 2,
+   "steel_rod": 1
+  }
+ },
+ {
+  "result": "curtain_brown",
+  "count": 4,
+  "category": "Machines",
+  "ingredients": {
+   "minecraft:brown_wool": 2,
+   "steel_rod": 1
+  }
+ },
+ {
+  "result": "curtain_green",
+  "count": 4,
+  "category": "Machines",
+  "ingredients": {
+   "minecraft:green_wool": 2,
+   "steel_rod": 1
+  }
+ },
+ {
+  "result": "curtain_red",
+  "count": 4,
+  "category": "Machines",
+  "ingredients": {
+   "minecraft:red_wool": 2,
+   "steel_rod": 1
+  }
+ },
+ {
+  "result": "curtain_black",
+  "count": 4,
+  "category": "Machines",
+  "ingredients": {
+   "minecraft:black_wool": 2,
+   "steel_rod": 1
   }
  },
  {

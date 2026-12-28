@@ -1397,5 +1397,27 @@
   "kind": "WORKS",
   "buffer": 20000,
   "use": 10
+ },
+ "garage_lift": {
+  "name": "Garage lift",
+  "info": "Repair kits work twice as well on vehicles within 4 blocks. Each repair uses 500 FE.",
+  "kind": "WORKS",
+  "buffer": 20000
+ },
+ "car_wash": {
+  "name": "Car wash",
+  "info": "Washes fallout off vehicles within 4 blocks. Needs water and power.",
+  "kind": "WORKS",
+  "buffer": 8000,
+  "use": 10,
+  "tanks": [
+   {
+    "capacity": 8000,
+    "fluids": [
+     "water"
+    ],
+    "out": false
+   }
+  ]
  }
 }

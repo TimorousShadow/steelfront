@@ -59,20 +59,21 @@ public class ProgressScreen extends PaperScreen {
         Theme.header(g, "You level up by doing the work", "Every level pays money", x + 18, y + 66, 434);
         int[] xp = data.getIntArray("Xp");
         for (Job job : Job.values()) {
-            float ry = y + 84 + job.ordinal() * 48;
+            float jx = x + 18 + job.ordinal() % 2 * 219;
+            float ry = y + 84 + job.ordinal() / 2 * 50;
             int have = xp[job.ordinal()];
             int level = Job.level(have);
-            Theme.box(g, x + 18, ry, 434, 44, Theme.BOX);
-            Theme.box(g, x + 25, ry + 6, 32, 32, Theme.WELL);
-            Draw.item(g, new ItemStack(Blueprint.resolve(job.icon)), x + 30, ry + 11, 22);
-            Draw.text(g, Face.PIXEL, job.label, x + 67, ry + 7, 8.4f, Theme.WHITE);
-            Draw.text(g, Face.TEXT, job.how, x + 67, ry + 20, 6.8f, Theme.MUTED);
+            Theme.box(g, jx, ry, 215, 46, Theme.BOX);
+            Theme.box(g, jx + 7, ry + 7, 32, 32, Theme.WELL);
+            Draw.item(g, new ItemStack(Blueprint.resolve(job.icon)), jx + 12, ry + 12, 22);
+            Draw.text(g, Face.PIXEL, job.label, jx + 47, ry + 6, 7.6f, Theme.WHITE);
+            Draw.text(g, Face.TEXT, job.how, jx + 47, ry + 17, 6.2f, Theme.MUTED);
             String perk = trim(job == Job.MEDIC ? level * job.per / 20 : level * job.per) + (job == Job.MEDIC ? " " : "% ") + job.perk;
-            Draw.right(g, Face.TEXT, perk, x + 444, ry + 20, 6.8f, level > 0 ? Theme.GREEN : Theme.MUTED);
-            Draw.right(g, Face.PIXEL, "Level " + level, x + 444, ry + 7, 8.4f, Theme.YELLOW);
+            Draw.text(g, Face.TEXT, perk, jx + 47, ry + 26, 6.2f, level > 0 ? Theme.GREEN : Theme.MUTED);
+            Draw.right(g, Face.PIXEL, "Level " + level, jx + 208, ry + 6, 7.6f, Theme.YELLOW);
             boolean top = level >= Job.TOP;
-            bar(g, x + 67, ry + 33, 310, top ? 1 : (float) Job.past(have) / Job.need(level));
-            Draw.right(g, Face.TEXT, top ? "Highest level" : Job.past(have) + " of " + Job.need(level), x + 444, ry + 32, 6.4f, Theme.MUTED);
+            bar(g, jx + 47, ry + 37, 104, top ? 1 : (float) Job.past(have) / Job.need(level));
+            Draw.right(g, Face.TEXT, top ? "Highest level" : Job.past(have) + " of " + Job.need(level), jx + 208, ry + 36, 5.8f, Theme.MUTED);
         }
     }
 

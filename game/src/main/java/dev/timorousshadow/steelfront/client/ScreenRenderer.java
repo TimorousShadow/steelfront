@@ -39,10 +39,49 @@ public class ScreenRenderer<T extends BlockEntity> implements BlockEntityRendere
         stack.translate(-units / 2, -high / 2, 0);
     }
 
+    private void flag(ScreenEntity screen, PoseStack stack, MultiBufferSource buffers) {
+        stack.translate(0.5, 1.95, 0.5);
+        stack.mulPose(Axis.YP.rotationDegrees(-screen.getBlockState().getValue(DecorBlock.FACING).toYRot()));
+        stack.translate(0.07, 0, 0);
+        stack.scale(1 / 48f, -1 / 48f, 1 / 48f);
+        float time = (System.currentTimeMillis() % 100000) / 260f;
+        VertexConsumer out = buffers.getBuffer(RenderType.textBackground());
+        for (int side = 0; side < 2; side++) {
+            Matrix4f m = stack.last().pose();
+            for (int i = 0; i < 12; i++) {
+                float wave = (float) Math.sin(time - i * 0.6f) * i * 0.35f;
+                float shade = 0.86f + 0.14f * (float) Math.cos(time - i * 0.6f);
+                int r = (int) ((screen.tint >> 16 & 255) * shade), g = (int) ((screen.tint >> 8 & 255) * shade), b = (int) ((screen.tint & 255) * shade);
+                DisplayRenderer.quad(out, m, side == 0 ? i * 4 : -i * 4 - 4, 0, 4.02f, 30, side == 0 ? wave : -wave, 0xFF000000 | r << 16 | g << 8 | b);
+            }
+            stack.mulPose(Axis.YP.rotationDegrees(180));
+        }
+        String tag = screen.text[0];
+        if (!tag.isEmpty()) {
+            float size = Math.min(1.6f, 36f / Math.max(1, font.width(tag)));
+            stack.translate(0, 0, 4.4);
+            text(tag, 24 - font.width(tag) * size / 2, 15 - 4 * size, size, 0xFFFFFFFF, stack, buffers);
+            stack.translate(0, 0, -8.8);
+            stack.mulPose(Axis.YP.rotationDegrees(180));
+            text(tag, -24 - font.width(tag) * size / 2, 15 - 4 * size, size, 0xFFFFFFFF, stack, buffers);
+        }
+    }
+
     @Override
     public void render(T be, float partial, PoseStack stack, MultiBufferSource buffers, int light, int overlay) {
         stack.pushPose();
-        if (be instanceof ScreenEntity screen) {
+        if (be instanceof ScreenEntity screen && screen.getBlockState().getBlock() instanceof dev.timorousshadow.steelfront.build.SignBlock sign) {
+            if (sign.flag) {
+                flag(screen, stack, buffers);
+            } else {
+                face(be, stack, 0, -0.36f, 1, 84, 72);
+                for (int i = 0; i < ScreenEntity.LINES; i++) {
+                    String line = screen.text[i];
+                    float size = Math.min(1.5f, 80f / Math.max(1, font.width(line)));
+                    text(line, 42 - font.width(line) * size / 2, 10 + i * 17 - 4 * size, size, 0xFF000000 | screen.tint, stack, buffers);
+                }
+            }
+        } else if (be instanceof ScreenEntity screen) {
             face(be, stack, 0, -0.37f, 14 / 16f, 84, 72);
             Matrix4f m = stack.last().pose();
             VertexConsumer out = buffers.getBuffer(RenderType.textBackground());

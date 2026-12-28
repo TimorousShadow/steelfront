@@ -584,5 +584,19 @@
    "buy": 5200,
    "sell": 0
   }
+ ],
+ "Scrapyard": [
+  {
+   "item": "steelfront:used_wheel",
+   "count": 1,
+   "buy": 90,
+   "sell": 0
+  },
+  {
+   "item": "steelfront:used_parts",
+   "count": 1,
+   "buy": 120,
+   "sell": 0
+  }
  ]
 }

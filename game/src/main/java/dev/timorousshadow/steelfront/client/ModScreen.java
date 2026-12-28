@@ -14,7 +14,7 @@ import net.minecraft.client.gui.GuiGraphics;
 
 public class ModScreen extends DeskScreen {
     private String who = "";
-    private String sure = "";
+    private String sure = "", band = "", mate = "";
     private int asked;
 
     public ModScreen() {
@@ -25,6 +25,8 @@ public class ModScreen extends DeskScreen {
         ModScreen screen = new ModScreen();
         screen.tab = tab;
         screen.who = net.minecraft.client.Minecraft.getInstance().getUser().getName();
+        screen.band = "KST";
+        screen.mate = "Juniper";
         return screen;
     }
 
@@ -222,27 +224,100 @@ public class ModScreen extends DeskScreen {
         ledger(g, "ledger", x + 218, y + 52, 302, 11, false);
     }
 
+    private void order(String text) {
+        minecraft.player.connection.sendCommand("fadmin " + band + " " + text);
+        ask("modlook", "", "", 0, 0, 0);
+    }
+
+    private void twice(GuiGraphics g, String name, String text, float bx, float by, float bw, boolean on) {
+        boolean ready = sure.equals(band + text);
+        button(g, ready ? "Click again" : name, bx, by, bw, 18, STOP, on, () -> {
+            if (ready) {
+                sure = "";
+                order(text);
+            } else {
+                sure = band + text;
+            }
+        });
+    }
+
     private void factions(GuiGraphics g) {
         JsonArray all = rows("factions");
-        Theme.divider(g, "Factions", String.valueOf(all.size()), x + 20, y + 34, 500);
-        int at = from("factions", all.size(), 9);
-        if (all.isEmpty()) {
-            Draw.text(g, Face.TEXT, "No factions yet", x + 22, y + 58, 7.4f, Theme.MUTED);
-        }
-        for (int i = at; i < Math.min(all.size(), at + 9); i++) {
-            JsonObject f = all.get(i).getAsJsonObject();
-            float ry = y + 52 + (i - at) * 25;
-            int colour = 0xFF000000 | f.get("colour").getAsInt();
-            well(g, x + 20, ry, 495, 22);
-            Theme.label(g, f.get("tag").getAsString(), x + 26, ry + 6, 40, Draw.mix(colour, 0xFF000000, 0.2f), Theme.WHITE);
-            Draw.text(g, Face.BOLD, Draw.clip(Face.BOLD, f.get("name").getAsString(), 7.8f, 130), x + 74, ry + 11 - Draw.half(Face.BOLD, 7.8f), 7.8f, Theme.WHITE);
-            String[] facts = {"Leader " + f.get("leader").getAsString(), f.get("online").getAsInt() + " of " + f.get("members").getAsInt() + " online", f.get("land").getAsInt() + " chunks", "Power " + Math.round(f.get("power").getAsDouble())};
-            float[] cols = {214, 324, 398, 456};
-            for (int c = 0; c < 4; c++) {
-                Draw.text(g, Face.TEXT, Draw.clip(Face.TEXT, facts[c], 6.6f, c == 0 ? 104 : 70), x + cols[c], ry + 11 - Draw.half(Face.TEXT, 6.6f), 6.6f, 0xFFB9B8C4);
+        Theme.divider(g, "Factions", String.valueOf(all.size()), x + 20, y + 34, 155);
+        int at = from("factions", all.size(), 13);
+        JsonObject f = null;
+        for (int i = 0; i < all.size(); i++) {
+            JsonObject o = all.get(i).getAsJsonObject();
+            String tag = o.get("tag").getAsString();
+            f = tag.equals(band) ? o : f;
+            if (i < at || i >= at + 13) {
+                continue;
             }
+            float ry = y + 50 + (i - at) * 18;
+            Draw.rect(g, x + 20, ry, 155, 16, tag.equals(band) ? CALM : over(x + 20, ry, 155, 16) ? 0xFF2C2D36 : 0xFF1B1C22);
+            Theme.label(g, tag, x + 24, ry + 3, 34, Draw.mix(0xFF000000 | o.get("colour").getAsInt(), 0xFF000000, 0.2f), Theme.WHITE);
+            Draw.text(g, Face.BOLD, Draw.clip(Face.BOLD, o.get("name").getAsString(), 7.2f, 94), x + 64, ry + 8 - Draw.half(Face.BOLD, 7.2f), 7.2f, Theme.WHITE);
+            Draw.disc(g, x + 168, ry + 8, 2.4f, o.get("online").getAsInt() > 0 ? 0xFF1EDC6E : 0xFF565564);
+            area(x + 20, ry, 155, 16, () -> {
+                band = tag;
+                mate = "";
+                sure = "";
+                click(1);
+            });
         }
-        rail(g, x + 518, y + 52, 222, at, all.size(), 9);
+        rail(g, x + 178, y + 50, 232, at, all.size(), 13);
+        float rx = x + 196;
+        if (f == null) {
+            Draw.text(g, Face.TEXT, all.isEmpty() ? "No factions yet" : "Choose a faction on the left", rx, y + 40, 7.4f, Theme.MUTED);
+            return;
+        }
+        boolean high = whole("level") >= 3;
+        boolean free = f.get("boundless").getAsBoolean();
+        Draw.text(g, Face.BOLD, f.get("name").getAsString(), rx, y + 34, 13, Theme.WHITE);
+        tile(g, "LEADER", f.get("leader").getAsString().isEmpty() ? "None" : f.get("leader").getAsString(), Theme.WHITE, rx, y + 54, 78);
+        tile(g, "ONLINE", f.get("online").getAsInt() + " of " + f.get("members").getAsInt(), Theme.WHITE, rx + 81, y + 54, 78);
+        tile(g, "LAND", f.get("land").getAsInt() + (free ? ", no limit" : ""), Theme.WHITE, rx + 162, y + 54, 78);
+        tile(g, "POWER", Math.round(f.get("power").getAsDouble()) + " of " + Math.round(f.get("limit").getAsDouble()), Theme.WHITE, rx + 243, y + 54, 78);
+        JsonArray people = f.getAsJsonArray("people");
+        Theme.divider(g, "Members", String.valueOf(people.size()), rx, y + 98, 155);
+        boolean known = false;
+        for (int i = 0; i < Math.min(5, people.size()); i++) {
+            JsonObject m = people.get(i).getAsJsonObject();
+            String name = m.get("name").getAsString();
+            float ry = y + 114 + i * 17;
+            known |= name.equals(mate);
+            Draw.rect(g, rx, ry, 155, 15, name.equals(mate) ? CALM : over(rx, ry, 155, 15) ? 0xFF2C2D36 : 0xFF1B1C22);
+            Draw.text(g, Face.BOLD, Draw.clip(Face.BOLD, name, 7, 92), rx + 6, ry + 7.5f - Draw.half(Face.BOLD, 7), 7, Theme.WHITE);
+            Draw.right(g, Face.TEXT, Theme.label(m.get("role").getAsString().toLowerCase(Locale.ROOT)), rx + 149, ry + 7.5f - Draw.half(Face.TEXT, 6.4f), 6.4f, 0xFFB9B8C4);
+            area(rx, ry, 155, 15, () -> {
+                mate = name;
+                click(1);
+            });
+        }
+        field(g, "band", "Player, name, tag or number", "Type here", rx + 166, y + 96, 155, false, 24);
+        String typed = words("band");
+        boolean some = high && !typed.isEmpty();
+        boolean one = some && typed.matches("[A-Za-z0-9_]+");
+        button(g, "Add player", rx + 166, y + 128, 75, 18, GO, one, () -> order("add " + typed));
+        button(g, "Rename", rx + 246, y + 128, 75, 18, CALM, some, () -> order("rename " + typed));
+        button(g, "Set tag", rx + 166, y + 150, 75, 18, CALM, one, () -> {
+            order("tag " + typed);
+            band = typed.toUpperCase(Locale.ROOT);
+        });
+        button(g, "Set power", rx + 246, y + 150, 75, 18, CALM, some && typed.matches("[0-9]{1,4}"), () -> order("power " + typed));
+        button(g, "Make enemy", rx + 166, y + 172, 75, 18, 0xFFB07A18, one, () -> order("relation " + typed + " enemy"));
+        button(g, "Make ally", rx + 246, y + 172, 75, 18, 0xFFB07A18, one, () -> order("relation " + typed + " ally"));
+        boolean picked = high && known;
+        button(g, "Make leader", rx, y + 206, 75, 18, CALM, picked, () -> order("leader " + mate));
+        twice(g, "Remove", "kick " + mate, rx + 80, y + 206, 75, picked);
+        button(g, "Officer", rx + 166, y + 206, 75, 18, PLAIN, picked, () -> order("role " + mate + " officer"));
+        button(g, "Member", rx + 246, y + 206, 75, 18, PLAIN, picked, () -> order("role " + mate + " member"));
+        button(g, "Go there", rx, y + 234, 75, 18, CALM, high, () -> order("home"));
+        button(g, "Claim here", rx + 80, y + 234, 75, 18, GO, high, () -> order("claim"));
+        button(g, "Unclaim here", rx + 166, y + 234, 75, 18, 0xFFB07A18, high, () -> order("unclaim"));
+        button(g, free ? "Limit land" : "No land limit", rx + 246, y + 234, 75, 18, PLAIN, high, () -> order("landlimit " + free));
+        twice(g, "Free all land", "unclaimall confirm", rx, y + 262, 155, high);
+        twice(g, "Delete faction", "delete confirm", rx + 166, y + 262, 155, high);
     }
 
     private void log(GuiGraphics g) {

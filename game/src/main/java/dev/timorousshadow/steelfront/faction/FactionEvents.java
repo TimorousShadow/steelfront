@@ -73,6 +73,7 @@ public final class FactionEvents {
     @SubscribeEvent
     public static void commands(RegisterCommandsEvent event) {
         FactionCommands.register(event.getDispatcher());
+        FactionAdmin.register(event.getDispatcher());
     }
 
     @SubscribeEvent

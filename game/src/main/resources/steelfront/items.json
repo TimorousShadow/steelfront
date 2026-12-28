@@ -425,6 +425,31 @@
   "info": "Hides a limp for 1 minute.",
   "stack": 16
  },
+ "remote_control": {
+  "name": "Remote control",
+  "info": "Use it on a machine to link it. Then use it anywhere nearby to switch the machine on or off.",
+  "stack": 1
+ },
+ "base_tablet": {
+  "name": "Base tablet",
+  "info": "Use it on a computer to link it. Then use it to read your power, machines and reactor heat.",
+  "stack": 1
+ },
+ "banknote_10": {
+  "name": "$10 banknote",
+  "info": "Pay it in at a cash machine, or trade it with other players. It can be lost or stolen.",
+  "stack": 64
+ },
+ "banknote_100": {
+  "name": "$100 banknote",
+  "info": "Pay it in at a cash machine, or trade it with other players. It can be lost or stolen.",
+  "stack": 64
+ },
+ "banknote_1000": {
+  "name": "$1000 banknote",
+  "info": "Pay it in at a cash machine, or trade it with other players. It can be lost or stolen.",
+  "stack": 64
+ },
  "delivery_drone": {
   "name": "Delivery drone",
   "info": "Use it on a delivery pad to link it. Then use it on a chest under open sky to send up to 9 stacks.",
@@ -444,6 +469,46 @@
   "name": "Flight recorder",
   "info": "Use it on an aircraft to fit it. After a crash it shows what happened.",
   "stack": 1
+ },
+ "tow_rope": {
+  "name": "Tow rope",
+  "info": "Use it on the vehicle that pulls, then on the one behind it. Use it on the first one again to take it off.",
+  "stack": 1
+ },
+ "clean_fuel": {
+  "name": "Clean fuel",
+  "info": "Adds 20 litres and protects the engine from wear for a while.",
+  "stack": 16
+ },
+ "used_wheel": {
+  "name": "Used wheel",
+  "info": "A cheap spare. Puts back a quarter of the tyres.",
+  "stack": 16
+ },
+ "used_parts": {
+  "name": "Used parts",
+  "info": "Cheap parts from the scrapyard. Repairs the worst part a little.",
+  "stack": 16
+ },
+ "prefab_wall": {
+  "name": "Prefab wall",
+  "info": "Places a wall 5 wide and 4 high on the block you use it on.",
+  "stack": 16
+ },
+ "road_kit": {
+  "name": "Road kit",
+  "info": "Lays 8 blocks of road with markings, 5 wide, starting at the block you use it on.",
+  "stack": 16
+ },
+ "bridge_kit": {
+  "name": "Bridge kit",
+  "info": "Builds a bridge 12 long and 5 wide in front of the block you use it on.",
+  "stack": 16
+ },
+ "scaffold_kit": {
+  "name": "Scaffold kit",
+  "info": "Puts up 8 blocks of scaffolding at once.",
+  "stack": 16
  },
  "iron_dust": {
   "name": "Iron dust"
