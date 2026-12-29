@@ -1,6 +1,8 @@
 package dev.timorousshadow.steelfront.client;
 
 import com.mojang.blaze3d.audio.OggAudioStream;
+import dev.timorousshadow.steelfront.music.Equalizer;
+import dev.timorousshadow.steelfront.music.Speakers;
 import dev.timorousshadow.steelfront.net.MusicPackets;
 import net.minecraft.Util;
 import net.minecraft.client.Minecraft;
@@ -17,6 +19,7 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.valueproviders.ConstantFloat;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.Vec3;
 
 import java.io.BufferedInputStream;
 import java.io.IOException;
@@ -40,7 +43,7 @@ import java.util.concurrent.Executors;
 public final class Jukebox {
     private static final String FROM = System.getProperty("steelfront.music", "https://songs.steelfront.xyz/music/file/");
     private static final long MOST = 12 << 20, KEEP = 300L << 20;
-    private static final int NEAR = 52, FAR = 60, VOICES = 4;
+    private static final int NEAR = 52, FAR = 60;
     private static final ExecutorService WORK = Executors.newSingleThreadExecutor(r -> {
         Thread t = new Thread(r, "Steelfront music");
         t.setDaemon(true);
@@ -54,17 +57,19 @@ public final class Jukebox {
     public static final class View {
         public MusicPackets.Deck deck;
         long start;
-        final Map<BlockPos, Voice> voices = new HashMap<>();
-        final Map<BlockPos, Long> tried = new HashMap<>();
+        Voice voice;
+        long tried = -5000;
 
         public float elapsed() {
             return deck.paused() ? deck.elapsed() / 1000f : (Util.getMillis() - start) / 1000f;
         }
 
         void hush() {
-            voices.values().forEach(Voice::quit);
-            voices.clear();
-            tried.clear();
+            if (voice != null) {
+                voice.quit();
+            }
+            voice = null;
+            tried = -5000;
         }
     }
 
@@ -72,14 +77,12 @@ public final class Jukebox {
         private final View view;
         private final Path file;
 
-        Voice(View view, Path file, BlockPos at) {
+        Voice(View view, Path file) {
             super(SoundEvents.UI_BUTTON_CLICK.value(), SoundSource.RECORDS, SoundInstance.createUnseededRandom());
             this.view = view;
             this.file = file;
-            x = at.getX() + 0.5;
-            y = at.getY() + 0.5;
-            z = at.getZ() + 0.5;
-            volume = view.deck.volume() / 100f;
+            attenuation = SoundInstance.Attenuation.NONE;
+            tick();
         }
 
         void quit() {
@@ -88,7 +91,12 @@ public final class Jukebox {
 
         @Override
         public void tick() {
-            volume = view.deck.volume() / 100f;
+            var camera = Minecraft.getInstance().gameRenderer.getMainCamera();
+            Speakers.Mix mix = Speakers.mix(camera.getPosition(), new Vec3(camera.getLookVector()), spots(view).stream().map(BlockPos::getCenter).toList());
+            x = mix.from().x;
+            y = mix.from().y;
+            z = mix.from().z;
+            volume = mix.volume() * view.deck.volume() / 100f;
         }
 
         @Override
@@ -110,13 +118,33 @@ public final class Jukebox {
                     var form = stream.getFormat();
                     long done = 0;
                     while (done < (long) (view.elapsed() * form.getFrameRate()) * form.getFrameSize()) {
-                        int got = stream.read(65536).remaining();
+                        int got = stream.read(4096).remaining();
                         if (got == 0) {
                             break;
                         }
                         done += got;
                     }
-                    return stream;
+                    Equalizer tone = new Equalizer(form.getSampleRate(), form.getChannels());
+                    return new AudioStream() {
+                        @Override
+                        public javax.sound.sampled.AudioFormat getFormat() {
+                            return form;
+                        }
+
+                        @Override
+                        public java.nio.ByteBuffer read(int size) throws IOException {
+                            java.nio.ByteBuffer sound = stream.read(Math.min(size, (int) (form.getFrameRate() * 0.35f) * form.getFrameSize()));
+                            if (sound != null) {
+                                tone.apply(sound, view.deck.tone());
+                            }
+                            return sound;
+                        }
+
+                        @Override
+                        public void close() throws IOException {
+                            stream.close();
+                        }
+                    };
                 } catch (IOException e) {
                     throw new CompletionException(e);
                 }
@@ -264,39 +292,25 @@ public final class Jukebox {
                 v.hush();
                 continue;
             }
-            List<BlockPos> close = spots(v).stream().filter(b -> b.getCenter().distanceToSqr(mc.player.position()) < (v.voices.containsKey(b) ? FAR * FAR : NEAR * NEAR))
-                .sorted(Comparator.comparingDouble(b -> b.getCenter().distanceToSqr(mc.player.position()) - (v.voices.containsKey(b) ? 60 : 0))).limit(VOICES).toList();
-            v.voices.entrySet().removeIf(e -> {
-                boolean out = !close.contains(e.getKey());
-                if (out) {
-                    e.getValue().quit();
-                }
-                return out;
-            });
-            if (close.isEmpty()) {
+            int reach = v.voice == null ? NEAR : FAR;
+            if (spots(v).stream().noneMatch(b -> b.getCenter().distanceToSqr(mc.player.position()) < reach * reach)) {
+                v.hush();
                 continue;
             }
             mc.getMusicManager().stopPlaying();
             Path file = file(v.deck.song());
-            if (file == null) {
-                continue;
-            }
-            for (BlockPos at : close) {
-                Voice voice = v.voices.get(at);
-                if ((voice == null || !mc.getSoundManager().isActive(voice)) && now - v.tried.getOrDefault(at, -5000L) > 3000 && left > 1.5f) {
-                    v.tried.put(at, now);
-                    if (voice != null) {
-                        voice.quit();
-                    }
-                    Voice fresh = new Voice(v, file, at);
-                    v.voices.put(at, fresh);
-                    mc.getSoundManager().play(fresh);
+            if (file != null && (v.voice == null || !mc.getSoundManager().isActive(v.voice)) && now - v.tried > 3000 && left > 1.5f) {
+                if (v.voice != null) {
+                    v.voice.quit();
                 }
+                v.tried = now;
+                v.voice = new Voice(v, file);
+                mc.getSoundManager().play(v.voice);
             }
         }
     }
 
     public static String describe() {
-        return DECKS.values().stream().map(v -> v.deck.title() + " " + v.elapsed() + " voices " + v.voices.values().stream().filter(Minecraft.getInstance().getSoundManager()::isActive).count() + "/" + v.voices.size()).toList().toString();
+        return DECKS.values().stream().map(v -> v.deck.title() + " " + v.elapsed() + " voices " + (v.voice != null && Minecraft.getInstance().getSoundManager().isActive(v.voice) ? 1 : 0) + "/" + (v.voice == null ? 0 : 1) + (v.voice == null ? "" : String.format(java.util.Locale.ROOT, " volume %.2f", v.voice.getVolume()))).toList().toString();
     }
 }

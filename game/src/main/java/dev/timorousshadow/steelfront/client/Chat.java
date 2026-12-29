@@ -133,7 +133,7 @@ public final class Chat {
     }
 
     private static final int KEEP = 300, STAY = 11000, TALL = 5;
-    private static final float HIGH = 14, INDENT = 15;
+    private static final float HIGH = 14, INDENT = 15, LANE = 9;
     private static final List<Line> LINES = new ArrayList<>();
     private static Tab tab = Tab.GENERAL;
     private static Object screen;
@@ -152,6 +152,7 @@ public final class Chat {
         answering = marking = null;
         picking = false;
         Bubbles.clear();
+        Typing.clear();
         tab = Tab.GENERAL;
         scroll = fresh = before = 0;
         for (Tab t : Tab.values()) {
@@ -198,6 +199,7 @@ public final class Chat {
             return;
         }
         gather();
+        Typing.stop(packet.from());
         List<Component> parts = packet.line().getSiblings();
         if (parts.size() < 4) {
             store(new Line(null, packet.line(), packet.channel(), packet.from(), Ranks.Rank.PLAYER, false));
@@ -668,10 +670,11 @@ public final class Chat {
             from--;
         }
         List<Row> rows = all.subList(from, all.size());
-        if (rows.isEmpty() && tabs().stream().noneMatch(t -> t.unread > 0)) {
+        String writers = Typing.line(tab == Tab.GENERAL || tab == Tab.SERVER ? null : tab.channel);
+        if (rows.isEmpty() && writers.isEmpty() && tabs().stream().noneMatch(t -> t.unread > 0)) {
             return;
         }
-        float bottom = height - Math.max(lift, chat.getWidth() > room ? Math.max(40, 48 * k) : 4 * k);
+        float bottom = (writers.isEmpty() ? 0 : -LANE * s) + height - Math.max(lift, chat.getWidth() > room ? Math.max(40, 48 * k) : 4 * k);
         float old = Draw.scale;
         g.flush();
         g.pose().pushPose();
@@ -679,7 +682,14 @@ public final class Chat {
         g.pose().scale(s, s, 1);
         Draw.scale = s;
         float y = -rows.size() * pitch;
-        strip(g, 2, y - HIGH - 2, 0.92f);
+        if (!rows.isEmpty() || tabs().stream().anyMatch(t -> t.unread > 0)) {
+            strip(g, 2, y - HIGH - 2, 0.92f);
+        }
+        if (!writers.isEmpty()) {
+            float back = Fit.backdrop();
+            Draw.sideways(g, 2, 0, Draw.width(Face.TEXT, writers, 6.2f) + 34, LANE, Draw.fade(0xB4131419, back), Draw.fade(0x18131419, back));
+            typing(g, 8, LANE / 2, ink(mc));
+        }
         for (Row r : rows) {
             float gone = Mth.clamp((STAY - (now - r.line.at)) / 1200f, 0, 1);
             float in = Mth.clamp((now - r.line.born) / 180f, 0, 1);
@@ -719,8 +729,8 @@ public final class Chat {
         float s = (float) chat.getScale();
         float pitch = pitch();
         float low = (mc.getWindow().getGuiScaledHeight() - 20 - Hud.chatLift()) / s;
-        int most = Math.max(3, (int) (Math.min(chat.getHeight(), low - HIGH - 14) / pitch));
-        float h = most * pitch + 7;
+        int most = Math.max(3, (int) (Math.min(chat.getHeight(), low - HIGH - 14 - LANE) / pitch));
+        float h = most * pitch + 7 + LANE;
         return new Box(s, 3 / s, low - h, chat.getWidth() / s, h, pitch, most);
     }
 
@@ -739,12 +749,23 @@ public final class Chat {
     private static Row under(List<Row> rows, Box b, double mouseX, double mouseY) {
         int from = start(rows, b);
         int shown = Math.min(b.most, rows.size());
-        float top = b.h - 3.5f - shown * b.pitch;
+        float top = b.h - 3.5f - LANE - shown * b.pitch;
         int i = Mth.floor((b.my(mouseY) - top) / b.pitch);
         return b.over(mouseX, mouseY) && i >= 0 && i < shown ? rows.get(from + i) : null;
     }
 
-    private static String typed(Minecraft mc) {
+    private static void typing(GuiGraphics g, float x, float y, float alpha) {
+        String text = Typing.line(tab == Tab.GENERAL || tab == Tab.SERVER ? null : tab.channel);
+        if (text.isEmpty()) {
+            return;
+        }
+        for (int i = 0; i < 3; i++) {
+            Draw.rect(g, x + i * 3.4f, y - 0.9f - Typing.dot(i) * 1.6f, 1.8f, 1.8f, Draw.fade(0xFFC9C8D2, alpha));
+        }
+        Draw.text(g, Face.TEXT, text, x + 13, y - Draw.half(Face.TEXT, 6.2f), 6.2f, Draw.fade(0xFFC9C8D2, alpha));
+    }
+
+    static String typed(Minecraft mc) {
         return mc.screen == null ? "" : mc.screen.children().stream().filter(c -> c instanceof EditBox).map(c -> ((EditBox) c).getValue()).findFirst().orElse("");
     }
 
@@ -780,7 +801,7 @@ public final class Chat {
         Draw.frame(g, 0, 0, b.w, b.h, 0.8f, 0xFF43424F);
         strip(g, 0, -HIGH, 1);
         int shown = Math.min(b.most, rows.size());
-        float y = b.h - 3.5f - shown * b.pitch;
+        float y = b.h - 3.5f - LANE - shown * b.pitch;
         for (int i = 0; i < shown; i++) {
             Row r = rows.get(from + i);
             boolean hover = over != null && over.line == r.line;
@@ -805,6 +826,7 @@ public final class Chat {
             }
             y += b.pitch;
         }
+        typing(g, 8, b.h - 2 - LANE / 2, 1);
         if (rows.isEmpty()) {
             Draw.centre(g, Face.TEXT, "Nothing here yet. Say hello.", b.w / 2, b.h / 2 - 3, 7, Theme.MUTED);
         }

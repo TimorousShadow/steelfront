@@ -325,10 +325,12 @@ essentials/Talks.leave
 essentials/Talks.markdown
 essentials/Talks.markdown
 essentials/Talks.plain
+essentials/Talks.quiet
 essentials/Talks.react
 essentials/Talks.send
 essentials/Talks.stopped
 essentials/Talks.toggle
+essentials/Talks.typing
 essentials/Watch.arrive
 essentials/Watch.away
 essentials/Watch.busy
@@ -402,6 +404,7 @@ faction/FactionEvents.chat
 faction/FactionEvents.death
 faction/FactionEvents.dig
 faction/FactionEvents.explode
+faction/FactionEvents.hears
 faction/FactionEvents.hurt
 faction/FactionEvents.join
 faction/FactionEvents.open
@@ -409,6 +412,7 @@ faction/FactionEvents.said
 faction/FactionEvents.sync
 faction/FactionEvents.tick
 faction/FactionEvents.title
+faction/FactionEvents.voice
 faction/Factions.claim
 faction/Factions.create
 faction/Factions.disband
@@ -576,6 +580,13 @@ lock/Link.look
 lock/Link.send
 medical/Injuries.hurt
 medical/Injuries.treat
+music/Memory.forget
+music/Memory.keep
+music/Memory.key
+music/Memory.load
+music/Memory.of
+music/Memory.recall
+music/Memory.save
 music/Music.commands
 music/Music.cut
 music/Music.deck
@@ -600,6 +611,7 @@ music/Music.wire
 net/ChatPacket$Answer.handle
 net/ChatPacket$React.handle
 net/ChatPacket$Talk.handle
+net/ChatPacket$Typing.handle
 net/CraftPacket.handle
 net/DeskPackets$Order.handle
 net/DevPackets$Ask.handle
@@ -861,6 +873,13 @@ robot/Doors.open
 robot/Doors.set
 robot/Doors.shut
 robot/Doors.step
+robot/Fleet.drop
+robot/Fleet.list
+robot/Fleet.load
+robot/Fleet.note
+robot/Fleet.of
+robot/Fleet.save
+robot/Fleet.send
 robot/Robots.account
 robot/Robots.act
 robot/Robots.add

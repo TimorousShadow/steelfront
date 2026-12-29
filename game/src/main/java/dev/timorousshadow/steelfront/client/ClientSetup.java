@@ -81,6 +81,7 @@ public final class ClientSetup {
         HitReportPacket.listener = Hud::receive;
         dev.timorousshadow.steelfront.net.ChatPacket.listener = Chat::receive;
         dev.timorousshadow.steelfront.net.ChatPacket.Marks.listener = Chat::marks;
+        dev.timorousshadow.steelfront.net.ChatPacket.Typist.listener = Typing::take;
         dev.timorousshadow.steelfront.net.DevPackets.Data.listener = DevPanel::receive;
         dev.timorousshadow.steelfront.net.DevPackets.Trace.listener = DevPanel::receive;
         dev.timorousshadow.steelfront.net.LaunchPackets.Desk.listener = LaunchScreen::receive;
@@ -208,6 +209,8 @@ public final class ClientSetup {
             if (event.phase == TickEvent.Phase.END) {
                 LinkScreen.tick(Minecraft.getInstance());
                 Jukebox.tick();
+                Typing.tick();
+                Locator.tick();
             }
             if (event.phase != TickEvent.Phase.END || player == null || mc.level == null || mc.isPaused()) {
                 return;
@@ -408,6 +411,7 @@ public final class ClientSetup {
             if (event.getStage() == RenderLevelStageEvent.Stage.AFTER_PARTICLES) {
                 Hud.remember(event.getProjectionMatrix(), event.getPoseStack().last().pose(), event.getCamera().getPosition());
                 Holo.world(event.getPoseStack(), event.getCamera().getPosition());
+                JukeboxPanel.world(event.getPoseStack(), event.getCamera().getPosition());
                 DevPanel.world(event.getPoseStack(), event.getCamera().getPosition(), event.getPartialTick());
             }
         }
@@ -460,6 +464,10 @@ public final class ClientSetup {
             event.getDispatcher().register(wiki);
             event.getDispatcher().register(net.minecraft.commands.Commands.literal("map").executes(c -> {
                 mc.tell(() -> mc.setScreen(new MapScreen()));
+                return 1;
+            }));
+            event.getDispatcher().register(net.minecraft.commands.Commands.literal("robots").executes(c -> {
+                mc.tell(() -> mc.setScreen(new MapScreen().robots()));
                 return 1;
             }));
             event.getDispatcher().register(net.minecraft.commands.Commands.literal("blueprint").executes(c -> {

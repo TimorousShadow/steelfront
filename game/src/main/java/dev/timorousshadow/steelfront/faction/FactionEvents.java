@@ -41,6 +41,14 @@ public final class FactionEvents {
         return Channel.values()[Math.floorMod(player.getPersistentData().getInt(CHANNEL), Channel.values().length)];
     }
 
+    public static Channel voice(ServerPlayer from) {
+        return null;
+    }
+
+    public static boolean hears(ServerPlayer from, ServerPlayer to, Channel channel) {
+        return false;
+    }
+
     public static void channel(Player player, Channel channel) {
         player.getPersistentData().putInt(CHANNEL, channel.ordinal());
     }

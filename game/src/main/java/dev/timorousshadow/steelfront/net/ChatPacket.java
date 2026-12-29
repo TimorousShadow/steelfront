@@ -44,6 +44,37 @@ public record ChatPacket(FactionEvents.Channel channel, UUID from, Component lin
     }
     }
 
+    public record Typing(boolean on) {
+        public void write(FriendlyByteBuf buf) {
+            buf.writeBoolean(on);
+        }
+
+        public static Typing read(FriendlyByteBuf buf) {
+            return new Typing(buf.readBoolean());
+        }
+
+        public void handle(ServerPlayer player) {
+    }
+    }
+
+    public record Typist(UUID who, String name, FactionEvents.Channel channel, boolean on) {
+        public static Consumer<Typist> listener = p -> {
+        };
+
+        public void write(FriendlyByteBuf buf) {
+            buf.writeUUID(who).writeUtf(name, 16).writeEnum(channel);
+            buf.writeBoolean(on);
+        }
+
+        public static Typist read(FriendlyByteBuf buf) {
+            return new Typist(buf.readUUID(), buf.readUtf(16), buf.readEnum(FactionEvents.Channel.class), buf.readBoolean());
+        }
+
+        public void handle() {
+            listener.accept(this);
+        }
+    }
+
     public record Answer(int id) {
         public void write(FriendlyByteBuf buf) {
             buf.writeVarInt(id);

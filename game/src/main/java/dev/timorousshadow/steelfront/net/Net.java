@@ -37,6 +37,8 @@ public final class Net {
         client(FactionPacket.class, FactionPacket::write, FactionPacket::read, FactionPacket::handle);
         server(FactionPacket.Claim.class, FactionPacket.Claim::write, FactionPacket.Claim::read, FactionPacket.Claim::handle);
         client(ChatPacket.class, ChatPacket::write, ChatPacket::read, ChatPacket::handle);
+        server(ChatPacket.Typing.class, ChatPacket.Typing::write, ChatPacket.Typing::read, ChatPacket.Typing::handle);
+        client(ChatPacket.Typist.class, ChatPacket.Typist::write, ChatPacket.Typist::read, ChatPacket.Typist::handle);
         server(ChatPacket.Answer.class, ChatPacket.Answer::write, ChatPacket.Answer::read, ChatPacket.Answer::handle);
         server(ChatPacket.React.class, ChatPacket.React::write, ChatPacket.React::read, ChatPacket.React::handle);
         client(ChatPacket.Marks.class, ChatPacket.Marks::write, ChatPacket.Marks::read, ChatPacket.Marks::handle);

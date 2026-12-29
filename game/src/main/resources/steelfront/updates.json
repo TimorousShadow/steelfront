@@ -1,5 +1,47 @@
 [
  {
+  "version": "0.9.8",
+  "date": "December 2026",
+  "title": "Better music and finding robots",
+  "notes": [
+   {
+    "icon": "minecraft:music_disc_cat",
+    "title": "Song covers",
+    "text": "If a song file has a cover picture inside, the jukebox shows it. Upload one of your older songs again to add its cover."
+   },
+   {
+    "icon": "minecraft:jukebox",
+    "title": "Jukebox screen",
+    "text": "A screen floats above a playing jukebox with the cover, title, time and next song."
+   },
+   {
+    "icon": "minecraft:writable_book",
+    "title": "Who is typing",
+    "text": "The chat shows who is writing, and a small bubble appears over their head. Faction and ally chat stay private."
+   },
+   {
+    "icon": "steelfront:speaker",
+    "title": "Speakers in sync",
+    "text": "All speakers of a jukebox now play as one, with no delay between them."
+   },
+   {
+    "icon": "minecraft:note_block",
+    "title": "Equalizer",
+    "text": "Six sliders on the jukebox, from -500% to +500%. Everyone nearby hears the result, and the jukebox remembers it."
+   },
+   {
+    "icon": "minecraft:compass",
+    "title": "Find your robots",
+    "text": "Type /robots, or open the Robots tab on the map. See where each one is, and press Guide me to be led there."
+   },
+   {
+    "icon": "minecraft:chest",
+    "title": "Add many songs at once",
+    "text": "Drop a ZIP full of songs on the songs page."
+   }
+  ]
+ },
+ {
   "version": "0.9.7",
   "date": "December 2026",
   "title": "New address and Discord accounts",

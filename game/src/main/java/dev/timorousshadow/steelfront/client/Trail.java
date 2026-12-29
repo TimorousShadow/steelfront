@@ -217,6 +217,7 @@ public final class Trail {
                 marker(g, player, partial, new Vec3(p.x + 0.5, p.y + 1.5, p.z + 0.5), p.name, 0xFF000000 | p.colour, w, h);
             }
         }
+        Locator.draw(g, player, partial, w, h);
         if (target == null) {
             return;
         }

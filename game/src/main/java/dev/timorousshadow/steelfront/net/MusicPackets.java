@@ -8,16 +8,16 @@ import java.util.List;
 import java.util.function.Consumer;
 
 public final class MusicPackets {
-    public enum Act { PLAY, ADD, SKIP, PAUSE, MODE, VOLUME, STOP, DROP, DELETE }
+    public enum Act { PLAY, ADD, SKIP, PAUSE, MODE, VOLUME, STOP, DROP, DELETE, TONE }
 
-    public record Song(String id, String title, String artist, String style, float length, String name, boolean mine) {
+    public record Song(String id, String title, String artist, String style, float length, String name, boolean mine, boolean cover) {
         void write(FriendlyByteBuf buf) {
             buf.writeUtf(id, 32).writeUtf(title, 80).writeUtf(artist, 60).writeUtf(style, 20).writeFloat(length);
-            buf.writeUtf(name, 16).writeBoolean(mine);
+            buf.writeUtf(name, 16).writeBoolean(mine).writeBoolean(cover);
         }
 
         static Song read(FriendlyByteBuf buf) {
-            return new Song(buf.readUtf(32), buf.readUtf(80), buf.readUtf(60), buf.readUtf(20), buf.readFloat(), buf.readUtf(16), buf.readBoolean());
+            return new Song(buf.readUtf(32), buf.readUtf(80), buf.readUtf(60), buf.readUtf(20), buf.readFloat(), buf.readUtf(16), buf.readBoolean(), buf.readBoolean());
         }
     }
 
@@ -39,9 +39,13 @@ public final class MusicPackets {
         }
     }
 
-    public record Deck(BlockPos pos, String song, String title, String artist, float length, long elapsed, boolean paused, int mode, int volume, boolean may, List<BlockPos> speakers, List<String> queue) {
+    public record Deck(BlockPos pos, String song, String title, String artist, float length, long elapsed, boolean paused, int mode, int volume, boolean may, List<BlockPos> speakers, List<String> queue, boolean cover, String next, List<Integer> tone) {
         public static Consumer<Deck> listener = p -> {
         };
+
+        public Deck with(List<Integer> tone) {
+            return new Deck(pos, song, title, artist, length, elapsed, paused, mode, volume, may, speakers, queue, cover, next, tone);
+        }
 
         public void write(FriendlyByteBuf buf) {
             buf.writeBlockPos(pos).writeUtf(song, 32).writeUtf(title, 80).writeUtf(artist, 60).writeFloat(length);
@@ -50,10 +54,13 @@ public final class MusicPackets {
             buf.writeBoolean(may);
             buf.writeCollection(speakers, FriendlyByteBuf::writeBlockPos);
             buf.writeCollection(queue, (b, s) -> b.writeUtf(s, 32));
+            buf.writeBoolean(cover);
+            buf.writeUtf(next, 80);
+            buf.writeCollection(tone, (b, v) -> b.writeShort(v));
         }
 
         public static Deck read(FriendlyByteBuf buf) {
-            return new Deck(buf.readBlockPos(), buf.readUtf(32), buf.readUtf(80), buf.readUtf(60), buf.readFloat(), buf.readVarLong(), buf.readBoolean(), buf.readByte(), buf.readByte(), buf.readBoolean(), buf.readList(FriendlyByteBuf::readBlockPos), buf.readList(b -> b.readUtf(32)));
+            return new Deck(buf.readBlockPos(), buf.readUtf(32), buf.readUtf(80), buf.readUtf(60), buf.readFloat(), buf.readVarLong(), buf.readBoolean(), buf.readByte(), buf.readByte(), buf.readBoolean(), buf.readList(FriendlyByteBuf::readBlockPos), buf.readList(b -> b.readUtf(32)), buf.readBoolean(), buf.readUtf(80), buf.readList(b -> (int) b.readShort()));
         }
 
         public void handle() {

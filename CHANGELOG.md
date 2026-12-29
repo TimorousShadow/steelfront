@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.9.8, 29 December 2026
+
+- Jukeboxes and the songs page show the cover picture inside a song file. Upload one of your older songs again to add its cover. Songs without one show a music disc.
+- A screen floats above a playing jukebox with the cover, title, artist, time and next song.
+- The chat shows who is typing, and a small bubble appears over their head. Only people who would get the message see it. Commands, vanished staff and muted players never show.
+- All speakers of a jukebox now play as one sound, so there is no delay between them. Before, each speaker loaded the song on its own and could start up to 0.7 seconds off.
+- The jukebox has an equalizer with six sliders, from -500% to +500%. The jukebox remembers it, and its volume, after a restart.
+- Type `/robots` or open the Robots tab on the map to find your faction's robots. Only members of the faction can see them.
+- The songs page accepts a ZIP full of songs. Your browser opens it and sends each song by itself, with the same limits as before.
+
 ## 0.9.7, 28 December 2026
 
 - Steelfront moved to steelfront.xyz: `play`, `songs`, `wiki` and `panel` each have their own address. The old address still works, and your explored map is kept.

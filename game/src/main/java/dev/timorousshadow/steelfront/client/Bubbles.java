@@ -67,6 +67,23 @@ final class Bubbles {
     }
 
     static void draw(GuiGraphics g, UUID who, float base, float alpha) {
+        float foot = base - 6;
+        boolean newest = true;
+        Channel writes = Typing.channel(who);
+        if (writes != null) {
+            int edge = Draw.fade(Draw.mix(tint(writes), 0xFFFFFFFF, 0.3f), alpha);
+            int fill = Draw.fade(tint(writes), alpha);
+            Draw.round(g, -12.7f, foot - 12.7f, 25.4f, 13.4f, 4.7f, edge);
+            Draw.convex(g, edge, 4.8f, foot, 0, foot + 5.6f, -4.8f, foot);
+            Draw.round(g, -12, foot - 12, 24, 12, 4, fill);
+            Draw.convex(g, fill, 4, foot - 0.6f, 0, foot + 4.4f, -4, foot - 0.6f);
+            for (int i = 0; i < 3; i++) {
+                float lift = Typing.dot(i);
+                Draw.round(g, -7.1f + i * 5.6f, foot - 7.5f - lift * 2, 3, 3, 1.5f, Draw.fade(Draw.mix(0xFF9A99A6, 0xFFFFFFFF, lift), alpha));
+            }
+            foot -= 14.5f;
+            newest = false;
+        }
         ArrayDeque<Say> all = SAID.get(who);
         if (all == null) {
             return;
@@ -77,8 +94,6 @@ final class Bubbles {
             SAID.remove(who);
             return;
         }
-        float foot = base - 6;
-        boolean newest = true;
         for (Iterator<Say> it = all.iterator(); it.hasNext(); newest = false) {
             Say s = it.next();
             float in = Mth.clamp((now - s.at) / 160f, 0, 1);

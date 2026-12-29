@@ -26,14 +26,78 @@ public class MapScreen extends PaperScreen {
     private static float zoom = 1;
     private double cx, cz;
     private Atlas.Point chosen;
-    private boolean typing, dragging;
+    private boolean typing, dragging, fleet;
     private int scroll;
+    private String bot = "";
 
     public MapScreen() {
         super(Component.literal("Map"), 616, 336);
         var player = net.minecraft.client.Minecraft.getInstance().player;
         cx = player.getX();
         cz = player.getZ();
+    }
+
+    public MapScreen robots() {
+        fleet = true;
+        return this;
+    }
+
+    private void robots(GuiGraphics g) {
+        for (Locator.Bot b : Locator.bots) {
+            if (!b.here()) {
+                continue;
+            }
+            float px = sx(b.x() + 0.5);
+            float py = sy(b.z() + 0.5);
+            boolean on = b.id().equals(bot);
+            Draw.rect(g, px - 4, py - 4, 8, 8, on ? Theme.WHITE : 0xFF101115);
+            Draw.rect(g, px - 2.8f, py - 2.8f, 5.6f, 5.6f, b.colour());
+            Draw.rect(g, px - 1.7f, py - 0.8f, 1.2f, 1.6f, 0xFF101115);
+            Draw.rect(g, px + 0.5f, py - 0.8f, 1.2f, 1.6f, 0xFF101115);
+            if (on || inside() && Math.abs(mx - px) < 5 && Math.abs(my - py) < 5) {
+                tag(g, b.name(), px, py, Theme.WHITE);
+            }
+        }
+    }
+
+    private void fleet(GuiGraphics g, float px) {
+        List<Locator.Bot> all = Locator.bots;
+        if (all.isEmpty()) {
+            String[] text = !Locator.answered ? new String[]{"Looking for robots"} : !Locator.faction ? new String[]{"Robots belong to a faction.", "Join or start one first."} : Locator.lost > 0 ? new String[]{"No robot has reported yet.", "Go near one to find it."} : new String[]{"Your faction has no robots.", "Make one in the fabricator."};
+            for (int i = 0; i < text.length; i++) {
+                Draw.centre(g, Face.TEXT, text[i], px + SIDE / 2, top() + 76 + i * 11, 6.8f, Theme.MUTED);
+            }
+            return;
+        }
+        if (Locator.bot(bot) == null) {
+            bot = all.get(0).id();
+        }
+        scroll = Mth.clamp(scroll, 0, Math.max(0, all.size() - ROWS));
+        for (int i = 0; i < ROWS && scroll + i < all.size(); i++) {
+            Locator.Bot b = all.get(scroll + i);
+            float ry = top() + 60 + i * 18;
+            Theme.box(g, px, ry, SIDE, 16, b.id().equals(bot) ? 0xFF4A4959 : over(px, ry, SIDE, 16) ? 0xFF3A3947 : Theme.BOX);
+            Draw.rect(g, px + 6, ry + 5, 6, 6, b.colour());
+            String away = b.here() ? b.far() + " m" : "Other world";
+            Draw.right(g, Face.TEXT, away, px + SIDE - 5, ry + 8 - Draw.half(Face.TEXT, 6), 6, Theme.MUTED);
+            Draw.text(g, Face.TEXT, Draw.clip(Face.TEXT, b.name(), 6.6f, SIDE - 30 - Draw.width(Face.TEXT, away, 6)), px + 17, ry + 8 - Draw.half(Face.TEXT, 6.6f), 6.6f, b.ago() < 10 ? Theme.WHITE : Theme.MUTED);
+        }
+        Locator.Bot b = Locator.bot(bot);
+        float by = top() + 192;
+        if (b != null) {
+            Draw.text(g, Face.BOLD, Draw.clip(Face.BOLD, b.name(), 8, SIDE), px, by, 8, Theme.WHITE);
+            Draw.text(g, Face.TEXT, b.job() + ", level " + b.level() + ", battery " + b.power() + "%", px, by + 13, 6.4f, 0xFFC9C8D2);
+            Draw.text(g, Face.TEXT, "X " + b.x() + "  Y " + b.y() + "  Z " + b.z(), px, by + 23, 6.4f, 0xFFC9C8D2);
+            Draw.text(g, Face.TEXT, Draw.clip(Face.TEXT, b.seen(), 6.4f, SIDE), px, by + 33, 6.4f, Theme.MUTED);
+            boolean on = b.id().equals(Locator.followed);
+            if (b.here()) {
+                button(g, "Show", px, by + 46, 61, false);
+                button(g, on ? "Stop" : "Guide me", px + 65, by + 46, 61, on);
+            }
+        }
+        if (Locator.lost > 0) {
+            Draw.text(g, Face.TEXT, Locator.lost + " more not seen yet", px, by + 68, 6.2f, Theme.MUTED);
+        }
     }
 
     private float left() {
@@ -191,6 +255,9 @@ public class MapScreen extends PaperScreen {
                     tag(g, other.getGameProfile().getName(), sx(other.getX()), sy(other.getZ()), Theme.WHITE);
                 }
             }
+            if (people) {
+                robots(g);
+            }
             float ax = sx(minecraft.player.getX());
             float ay = sy(minecraft.player.getZ());
             double a = Math.toRadians(minecraft.player.getYRot() + 90);
@@ -215,7 +282,12 @@ public class MapScreen extends PaperScreen {
         button(g, "Events", px + 40, top() + 20, 46, marks);
         button(g, "Team", px + 89, top() + 20, 37, people);
         List<Atlas.Point> points = points();
-        Theme.header(g, "Waypoints", "", px, top() + 46, SIDE);
+        button(g, "Waypoints", px, top() + 40, 68, !fleet);
+        button(g, "Robots", px + 71, top() + 40, 55, fleet);
+        if (fleet) {
+            fleet(g, px);
+            return;
+        }
         if (points.isEmpty()) {
             Draw.centre(g, Face.TEXT, "Right-click the map", px + SIDE / 2, top() + 76, 6.8f, Theme.MUTED);
             Draw.centre(g, Face.TEXT, "to add your first one.", px + SIDE / 2, top() + 87, 6.8f, Theme.MUTED);
@@ -262,9 +334,17 @@ public class MapScreen extends PaperScreen {
         }
         if (inside()) {
             if (button == 1) {
+                fleet = false;
                 add(Mth.floor(wx()), Mth.floor(wz()));
                 click(1.2f);
             } else {
+                Locator.Bot hit = !people ? null : Locator.bots.stream().filter(b -> b.here() && Math.abs(sx(b.x() + 0.5) - mx) < 5 && Math.abs(sy(b.z() + 0.5) - my) < 5).findFirst().orElse(null);
+                if (hit != null) {
+                    fleet = true;
+                    bot = hit.id();
+                    click(1);
+                    return true;
+                }
                 chosen = points().stream().filter(p -> Math.hypot(sx(p.x + 0.5) - mx, sy(p.z + 0.5) - my) < 8).findFirst().orElse(null);
                 dragging = true;
             }
@@ -281,6 +361,30 @@ public class MapScreen extends PaperScreen {
             marks = !marks;
         } else if (over(px + 89, top() + 20, 37, 16)) {
             people = !people;
+        } else if (over(px, top() + 40, 68, 16) || over(px + 71, top() + 40, 55, 16)) {
+            fleet = mx > px + 69;
+            scroll = 0;
+        } else if (fleet) {
+            for (int i = 0; i < ROWS && scroll + i < Locator.bots.size(); i++) {
+                if (over(px, top() + 60 + i * 18, SIDE, 16)) {
+                    bot = Locator.bots.get(scroll + i).id();
+                    click(1);
+                    return true;
+                }
+            }
+            Locator.Bot b = Locator.bot(bot);
+            if (b == null || !b.here()) {
+                return false;
+            }
+            if (over(px, by + 46, 61, 16)) {
+                cx = b.x();
+                cz = b.z();
+                people = true;
+            } else if (over(px + 65, by + 46, 61, 16)) {
+                Locator.followed = b.id().equals(Locator.followed) ? "" : b.id();
+            } else {
+                return false;
+            }
         } else {
             List<Atlas.Point> points = points();
             for (int i = 0; i < ROWS && scroll + i < points.size(); i++) {

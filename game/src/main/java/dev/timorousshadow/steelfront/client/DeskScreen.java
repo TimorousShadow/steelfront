@@ -55,6 +55,10 @@ public abstract class DeskScreen extends PaperScreen {
             }
             return;
         }
+        if (v.kind().equals("fleet")) {
+            Locator.take(v.json());
+            return;
+        }
         if (v.kind().equals("robot")) {
             RobotScreen.take(v);
             return;

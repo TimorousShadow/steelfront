@@ -34,6 +34,7 @@ public final class Talks {
     private static final Map<UUID, Integer> ANSWER = new HashMap<>();
     private static final Map<UUID, long[]> PACE = new HashMap<>();
     private static final Map<UUID, Long> GIFS = new HashMap<>();
+    private static final Map<UUID, Long> TYPED = new HashMap<>();
     private static int next;
 
     private static final class Said {
@@ -59,6 +60,13 @@ public final class Talks {
 
     public static boolean early(ServerPlayer from, String text) {
         return false;
+    }
+
+    public static boolean quiet(ServerPlayer from) {
+        return false;
+    }
+
+    public static void typing(ServerPlayer from, boolean on) {
     }
 
     public static void send(ServerPlayer from, Channel channel, Component line, String text, List<ServerPlayer> to) {

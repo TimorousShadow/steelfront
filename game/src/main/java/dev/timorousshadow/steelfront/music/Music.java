@@ -49,7 +49,7 @@ import java.util.concurrent.CompletableFuture;
 
 @Mod.EventBusSubscriber(modid = Steelfront.ID)
 public final class Music {
-    public record Track(String id, String title, String artist, String style, float length, UUID by, String name) {
+    public record Track(String id, String title, String artist, String style, float length, UUID by, String name, boolean cover) {
     }
 
     public static final class Deck {
@@ -57,6 +57,7 @@ public final class Music {
         public String song = "";
         public final List<String> queue = new ArrayList<>();
         public int mode, volume = 60;
+        public List<Integer> tone = Equalizer.FLAT;
         long start, held = -1;
         public List<BlockPos> speakers = List.of();
         final Set<UUID> told = new HashSet<>();
