@@ -37,6 +37,12 @@ public class RecipeScreen extends PaperScreen {
         super(Component.literal("Recipes"), 548, 326);
         this.back = back;
         this.item = item.copyWithCount(1);
+        stock();
+        shown = all;
+        look();
+    }
+
+    static List<ItemStack> stock() {
         if (all == null) {
             List<ItemStack> ours = new ArrayList<>();
             List<ItemStack> theirs = new ArrayList<>();
@@ -51,8 +57,7 @@ public class RecipeScreen extends PaperScreen {
             ours.addAll(theirs);
             all = ours;
         }
-        shown = all;
-        look();
+        return all;
     }
 
     public void find(String text) {
@@ -169,8 +174,8 @@ public class RecipeScreen extends PaperScreen {
                 part(g, w.out().get(o), ox + o % 2 * 24, oy + o / 2 * 24);
             }
             if (w.table()) {
-                boolean on = Ghost.pinned(w);
-                Theme.solid(g, on ? "Shown in table" : "Show in table", rx + 188, ry + 68, 96, 17, on ? 0xFF1E8A4C : 0xFF5B5A67, true, over(rx + 188, ry + 68, 96, 17), false);
+                boolean on = Ghost.pinned(w), can = Ghost.can(back, w);
+                Theme.solid(g, can ? "Fill the grid" : on ? "Shown in table" : "Show in table", rx + 188, ry + 68, 96, 17, can ? Theme.RED : on ? 0xFF1E8A4C : 0xFF5B5A67, true, over(rx + 188, ry + 68, 96, 17), false);
             }
         }
         if (ways.size() > WAYS) {
@@ -214,6 +219,13 @@ public class RecipeScreen extends PaperScreen {
         for (int i = 0; !item.isEmpty() && i < WAYS && from + i < ways.size(); i++) {
             Guide.Way w = ways.get(from + i);
             if (w.table() && over(rx + 188, y + 175 + i * 98, 96, 17)) {
+                if (Ghost.can(back, w)) {
+                    click(1.1f);
+                    Ghost.pin(w);
+                    minecraft.setScreen(back);
+                    Ghost.fill(back, w);
+                    return true;
+                }
                 Ghost.pin(Ghost.pinned(w) ? null : w);
                 click(1.1f);
                 if (Ghost.pinned(w) && back instanceof net.minecraft.client.gui.screens.inventory.CraftingScreen) {

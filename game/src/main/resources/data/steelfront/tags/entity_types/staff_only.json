@@ -1,0 +1,128 @@
+{
+ "values": [
+  {
+   "id": "assimilator:assimilator",
+   "required": false
+  },
+  {
+   "id": "cave_dweller:cave_dweller",
+   "required": false
+  },
+  {
+   "id": "corner_entity:devcounter_entity",
+   "required": false
+  },
+  {
+   "id": "nothing_there:nothing_there",
+   "required": false
+  },
+  {
+   "id": "the_mimic:mimic",
+   "required": false
+  },
+  {
+   "id": "the_starved_stalker:chomper",
+   "required": false
+  },
+  {
+   "id": "the_starved_stalker:cravine_female",
+   "required": false
+  },
+  {
+   "id": "the_starved_stalker:cravine_male",
+   "required": false
+  },
+  {
+   "id": "the_starved_stalker:famine",
+   "required": false
+  },
+  {
+   "id": "the_starved_stalker:famine_intro",
+   "required": false
+  },
+  {
+   "id": "the_starved_stalker:glutton_1",
+   "required": false
+  },
+  {
+   "id": "the_starved_stalker:glutton_2",
+   "required": false
+  },
+  {
+   "id": "the_starved_stalker:glutton_3",
+   "required": false
+  },
+  {
+   "id": "the_starved_stalker:glutton_4",
+   "required": false
+  },
+  {
+   "id": "the_starved_stalker:gluttonous_decay_field",
+   "required": false
+  },
+  {
+   "id": "the_starved_stalker:gobelisk",
+   "required": false
+  },
+  {
+   "id": "the_starved_stalker:gore_spider",
+   "required": false
+  },
+  {
+   "id": "the_starved_stalker:gormithium_beam_hitbox",
+   "required": false
+  },
+  {
+   "id": "the_starved_stalker:haggardfish",
+   "required": false
+  },
+  {
+   "id": "the_starved_stalker:hungrejaw",
+   "required": false
+  },
+  {
+   "id": "the_starved_stalker:hungrejaws",
+   "required": false
+  },
+  {
+   "id": "the_starved_stalker:ingurgitator",
+   "required": false
+  },
+  {
+   "id": "the_starved_stalker:pinchfin",
+   "required": false
+  },
+  {
+   "id": "the_starved_stalker:putrid_fangs",
+   "required": false
+  },
+  {
+   "id": "the_starved_stalker:ravenous",
+   "required": false
+  },
+  {
+   "id": "the_starved_stalker:starved_bestiary_entity",
+   "required": false
+  },
+  {
+   "id": "the_starved_stalker:starved_stalker_aggro",
+   "required": false
+  },
+  {
+   "id": "the_starved_stalker:the_starved_stalker",
+   "required": false
+  },
+  {
+   "id": "the_starved_stalker:the_starved_stalker_aggro",
+   "required": false
+  },
+  {
+   "id": "the_starved_stalker:volatilis",
+   "required": false
+  },
+  {
+   "id": "the_starved_stalker:vorail",
+   "required": false
+  }
+ ]
+}

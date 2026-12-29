@@ -26,10 +26,11 @@ public class HomeScreen extends Screen {
     public static final String ADDRESS = "play.steelfront.xyz";
     private static final ResourceLocation BACK = Steelfront.id("textures/home/back.png");
     private static final ResourceLocation TITLE = Steelfront.id("textures/home/title.png");
-    private static final String[] NAMES = {"PLAY", "OPTIONS", "QUIT"};
+    private static final String[] NAMES = {"PLAY", "OPTIONS", "QUIT", "SEND GAME LOG"};
     private final long opened = Util.getMillis();
     private final ServerStatusPinger pinger = new ServerStatusPinger();
     private ServerData server;
+    private boolean crashed;
     private float k = 1, mx, my;
 
     public HomeScreen() {
@@ -46,6 +47,7 @@ public class HomeScreen extends Screen {
 
     @Override
     protected void init() {
+        crashed = Report.crashed();
         if (server == null) {
             server = new ServerData("Steelfront", address(), false);
             server.ping = -2;
@@ -116,7 +118,7 @@ public class HomeScreen extends Screen {
         Draw.text(g, Face.PIXEL, status(), left() + 11, 164, 7.4f, Theme.WHITE);
         Draw.rhomb(g, left() + 3.5f, 167.4f, 3, 1.2f, server.ping > 0 ? Theme.GREEN : server.ping == -2 ? Theme.YELLOW : Theme.RED);
         for (int i = 0; i < NAMES.length; i++) {
-            Theme.solid(g, NAMES[i], left(), top(i), 172, high(i), i == 0 ? Theme.RED : 0xFF33323C, true, over(i), false);
+            Theme.solid(g, i == 3 && crashed ? "SEND CRASH LOG" : NAMES[i], left(), top(i), 172, high(i), i == 0 ? Theme.RED : i == 3 && crashed ? 0xFFB07A18 : 0xFF33323C, true, over(i), false);
         }
         g.flush();
         g.pose().popPose();
@@ -156,6 +158,8 @@ public class HomeScreen extends Screen {
             join(this);
         } else if (i == 1) {
             minecraft.setScreen(new OptionsScreen(this, minecraft.options));
+        } else if (i == 3) {
+            minecraft.setScreen(new ReportScreen(this));
         } else {
             minecraft.stop();
         }

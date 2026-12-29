@@ -59,6 +59,7 @@ public final class Layout {
         add("alert", "Top banner", "Strikes and events happening now", When.ALWAYS, true, false, (w, h) -> new float[]{w / 2 - 116, strip() ? riding() ? 43 : 31 : 8, 232, 53});
         add("strike", "Strike details", "When your land is the target", When.ALWAYS, true, false, (w, h) -> riding() ? new float[]{6, 6, 114, 124} : new float[]{w - 122, 163, 114, 124});
         add("feed", "Kill feed", "Who killed whom, and with what", When.ALWAYS, true, false, (w, h) -> new float[]{w - 8 - KillFeed.WIDE, KillFeed.base(h) - KillFeed.TALL, KillFeed.WIDE, KillFeed.TALL});
+        add("playing", "Now playing", "Songs you can hear, loudest on top", When.ALWAYS, true, false, NowPlaying::spot);
         add("hits", "Hit report", "What your shot did", When.ALWAYS, true, false, (w, h) -> new float[]{w / 2 - 103, strip() ? riding() ? 100 : 88 : 66, 206, 66});
         add("radiation", "Radiation", "Geiger counter and dose", When.ALWAYS, true, false, (w, h) -> new float[]{w - 142, 8, 134, 58});
         add("effects", "Effects", "Active effects and time left", When.ALWAYS, true, false, (w, h) -> new float[]{8, 147, 98, 48});

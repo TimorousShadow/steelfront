@@ -170,7 +170,11 @@ public final class Hud {
         Optics.marks(g, player, w, h);
         Alert.render(g, player, partial, w, h, Layout.ALL.get("alert").spot().at(w, h)[1]);
         Notice.render(g, partial, w, h);
-        if (KillFeed.any()) {
+        boolean feed = KillFeed.any();
+        if (NowPlaying.any()) {
+            Layout.draw(g, "playing", w, h, () -> NowPlaying.draw(g, w, h));
+        }
+        if (feed) {
             Layout.draw(g, "feed", w, h, () -> KillFeed.draw(g, w - 8, KillFeed.base(h)));
         }
         HomeScreen.tag(g, w);

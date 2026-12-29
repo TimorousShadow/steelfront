@@ -11,6 +11,8 @@ import java.util.function.Consumer;
 public final class MusicPackets {
     public static final BlockPos POCKET = new BlockPos(0, -2000, 0);
 
+    public static final int CARRIED = -2001;
+
     public enum Act { PLAY, ADD, SKIP, PAUSE, MODE, VOLUME, STOP, DROP, DELETE, TONE, SEEK, BACK, PRESET, TURN, WEAR }
 
     public record Song(String id, String title, String artist, String style, float length, String name, boolean mine, boolean cover) {
@@ -79,6 +81,20 @@ public final class MusicPackets {
 
         public static Order read(FriendlyByteBuf buf) {
             return new Order(buf.readBlockPos(), buf.readEnum(Act.class), buf.readUtf(32), buf.readVarInt());
+        }
+
+        public void handle(ServerPlayer player) {
+    }
+    }
+
+    public record Cast(String song, int elapsed, int volume, List<Integer> tone) {
+        public void write(FriendlyByteBuf buf) {
+            buf.writeUtf(song, 32).writeVarInt(elapsed).writeByte(volume);
+            buf.writeCollection(tone, (b, v) -> b.writeShort(v));
+        }
+
+        public static Cast read(FriendlyByteBuf buf) {
+            return new Cast(buf.readUtf(32), buf.readVarInt(), buf.readByte(), buf.readCollection(FriendlyByteBuf.limitValue(ArrayList::new, 16), FriendlyByteBuf::readShort).stream().map(Short::intValue).toList());
         }
 
         public void handle(ServerPlayer player) {

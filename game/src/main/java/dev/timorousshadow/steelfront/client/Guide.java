@@ -51,6 +51,7 @@ public final class Guide {
 
     public static final List<Page> PAGES = Specs.read("wiki.json", new TypeToken<List<Page>>() {}.getType());
     private static List<Way> ways;
+    private static final Map<Way, Ingredient[]> CHOICES = new java.util.IdentityHashMap<>();
 
     private Guide() {
     }
@@ -62,6 +63,11 @@ public final class Guide {
 
     public static Page page(String id) {
         return PAGES.stream().filter(p -> p.id.equals(id)).findFirst().orElse(null);
+    }
+
+    public static boolean accepts(Way way, int cell, ItemStack stack) {
+        Ingredient[] all = CHOICES.get(way);
+        return all != null && all[cell] != null ? all[cell].test(stack) : !stack.isEmpty() && stack.is(way.grid().get(cell).stack().getItem());
     }
 
     public static void forget() {
@@ -115,6 +121,7 @@ public final class Guide {
             }
             if (!in.isEmpty()) {
                 List<Part> shape = null;
+                Ingredient[] each = new Ingredient[9];
                 if (!cook) {
                     int across = recipe instanceof net.minecraft.world.item.crafting.ShapedRecipe s ? s.getWidth() : recipe.getIngredients().size() <= 4 ? 2 : 3;
                     Part[] cells = new Part[9];
@@ -122,13 +129,18 @@ public final class Guide {
                     for (int i = 0; i < recipe.getIngredients().size() && i / across < 3; i++) {
                         ItemStack[] choice = recipe.getIngredients().get(i).getItems();
                         if (choice.length > 0) {
+                            each[i / across * 3 + i % across] = recipe.getIngredients().get(i);
                             cells[i / across * 3 + i % across] = new Part(choice[0].copyWithCount(1), null, 1);
                         }
                     }
                     shape = List.of(cells);
                 }
                 ItemStack at = recipe.getToastSymbol();
-                all.add(new Way(at.getHoverName().getString(), at, cook ? ((AbstractCookingRecipe) recipe).getCookingTime() / 20 + " s" : "", List.copyOf(in.values()), List.of(new Part(made.copy(), null, made.getCount())), shape));
+                Way way = new Way(at.getHoverName().getString(), at, cook ? ((AbstractCookingRecipe) recipe).getCookingTime() / 20 + " s" : "", List.copyOf(in.values()), List.of(new Part(made.copy(), null, made.getCount())), shape);
+                all.add(way);
+                if (!cook) {
+                    CHOICES.put(way, each);
+                }
             }
         }
         return ways = all;

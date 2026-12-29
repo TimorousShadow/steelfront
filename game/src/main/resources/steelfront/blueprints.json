@@ -4178,6 +4178,17 @@
   }
  },
  {
+  "result": "mob_repulsor",
+  "count": 1,
+  "category": "Machines",
+  "ingredients": {
+   "antenna": 1,
+   "circuit_board": 1,
+   "steel_plate": 2,
+   "copper_wire": 4
+  }
+ },
+ {
   "result": "speaker",
   "count": 1,
   "category": "Machines",
@@ -4195,6 +4206,17 @@
    "control_unit": 1,
    "circuit_board": 2,
    "steel_plate": 2
+  }
+ },
+ {
+  "result": "big_screen",
+  "count": 4,
+  "category": "Machines",
+  "ingredients": {
+   "display_panel": 2,
+   "circuit_board": 1,
+   "steel_plate": 2,
+   "copper_wire": 4
   }
  },
  {

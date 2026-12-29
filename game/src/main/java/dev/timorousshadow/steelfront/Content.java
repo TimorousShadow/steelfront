@@ -89,6 +89,8 @@ public final class Content {
         .sized(0.9f, 0.5f).clientTrackingRange(12).updateInterval(1).build("recon_drone"));
     public static final RegistryObject<EntityType<dev.timorousshadow.steelfront.air.ParcelEntity>> PARCEL = ENTITIES.register("parcel", () -> EntityType.Builder.<dev.timorousshadow.steelfront.air.ParcelEntity>of(dev.timorousshadow.steelfront.air.ParcelEntity::new, MobCategory.MISC)
         .sized(0.98f, 0.98f).clientTrackingRange(12).updateInterval(1).build("parcel"));
+    public static final RegistryObject<EntityType<dev.timorousshadow.steelfront.world.GraveEntity>> GRAVE = ENTITIES.register("grave", () -> EntityType.Builder.<dev.timorousshadow.steelfront.world.GraveEntity>of(dev.timorousshadow.steelfront.world.GraveEntity::new, MobCategory.MISC)
+        .sized(0.8f, 0.85f).fireImmune().noSave().clientTrackingRange(6).updateInterval(20).build("grave"));
     public static final RegistryObject<EntityType<BombEntity>> BOMB = ENTITIES.register("bomb", () -> EntityType.Builder.<BombEntity>of(BombEntity::new, MobCategory.MISC)
         .sized(0.5f, 0.4f).clientTrackingRange(14).updateInterval(1).fireImmune().build("bomb"));
     public static final RegistryObject<EntityType<dev.timorousshadow.steelfront.launch.MissileEntity>> MISSILE = ENTITIES.register("missile", () -> EntityType.Builder.<dev.timorousshadow.steelfront.launch.MissileEntity>of(dev.timorousshadow.steelfront.launch.MissileEntity::new, MobCategory.MISC)

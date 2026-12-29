@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.10.0, 29 December 2026
+
+- **Big screens:** Build a wall screen from 2x1 to 15x9 blocks and play videos on it. Everyone nearby sees the same moment.
+- **Computer games:** Computers now have a desktop with six games and high scores shared by the server.
+- **Graves:** Your items now stay in a grave where you died, marked on your map for 30 minutes. Anyone can open it, so be quick. /back is gone.
+- **Now playing:** Cards above the kill feed show the songs you hear, with the loudest on top.
+- **Speaker mode:** Switch the pocket player to Speaker and everyone within 16 blocks hears it.
+- **Item list:** Open your inventory to search every item, see recipes and uses, and fill the crafting grid.
+- **Mob repulsor:** Keeps monsters from spawning or coming near. 32 blocks, up to 128 with upgrades.
+- **Send game log:** Crashed or disconnected? Send your log to staff from the main menu or with /sendlog. Private details are removed first.
+- **Fewer disconnects:** If your game or internet freezes for a while, you now stay connected for up to 90 seconds.
+- **More songs:** You can add 100 songs a day to the library, up to 500 in total.
+
 ## 0.9.10, 29 December 2026
 
 - Fix: slow joins no longer drop. The game waits up to 65 seconds for the server check instead of 12.

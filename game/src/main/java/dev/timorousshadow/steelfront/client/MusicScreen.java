@@ -470,7 +470,7 @@ public class MusicScreen extends PaperScreen {
             Draw.centre(g, Face.BOLD, Equalizer.NAMES[i], cx, y + 214, 6.8f, SOFT);
             Draw.centre(g, Face.TEXT, Equalizer.TONES[i], cx, y + 224, 5.8f, Theme.MUTED);
         }
-        Draw.text(g, Face.TEXT, may ? "Drag a slider, or right-click it for 0. " + (pocket ? "Only you hear this." : "Everyone nearby hears it.") : "The owners of this land choose the sound", left, y + 236, 6.2f, Theme.MUTED);
+        Draw.text(g, Face.TEXT, may ? "Drag a slider, or right-click it for 0. " + (pocket && !Pocket.speaker() ? "Only you hear this." : "Everyone nearby hears it.") : "The owners of this land choose the sound", left, y + 236, 6.2f, Theme.MUTED);
     }
 
     private void bar(GuiGraphics g, Jukebox.View v) {
@@ -517,9 +517,14 @@ public class MusicScreen extends PaperScreen {
         }) || drag == LOUD;
         slider(g, vx, mid - 5, 60, loud / 100f, vol);
         int speakers = d == null ? 0 : d.speakers().size();
-        String note = pocket ? "Only you hear this" : speakers == 0 ? "No speakers nearby" : speakers == 1 ? "1 speaker joined" : speakers + " speakers joined";
+        String note = speakers == 0 ? "No speakers nearby" : speakers == 1 ? "1 speaker joined" : speakers + " speakers joined";
         Draw.right(g, Face.TEXT, loud + "%", x + sheetW - 16, mid - 5 - Draw.half(Face.TEXT, 6), 6, Theme.MUTED);
-        text(g, Face.TEXT, note, vx - 32, mid + 9, 6, Theme.MUTED);
+        if (pocket) {
+            pill(g, "Earphones", vx - 32, mid + 4, 53, 12, !Pocket.speaker(), true, b -> Pocket.speaker(false));
+            pill(g, "Speaker", vx + 24, mid + 4, 44, 12, Pocket.speaker(), true, b -> Pocket.speaker(true));
+        } else {
+            text(g, Face.TEXT, note, vx - 32, mid + 9, 6, Theme.MUTED);
+        }
     }
 
     private void slide() {

@@ -14,7 +14,6 @@ import net.minecraft.client.sounds.SoundBufferLibrary;
 import net.minecraft.client.sounds.SoundManager;
 import net.minecraft.client.sounds.WeighedSoundEvents;
 import net.minecraft.core.BlockPos;
-import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.valueproviders.ConstantFloat;
@@ -68,6 +67,10 @@ public final class Jukebox {
             return deck.pos().equals(MusicPackets.POCKET);
         }
 
+        boolean carried() {
+            return deck.pos().getY() == MusicPackets.CARRIED;
+        }
+
         void hush() {
             if (voice != null) {
                 voice.quit();
@@ -77,21 +80,23 @@ public final class Jukebox {
         }
     }
 
-    private static final class Voice extends AbstractTickableSoundInstance {
+    private static final class Song extends Voice {
         private final View view;
-        private final Path file;
 
-        Voice(View view, Path file) {
-            super(SoundEvents.UI_BUTTON_CLICK.value(), SoundSource.RECORDS, SoundInstance.createUnseededRandom());
+        Song(View view, Path file) {
+            super(file, view.pocket());
             this.view = view;
-            this.file = file;
-            attenuation = SoundInstance.Attenuation.NONE;
-            relative = view.pocket();
             tick();
         }
 
-        void quit() {
-            stop();
+        @Override
+        float at() {
+            return view.elapsed();
+        }
+
+        @Override
+        List<Integer> tone() {
+            return view.deck.tone();
         }
 
         @Override
@@ -101,11 +106,31 @@ public final class Jukebox {
                 return;
             }
             var camera = Minecraft.getInstance().gameRenderer.getMainCamera();
-            Speakers.Mix mix = Speakers.mix(camera.getPosition(), new Vec3(camera.getLookVector()), spots(view).stream().map(BlockPos::getCenter).toList());
+            Speakers.Mix mix = Speakers.mix(camera.getPosition(), new Vec3(camera.getLookVector()), places(view), view.carried() ? Speakers.CARRIED : Speakers.RANGE);
             x = mix.from().x;
             y = mix.from().y;
             z = mix.from().z;
             volume = mix.volume() * view.deck.volume() / 100f * (Pocket.on() ? 0.2f : 1);
+        }
+    }
+
+    public abstract static class Voice extends AbstractTickableSoundInstance {
+        private final Path file;
+        public volatile double given;
+
+        Voice(Path file, boolean own) {
+            super(SoundEvents.UI_BUTTON_CLICK.value(), SoundSource.RECORDS, SoundInstance.createUnseededRandom());
+            this.file = file;
+            attenuation = SoundInstance.Attenuation.NONE;
+            relative = own;
+        }
+
+        abstract float at();
+
+        abstract List<Integer> tone();
+
+        void quit() {
+            stop();
         }
 
         @Override
@@ -126,14 +151,15 @@ public final class Jukebox {
                     OggAudioStream stream = new OggAudioStream(new BufferedInputStream(Files.newInputStream(file)));
                     var form = stream.getFormat();
                     long done = 0;
-                    while (done < (long) (view.elapsed() * form.getFrameRate()) * form.getFrameSize()) {
+                    while (done < (long) (at() * form.getFrameRate()) * form.getFrameSize()) {
                         int got = stream.read(4096).remaining();
                         if (got == 0) {
                             break;
                         }
                         done += got;
                     }
-                    Equalizer tone = new Equalizer(form.getSampleRate(), form.getChannels());
+                    given = done / form.getFrameSize() / (double) form.getFrameRate();
+                    Equalizer shape = new Equalizer(form.getSampleRate(), form.getChannels());
                     return new AudioStream() {
                         @Override
                         public javax.sound.sampled.AudioFormat getFormat() {
@@ -144,7 +170,8 @@ public final class Jukebox {
                         public java.nio.ByteBuffer read(int size) throws IOException {
                             java.nio.ByteBuffer sound = stream.read(Math.min(size, (int) (form.getFrameRate() * 0.35f) * form.getFrameSize()));
                             if (sound != null) {
-                                tone.apply(sound, view.deck.tone());
+                                given += sound.remaining() / form.getFrameSize() / (double) form.getFrameRate();
+                                shape.apply(sound, tone());
                             }
                             return sound;
                         }
@@ -154,7 +181,8 @@ public final class Jukebox {
                             stream.close();
                         }
                     };
-                } catch (IOException e) {
+                } catch (IOException | RuntimeException e) {
+                    org.slf4j.LoggerFactory.getLogger("steelfront").warn("Sound not started: {}", e.toString());
                     throw new CompletionException(e);
                 }
             }, Util.backgroundExecutor());
@@ -202,14 +230,14 @@ public final class Jukebox {
             v.start = start;
             v.hush();
         }
-        if (!d.song().isEmpty() && !d.paused() && (old == null || !old.song().equals(d.song())) && heard(v)) {
-            Minecraft.getInstance().gui.setNowPlaying(Component.literal(d.title() + ", " + d.artist()));
-        }
     }
 
-    private static boolean heard(View v) {
-        var p = Minecraft.getInstance().player;
-        return p != null && (v.pocket() || spots(v).stream().anyMatch(b -> b.getCenter().distanceToSqr(p.position()) < NEAR * NEAR));
+    static List<Vec3> places(View v) {
+        if (v.carried()) {
+            var who = Minecraft.getInstance().level == null ? null : Minecraft.getInstance().level.getEntity(v.deck.pos().getX());
+            return who == null ? List.of() : List.of(who.position().add(0, 1.1, 0));
+        }
+        return spots(v).stream().map(BlockPos::getCenter).toList();
     }
 
     private static List<BlockPos> spots(View v) {
@@ -222,7 +250,11 @@ public final class Jukebox {
         return Minecraft.getInstance().gameDirectory.toPath().resolve("steelfront-music");
     }
 
-    private static Path file(String id) {
+    static Path file(String id) {
+        return file(id, FROM);
+    }
+
+    static Path file(String id, String from) {
         if (!id.matches("[0-9a-f]{32}")) {
             return null;
         }
@@ -235,7 +267,7 @@ public final class Jukebox {
             STATE.put(id, -1L);
             WORK.execute(() -> {
                 try {
-                    fetch(id, to);
+                    fetch(id, to, from);
                     STATE.put(id, 0L);
                 } catch (IOException | RuntimeException e) {
                     org.slf4j.LoggerFactory.getLogger("steelfront").warn("Song not loaded: {}", e.toString());
@@ -246,13 +278,13 @@ public final class Jukebox {
         return null;
     }
 
-    private static void fetch(String id, Path to) throws IOException {
+    private static void fetch(String id, Path to, String from) throws IOException {
         Files.createDirectories(folder());
         if (Files.exists(to)) {
             Files.setLastModifiedTime(to, FileTime.fromMillis(System.currentTimeMillis()));
             return;
         }
-        HttpURLConnection c = (HttpURLConnection) URI.create(FROM + id + ".ogg").toURL().openConnection();
+        HttpURLConnection c = (HttpURLConnection) URI.create(from + id + ".ogg").toURL().openConnection();
         c.setConnectTimeout(8000);
         c.setReadTimeout(12000);
         c.setInstanceFollowRedirects(false);
@@ -318,7 +350,7 @@ public final class Jukebox {
                 continue;
             }
             int reach = v.voice == null ? NEAR : FAR;
-            if (!v.pocket() && spots(v).stream().noneMatch(b -> b.getCenter().distanceToSqr(mc.player.position()) < reach * reach)) {
+            if (!v.pocket() && places(v).stream().noneMatch(b -> b.distanceToSqr(mc.player.position()) < (v.carried() ? 400 : reach * reach))) {
                 v.hush();
                 continue;
             }
@@ -329,7 +361,7 @@ public final class Jukebox {
                     v.voice.quit();
                 }
                 v.tried = now;
-                v.voice = new Voice(v, file);
+                v.voice = new Song(v, file);
                 mc.getSoundManager().play(v.voice);
             }
         }

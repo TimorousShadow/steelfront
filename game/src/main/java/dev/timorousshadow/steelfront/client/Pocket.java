@@ -17,7 +17,8 @@ public final class Pocket {
     private static final List<Song> queue = new ArrayList<>(), past = new ArrayList<>();
     private static final RandomSource RANDOM = RandomSource.create();
     private static Song song;
-    private static boolean paused, told;
+    private static boolean paused, told, casting;
+    private static long lastCast;
     private static int mode, missing;
     private static long held;
 
@@ -29,7 +30,7 @@ public final class Pocket {
     }
 
     static boolean worn() {
-        return song != null;
+        return song != null && !speaker();
     }
 
     private static List<Integer> tone() {
@@ -42,8 +43,28 @@ public final class Pocket {
         return v == null || v.deck.song().isEmpty() ? held : (long) (v.elapsed() * 1000);
     }
 
+    public static boolean speaker() {
+        return Settings.get().pocketSpeaker;
+    }
+
+    static void speaker(boolean on) {
+        Settings.get().pocketSpeaker = on;
+        Settings.save();
+        cast(elapsed());
+    }
+
+    private static void cast(long at) {
+        boolean on = speaker() && on();
+        if (on || casting) {
+            casting = on;
+            lastCast = net.minecraft.Util.getMillis();
+            Net.toServer(new MusicPackets.Cast(on ? song.id() : "", (int) Math.max(0, at), Settings.get().pocketVolume, tone()));
+        }
+    }
+
     static void push(long at) {
         held = at;
+        cast(at);
         Jukebox.receive(new MusicPackets.Deck(MusicPackets.POCKET, song == null ? "" : song.id(), song == null ? "" : song.title(), song == null ? "" : song.artist(), song == null ? 0 : song.length(), at, paused, mode, Settings.get().pocketVolume, true, List.of(), queue.stream().map(Song::id).toList(), song != null && song.cover(), queue.isEmpty() ? "" : queue.get(0).title(), tone(), 0));
     }
 
@@ -161,7 +182,7 @@ public final class Pocket {
         song = null;
         queue.clear();
         past.clear();
-        paused = told = false;
+        paused = told = casting = false;
         mode = missing = 0;
         held = 0;
     }
@@ -183,8 +204,12 @@ public final class Pocket {
                 }
             }
         }
-        if (told != (song != null) && has || told && song == null) {
-            told = song != null;
+        if (casting && net.minecraft.Util.getMillis() - lastCast > 3000) {
+            cast(elapsed());
+        }
+        boolean ears = song != null && !speaker();
+        if (told != ears && (has || told)) {
+            told = ears;
             Net.toServer(new MusicPackets.Order(MusicPackets.POCKET, Act.WEAR, "", told ? 1 : 0));
         }
     }

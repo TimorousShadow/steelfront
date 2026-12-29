@@ -1,5 +1,62 @@
 [
  {
+  "version": "0.10.0",
+  "date": "December 2026",
+  "title": "Screens and computers",
+  "notes": [
+   {
+    "icon": "steelfront:big_screen",
+    "title": "Big screens",
+    "text": "Build a wall screen from 2x1 to 15x9 blocks and play videos on it. Everyone nearby sees the same moment."
+   },
+   {
+    "icon": "steelfront:computer",
+    "title": "Computer games",
+    "text": "Computers now have a desktop with six games and high scores shared by the server."
+   },
+   {
+    "icon": "minecraft:chest",
+    "title": "Graves",
+    "text": "Your items now stay in a grave where you died, marked on your map for 30 minutes. Anyone can open it, so be quick. /back is gone."
+   },
+   {
+    "icon": "minecraft:jukebox",
+    "title": "Now playing",
+    "text": "Cards above the kill feed show the songs you hear, with the loudest on top."
+   },
+   {
+    "icon": "steelfront:music_player",
+    "title": "Speaker mode",
+    "text": "Switch the pocket player to Speaker and everyone within 16 blocks hears it."
+   },
+   {
+    "icon": "minecraft:crafting_table",
+    "title": "Item list",
+    "text": "Open your inventory to search every item, see recipes and uses, and fill the crafting grid."
+   },
+   {
+    "icon": "steelfront:mob_repulsor",
+    "title": "Mob repulsor",
+    "text": "Keeps monsters from spawning or coming near. 32 blocks, up to 128 with upgrades."
+   },
+   {
+    "icon": "minecraft:writable_book",
+    "title": "Send game log",
+    "text": "Crashed or disconnected? Send your log to staff from the main menu or with /sendlog. Private details are removed first."
+   },
+   {
+    "icon": "minecraft:clock",
+    "title": "Fewer disconnects",
+    "text": "If your game or internet freezes for a while, you now stay connected for up to 90 seconds."
+   },
+   {
+    "icon": "minecraft:note_block",
+    "title": "More songs",
+    "text": "You can add 100 songs a day to the library, up to 500 in total."
+   }
+  ]
+ },
+ {
   "version": "0.9.10",
   "date": "December 2026",
   "title": "Joining fix",

@@ -26,7 +26,13 @@ public class DeathMenu extends DeathScreen {
         if (causeOfDeath != null) {
             Draw.centre(g, Face.TEXT, Draw.clip(Face.TEXT, causeOfDeath.getString(), 7.4f, 236), x, y + 20, 7.4f, Theme.WHITE);
         }
-        Draw.centre(g, Face.PIXEL, "Score " + minecraft.player.getScore(), x, y + 33, 6.6f, Theme.YELLOW);
+        var graves = Atlas.graves();
+        if (graves.isEmpty()) {
+            Draw.centre(g, Face.PIXEL, "Score " + minecraft.player.getScore(), x, y + 33, 6.6f, Theme.YELLOW);
+        } else {
+            var last = graves.get(0);
+            Draw.centre(g, Face.TEXT, "Your grave is at " + last.x + ", " + last.y + ", " + last.z + " for " + last.minutes() + " min. It is on your map.", x, y + 33, 6.6f, Theme.YELLOW);
+        }
         g.flush();
         Draw.scale = before;
         renderables.forEach(r -> r.render(g, mouseX, mouseY, partial));

@@ -212,7 +212,7 @@ public final class Trail {
     }
 
     public static void draw(GuiGraphics g, LocalPlayer player, float partial, float w, float h) {
-        for (Atlas.Point p : Atlas.POINTS) {
+        for (Atlas.Point p : Atlas.all()) {
             if (p.shown && p.world.equals(Atlas.world())) {
                 marker(g, player, partial, new Vec3(p.x + 0.5, p.y + 1.5, p.z + 0.5), p.name, 0xFF000000 | p.colour, w, h);
             }

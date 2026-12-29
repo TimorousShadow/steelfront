@@ -317,7 +317,7 @@
  },
  "music_player": {
   "name": "Pocket player",
-  "info": "Plays any song of the library, just for you. Use it to choose a song. Sneak and use it to pause.",
+  "info": "Plays any song of the library through earphones, or out loud for everyone within 16 blocks. Use it to choose a song. Sneak and use it to pause.",
   "stack": 1
  },
  "measuring_wheel": {

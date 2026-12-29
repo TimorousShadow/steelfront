@@ -73,6 +73,7 @@ public final class ClientSetup {
     @SubscribeEvent
     public static void setup(FMLClientSetupEvent event) {
         event.enqueueWork(() -> {
+            Report.watch(Thread.currentThread());
             GunKeys.start();
             MenuScreens.register(Content.FABRICATOR_MENU.get(), FabricatorScreen::new);
             MenuScreens.register(dev.timorousshadow.steelfront.industry.Industry.MENU.get(), MachineScreen::new);
@@ -87,13 +88,14 @@ public final class ClientSetup {
         dev.timorousshadow.steelfront.net.LaunchPackets.Desk.listener = LaunchScreen::receive;
         dev.timorousshadow.steelfront.net.DeskPackets.View.listener = DeskScreen::take;
         dev.timorousshadow.steelfront.net.TechPackets.View.listener = ComputerScreen::receive;
+        dev.timorousshadow.steelfront.net.ArcadePackets.View.listener = DeskTop::receive;
         dev.timorousshadow.steelfront.net.ProgressPackets.View.listener = ProgressScreen::receive;
         dev.timorousshadow.steelfront.net.TradePackets.View.listener = TreatyScreen::receive;
         dev.timorousshadow.steelfront.trade.ShopBlock.open = pos -> Minecraft.getInstance().setScreen(new ShopScreen(pos));
         dev.timorousshadow.steelfront.net.QuestPackets.View.listener = QuestScreen::receive;
         dev.timorousshadow.steelfront.net.TechPackets.Trace.listener = HackScreen::receive;
         dev.timorousshadow.steelfront.tech.RackBlock.open = pos -> Minecraft.getInstance().setScreen(new RackScreen(pos));
-        dev.timorousshadow.steelfront.tech.ComputerBlock.open = pos -> Minecraft.getInstance().setScreen(new ComputerScreen(pos));
+        dev.timorousshadow.steelfront.tech.ComputerBlock.open = pos -> Minecraft.getInstance().setScreen(new DeskTop(pos));
         dev.timorousshadow.steelfront.tech.ScreenBlock.open = pos -> {
             if (Minecraft.getInstance().level.getBlockEntity(pos) instanceof dev.timorousshadow.steelfront.tech.ScreenEntity screen) {
                 Minecraft.getInstance().setScreen(new TextScreen(screen));
@@ -102,8 +104,10 @@ public final class ClientSetup {
         dev.timorousshadow.steelfront.net.NoticePacket.listener = Notice::receive;
         dev.timorousshadow.steelfront.net.FeedPacket.listener = KillFeed::receive;
         Jukebox.load();
+        Cinema.load();
         dev.timorousshadow.steelfront.net.LinkPacket.listener = LinkScreen::receive;
         dev.timorousshadow.steelfront.net.MovePacket.listener = HomeScreen::move;
+        dev.timorousshadow.steelfront.net.GravePacket.listener = Atlas::graves;
         dev.timorousshadow.steelfront.net.FxPacket.listener = Fx::play;
         dev.timorousshadow.steelfront.nuclear.ReactorBlock.open = pos -> Minecraft.getInstance().setScreen(new ReactorScreen(pos));
         dev.timorousshadow.steelfront.nuclear.ConsoleBlock.open = pos -> {
@@ -149,6 +153,7 @@ public final class ClientSetup {
         event.registerBlockEntityRenderer(dev.timorousshadow.steelfront.industry.Industry.MACHINE.get(), MachineRenderer::new);
         event.registerBlockEntityRenderer(dev.timorousshadow.steelfront.industry.Industry.DISPLAY.get(), DisplayRenderer::new);
         event.registerBlockEntityRenderer(dev.timorousshadow.steelfront.industry.Industry.SCREEN.get(), ScreenRenderer::new);
+        event.registerBlockEntityRenderer(dev.timorousshadow.steelfront.industry.Industry.BIG_SCREEN.get(), BigScreenRenderer::new);
         event.registerBlockEntityRenderer(dev.timorousshadow.steelfront.industry.Industry.COMPUTER.get(), ScreenRenderer::new);
         event.registerBlockEntityRenderer(dev.timorousshadow.steelfront.Content.REACTOR_ENTITY.get(), ReactorRenderer::new);
         event.registerBlockEntityRenderer(net.minecraft.world.level.block.entity.BlockEntityType.JUKEBOX, JukeboxRenderer::new);
@@ -157,6 +162,7 @@ public final class ClientSetup {
         event.registerEntityRenderer(Content.BOMB.get(), BombRenderer::new);
         event.registerEntityRenderer(Content.DRONE.get(), DroneRenderer::new);
         event.registerEntityRenderer(Content.PARCEL.get(), ParcelRenderer::new);
+        event.registerEntityRenderer(Content.GRAVE.get(), GraveRenderer::new);
         event.registerBlockEntityRenderer(dev.timorousshadow.steelfront.industry.Industry.PYLON.get(), PylonRenderer::new);
         event.registerBlockEntityRenderer(dev.timorousshadow.steelfront.industry.Industry.SHOP.get(), ShopRenderer::new);
         event.registerEntityRenderer(Content.NPC.get(), NpcRenderer::new);
@@ -210,6 +216,7 @@ public final class ClientSetup {
             if (event.phase == TickEvent.Phase.END) {
                 LinkScreen.tick(Minecraft.getInstance());
                 Jukebox.tick();
+                Cinema.tick();
                 Typing.tick();
                 Locator.tick();
             }
@@ -364,6 +371,9 @@ public final class ClientSetup {
 
         @SubscribeEvent
         public static void frame(TickEvent.RenderTickEvent event) {
+            if (event.phase == TickEvent.Phase.START) {
+                Cinema.frame();
+            }
             if (event.phase == TickEvent.Phase.START && Minecraft.getInstance().player != null) {
                 Optics.steady(Minecraft.getInstance().player);
             }
@@ -478,6 +488,10 @@ public final class ClientSetup {
                 mc.tell(() -> mc.setScreen(new DiscordScreen()));
                 return 1;
             }));
+            event.getDispatcher().register(net.minecraft.commands.Commands.literal("sendlog").executes(c -> {
+                mc.tell(() -> mc.setScreen(new ReportScreen(null)));
+                return 1;
+            }));
             event.getDispatcher().register(net.minecraft.commands.Commands.literal("updates").executes(c -> {
                 mc.tell(() -> mc.setScreen(new UpdateScreen()));
                 return 1;
@@ -525,6 +539,9 @@ public final class ClientSetup {
         @SubscribeEvent
         public static void closed(net.minecraftforge.client.event.ScreenEvent.Init.Post event) {
             if (HomeScreen.on() && event.getScreen() instanceof net.minecraft.client.gui.screens.DisconnectedScreen) {
+                event.getListenersList().stream().filter(net.minecraft.client.gui.components.Button.class::isInstance).map(net.minecraft.client.gui.components.Button.class::cast).findFirst().ifPresent(b ->
+                    event.addListener(net.minecraft.client.gui.components.Button.builder(net.minecraft.network.chat.Component.literal("Send game log"), press -> Minecraft.getInstance().setScreen(new ReportScreen(event.getScreen())))
+                        .bounds(b.getX(), b.getY() + b.getHeight() + 4, b.getWidth(), b.getHeight()).build()));
                 event.getListenersList().stream().filter(net.minecraft.client.gui.components.Button.class::isInstance).map(net.minecraft.client.gui.components.Button.class::cast).forEach(b -> b.setMessage(net.minecraft.network.chat.Component.literal("Back to menu")));
             }
         }

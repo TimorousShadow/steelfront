@@ -59,6 +59,10 @@ public class KillFeed {
         return h - (Layout.riding() ? 218 : player != null && (GunKeys.holding() || player.getMainHandItem().getItem() instanceof dev.timorousshadow.steelfront.item.GunItem) ? 78 : 8);
     }
 
+    static float tall() {
+        return LINES.size() * ROW + (LINES.isEmpty() ? 0 : 5);
+    }
+
     static boolean any() {
         LINES.removeIf(l -> Util.getMillis() - l.seen > LIFE);
         return !LINES.isEmpty();

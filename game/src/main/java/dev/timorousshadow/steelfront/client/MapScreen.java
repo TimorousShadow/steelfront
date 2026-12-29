@@ -129,7 +129,7 @@ public class MapScreen extends PaperScreen {
     }
 
     private List<Atlas.Point> points() {
-        return Atlas.POINTS.stream().filter(p -> p.world.equals(Atlas.world())).toList();
+        return Atlas.all().stream().filter(p -> p.world.equals(Atlas.world())).toList();
     }
 
     private void add(int wx, int wz) {
@@ -415,7 +415,9 @@ public class MapScreen extends PaperScreen {
                 minecraft.setScreen(new ChatScreen(chosen.name + " at X " + chosen.x + ", Z " + chosen.z));
                 return true;
             } else if (over(px + 65, by + 61, 61, 16)) {
-                Atlas.POINTS.remove(chosen);
+                if (!Atlas.POINTS.remove(chosen)) {
+                    chosen.shown = false;
+                }
                 chosen = null;
             }
             Atlas.keep();

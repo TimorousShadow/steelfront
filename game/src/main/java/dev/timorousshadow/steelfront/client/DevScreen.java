@@ -27,7 +27,7 @@ public class DevScreen extends DeskScreen {
     private List<Item> found = List.of();
 
     public DevScreen() {
-        super("Dev panel", new String[]{"Debug", "Server", "World", "Players", "Items", "Vehicles", "Live ops"});
+        super("Dev panel", new String[]{"Debug", "Server", "World", "Players", "Items", "Vehicles", "Live ops", "Videos", "Monsters"});
         tab = last;
         typed.put("count", "1");
         typed.put("minutes", "30");
@@ -49,7 +49,7 @@ public class DevScreen extends DeskScreen {
     public void tick() {
         last = tab;
         if (++asked % 40 == 0) {
-            ask("devlook", "", "", 0, 0, 0);
+            ask("devlook", "", "", tab, 0, 0);
         }
     }
 
@@ -70,7 +70,9 @@ public class DevScreen extends DeskScreen {
             case 3 -> players(g);
             case 4 -> items(g);
             case 5 -> vehicles(g);
-            default -> live(g);
+            case 6 -> live(g);
+            case 7 -> videos(g);
+            default -> monsters(g);
         }
     }
 
@@ -367,6 +369,100 @@ public class DevScreen extends DeskScreen {
         Draw.text(g, Face.TEXT, "It appears 9 blocks ahead, on the ground.", rx, y + 248, 6.6f, Theme.MUTED);
     }
 
+    private void sites(GuiGraphics g, String name, String key, float sy, int ink, String undo) {
+        JsonArray all = videos().getAsJsonArray(key);
+        Theme.divider(g, name, String.valueOf(all.size()), x + 334, sy, 186);
+        int at = from(key, all.size(), 5);
+        for (int i = at; i < Math.min(all.size(), at + 5); i++) {
+            String site = all.get(i).getAsString();
+            float ry = sy + 15 + (i - at) * 16;
+            well(g, x + 334, ry, 186, 14.5f);
+            Draw.diamond(g, x + 341, ry + 7.2f, 2, ink);
+            Draw.text(g, Face.TEXT, Draw.clip(Face.TEXT, site, 6.4f, 126), x + 348, ry + 7.2f - Draw.half(Face.TEXT, 6.4f), 6.4f, Theme.WHITE);
+            button(g, "Remove", x + 478, ry + 1, 41, 12.5f, PLAIN, true, () -> ask("devvideo", undo, site, 0, 0, 0));
+        }
+        if (all.isEmpty()) {
+            Draw.text(g, Face.TEXT, key.equals("sites") ? "None yet, so links don't work" : "Nothing blocked", x + 336, sy + 19, 6.4f, Theme.MUTED);
+        }
+    }
+
+    private void monsters(GuiGraphics g) {
+        if (!data.has("horror")) {
+            return;
+        }
+        JsonObject all = data.getAsJsonObject("horror");
+        JsonArray kinds = all.getAsJsonArray("kinds"), people = rows("players");
+        Theme.divider(g, "Send to", who.isEmpty() ? "Pick a player" : who, x + 20, y + 32, 150);
+        int at = from("prey", people.size(), 10);
+        for (int i = at; i < Math.min(people.size(), at + 10); i++) {
+            String name = people.get(i).getAsJsonObject().get("name").getAsString();
+            button(g, Draw.clip(Face.PIXEL, name, 8, 138), x + 20, y + 47 + (i - at) * 21, 150, 18, name.equals(who) ? CALM : 0xFF33343F, true, () -> who = name);
+        }
+        Theme.divider(g, "Monsters", kinds.size() + ", never natural", x + 184, y + 32, 336);
+        for (int i = 0; i < Math.min(14, kinds.size()); i++) {
+            JsonObject k = kinds.get(i).getAsJsonObject();
+            String id = k.get("id").getAsString();
+            button(g, Draw.clip(Face.PIXEL, k.get("name").getAsString(), 8, 154), x + 184 + i % 2 * 170, y + 47 + i / 2 * 21, 166, 18, PLAIN, !who.isEmpty(), () -> ask("devhorror", who, id, 0, 0, 0));
+        }
+        if (kinds.isEmpty()) {
+            Draw.text(g, Face.TEXT, "The monster mods are not installed on this server.", x + 186, y + 52, 6.8f, Theme.MUTED);
+        }
+        long left = all.get("left").getAsLong();
+        Theme.divider(g, "Night of terror", left > 0 ? span(left) + " left" : "Off", x + 184, y + 200, 336);
+        field(g, "terror", "Minutes", "10", x + 184, y + 214, 60, true, 2);
+        int wait = (int) Math.min(10_080, number("wait"));
+        field(g, "wait", "Starts in, minutes", "0", x + 252, y + 214, 80, true, 5);
+        careful(g, left > 0 ? "Stop it" : wait > 0 ? "Plan it" : "Start", x + 340, y + 222.6f, 86, left > 0 || number("terror") > 0 && !kinds.isEmpty(), () -> ask("devhorror", "", "night", left > 0 ? 0 : number("terror"), 0, left > 0 ? 0 : wait));
+        button(g, "Remove all " + all.get("live").getAsInt(), x + 434, y + 222.6f, 86, 18, STOP, all.get("live").getAsInt() > 0, () -> ask("devhorror", "", "clear", 0, 0, 0));
+        Draw.text(g, Face.TEXT, "One hunts each survival player outside the safe zone. Each vanishes after 5 minutes.", x + 184, y + 250, 6.2f, Theme.MUTED);
+    }
+
+    private JsonObject videos() {
+        return data.getAsJsonObject("videos");
+    }
+
+    private void videos(GuiGraphics g) {
+        if (!data.has("videos") || !videos().has("log")) {
+            Draw.text(g, Face.TEXT, "The video service is not answering.", x + 20, y + 40, 7.4f, Theme.WHITE);
+            return;
+        }
+        String q = words("seek").toLowerCase(Locale.ROOT);
+        List<JsonObject> log = new java.util.ArrayList<>();
+        videos().getAsJsonArray("log").forEach(e -> {
+            JsonObject o = e.getAsJsonObject();
+            if ((o.get("name").getAsString() + " " + o.get("address").getAsString() + " " + o.get("what").getAsString()).toLowerCase(Locale.ROOT).contains(q)) {
+                log.add(o);
+            }
+        });
+        Theme.divider(g, "History", "Kept for 30 days", x + 20, y + 32, 300);
+        field(g, "seek", "Search", "Player, video or site", x + 20, y + 45, 300, false, 40);
+        int at = from("log", log.size(), 11);
+        for (int i = at; i < Math.min(log.size(), at + 11); i++) {
+            JsonObject o = log.get(i);
+            float ry = y + 76 + (i - at) * 19;
+            String what = o.get("what").getAsString(), address = o.get("address").getAsString(), screen = o.get("screen").getAsString();
+            boolean link = what.equals("added a link");
+            well(g, x + 20, ry, 300, 17.5f);
+            Draw.text(g, Face.BOLD, Draw.clip(Face.BOLD, o.get("name").getAsString(), 6.2f, 64), x + 25, ry + 5.6f, 6.2f, Theme.YELLOW);
+            Draw.text(g, Face.TEXT, Draw.clip(Face.TEXT, what + " " + address, 6, link ? 128 : 160), x + 92, ry + (screen.isEmpty() ? 5.8f : 2.6f), 6, Theme.WHITE);
+            if (!screen.isEmpty()) {
+                Draw.text(g, Face.TEXT, "Screen at " + screen, x + 92, ry + 10, 5, Theme.MUTED);
+            }
+            if (link) {
+                button(g, "Block", x + 226, ry + 2, 34, 13.5f, STOP, true, () -> ask("devvideo", "block", address, 0, 0, 0));
+            }
+            Draw.right(g, Face.TEXT, span(Math.max(1000, System.currentTimeMillis() - o.get("when").getAsLong() * 1000)) + " ago", x + 316, ry + 5.8f, 5.8f, Theme.MUTED);
+        }
+        if (log.isEmpty()) {
+            Draw.text(g, Face.TEXT, "Nothing here yet", x + 22, y + 82, 6.8f, Theme.MUTED);
+        }
+        field(g, "site", "Site or page", "example.com", x + 334, y + 28, 186, false, 150);
+        button(g, "Approve site", x + 334, y + 58, 91, 17, GO, !words("site").isEmpty(), () -> ask("devvideo", "approve", words("site"), 0, 0, 0));
+        button(g, "Block", x + 429, y + 58, 91, 17, STOP, !words("site").isEmpty(), () -> ask("devvideo", "block", words("site"), 0, 0, 0));
+        sites(g, "Approved for links", "sites", y + 82, Theme.GREEN, "remove");
+        sites(g, "Blocked", "blocked", y + 186, Theme.RED, "unblock");
+    }
+
     private void live(GuiGraphics g) {
         Theme.divider(g, "Announcement", "", x + 20, y + 32, 300);
         for (int i = 0; i < 4; i++) {
@@ -426,6 +522,7 @@ public class DevScreen extends DeskScreen {
             float ry = y + 166 + (i - at) * 19;
             int index = i;
             String what = switch (e.get("act").getAsString()) {
+                case "devhorror" -> "Night of terror, " + e.get("a").getAsString() + " min";
                 case "devsay" -> "Say: " + e.get("text").getAsString().replace("|", ", ");
                 case "devevent" -> events[Math.floorMod(e.get("a").getAsInt(), 3)];
                 case "devboost" -> e.get("text").getAsString().equals("xp") ? "Double job XP" : "Double contract pay";

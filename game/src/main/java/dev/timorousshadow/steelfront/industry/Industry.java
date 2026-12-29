@@ -67,6 +67,7 @@ public final class Industry {
     public static final RegistryObject<BlockEntityType<dev.timorousshadow.steelfront.launch.SocketEntity>> SOCKET = ENTITIES.register("launch_socket", () -> BlockEntityType.Builder.of(dev.timorousshadow.steelfront.launch.SocketEntity::new, BLOCK.get("launch_socket").get()).build(null));
     public static final RegistryObject<BlockEntityType<dev.timorousshadow.steelfront.launch.DeskEntity>> DESK = ENTITIES.register("launch_desk", () -> BlockEntityType.Builder.of(dev.timorousshadow.steelfront.launch.DeskEntity::new, BLOCK.get("launch_desk").get()).build(null));
     public static final RegistryObject<BlockEntityType<dev.timorousshadow.steelfront.tech.ScreenEntity>> SCREEN = ENTITIES.register("info_screen", () -> BlockEntityType.Builder.of(dev.timorousshadow.steelfront.tech.ScreenEntity::new, BLOCK.get("info_screen").get(), BLOCK.get("neon_sign").get(), BLOCK.get("flagpole").get()).build(null));
+    public static final RegistryObject<BlockEntityType<dev.timorousshadow.steelfront.tech.BigScreenEntity>> BIG_SCREEN = ENTITIES.register("big_screen", () -> BlockEntityType.Builder.of(dev.timorousshadow.steelfront.tech.BigScreenEntity::new, BLOCK.get("big_screen").get()).build(null));
     public static final RegistryObject<BlockEntityType<dev.timorousshadow.steelfront.tech.ComputerEntity>> COMPUTER = ENTITIES.register("computer", () -> BlockEntityType.Builder.of(dev.timorousshadow.steelfront.tech.ComputerEntity::new, BLOCK.get("computer").get()).build(null));
     public static final RegistryObject<BlockEntityType<dev.timorousshadow.steelfront.trade.CrateEntity>> CRATE = ENTITIES.register("supply_crate", () -> BlockEntityType.Builder.of(dev.timorousshadow.steelfront.trade.CrateEntity::new, BLOCK.get("supply_crate").get()).build(null));
     public static final RegistryObject<BlockEntityType<dev.timorousshadow.steelfront.power.PylonEntity>> PYLON = ENTITIES.register("power_pylon", () -> BlockEntityType.Builder.of(dev.timorousshadow.steelfront.power.PylonEntity::new, BLOCK.get("power_pylon").get()).build(null));
@@ -92,6 +93,7 @@ public final class Industry {
         block("launch_desk", dev.timorousshadow.steelfront.launch.DeskBlock::new);
         block("computer", dev.timorousshadow.steelfront.tech.ComputerBlock::new);
         block("info_screen", dev.timorousshadow.steelfront.tech.ScreenBlock::new);
+        block("big_screen", dev.timorousshadow.steelfront.tech.BigScreenBlock::new);
         block("server_rack", dev.timorousshadow.steelfront.tech.RackBlock::new);
         block("supply_crate", dev.timorousshadow.steelfront.trade.CrateBlock::new);
         block("shop_stand", dev.timorousshadow.steelfront.trade.ShopBlock::new);
@@ -144,6 +146,7 @@ public final class Industry {
         block("guard_post", () -> new dev.timorousshadow.steelfront.faction.GuardBlock(false));
         block("cash_machine", dev.timorousshadow.steelfront.economy.CashBlock::new);
         block("inventory_terminal", dev.timorousshadow.steelfront.tech.TerminalBlock::new);
+        block("mob_repulsor", dev.timorousshadow.steelfront.world.RepulsorBlock::new);
         block("motion_sensor", dev.timorousshadow.steelfront.tech.SensorBlock::new);
         block("speaker", () -> new dev.timorousshadow.steelfront.tech.DecorBlock(Block.box(3, 2, 8, 13, 14, 16), 0));
         block("firewall_unit", () -> new dev.timorousshadow.steelfront.tech.DecorBlock(Block.box(1, 0, 1, 15, 8, 15), 3));

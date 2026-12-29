@@ -64,6 +64,7 @@ public final class Net {
         server(TradePackets.Order.class, TradePackets.Order::write, TradePackets.Order::read, TradePackets.Order::handle);
         client(TradePackets.View.class, TradePackets.View::write, TradePackets.View::read, TradePackets.View::handle);
         client(StaffPacket.class, StaffPacket::write, StaffPacket::read, StaffPacket::handle);
+        client(GravePacket.class, GravePacket::write, GravePacket::read, GravePacket::handle);
         client(MovePacket.class, MovePacket::write, MovePacket::read, MovePacket::handle);
         client(NoticePacket.class, NoticePacket::write, NoticePacket::read, NoticePacket::handle);
         client(StrikePacket.class, StrikePacket::write, StrikePacket::read, StrikePacket::handle);
@@ -73,10 +74,17 @@ public final class Net {
         client(GearPackets.Worn.class, GearPackets.Worn::write, GearPackets.Worn::read, GearPackets.Worn::handle);
         client(FeedPacket.class, FeedPacket::write, FeedPacket::read, FeedPacket::handle);
         server(MusicPackets.Order.class, MusicPackets.Order::write, MusicPackets.Order::read, MusicPackets.Order::handle);
+        server(MusicPackets.Cast.class, MusicPackets.Cast::write, MusicPackets.Cast::read, MusicPackets.Cast::handle);
         server(MusicPackets.Batch.class, MusicPackets.Batch::write, MusicPackets.Batch::read, MusicPackets.Batch::handle);
         client(LinkPacket.class, LinkPacket::write, LinkPacket::read, LinkPacket::handle);
         client(MusicPackets.Library.class, MusicPackets.Library::write, MusicPackets.Library::read, MusicPackets.Library::handle);
         client(MusicPackets.Deck.class, MusicPackets.Deck::write, MusicPackets.Deck::read, MusicPackets.Deck::handle);
+        server(ScreenPackets.Order.class, ScreenPackets.Order::write, ScreenPackets.Order::read, ScreenPackets.Order::handle);
+        client(ScreenPackets.Shelf.class, ScreenPackets.Shelf::write, ScreenPackets.Shelf::read, ScreenPackets.Shelf::handle);
+        client(ScreenPackets.Show.class, ScreenPackets.Show::write, ScreenPackets.Show::read, ScreenPackets.Show::handle);
+        client(ScreenPackets.Door.class, ScreenPackets.Door::write, ScreenPackets.Door::read, ScreenPackets.Door::handle);
+        server(ArcadePackets.Order.class, ArcadePackets.Order::write, ArcadePackets.Order::read, ArcadePackets.Order::handle);
+        client(ArcadePackets.View.class, ArcadePackets.View::write, ArcadePackets.View::read, ArcadePackets.View::handle);
         CHANNEL.messageBuilder(HitReportPacket.class, next++, NetworkDirection.PLAY_TO_CLIENT).encoder(HitReportPacket::write).decoder(HitReportPacket::read)
             .consumerMainThread((packet, context) -> packet.handle()).add();
     }

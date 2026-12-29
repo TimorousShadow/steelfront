@@ -1,5 +1,5 @@
 {
- "version": "0.9.10",
+ "version": "0.10.0",
  "forge": "1.20.1-forge-47.4.20",
  "installer": {
   "url": "https://maven.minecraftforge.net/net/minecraftforge/forge/1.20.1-47.4.20/forge-1.20.1-47.4.20-installer.jar",
@@ -14,9 +14,9 @@
  "files": [
   {
    "path": "mods/steelfront.jar",
-   "url": "https://steelfront.xyz/launcher/steelfront-0.9.10-4279c613.jar",
-   "sha256": "4279c613eb1f3144471680b9608b705f62de570bfa0f6b73638616c286e9d3d2",
-   "size": 15007844
+   "url": "https://steelfront.xyz/launcher/steelfront-0.10.0-cc1d2545.jar",
+   "sha256": "cc1d25459061f57ab6408669957aafe13037f5d1f4c928123aaffb57cc242016",
+   "size": 15166706
   },
   {
    "path": "mods/embeddium.jar",
@@ -59,6 +59,48 @@
    "url": "https://cdn.modrinth.com/data/SzzJttH8/versions/AZ6eoM0j/tacz-forge-1.20.1-1.2.0-hotfix2.jar",
    "sha256": "02c527ba47e90c455f2c6b49407b59bf9235c41d23797de427975695a198e47a",
    "size": 68743903
+  },
+  {
+   "path": "mods/assimilator.jar",
+   "url": "https://cdn.modrinth.com/data/GGDGcEnG/versions/qxJIqkJ7/assimilator-1.1.0.jar",
+   "sha256": "02faddc0b14507e7354ba2436817853e361924572f1f22a27a4c2fe2cf648ca7",
+   "size": 1895928
+  },
+  {
+   "path": "mods/cavedweller.jar",
+   "url": "https://cdn.modrinth.com/data/70pj2OCh/versions/wt6Qw64V/cave_dweller-1.20.1-1.7.0.jar",
+   "sha256": "3841b74166a8af0c81f73571daa151cb188791844a2ccb76a0e15cf1f40d658b",
+   "size": 626860
+  },
+  {
+   "path": "mods/cornerentity.jar",
+   "url": "https://cdn.modrinth.com/data/OgLaprYY/versions/jIaW7vfR/corner-entity-forge-1.0.0-forge-1.20.1.jar",
+   "sha256": "125bb4e7b1a9278bd2c41470b5608d5e50443d5cb198af1d9e1da73051e479d4",
+   "size": 1480517
+  },
+  {
+   "path": "mods/geckolib.jar",
+   "url": "https://cdn.modrinth.com/data/8BmcQJ2H/versions/l8N3pwg6/geckolib-forge-1.20.1-4.8.6.jar",
+   "sha256": "6a7b96faf47ff6f925a0934795a3a61fca098fb82881f5be5b48bb6e18ab4019",
+   "size": 1045192
+  },
+  {
+   "path": "mods/mimic.jar",
+   "url": "https://cdn.modrinth.com/data/zmgXB1A8/versions/1qT6nLtd/The%20Mimic%201.0.0%20Forge.jar",
+   "sha256": "122e53cff183a9b14cfa8ea73490937161ef31b5a38894e330cc0a9eeaa43dc1",
+   "size": 60707
+  },
+  {
+   "path": "mods/nothingthere.jar",
+   "url": "https://cdn.modrinth.com/data/HVp4b3kK/versions/hmqd3YBL/nothing_there-1.2.4%20-%20Forge%201.20.1.jar",
+   "sha256": "63ab6bd627f20a0725481f4c1f153408f688435a62a0c849b800f26a483e0bb8",
+   "size": 276752
+  },
+  {
+   "path": "mods/starvedstalker.jar",
+   "url": "https://cdn.modrinth.com/data/pavIrPnx/versions/Tc0BJUOK/thestarvedstalker-1.6.0-1.20.1.jar",
+   "sha256": "bb2e27e83f33d733b472ed6020a792a90fa0d0c2b4cba9b8d896d5ddc0fe76af",
+   "size": 26820640
   },
   {
    "path": "resourcepacks/Faithful 64x - Beta 9.zip",

@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "steelfront:block/big_screen"
+  },
+  "facing=east": {
+   "model": "steelfront:block/big_screen",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "steelfront:block/big_screen",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "steelfront:block/big_screen",
+   "y": 270
+  }
+ }
+}

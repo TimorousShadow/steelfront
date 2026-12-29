@@ -63,7 +63,47 @@ public final class Atlas {
         }
     }
 
+    public static final class Grave extends Point {
+        long until;
+
+        public int minutes() {
+            return (int) Math.max(1, (until - net.minecraft.Util.getMillis() + 59_999) / 60_000);
+        }
+    }
+
     public static final List<Point> POINTS = new ArrayList<>();
+    private static final List<Grave> GRAVES = new ArrayList<>();
+
+    public static void graves(dev.timorousshadow.steelfront.net.GravePacket packet) {
+        List<Grave> old = List.copyOf(GRAVES);
+        GRAVES.clear();
+        for (var s : packet.graves()) {
+            Grave g = new Grave();
+            g.world = s.world();
+            g.x = s.at().getX();
+            g.y = s.at().getY();
+            g.z = s.at().getZ();
+            g.colour = 0xE8E4D8;
+            g.until = net.minecraft.Util.getMillis() + s.seconds() * 1000L;
+            old.stream().filter(o -> o.x == g.x && o.y == g.y && o.z == g.z && o.world.equals(g.world)).findFirst().ifPresent(o -> {
+                g.shown = o.shown;
+                g.colour = o.colour;
+            });
+            GRAVES.add(g);
+        }
+    }
+
+    public static List<Grave> graves() {
+        GRAVES.removeIf(g -> net.minecraft.Util.getMillis() > g.until);
+        GRAVES.forEach(g -> g.name = "Grave, " + g.minutes() + " min");
+        return GRAVES;
+    }
+
+    public static List<Point> all() {
+        List<Point> out = new ArrayList<>(graves());
+        out.addAll(POINTS);
+        return out;
+    }
     static final Map<Long, Integer> LAND = new HashMap<>();
     private static final Map<Long, Tile> TILES = new HashMap<>();
     private static Path home;

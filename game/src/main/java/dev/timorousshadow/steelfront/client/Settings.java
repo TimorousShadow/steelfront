@@ -15,12 +15,14 @@ public class Settings {
 
     public int quality = 2;
     public String seen;
+    public long crash;
     public transient boolean fresh;
     public java.util.Map<String, Integer> before;
     public float size = 1, panels = 0.95f;
-    public boolean footHud = true, callouts = true, bubbles = true, gifs = true, gunKeys, shaderKeys;
-    public int pocketVolume = 60;
+    public boolean footHud = true, callouts = true, bubbles = true, gifs = true, items = true, pocketSpeaker = false, gunKeys, shaderKeys;
+    public int pocketVolume = 60, video = 2;
     public java.util.List<Integer> pocketTone = new java.util.ArrayList<>();
+    public java.util.List<String> kept = new java.util.ArrayList<>();
     public java.util.Set<String> liked = new java.util.LinkedHashSet<>();
     public java.util.Map<String, Layout.Item> layout = new java.util.HashMap<>();
 
@@ -43,12 +45,16 @@ public class Settings {
             if (current.layout == null) {
                 current.layout = new java.util.HashMap<>();
             }
+            if (current.kept == null) {
+                current.kept = new java.util.ArrayList<>();
+            }
             if (current.liked == null) {
                 current.liked = new java.util.LinkedHashSet<>();
             }
             if (current.pocketTone == null || current.pocketTone.contains(null)) {
                 current.pocketTone = new java.util.ArrayList<>();
             }
+            current.video = Mth.clamp(current.video, 0, 3);
             current.pocketVolume = Mth.clamp(current.pocketVolume, 0, 100);
             current.layout.values().removeIf(java.util.Objects::isNull);
             current.quality = Mth.clamp(current.quality, 0, 2);

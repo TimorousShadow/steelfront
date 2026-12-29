@@ -44,6 +44,11 @@ public abstract class PaperScreen extends Screen {
         return over(x + sheetW - 24, y + shutY() - 3, 17, 17);
     }
 
+    public boolean aims(double mouseX, double mouseY) {
+        place(mouseX, mouseY);
+        return this instanceof ReportScreen && over(x + 338, y + 256, 84, 20);
+    }
+
     protected float shutY() {
         return 12;
     }

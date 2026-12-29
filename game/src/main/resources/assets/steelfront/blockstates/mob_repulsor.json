@@ -1,0 +1,1 @@
+{"variants": {"facing=north": {"model": "steelfront:block/mob_repulsor", "y": 0}, "facing=east": {"model": "steelfront:block/mob_repulsor", "y": 90}, "facing=south": {"model": "steelfront:block/mob_repulsor", "y": 180}, "facing=west": {"model": "steelfront:block/mob_repulsor", "y": 270}}}

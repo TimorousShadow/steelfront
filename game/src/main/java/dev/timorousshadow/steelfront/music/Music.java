@@ -149,7 +149,7 @@ public final class Music {
     private static void wire(ServerLevel level, Deck d) {
     }
 
-    private static boolean carries(ServerPlayer p) {
+    static boolean carries(ServerPlayer p) {
         return false;
     }
 
