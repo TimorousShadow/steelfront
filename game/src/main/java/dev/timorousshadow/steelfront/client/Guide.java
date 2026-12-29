@@ -119,10 +119,11 @@ public final class Guide {
                     in.merge(id(choice[0]), new Part(choice[0].copyWithCount(1), null, 1), (a, b) -> new Part(a.stack.copyWithCount(a.amount + 1), null, a.amount + 1));
                 }
             }
+            boolean table = !cook && recipe.getType() == net.minecraft.world.item.crafting.RecipeType.CRAFTING && recipe.canCraftInDimensions(3, 3) && recipe.getIngredients().size() <= 9;
             if (!in.isEmpty()) {
                 List<Part> shape = null;
                 Ingredient[] each = new Ingredient[9];
-                if (!cook) {
+                if (table) {
                     int across = recipe instanceof net.minecraft.world.item.crafting.ShapedRecipe s ? s.getWidth() : recipe.getIngredients().size() <= 4 ? 2 : 3;
                     Part[] cells = new Part[9];
                     java.util.Arrays.fill(cells, NONE);
@@ -136,9 +137,13 @@ public final class Guide {
                     shape = List.of(cells);
                 }
                 ItemStack at = recipe.getToastSymbol();
+                var crafter = ForgeRegistries.ITEMS.getValue(new net.minecraft.resources.ResourceLocation("create:mechanical_crafter"));
+                if (!cook && !table && crafter != null && crafter != net.minecraft.world.item.Items.AIR) {
+                    at = new ItemStack(crafter);
+                }
                 Way way = new Way(at.getHoverName().getString(), at, cook ? ((AbstractCookingRecipe) recipe).getCookingTime() / 20 + " s" : "", List.copyOf(in.values()), List.of(new Part(made.copy(), null, made.getCount())), shape);
                 all.add(way);
-                if (!cook) {
+                if (table) {
                     CHOICES.put(way, each);
                 }
             }

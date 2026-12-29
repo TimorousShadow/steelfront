@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.11.1, 29 December 2026
+
+- **Recipe crash fixed:** Clicking an item in the item list, recipes or wiki no longer closes the game.
+- **Create guide:** The pause menu has a new button that opens Create's own guides. You can also hold W over a Create item.
+- **Bigger recipes:** Recipes made in Create's mechanical crafter now show up in the recipe viewer.
+
 ## 0.11.0, 29 December 2026
 
 - **Create is here:** The Create mod is now part of Steelfront: drills, saws, deployers, belts, trains and moving machines, run by water wheels and windmills.

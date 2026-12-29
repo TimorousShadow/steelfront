@@ -23,6 +23,7 @@ public class PauseMenu extends Screen {
     private static final int GREY = 0xFF43424F;
     private final List<Entry> entries = new ArrayList<>();
     private float k = 1, mx, my;
+    private int extra;
 
     public PauseMenu() {
         super(Component.translatable("menu.game"));
@@ -36,7 +37,11 @@ public class PauseMenu extends Screen {
         pair(1, "Advancements", () -> minecraft.setScreen(new AdvancementsScreen(minecraft.player.connection.getAdvancements())), "Statistics", () -> minecraft.setScreen(new StatsScreen(this, minecraft.player.getStats())));
         pair(2, "Players", () -> minecraft.setScreen(new SocialInteractionsScreen()), "Display", () -> minecraft.setScreen(new SettingsScreen()));
         pair(3, "HUD editor", () -> minecraft.setScreen(new LayoutScreen(this)), "Options", () -> minecraft.setScreen(new OptionsMenu(this)));
-        entries.add(new Entry(minecraft.isLocalServer() ? "Save and quit" : "Disconnect", 0, 146, 220, 22, 0xFF7A1D17, () -> minecraft.getReportingContext().draftReportHandled(minecraft, this, this::leave, true)));
+        extra = net.minecraftforge.fml.ModList.get().isLoaded("create") ? 26 : 0;
+        if (extra > 0) {
+            entries.add(new Entry("Create guide", 0, 139, 220, 22, GREY, () -> minecraft.player.connection.sendCommand("ponder index")));
+        }
+        entries.add(new Entry(minecraft.isLocalServer() ? "Save and quit" : "Disconnect", 0, 146 + extra, 220, 22, 0xFF7A1D17, () -> minecraft.getReportingContext().draftReportHandled(minecraft, this, this::leave, true)));
     }
 
     private void pair(int row, String a, Runnable left, String b, Runnable right) {
@@ -59,7 +64,7 @@ public class PauseMenu extends Screen {
         renderBackground(g);
         k = Fit.base(width, height);
         float left = width / k / 2 - 110;
-        float top = height / k / 2 - 72;
+        float top = height / k / 2 - 72 - extra / 2f;
         mx = mouseX / k - left;
         my = mouseY / k - top;
         float before = Draw.scale;
@@ -67,7 +72,7 @@ public class PauseMenu extends Screen {
         g.pose().pushPose();
         g.pose().scale(k, k, 1);
         Draw.scale = k;
-        Theme.sheet(g, left - 20, top - 48, 260, 236);
+        Theme.sheet(g, left - 20, top - 48, 260, 236 + extra);
         Theme.title(g, "Steelfront", left, top - 32, 20, Theme.RED);
         String who = minecraft.isLocalServer() ? "Single player" : minecraft.getConnection().getOnlinePlayers().size() + " online";
         Draw.right(g, Face.PIXEL, who, left + 220, top - 25, 7, Theme.MUTED);

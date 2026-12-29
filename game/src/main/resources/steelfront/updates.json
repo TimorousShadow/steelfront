@@ -1,5 +1,27 @@
 [
  {
+  "version": "0.11.1",
+  "date": "December 2026",
+  "title": "Fixes",
+  "notes": [
+   {
+    "icon": "minecraft:crafting_table",
+    "title": "Recipe crash fixed",
+    "text": "Clicking an item in the item list, recipes or wiki no longer closes the game."
+   },
+   {
+    "icon": "minecraft:book",
+    "title": "Create guide",
+    "text": "The pause menu has a new button that opens Create's own guides. You can also hold W over a Create item."
+   },
+   {
+    "icon": "minecraft:crafting_table",
+    "title": "Bigger recipes",
+    "text": "Recipes made in Create's mechanical crafter now show up in the recipe viewer."
+   }
+  ]
+ },
+ {
   "version": "0.11.0",
   "date": "December 2026",
   "title": "Create",
