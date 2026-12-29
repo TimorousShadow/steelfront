@@ -35,6 +35,10 @@ public class Memory extends SavedData {
     public void recall(Music.Deck d) {
     }
 
+    List<net.minecraft.core.BlockPos> within(net.minecraft.world.level.Level level, net.minecraft.world.level.ChunkPos chunk) {
+        return null;
+    }
+
     void forget(Music.Deck d) {
     }
 }

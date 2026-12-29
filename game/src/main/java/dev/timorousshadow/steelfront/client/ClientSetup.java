@@ -151,6 +151,7 @@ public final class ClientSetup {
         event.registerBlockEntityRenderer(dev.timorousshadow.steelfront.industry.Industry.SCREEN.get(), ScreenRenderer::new);
         event.registerBlockEntityRenderer(dev.timorousshadow.steelfront.industry.Industry.COMPUTER.get(), ScreenRenderer::new);
         event.registerBlockEntityRenderer(dev.timorousshadow.steelfront.Content.REACTOR_ENTITY.get(), ReactorRenderer::new);
+        event.registerBlockEntityRenderer(net.minecraft.world.level.block.entity.BlockEntityType.JUKEBOX, JukeboxRenderer::new);
         event.registerBlockEntityRenderer(dev.timorousshadow.steelfront.industry.Industry.RAMP.get(), LaunchRenderer::new);
         event.registerEntityRenderer(Content.ROUND.get(), RoundRenderer::new);
         event.registerEntityRenderer(Content.BOMB.get(), BombRenderer::new);
@@ -411,7 +412,6 @@ public final class ClientSetup {
             if (event.getStage() == RenderLevelStageEvent.Stage.AFTER_PARTICLES) {
                 Hud.remember(event.getProjectionMatrix(), event.getPoseStack().last().pose(), event.getCamera().getPosition());
                 Holo.world(event.getPoseStack(), event.getCamera().getPosition());
-                JukeboxPanel.world(event.getPoseStack(), event.getCamera().getPosition());
                 DevPanel.world(event.getPoseStack(), event.getCamera().getPosition(), event.getPartialTick());
             }
         }

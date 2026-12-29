@@ -591,6 +591,12 @@
  ],
  "Tools": [
   {
+   "item": "steelfront:music_player",
+   "count": 1,
+   "buy": 600,
+   "sell": 0
+  },
+  {
    "item": "minecraft:bucket",
    "count": 1,
    "buy": 120,

@@ -56,7 +56,8 @@ public final class Music {
         final GlobalPos at;
         public String song = "";
         public final List<String> queue = new ArrayList<>();
-        public int mode, volume = 60;
+        public final List<String> past = new ArrayList<>();
+        public int mode, volume = 60, face = -1;
         public List<Integer> tone = Equalizer.FLAT;
         long start, held = -1;
         public List<BlockPos> speakers = List.of();
@@ -132,10 +133,28 @@ public final class Music {
     private static void say(ServerPlayer p, String text) {
     }
 
+    public static void pocket(ServerPlayer p) {
+    }
+
+    private static boolean reaches(ServerPlayer p, BlockPos pos) {
+        return false;
+    }
+
+    public static void batch(ServerPlayer p, MusicPackets.Batch b) {
+    }
+
     public static void order(ServerPlayer p, MusicPackets.Order o) {
     }
 
     private static void wire(ServerLevel level, Deck d) {
+    }
+
+    private static boolean carries(ServerPlayer p) {
+        return false;
+    }
+
+    @SubscribeEvent
+    public static void watched(net.minecraftforge.event.level.ChunkWatchEvent.Watch event) {
     }
 
     public static boolean step(MinecraftServer server, Deck d) {

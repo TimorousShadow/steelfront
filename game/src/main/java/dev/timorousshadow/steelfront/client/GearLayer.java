@@ -59,6 +59,9 @@ public class GearLayer extends RenderLayer<AbstractClientPlayer, PlayerModel<Abs
                 stack.popPose();
             }
         }
+        if (Gear.state(player, Gear.MUSIC) && preview == null) {
+            Earphones.draw(model, player, stack, buffers, light, overlay);
+        }
         if (Gear.state(player, Gear.CHUTE) && preview == null) {
             MeshModel mesh = MeshModel.get("parachute");
             float swing = Mth.sin(age * 0.09f) * 5;
@@ -114,7 +117,7 @@ public class GearLayer extends RenderLayer<AbstractClientPlayer, PlayerModel<Abs
         return all;
     }
 
-    private static void draw(MeshModel mesh, MeshModel.Part part, PoseStack stack, MultiBufferSource buffers, int light, int overlay, float sway) {
+    static void draw(MeshModel mesh, MeshModel.Part part, PoseStack stack, MultiBufferSource buffers, int light, int overlay, float sway) {
         stack.mulPose(Axis.ZP.rotationDegrees(180));
         stack.scale(1 / 16f, 1 / 16f, 1 / 16f);
         stack.translate(-part.pivot[0], -part.pivot[1], -part.pivot[2]);

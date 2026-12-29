@@ -64,6 +64,10 @@ public final class Jukebox {
             return deck.paused() ? deck.elapsed() / 1000f : (Util.getMillis() - start) / 1000f;
         }
 
+        boolean pocket() {
+            return deck.pos().equals(MusicPackets.POCKET);
+        }
+
         void hush() {
             if (voice != null) {
                 voice.quit();
@@ -82,6 +86,7 @@ public final class Jukebox {
             this.view = view;
             this.file = file;
             attenuation = SoundInstance.Attenuation.NONE;
+            relative = view.pocket();
             tick();
         }
 
@@ -91,12 +96,16 @@ public final class Jukebox {
 
         @Override
         public void tick() {
+            if (view.pocket()) {
+                volume = view.deck.volume() / 100f;
+                return;
+            }
             var camera = Minecraft.getInstance().gameRenderer.getMainCamera();
             Speakers.Mix mix = Speakers.mix(camera.getPosition(), new Vec3(camera.getLookVector()), spots(view).stream().map(BlockPos::getCenter).toList());
             x = mix.from().x;
             y = mix.from().y;
             z = mix.from().z;
-            volume = mix.volume() * view.deck.volume() / 100f;
+            volume = mix.volume() * view.deck.volume() / 100f * (Pocket.on() ? 0.2f : 1);
         }
 
         @Override
@@ -157,6 +166,7 @@ public final class Jukebox {
 
     public static void load() {
         MusicPackets.Deck.listener = Jukebox::receive;
+        dev.timorousshadow.steelfront.music.PocketItem.toggle = Pocket::toggle;
         MusicPackets.Library.listener = p -> {
             songs = p.songs();
             if (p.show()) {
@@ -165,7 +175,24 @@ public final class Jukebox {
         };
     }
 
-    private static void receive(MusicPackets.Deck d) {
+    static void hush(BlockPos pos) {
+        View v = DECKS.get(pos);
+        if (v != null) {
+            v.hush();
+        }
+    }
+
+    private static void world() {
+        Minecraft mc = Minecraft.getInstance();
+        if (mc.level != level) {
+            level = mc.level;
+            DECKS.values().forEach(View::hush);
+            DECKS.clear();
+        }
+    }
+
+    static void receive(MusicPackets.Deck d) {
+        world();
         View v = DECKS.computeIfAbsent(d.pos(), p -> new View());
         MusicPackets.Deck old = v.deck;
         long start = Util.getMillis() - d.elapsed();
@@ -182,7 +209,7 @@ public final class Jukebox {
 
     private static boolean heard(View v) {
         var p = Minecraft.getInstance().player;
-        return p != null && spots(v).stream().anyMatch(b -> b.getCenter().distanceToSqr(p.position()) < NEAR * NEAR);
+        return p != null && (v.pocket() || spots(v).stream().anyMatch(b -> b.getCenter().distanceToSqr(p.position()) < NEAR * NEAR));
     }
 
     private static List<BlockPos> spots(View v) {
@@ -277,14 +304,12 @@ public final class Jukebox {
 
     public static void tick() {
         Minecraft mc = Minecraft.getInstance();
-        if (mc.level != level) {
-            level = mc.level;
-            DECKS.values().forEach(View::hush);
-            DECKS.clear();
-        }
+        world();
         if (mc.player == null) {
+            Pocket.clear();
             return;
         }
+        Pocket.tick(mc);
         long now = Util.getMillis();
         for (View v : DECKS.values()) {
             float left = v.deck.length() - v.elapsed();
@@ -293,7 +318,7 @@ public final class Jukebox {
                 continue;
             }
             int reach = v.voice == null ? NEAR : FAR;
-            if (spots(v).stream().noneMatch(b -> b.getCenter().distanceToSqr(mc.player.position()) < reach * reach)) {
+            if (!v.pocket() && spots(v).stream().noneMatch(b -> b.getCenter().distanceToSqr(mc.player.position()) < reach * reach)) {
                 v.hush();
                 continue;
             }

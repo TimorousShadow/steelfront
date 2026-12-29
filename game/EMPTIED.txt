@@ -483,6 +483,7 @@ gear/Gear.give
 gear/Gear.hurt
 gear/Gear.kit
 gear/Gear.lend
+gear/Gear.listen
 gear/Gear.packet
 gear/Gear.reduce
 gear/Gear.remove
@@ -587,6 +588,9 @@ music/Memory.load
 music/Memory.of
 music/Memory.recall
 music/Memory.save
+music/Memory.within
+music/Music.batch
+music/Music.carries
 music/Music.commands
 music/Music.cut
 music/Music.deck
@@ -597,6 +601,8 @@ music/Music.near
 music/Music.next
 music/Music.open
 music/Music.order
+music/Music.pocket
+music/Music.reaches
 music/Music.refresh
 music/Music.say
 music/Music.send
@@ -607,6 +613,7 @@ music/Music.step
 music/Music.stopped
 music/Music.tell
 music/Music.tick
+music/Music.watched
 music/Music.wire
 net/ChatPacket$Answer.handle
 net/ChatPacket$React.handle
@@ -621,6 +628,7 @@ net/GearPackets$Order.handle
 net/GunPacket.handle
 net/LaunchPackets$Order.handle
 net/MarkPackets$Point.handle
+net/MusicPackets$Batch.handle
 net/MusicPackets$Order.handle
 net/Net.toPlayer
 net/Net.toTracking

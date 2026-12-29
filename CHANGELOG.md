@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.9.9, 29 December 2026
+
+- New item: the pocket player. It plays any song of the library through wired earphones, and only you hear it. Other players see the earphones. Sneak and use it to pause. Jukeboxes nearby sound quieter while you listen.
+- The music screen is rebuilt as Steelwave: song covers, favourites, styles, a queue, a progress bar you can drag, a back button and buttons to play or shuffle a whole list.
+- Every jukebox has a screen device on top instead of the floating panel. It needs a free block above, and it can be turned.
+- The equalizer has 11 presets.
+- Boosted bass is cleaner. Only the bass is held back when it gets too loud, so the rest of the song no longer dips.
+
 ## 0.9.8, 29 December 2026
 
 - Jukeboxes and the songs page show the cover picture inside a song file. Upload one of your older songs again to add its cover. Songs without one show a music disc.

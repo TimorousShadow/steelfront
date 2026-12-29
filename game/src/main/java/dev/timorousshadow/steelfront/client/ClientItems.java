@@ -105,7 +105,12 @@ public final class ClientItems {
                 float s = mesh.scale * (context.firstPerson() ? 0.6f : 1);
                 stack.scale(s, s, s);
                 stack.translate(-mesh.centre[0], -mesh.centre[1], -mesh.centre[2]);
+                boolean third = context == ItemDisplayContext.THIRD_PERSON_RIGHT_HAND || context == ItemDisplayContext.THIRD_PERSON_LEFT_HAND;
+                boolean worn = third || context.firstPerson() && Pocket.worn();
                 mesh.render("root", stack, out, light, overlay, 1, (part, pose) -> {
+                    if (worn && part.equals("loose")) {
+                        pose.scale(0, 0, 0);
+                    }
                 });
             }
             stack.popPose();

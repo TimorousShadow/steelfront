@@ -19,6 +19,9 @@ public class Settings {
     public java.util.Map<String, Integer> before;
     public float size = 1, panels = 0.95f;
     public boolean footHud = true, callouts = true, bubbles = true, gifs = true, gunKeys, shaderKeys;
+    public int pocketVolume = 60;
+    public java.util.List<Integer> pocketTone = new java.util.ArrayList<>();
+    public java.util.Set<String> liked = new java.util.LinkedHashSet<>();
     public java.util.Map<String, Layout.Item> layout = new java.util.HashMap<>();
 
     private static Path path() {
@@ -40,6 +43,13 @@ public class Settings {
             if (current.layout == null) {
                 current.layout = new java.util.HashMap<>();
             }
+            if (current.liked == null) {
+                current.liked = new java.util.LinkedHashSet<>();
+            }
+            if (current.pocketTone == null || current.pocketTone.contains(null)) {
+                current.pocketTone = new java.util.ArrayList<>();
+            }
+            current.pocketVolume = Mth.clamp(current.pocketVolume, 0, 100);
             current.layout.values().removeIf(java.util.Objects::isNull);
             current.quality = Mth.clamp(current.quality, 0, 2);
             current.size = Mth.clamp(current.size, 0.7f, 1.3f);

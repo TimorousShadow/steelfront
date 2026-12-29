@@ -5451,6 +5451,17 @@
   }
  },
  {
+  "result": "music_player",
+  "count": 1,
+  "category": "Tools",
+  "ingredients": {
+   "circuit_board": 1,
+   "lead_battery": 1,
+   "copper_wire": 2,
+   "plastic_sheet": 1
+  }
+ },
+ {
   "result": "measuring_wheel",
   "count": 1,
   "category": "Tools",

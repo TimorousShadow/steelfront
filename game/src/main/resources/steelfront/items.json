@@ -315,6 +315,11 @@
   "info": "Fires the flares you carry. They light the ground for 30 seconds and mark the place. Sneak and use it to change the colour.",
   "stack": 1
  },
+ "music_player": {
+  "name": "Pocket player",
+  "info": "Plays any song of the library, just for you. Use it to choose a song. Sneak and use it to pause.",
+  "stack": 1
+ },
  "measuring_wheel": {
   "name": "Measuring wheel",
   "info": "Use it to start, walk, then use it again to see the distance.",

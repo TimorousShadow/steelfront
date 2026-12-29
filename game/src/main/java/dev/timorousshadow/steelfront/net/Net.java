@@ -73,6 +73,7 @@ public final class Net {
         client(GearPackets.Worn.class, GearPackets.Worn::write, GearPackets.Worn::read, GearPackets.Worn::handle);
         client(FeedPacket.class, FeedPacket::write, FeedPacket::read, FeedPacket::handle);
         server(MusicPackets.Order.class, MusicPackets.Order::write, MusicPackets.Order::read, MusicPackets.Order::handle);
+        server(MusicPackets.Batch.class, MusicPackets.Batch::write, MusicPackets.Batch::read, MusicPackets.Batch::handle);
         client(LinkPacket.class, LinkPacket::write, LinkPacket::read, LinkPacket::handle);
         client(MusicPackets.Library.class, MusicPackets.Library::write, MusicPackets.Library::read, MusicPackets.Library::handle);
         client(MusicPackets.Deck.class, MusicPackets.Deck::write, MusicPackets.Deck::read, MusicPackets.Deck::handle);

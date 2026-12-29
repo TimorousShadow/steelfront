@@ -1,5 +1,32 @@
 [
  {
+  "version": "0.9.9",
+  "date": "December 2026",
+  "title": "Steelwave and the pocket player",
+  "notes": [
+   {
+    "icon": "steelfront:music_player",
+    "title": "Pocket player",
+    "text": "Listen to any song on the go with wired earphones. Only you hear it. Buy it in the shop or craft it."
+   },
+   {
+    "icon": "minecraft:jukebox",
+    "title": "A new music player",
+    "text": "Browse covers, favourites and styles, jump to any part of a song, go back, and play a whole list."
+   },
+   {
+    "icon": "steelfront:display_panel",
+    "title": "Jukebox screen",
+    "text": "Every jukebox now has a real screen on top that shows the song. You can turn it."
+   },
+   {
+    "icon": "minecraft:note_block",
+    "title": "Better bass and 11 presets",
+    "text": "Boosted bass is deep and clean, and the rest of the song stays steady. Pick a preset or set the sliders yourself."
+   }
+  ]
+ },
+ {
   "version": "0.9.8",
   "date": "December 2026",
   "title": "Better music and finding robots",
