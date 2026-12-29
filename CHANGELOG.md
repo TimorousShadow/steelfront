@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.11.0, 29 December 2026
+
+- **Create is here:** The Create mod is now part of Steelfront: drills, saws, deployers, belts, trains and moving machines, run by water wheels and windmills.
+- **Joined to our power:** Our cables plug into Create's generators and motors, so you can turn rotation into electricity and back.
+- **Pipes and tubes:** Our fluid pipes join Create's pumps, pipes and tanks, and our item tubes accept items from its machines.
+- **One set of metals:** Create's machines make our zinc, brass, plates, rods and wire, so nothing you collect goes to waste.
+- **Your land stays safe:** Drills, saws and other Create machines can't reach into another faction's land or spawn.
+
 ## 0.10.0, 29 December 2026
 
 - **Big screens:** Build a wall screen from 2x1 to 15x9 blocks and play videos on it. Everyone nearby sees the same moment.

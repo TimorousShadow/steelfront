@@ -87,6 +87,8 @@ The keys that sign updates and identify the server aren't in this repo.
 
 <h2><img src="media/head-credits.png" height="35" alt="Credits"></h2>
 
+- **Create:** [Create](https://modrinth.com/mod/create) by The Create Team. Code MIT, art all rights reserved, used unmodified. The changed recipe files in our mod come from its MIT part.
+- **Create Crafts & Additions:** [Create Crafts & Additions](https://modrinth.com/mod/createaddition) by MRH0. MIT, used unmodified.
 - **Guns:** [Timeless and Classics Zero](https://modrinth.com/mod/timeless-and-classics-zero) by its authors. Code GPL-3.0, art CC BY-NC-ND 4.0, used unmodified.
 - **Mods:** Embeddium, Oculus, FerriteCore, ModernFix, ImmediatelyFast and Entity Culling.
 - **Looks:** Faithful 64x and Complementary Reimagined.

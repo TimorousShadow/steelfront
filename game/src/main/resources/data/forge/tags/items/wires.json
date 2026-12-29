@@ -1,0 +1,7 @@
+{
+ "replace": false,
+ "values": [
+  "steelfront:copper_wire",
+  "steelfront:iron_wire"
+ ]
+}

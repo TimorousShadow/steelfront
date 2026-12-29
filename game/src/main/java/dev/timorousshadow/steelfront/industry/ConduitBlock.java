@@ -17,7 +17,7 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
-public class ConduitBlock extends Block {
+public class ConduitBlock extends Block implements net.minecraft.world.level.block.EntityBlock {
     public enum Join implements StringRepresentable {
         NONE("false"), LINE("true"), PLUG("plug");
 
@@ -68,9 +68,14 @@ public class ConduitBlock extends Block {
         registerDefaultState(state);
     }
 
+    @Override
+    public net.minecraft.world.level.block.entity.BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
+        return type == Links.Type.SIGNAL ? null : new ConduitEntity(pos, state);
+    }
+
     private Join join(BlockGetter level, BlockPos pos, Direction side) {
         if (!Links.joins(level, pos, side, type)) {
-            return Join.NONE;
+            return type == Links.Type.FLUID && dev.timorousshadow.steelfront.compat.Pipes.opens(level, pos, side) ? Join.PLUG : Join.NONE;
         }
         return level.getBlockState(pos).getBlock() instanceof ConduitBlock ? Join.LINE : Join.PLUG;
     }

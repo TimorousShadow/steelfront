@@ -22,6 +22,7 @@ repositories {
 dependencies {
     minecraft "net.minecraftforge:forge:${minecraft_version}-${forge_version}"
     compileOnly fg.deobf("maven.modrinth:timeless-and-classics-zero:${tacz_version}")
+    compileOnly fg.deobf("maven.modrinth:create:mc1.20.1-6.0.8")
 }
 
 tasks.named('processResources', ProcessResources).configure {

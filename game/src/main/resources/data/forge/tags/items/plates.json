@@ -1,0 +1,10 @@
+{
+ "replace": false,
+ "values": [
+  "steelfront:brass_plate",
+  "steelfront:copper_plate",
+  "steelfront:gold_plate",
+  "steelfront:iron_plate",
+  "steelfront:zinc_plate"
+ ]
+}

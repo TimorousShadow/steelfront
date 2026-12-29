@@ -1,0 +1,11 @@
+{
+ "replace": false,
+ "values": [
+  "steelfront:raw_aluminium",
+  "steelfront:raw_lead",
+  "steelfront:raw_nickel",
+  "steelfront:raw_silver",
+  "steelfront:raw_tin",
+  "steelfront:raw_zinc"
+ ]
+}

@@ -1,0 +1,16 @@
+{
+ "type": "minecraft:smelting",
+ "category": "misc",
+ "cookingtime": 200,
+ "experience": 0.1,
+ "ingredient": {
+  "item": "create:crushed_raw_zinc"
+ },
+ "result": "steelfront:zinc_ingot",
+ "conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "create"
+  }
+ ]
+}

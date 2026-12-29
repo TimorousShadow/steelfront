@@ -1,4 +1,4 @@
-# Downloads in version 0.10.0
+# Downloads in version 0.11.0
 
 Everything the launcher can put on your PC, with the exact file it accepts. A file with any other SHA-256 is refused.
 
@@ -14,6 +14,8 @@ This page is generated from [`manifest.json`](launcher/dist/launcher/manifest.js
 | [ImmediatelyFast](https://modrinth.com/mod/immediatelyfast) | Faster menus and text | 520 KB | cdn.modrinth.com |
 | [Entity Culling](https://modrinth.com/mod/entityculling) | Skips what you can't see | 1.5 MB | cdn.modrinth.com |
 | [Timeless and Classics Zero](https://modrinth.com/mod/timeless-and-classics-zero) | The guns, unmodified | 65.6 MB | cdn.modrinth.com |
+| [Create](https://modrinth.com/mod/create) | Drills, belts, trains and moving machines, unmodified | 18.3 MB | cdn.modrinth.com |
+| [Create Crafts & Additions](https://modrinth.com/mod/createaddition) | Turns rotation into electricity and back, unmodified | 1.5 MB | cdn.modrinth.com |
 | [The Assimilator](https://modrinth.com/project/GGDGcEnG) | Staff events only | 1.8 MB | cdn.modrinth.com |
 | [Cave Dweller Reimagined](https://modrinth.com/project/70pj2OCh) | Staff events only | 612 KB | cdn.modrinth.com |
 | [Corner Entity](https://modrinth.com/project/OgLaprYY) | Staff events only | 1.4 MB | cdn.modrinth.com |
@@ -31,7 +33,7 @@ The Forge installer also downloads the libraries Forge needs, from Forge's and M
 ## SHA-256
 
 ```text
-cc1d25459061f57ab6408669957aafe13037f5d1f4c928123aaffb57cc242016  mods/steelfront.jar
+0257eb027e407d8588963f7c9498da8da30d6f58d4c116b3161877085ec1063f  mods/steelfront.jar
 eed3d1325f2acc2fd4e69bb495e5ccb91d962126ac5330f0582ebc2a3daf47fb  mods/embeddium.jar
 0945df0cba0f62b3901dd80c3268e5311b770ece78c78037a45db12ac0425fef  mods/oculus.jar
 9c2c9396a49e796d88497758caa4637d2bcbb433c318e2dd9cebcffbaf0f6c54  mods/ferritecore.jar
@@ -39,6 +41,8 @@ eed3d1325f2acc2fd4e69bb495e5ccb91d962126ac5330f0582ebc2a3daf47fb  mods/embeddium
 fdf5728ac785c12e4dd7bf1c7b5be133ff6228674fe9ca56f5b445b775f75cc1  mods/immediatelyfast.jar
 6e2e5bee12bca8295cfbe944dded983ce8f328125f28714b116c51ad309f428d  mods/entityculling.jar
 02c527ba47e90c455f2c6b49407b59bf9235c41d23797de427975695a198e47a  mods/tacz.jar
+6fbb910c367dbce8e4fc7e5bf64b6edd4de980906ed00af8e47e4af843c0d9b0  mods/create.jar
+9bf3ae15d86ec95d128542caf10e4b5498e49ca02f725b9302d6daecd5eae1db  mods/createaddition.jar
 02faddc0b14507e7354ba2436817853e361924572f1f22a27a4c2fe2cf648ca7  mods/assimilator.jar
 3841b74166a8af0c81f73571daa151cb188791844a2ccb76a0e15cf1f40d658b  mods/cavedweller.jar
 125bb4e7b1a9278bd2c41470b5608d5e50443d5cb198af1d9e1da73051e479d4  mods/cornerentity.jar
@@ -57,7 +61,7 @@ e40df8ac71558cd2fdf8ea07286c87414dd202db3c1bf589502a19e5a4cc6b51  steelfront-lau
 
 ## Direct links
 
-- `mods/steelfront.jar`: <https://steelfront.xyz/launcher/steelfront-0.10.0-cc1d2545.jar>
+- `mods/steelfront.jar`: <https://steelfront.xyz/launcher/steelfront-0.11.0-0257eb02.jar>
 - `mods/embeddium.jar`: <https://cdn.modrinth.com/data/sk9rgfiA/versions/UTbfe5d1/embeddium-0.3.31%2Bmc1.20.1.jar>
 - `mods/oculus.jar`: <https://cdn.modrinth.com/data/GchcoXML/versions/iQ1SwGc3/oculus-mc1.20.1-1.8.0.jar>
 - `mods/ferritecore.jar`: <https://cdn.modrinth.com/data/uXXizFIs/versions/DG5Fn9Sz/ferritecore-6.0.1-forge.jar>
@@ -65,6 +69,8 @@ e40df8ac71558cd2fdf8ea07286c87414dd202db3c1bf589502a19e5a4cc6b51  steelfront-lau
 - `mods/immediatelyfast.jar`: <https://cdn.modrinth.com/data/5ZwdcRci/versions/6XSg01MA/ImmediatelyFast-Forge-1.5.6%2B1.20.4.jar>
 - `mods/entityculling.jar`: <https://cdn.modrinth.com/data/NNAgCjsB/versions/cpYS7AdN/entityculling-forge-1.12.3-mc1.20.1.jar>
 - `mods/tacz.jar`: <https://cdn.modrinth.com/data/SzzJttH8/versions/AZ6eoM0j/tacz-forge-1.20.1-1.2.0-hotfix2.jar>
+- `mods/create.jar`: <https://cdn.modrinth.com/data/LNytGWDc/versions/8amzvn9x/create-1.20.1-6.0.8.jar>
+- `mods/createaddition.jar`: <https://cdn.modrinth.com/data/kU1G12Nn/versions/9LgyB6Yb/createaddition-1.20.1-1.3.3.jar>
 - `mods/assimilator.jar`: <https://cdn.modrinth.com/data/GGDGcEnG/versions/qxJIqkJ7/assimilator-1.1.0.jar>
 - `mods/cavedweller.jar`: <https://cdn.modrinth.com/data/70pj2OCh/versions/wt6Qw64V/cave_dweller-1.20.1-1.7.0.jar>
 - `mods/cornerentity.jar`: <https://cdn.modrinth.com/data/OgLaprYY/versions/jIaW7vfR/corner-entity-forge-1.0.0-forge-1.20.1.jar>

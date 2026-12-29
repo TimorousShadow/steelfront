@@ -1,0 +1,933 @@
+{
+ "replace": false,
+ "values": [
+  {
+   "id": "steelfront:air_separator",
+   "required": false
+  },
+  {
+   "id": "steelfront:aluminium_ore",
+   "required": false
+  },
+  {
+   "id": "steelfront:arc_furnace",
+   "required": false
+  },
+  {
+   "id": "steelfront:assembly_table",
+   "required": false
+  },
+  {
+   "id": "steelfront:automatic_crafter",
+   "required": false
+  },
+  {
+   "id": "steelfront:backup_switch",
+   "required": false
+  },
+  {
+   "id": "steelfront:bakery_oven",
+   "required": false
+  },
+  {
+   "id": "steelfront:bathtub",
+   "required": false
+  },
+  {
+   "id": "steelfront:battery_bank",
+   "required": false
+  },
+  {
+   "id": "steelfront:big_screen",
+   "required": false
+  },
+  {
+   "id": "steelfront:biofuel_still",
+   "required": false
+  },
+  {
+   "id": "steelfront:biomass_boiler",
+   "required": false
+  },
+  {
+   "id": "steelfront:blast_door",
+   "required": false
+  },
+  {
+   "id": "steelfront:brick_kiln",
+   "required": false
+  },
+  {
+   "id": "steelfront:bunk_bed",
+   "required": false
+  },
+  {
+   "id": "steelfront:buoy",
+   "required": false
+  },
+  {
+   "id": "steelfront:canning_machine",
+   "required": false
+  },
+  {
+   "id": "steelfront:car_wash",
+   "required": false
+  },
+  {
+   "id": "steelfront:cash_machine",
+   "required": false
+  },
+  {
+   "id": "steelfront:catwalk",
+   "required": false
+  },
+  {
+   "id": "steelfront:centrifuge",
+   "required": false
+  },
+  {
+   "id": "steelfront:cheese_press",
+   "required": false
+  },
+  {
+   "id": "steelfront:chemical_plant",
+   "required": false
+  },
+  {
+   "id": "steelfront:chromium_ore",
+   "required": false
+  },
+  {
+   "id": "steelfront:circuit_breaker",
+   "required": false
+  },
+  {
+   "id": "steelfront:cleaner_robot",
+   "required": false
+  },
+  {
+   "id": "steelfront:coal_generator",
+   "required": false
+  },
+  {
+   "id": "steelfront:cobalt_ore",
+   "required": false
+  },
+  {
+   "id": "steelfront:coffee_crop",
+   "required": false
+  },
+  {
+   "id": "steelfront:coffee_machine",
+   "required": false
+  },
+  {
+   "id": "steelfront:cold_store",
+   "required": false
+  },
+  {
+   "id": "steelfront:compost_heap",
+   "required": false
+  },
+  {
+   "id": "steelfront:computer",
+   "required": false
+  },
+  {
+   "id": "steelfront:control_console",
+   "required": false
+  },
+  {
+   "id": "steelfront:control_tower",
+   "required": false
+  },
+  {
+   "id": "steelfront:conveyor_belt",
+   "required": false
+  },
+  {
+   "id": "steelfront:cooling_tower",
+   "required": false
+  },
+  {
+   "id": "steelfront:corrugated_roof",
+   "required": false
+  },
+  {
+   "id": "steelfront:cracking_unit",
+   "required": false
+  },
+  {
+   "id": "steelfront:crusher",
+   "required": false
+  },
+  {
+   "id": "steelfront:curtain_black",
+   "required": false
+  },
+  {
+   "id": "steelfront:curtain_blue",
+   "required": false
+  },
+  {
+   "id": "steelfront:curtain_brown",
+   "required": false
+  },
+  {
+   "id": "steelfront:curtain_cyan",
+   "required": false
+  },
+  {
+   "id": "steelfront:curtain_gray",
+   "required": false
+  },
+  {
+   "id": "steelfront:curtain_green",
+   "required": false
+  },
+  {
+   "id": "steelfront:curtain_lime",
+   "required": false
+  },
+  {
+   "id": "steelfront:curtain_magenta",
+   "required": false
+  },
+  {
+   "id": "steelfront:curtain_orange",
+   "required": false
+  },
+  {
+   "id": "steelfront:curtain_pink",
+   "required": false
+  },
+  {
+   "id": "steelfront:curtain_purple",
+   "required": false
+  },
+  {
+   "id": "steelfront:curtain_red",
+   "required": false
+  },
+  {
+   "id": "steelfront:curtain_white",
+   "required": false
+  },
+  {
+   "id": "steelfront:curtain_yellow",
+   "required": false
+  },
+  {
+   "id": "steelfront:cut_cable",
+   "required": false
+  },
+  {
+   "id": "steelfront:decon_shower",
+   "required": false
+  },
+  {
+   "id": "steelfront:decoy_server",
+   "required": false
+  },
+  {
+   "id": "steelfront:deepslate_aluminium_ore",
+   "required": false
+  },
+  {
+   "id": "steelfront:deepslate_chromium_ore",
+   "required": false
+  },
+  {
+   "id": "steelfront:deepslate_cobalt_ore",
+   "required": false
+  },
+  {
+   "id": "steelfront:deepslate_lead_ore",
+   "required": false
+  },
+  {
+   "id": "steelfront:deepslate_lithium_ore",
+   "required": false
+  },
+  {
+   "id": "steelfront:deepslate_manganese_ore",
+   "required": false
+  },
+  {
+   "id": "steelfront:deepslate_molybdenum_ore",
+   "required": false
+  },
+  {
+   "id": "steelfront:deepslate_nickel_ore",
+   "required": false
+  },
+  {
+   "id": "steelfront:deepslate_niter_ore",
+   "required": false
+  },
+  {
+   "id": "steelfront:deepslate_silver_ore",
+   "required": false
+  },
+  {
+   "id": "steelfront:deepslate_sulfur_ore",
+   "required": false
+  },
+  {
+   "id": "steelfront:deepslate_thorium_ore",
+   "required": false
+  },
+  {
+   "id": "steelfront:deepslate_tin_ore",
+   "required": false
+  },
+  {
+   "id": "steelfront:deepslate_titanium_ore",
+   "required": false
+  },
+  {
+   "id": "steelfront:deepslate_tungsten_ore",
+   "required": false
+  },
+  {
+   "id": "steelfront:deepslate_uranium_ore",
+   "required": false
+  },
+  {
+   "id": "steelfront:deepslate_zinc_ore",
+   "required": false
+  },
+  {
+   "id": "steelfront:deepslate_zirconium_ore",
+   "required": false
+  },
+  {
+   "id": "steelfront:delivery_pad",
+   "required": false
+  },
+  {
+   "id": "steelfront:desalination_plant",
+   "required": false
+  },
+  {
+   "id": "steelfront:diesel_generator",
+   "required": false
+  },
+  {
+   "id": "steelfront:dome_kit",
+   "required": false
+  },
+  {
+   "id": "steelfront:drip_irrigator",
+   "required": false
+  },
+  {
+   "id": "steelfront:electrolyser",
+   "required": false
+  },
+  {
+   "id": "steelfront:emergency_tank",
+   "required": false
+  },
+  {
+   "id": "steelfront:fabricator",
+   "required": false
+  },
+  {
+   "id": "steelfront:faction_vault",
+   "required": false
+  },
+  {
+   "id": "steelfront:field_kitchen",
+   "required": false
+  },
+  {
+   "id": "steelfront:filing_cabinet",
+   "required": false
+  },
+  {
+   "id": "steelfront:firewall_unit",
+   "required": false
+  },
+  {
+   "id": "steelfront:fish_farm",
+   "required": false
+  },
+  {
+   "id": "steelfront:flagpole",
+   "required": false
+  },
+  {
+   "id": "steelfront:fluid_pipe",
+   "required": false
+  },
+  {
+   "id": "steelfront:fluid_tank",
+   "required": false
+  },
+  {
+   "id": "steelfront:flywheel",
+   "required": false
+  },
+  {
+   "id": "steelfront:folding_ladder",
+   "required": false
+  },
+  {
+   "id": "steelfront:freezer_unit",
+   "required": false
+  },
+  {
+   "id": "steelfront:fuel_cell",
+   "required": false
+  },
+  {
+   "id": "steelfront:fuel_fabricator",
+   "required": false
+  },
+  {
+   "id": "steelfront:fusion_core",
+   "required": false
+  },
+  {
+   "id": "steelfront:fusion_magnet",
+   "required": false
+  },
+  {
+   "id": "steelfront:garage_lift",
+   "required": false
+  },
+  {
+   "id": "steelfront:gas_turbine",
+   "required": false
+  },
+  {
+   "id": "steelfront:geothermal_plant",
+   "required": false
+  },
+  {
+   "id": "steelfront:glass_furnace",
+   "required": false
+  },
+  {
+   "id": "steelfront:greenhouse_controller",
+   "required": false
+  },
+  {
+   "id": "steelfront:grid_battery",
+   "required": false
+  },
+  {
+   "id": "steelfront:guard_post",
+   "required": false
+  },
+  {
+   "id": "steelfront:gutted_machine",
+   "required": false
+  },
+  {
+   "id": "steelfront:harbour_crane",
+   "required": false
+  },
+  {
+   "id": "steelfront:heavy_water_plant",
+   "required": false
+  },
+  {
+   "id": "steelfront:high_pressure_pump",
+   "required": false
+  },
+  {
+   "id": "steelfront:honey_extractor",
+   "required": false
+  },
+  {
+   "id": "steelfront:hydro_dam",
+   "required": false
+  },
+  {
+   "id": "steelfront:hydroponic_rack",
+   "required": false
+  },
+  {
+   "id": "steelfront:info_screen",
+   "required": false
+  },
+  {
+   "id": "steelfront:interceptor_battery",
+   "required": false
+  },
+  {
+   "id": "steelfront:inventory_terminal",
+   "required": false
+  },
+  {
+   "id": "steelfront:item_counter",
+   "required": false
+  },
+  {
+   "id": "steelfront:item_extractor",
+   "required": false
+  },
+  {
+   "id": "steelfront:item_sorter",
+   "required": false
+  },
+  {
+   "id": "steelfront:item_tube",
+   "required": false
+  },
+  {
+   "id": "steelfront:keycard_door",
+   "required": false
+  },
+  {
+   "id": "steelfront:kitchen_cupboard",
+   "required": false
+  },
+  {
+   "id": "steelfront:kitchen_sink",
+   "required": false
+  },
+  {
+   "id": "steelfront:kitchen_table",
+   "required": false
+  },
+  {
+   "id": "steelfront:laboratory",
+   "required": false
+  },
+  {
+   "id": "steelfront:lake_condenser",
+   "required": false
+  },
+  {
+   "id": "steelfront:large_steam_turbine",
+   "required": false
+  },
+  {
+   "id": "steelfront:laser_cutter",
+   "required": false
+  },
+  {
+   "id": "steelfront:lathe",
+   "required": false
+  },
+  {
+   "id": "steelfront:launch_desk",
+   "required": false
+  },
+  {
+   "id": "steelfront:launch_platform",
+   "required": false
+  },
+  {
+   "id": "steelfront:launch_ramp",
+   "required": false
+  },
+  {
+   "id": "steelfront:launch_socket",
+   "required": false
+  },
+  {
+   "id": "steelfront:lead_glass",
+   "required": false
+  },
+  {
+   "id": "steelfront:lead_ore",
+   "required": false
+  },
+  {
+   "id": "steelfront:lift_platform",
+   "required": false
+  },
+  {
+   "id": "steelfront:lithium_ore",
+   "required": false
+  },
+  {
+   "id": "steelfront:livestock_station",
+   "required": false
+  },
+  {
+   "id": "steelfront:load_priority",
+   "required": false
+  },
+  {
+   "id": "steelfront:manganese_ore",
+   "required": false
+  },
+  {
+   "id": "steelfront:mob_repulsor",
+   "required": false
+  },
+  {
+   "id": "steelfront:molybdenum_ore",
+   "required": false
+  },
+  {
+   "id": "steelfront:motion_sensor",
+   "required": false
+  },
+  {
+   "id": "steelfront:mushroom_cellar",
+   "required": false
+  },
+  {
+   "id": "steelfront:neon_sign",
+   "required": false
+  },
+  {
+   "id": "steelfront:nickel_ore",
+   "required": false
+  },
+  {
+   "id": "steelfront:niter_ore",
+   "required": false
+  },
+  {
+   "id": "steelfront:observatory",
+   "required": false
+  },
+  {
+   "id": "steelfront:office_chair",
+   "required": false
+  },
+  {
+   "id": "steelfront:oil_refinery",
+   "required": false
+  },
+  {
+   "id": "steelfront:operating_table",
+   "required": false
+  },
+  {
+   "id": "steelfront:overhead_line",
+   "required": false
+  },
+  {
+   "id": "steelfront:pac3_battery",
+   "required": false
+  },
+  {
+   "id": "steelfront:paint_mixer",
+   "required": false
+  },
+  {
+   "id": "steelfront:panel_blue",
+   "required": false
+  },
+  {
+   "id": "steelfront:panel_green",
+   "required": false
+  },
+  {
+   "id": "steelfront:panel_grey",
+   "required": false
+  },
+  {
+   "id": "steelfront:panel_red",
+   "required": false
+  },
+  {
+   "id": "steelfront:panel_white",
+   "required": false
+  },
+  {
+   "id": "steelfront:panel_yellow",
+   "required": false
+  },
+  {
+   "id": "steelfront:paper_mill",
+   "required": false
+  },
+  {
+   "id": "steelfront:particle_detector",
+   "required": false
+  },
+  {
+   "id": "steelfront:pipe_bender",
+   "required": false
+  },
+  {
+   "id": "steelfront:plastic_moulder",
+   "required": false
+  },
+  {
+   "id": "steelfront:portable_generator",
+   "required": false
+  },
+  {
+   "id": "steelfront:power_cable",
+   "required": false
+  },
+  {
+   "id": "steelfront:power_meter",
+   "required": false
+  },
+  {
+   "id": "steelfront:power_pylon",
+   "required": false
+  },
+  {
+   "id": "steelfront:printer_3d",
+   "required": false
+  },
+  {
+   "id": "steelfront:printing_press",
+   "required": false
+  },
+  {
+   "id": "steelfront:pumpjack",
+   "required": false
+  },
+  {
+   "id": "steelfront:race_ring",
+   "required": false
+  },
+  {
+   "id": "steelfront:radar_station",
+   "required": false
+  },
+  {
+   "id": "steelfront:radiation_monitor",
+   "required": false
+  },
+  {
+   "id": "steelfront:railway_signal",
+   "required": false
+  },
+  {
+   "id": "steelfront:reactor",
+   "required": false
+  },
+  {
+   "id": "steelfront:reactor_simulator",
+   "required": false
+  },
+  {
+   "id": "steelfront:recycler",
+   "required": false
+  },
+  {
+   "id": "steelfront:refrigerator",
+   "required": false
+  },
+  {
+   "id": "steelfront:reprocessing_plant",
+   "required": false
+  },
+  {
+   "id": "steelfront:research_reactor",
+   "required": false
+  },
+  {
+   "id": "steelfront:road_barrier",
+   "required": false
+  },
+  {
+   "id": "steelfront:robotic_arm",
+   "required": false
+  },
+  {
+   "id": "steelfront:rolling_mill",
+   "required": false
+  },
+  {
+   "id": "steelfront:rusty_beam",
+   "required": false
+  },
+  {
+   "id": "steelfront:rusty_plate",
+   "required": false
+  },
+  {
+   "id": "steelfront:seed_press",
+   "required": false
+  },
+  {
+   "id": "steelfront:server_rack",
+   "required": false
+  },
+  {
+   "id": "steelfront:shop_stand",
+   "required": false
+  },
+  {
+   "id": "steelfront:sick_bay_bed",
+   "required": false
+  },
+  {
+   "id": "steelfront:signal_cable",
+   "required": false
+  },
+  {
+   "id": "steelfront:silver_ore",
+   "required": false
+  },
+  {
+   "id": "steelfront:sliding_gate",
+   "required": false
+  },
+  {
+   "id": "steelfront:soil_lab",
+   "required": false
+  },
+  {
+   "id": "steelfront:solar_array",
+   "required": false
+  },
+  {
+   "id": "steelfront:solar_panel",
+   "required": false
+  },
+  {
+   "id": "steelfront:solar_tracker",
+   "required": false
+  },
+  {
+   "id": "steelfront:speaker",
+   "required": false
+  },
+  {
+   "id": "steelfront:stamping_press",
+   "required": false
+  },
+  {
+   "id": "steelfront:status_display",
+   "required": false
+  },
+  {
+   "id": "steelfront:steam_boiler",
+   "required": false
+  },
+  {
+   "id": "steelfront:steam_turbine",
+   "required": false
+  },
+  {
+   "id": "steelfront:steel_beam",
+   "required": false
+  },
+  {
+   "id": "steelfront:steel_desk",
+   "required": false
+  },
+  {
+   "id": "steelfront:storage_tank",
+   "required": false
+  },
+  {
+   "id": "steelfront:sulfur_ore",
+   "required": false
+  },
+  {
+   "id": "steelfront:supply_crate",
+   "required": false
+  },
+  {
+   "id": "steelfront:tea_crop",
+   "required": false
+  },
+  {
+   "id": "steelfront:textile_loom",
+   "required": false
+  },
+  {
+   "id": "steelfront:thorium_ore",
+   "required": false
+  },
+  {
+   "id": "steelfront:tidal_turbine",
+   "required": false
+  },
+  {
+   "id": "steelfront:tin_ore",
+   "required": false
+  },
+  {
+   "id": "steelfront:titanium_ore",
+   "required": false
+  },
+  {
+   "id": "steelfront:toilet",
+   "required": false
+  },
+  {
+   "id": "steelfront:transformer_station",
+   "required": false
+  },
+  {
+   "id": "steelfront:trash_compactor",
+   "required": false
+  },
+  {
+   "id": "steelfront:tungsten_ore",
+   "required": false
+  },
+  {
+   "id": "steelfront:tunnel_support",
+   "required": false
+  },
+  {
+   "id": "steelfront:uranium_ore",
+   "required": false
+  },
+  {
+   "id": "steelfront:vacuum_hopper",
+   "required": false
+  },
+  {
+   "id": "steelfront:vehicle_lift",
+   "required": false
+  },
+  {
+   "id": "steelfront:warning_siren",
+   "required": false
+  },
+  {
+   "id": "steelfront:wash_basin",
+   "required": false
+  },
+  {
+   "id": "steelfront:waste_cask",
+   "required": false
+  },
+  {
+   "id": "steelfront:waste_vault",
+   "required": false
+  },
+  {
+   "id": "steelfront:water_pump",
+   "required": false
+  },
+  {
+   "id": "steelfront:water_treatment",
+   "required": false
+  },
+  {
+   "id": "steelfront:weather_station",
+   "required": false
+  },
+  {
+   "id": "steelfront:whiteboard",
+   "required": false
+  },
+  {
+   "id": "steelfront:wind_turbine",
+   "required": false
+  },
+  {
+   "id": "steelfront:wire_drawer",
+   "required": false
+  },
+  {
+   "id": "steelfront:zinc_ore",
+   "required": false
+  },
+  {
+   "id": "steelfront:zirconium_ore",
+   "required": false
+  }
+ ]
+}

@@ -1,5 +1,37 @@
 [
  {
+  "version": "0.11.0",
+  "date": "December 2026",
+  "title": "Create",
+  "notes": [
+   {
+    "icon": "minecraft:iron_pickaxe",
+    "title": "Create is here",
+    "text": "The Create mod is now part of Steelfront: drills, saws, deployers, belts, trains and moving machines, run by water wheels and windmills."
+   },
+   {
+    "icon": "steelfront:power_cable",
+    "title": "Joined to our power",
+    "text": "Our cables plug into Create's generators and motors, so you can turn rotation into electricity and back."
+   },
+   {
+    "icon": "steelfront:fluid_pipe",
+    "title": "Pipes and tubes",
+    "text": "Our fluid pipes join Create's pumps, pipes and tanks, and our item tubes accept items from its machines."
+   },
+   {
+    "icon": "steelfront:brass_ingot",
+    "title": "One set of metals",
+    "text": "Create's machines make our zinc, brass, plates, rods and wire, so nothing you collect goes to waste."
+   },
+   {
+    "icon": "minecraft:shield",
+    "title": "Your land stays safe",
+    "text": "Drills, saws and other Create machines can't reach into another faction's land or spawn."
+   }
+  ]
+ },
+ {
   "version": "0.10.0",
   "date": "December 2026",
   "title": "Screens and computers",

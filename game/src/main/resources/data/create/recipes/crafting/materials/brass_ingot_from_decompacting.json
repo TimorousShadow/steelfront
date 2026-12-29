@@ -1,0 +1,19 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "tag": "forge:storage_blocks/brass"
+  }
+ ],
+ "result": {
+  "count": 9,
+  "item": "steelfront:brass_ingot"
+ },
+ "conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "create"
+  }
+ ]
+}

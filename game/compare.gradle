@@ -99,7 +99,7 @@ tasks.register('compare') {
         def ours = readClasses(built.get().asFile)
         def theirs = readClasses(new File(given))
         def table = { ClassNode n -> n != null && !n.fields.isEmpty() && n.fields.every { it.name.startsWith('$SwitchMap$') } }
-        def hollow = { String text -> text != null && (text.readLines().drop(1).collect { it.trim() } - '').size() <= 2 && !text.contains('try') }
+        def hollow = { String text -> text != null && (text.readLines().drop(1).collect { it.trim() } - '').size() <= 2 && !text.contains('\ntry ') }
         def different = []
         def leftovers = []
         int same = 0
