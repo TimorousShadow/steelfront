@@ -1,4 +1,4 @@
-# Downloads in version 0.9.9
+# Downloads in version 0.9.10
 
 Everything the launcher can put on your PC, with the exact file it accepts. A file with any other SHA-256 is refused.
 
@@ -24,7 +24,7 @@ The Forge installer also downloads the libraries Forge needs, from Forge's and M
 ## SHA-256
 
 ```text
-fe39346d83d63dd86f3d693623a32cc45fda6df27841350dd4a2747eb0d04d7a  mods/steelfront.jar
+4279c613eb1f3144471680b9608b705f62de570bfa0f6b73638616c286e9d3d2  mods/steelfront.jar
 eed3d1325f2acc2fd4e69bb495e5ccb91d962126ac5330f0582ebc2a3daf47fb  mods/embeddium.jar
 0945df0cba0f62b3901dd80c3268e5311b770ece78c78037a45db12ac0425fef  mods/oculus.jar
 9c2c9396a49e796d88497758caa4637d2bcbb433c318e2dd9cebcffbaf0f6c54  mods/ferritecore.jar
@@ -43,7 +43,7 @@ e40df8ac71558cd2fdf8ea07286c87414dd202db3c1bf589502a19e5a4cc6b51  steelfront-lau
 
 ## Direct links
 
-- `mods/steelfront.jar`: <https://steelfront.xyz/launcher/steelfront-0.9.9-fe39346d.jar>
+- `mods/steelfront.jar`: <https://steelfront.xyz/launcher/steelfront-0.9.10-4279c613.jar>
 - `mods/embeddium.jar`: <https://cdn.modrinth.com/data/sk9rgfiA/versions/UTbfe5d1/embeddium-0.3.31%2Bmc1.20.1.jar>
 - `mods/oculus.jar`: <https://cdn.modrinth.com/data/GchcoXML/versions/iQ1SwGc3/oculus-mc1.20.1-1.8.0.jar>
 - `mods/ferritecore.jar`: <https://cdn.modrinth.com/data/uXXizFIs/versions/DG5Fn9Sz/ferritecore-6.0.1-forge.jar>

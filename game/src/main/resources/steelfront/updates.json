@@ -1,5 +1,17 @@
 [
  {
+  "version": "0.9.10",
+  "date": "December 2026",
+  "title": "Joining fix",
+  "notes": [
+   {
+    "icon": "minecraft:clock",
+    "title": "Slow joins",
+    "text": "Your game now waits up to a minute for the server check. Before, slower joins were dropped after about 12 seconds."
+   }
+  ]
+ },
+ {
   "version": "0.9.9",
   "date": "December 2026",
   "title": "Steelwave and the pocket player",

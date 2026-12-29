@@ -30,7 +30,7 @@ import net.minecraftforge.fml.loading.FMLEnvironment;
 
 @Mod.EventBusSubscriber(modid = Steelfront.ID, value = Dist.CLIENT)
 public final class Vault {
-    private static final int PATIENCE = 240;
+    private static final int PATIENCE = 1300;
     private static final boolean PACKED = Vault.class.getResource("/steelfront/vault.bin") != null;
     private static final Map<String, byte[]> MESHES = new HashMap<>();
     private static byte[] challenge, nonce;

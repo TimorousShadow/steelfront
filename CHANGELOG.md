@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.9.10, 29 December 2026
+
+- Fix: slow joins no longer drop. The game waits up to 65 seconds for the server check instead of 12.
+
 ## 0.9.9, 29 December 2026
 
 - New item: the pocket player. It plays any song of the library through wired earphones, and only you hear it. Other players see the earphones. Sneak and use it to pause. Jukeboxes nearby sound quieter while you listen.
