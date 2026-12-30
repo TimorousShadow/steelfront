@@ -29,6 +29,10 @@ public class Blueprint {
         return new ItemStack(resolve(result), count);
     }
 
+    public int most() {
+        return Math.max(64, Math.min(256, 64 * stack().getMaxStackSize() / count));
+    }
+
     public static Item resolve(String id) {
         return ForgeRegistries.ITEMS.getValue(new ResourceLocation(id.contains(":") ? id : "steelfront:" + id));
     }

@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.12.1, 30 December 2026
+
+- The fabricator makes up to 256 at a time instead of 64. Items that don't stack still stop at 64, and recipes that make many at once have a lower limit.
+
 ## 0.12.0, 30 December 2026
 
 - **Packs carry things:** The field pack holds 27 stacks, the assault pack 18, the ammo backpack 18 stacks of ammo, and the radio pack and chest rig 9 each. Press I to open what you wear.
