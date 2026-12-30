@@ -1,5 +1,17 @@
 [
  {
+  "version": "0.12.2",
+  "date": "December 2026",
+  "title": "Freeze fixed",
+  "notes": [
+   {
+    "icon": "steelfront:wrench",
+    "title": "Freeze fixed",
+    "text": "Fixed a rare freeze that could stop your game and the whole server."
+   }
+  ]
+ },
+ {
   "version": "0.12.1",
   "date": "December 2026",
   "title": "Bigger builds",

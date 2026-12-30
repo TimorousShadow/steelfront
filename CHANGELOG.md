@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.12.2, 30 December 2026
+
+- **Freeze fixed:** Fixed a rare freeze that could stop your game and the whole server.
+
 ## 0.12.1, 30 December 2026
 
 - The fabricator makes up to 256 at a time instead of 64. Items that don't stack still stop at 64, and recipes that make many at once have a lower limit.
