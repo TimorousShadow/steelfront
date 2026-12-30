@@ -1,5 +1,27 @@
 [
  {
+  "version": "0.13.1",
+  "date": "December 2026",
+  "title": "Every recipe",
+  "notes": [
+   {
+    "icon": "steelfront:fabricator",
+    "title": "Every recipe in the list",
+    "text": "The item list now shows recipes for guns, ammo, attachments, smithing, potions, dyeing and liquids, and which ore gives each raw metal."
+   },
+   {
+    "icon": "minecraft:spyglass",
+    "title": "Search by mod",
+    "text": "Type @create or @tacz in the item search to see one mod. Add a word to narrow it, like @create wheel."
+   },
+   {
+    "icon": "minecraft:clock",
+    "title": "Save warning",
+    "text": "A short message above the hotbar tells you a few seconds before the world is saved, because the game can freeze for a moment."
+   }
+  ]
+ },
+ {
   "version": "0.13.0",
   "date": "December 2026",
   "title": "A new spawn",
@@ -23,6 +45,11 @@
     "icon": "minecraft:writable_book",
     "title": "Tutorial: pick a faction",
     "text": "The tutorial now shows the open factions to join, or lets you create your own."
+   },
+   {
+    "icon": "steelfront:mob_repulsor",
+    "title": "Repulsor you can see",
+    "text": "The mob repulsor's model grows with its range, and an energy fence shows the edge of its field."
    }
   ]
  },

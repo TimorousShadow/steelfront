@@ -59,13 +59,49 @@ public final class Guide {
     public static final List<Page> PAGES = Specs.read("wiki.json", new TypeToken<List<Page>>() {}.getType());
     private static List<Way> ways;
     private static final Map<Way, Ingredient[]> CHOICES = new java.util.IdentityHashMap<>();
+    private static final Map<Way, List<? extends java.util.function.Predicate<ItemStack>>> TAKES = new java.util.IdentityHashMap<>();
+    private static int version;
 
     private Guide() {
     }
 
     public static String id(ItemStack stack) {
         var key = ForgeRegistries.ITEMS.getKey(stack.getItem());
-        return key == null ? "" : key.getNamespace().equals("steelfront") ? key.getPath() : key.toString();
+        return key == null ? "" : (key.getNamespace().equals("steelfront") ? key.getPath() : key.toString()) + kind(stack);
+    }
+
+    private static final String[] KINDS = {"GunId", "AttachmentId", "AmmoId", "BlockId", "Potion", "Trim"};
+
+    private static String kind(ItemStack stack) {
+        var tag = stack.getTag();
+        if (tag == null) {
+            return "";
+        }
+        for (String name : KINDS) {
+            if (tag.contains(name)) {
+                return "#" + tag.get(name).getAsString();
+            }
+        }
+        return "";
+    }
+
+    public static boolean same(ItemStack a, ItemStack b) {
+        return a.is(b.getItem()) && kind(a).equals(kind(b));
+    }
+
+    private static Map<String, List<String>> mods;
+
+    private static List<String> names(ItemStack stack) {
+        if (mods == null) {
+            mods = new java.util.HashMap<>();
+            net.minecraftforge.fml.ModList.get().getMods().forEach(m -> mods.put(m.getModId(), List.of(m.getModId().toLowerCase(java.util.Locale.ROOT), m.getDisplayName().toLowerCase(java.util.Locale.ROOT))));
+        }
+        var key = ForgeRegistries.ITEMS.getKey(stack.getItem());
+        return key == null ? List.of() : mods.getOrDefault(key.getNamespace(), List.of(key.getNamespace()));
+    }
+
+    private static List<ItemStack> from(List<ItemStack> all, String mod) {
+        return all.stream().filter(s -> names(s).stream().anyMatch(n -> n.contains(mod))).toList();
     }
 
     private static final Map<net.minecraft.world.item.Item, String> TOLD = new java.util.IdentityHashMap<>();
@@ -103,6 +139,18 @@ public final class Guide {
     }
 
     public static List<ItemStack> search(List<ItemStack> from, String word) {
+        int at = word.indexOf('@');
+        if (at >= 0) {
+            String mod = word.substring(at + 1).strip(), rest = word.substring(0, at).strip();
+            List<ItemStack> left = from(from, mod);
+            for (int cut = mod.lastIndexOf(' '); left.isEmpty() && cut > 0; cut = mod.lastIndexOf(' ', cut - 1)) {
+                left = from(from, mod.substring(0, cut));
+                if (!left.isEmpty()) {
+                    rest = (rest + " " + mod.substring(cut + 1)).strip();
+                }
+            }
+            return rest.isEmpty() ? left : search(left, rest);
+        }
         List<ItemStack> named = new ArrayList<>(), told = new ArrayList<>();
         for (ItemStack stack : from) {
             if (finds(stack, word)) {
@@ -122,8 +170,15 @@ public final class Guide {
         return all != null && all[cell] != null ? all[cell].test(stack) : !stack.isEmpty() && stack.is(way.grid().get(cell).stack().getItem());
     }
 
+    public static int version() {
+        return version;
+    }
+
     public static void forget() {
         ways = null;
+        version++;
+        CHOICES.clear();
+        TAKES.clear();
     }
 
     private static void items(List<Part> to, Map<String, Integer> from) {
@@ -169,10 +224,23 @@ public final class Guide {
                 }
                 if (way != null) {
                     all.add(way);
+                    TAKES.put(way, recipe.getIngredients());
                     continue;
                 }
             }
             ItemStack made = recipe.getResultItem(level.registryAccess());
+            MoreWays.Found found = null;
+            try {
+                found = made.isEmpty() ? MoreWays.gun(recipe) : MoreWays.smithing(recipe, made);
+                found = found == null ? MoreWays.gun(recipe) : found;
+            } catch (RuntimeException | LinkageError e) {
+                com.mojang.logging.LogUtils.getLogger().warn("Recipe {} cannot be shown: {}", recipe.getId(), e.toString());
+            }
+            if (found != null) {
+                all.add(found.way());
+                TAKES.put(found.way(), found.accepts());
+                continue;
+            }
             boolean cook = recipe instanceof AbstractCookingRecipe;
             if (made.isEmpty() || !cook && !(recipe instanceof CraftingRecipe) && !(recipe instanceof net.minecraft.world.item.crafting.StonecutterRecipe)) {
                 continue;
@@ -208,16 +276,19 @@ public final class Guide {
                 }
                 Way way = new Way(at.getHoverName().getString(), at, cook ? ((AbstractCookingRecipe) recipe).getCookingTime() / 20 + " s" : "", List.copyOf(in.values()), List.of(new Part(made.copy(), null, made.getCount())), shape);
                 all.add(way);
+                TAKES.put(way, recipe.getIngredients());
                 if (table) {
                     CHOICES.put(way, each);
                 }
             }
         }
+        all.addAll(MoreWays.all());
         return ways = all;
     }
 
     private static boolean has(List<Part> parts, ItemStack stack) {
-        return parts.stream().anyMatch(p -> !p.stack.isEmpty() && p.stack.is(stack.getItem()));
+        var fluid = stack.getItem() instanceof net.minecraft.world.item.BucketItem b ? b.getFluid() : null;
+        return parts.stream().anyMatch(p -> p.fluid != null ? fluid != null && fluid != net.minecraft.world.level.material.Fluids.EMPTY && dev.timorousshadow.steelfront.industry.Fluids.get(p.fluid) == fluid : !p.stack.isEmpty() && same(p.stack, stack));
     }
 
     public static List<Way> makes(ItemStack stack) {
@@ -225,6 +296,6 @@ public final class Guide {
     }
 
     public static List<Way> uses(ItemStack stack) {
-        return ways().stream().filter(w -> has(w.in, stack)).toList();
+        return ways().stream().filter(w -> has(w.in, stack) || TAKES.getOrDefault(w, List.of()).stream().anyMatch(t -> t.test(stack))).toList();
     }
 }

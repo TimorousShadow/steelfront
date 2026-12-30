@@ -1486,3 +1486,7 @@ world/SafeZone.touch
 world/SafeZone.trample
 world/SafeZone.use
 world/SafeZone.within
+world/SaveNotice.command
+world/SaveNotice.due
+world/SaveNotice.tick
+world/SaveNotice.warn

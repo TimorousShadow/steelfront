@@ -70,7 +70,7 @@ public final class ItemPanel {
 
     private static void filter() {
         List<String> kept = Settings.get().kept;
-        String now = search + "|" + kept.size() + String.join(",", kept);
+        String now = search + "|" + Guide.version() + "|" + kept.size() + String.join(",", kept);
         if (now.equals(made)) {
             return;
         }
@@ -149,7 +149,7 @@ public final class ItemPanel {
         int sw = b.wide() - 36;
         Theme.box(g, b.x, b.foot, sw, 16, typing ? 0xFFF4F3F8 : 0xFF45444F);
         Theme.box(g, b.x + 1, b.foot + 1, sw - 2, 14, Theme.WELL);
-        String text = search.isEmpty() && !typing ? "Search items" : search + (typing && net.minecraft.Util.getMillis() / 500 % 2 == 0 ? "|" : "");
+        String text = search.isEmpty() && !typing ? "Search, or @mod" : search + (typing && net.minecraft.Util.getMillis() / 500 % 2 == 0 ? "|" : "");
         while (Draw.width(Face.TEXT, text, 6.6f) > sw - 10) {
             text = text.substring(1);
         }
@@ -218,7 +218,7 @@ public final class ItemPanel {
     public static void type(ScreenEvent.CharacterTyped.Pre event) {
         if (typing && box(event.getScreen()) != null) {
             char c = event.getCodePoint();
-            if (c >= ' ' && c != '\u00A7' && search.length() < 30) {
+            if (c >= ' ' && c != '\u00A7' && search.length() < 40) {
                 search += c;
             }
             event.setCanceled(true);

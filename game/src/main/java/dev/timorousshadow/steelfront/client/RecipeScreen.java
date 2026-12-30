@@ -8,6 +8,7 @@ import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
+import java.util.Map;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
@@ -23,6 +24,7 @@ public class RecipeScreen extends PaperScreen {
 
     private static final int COLS = 8, ROWS = 11, WAYS = 2;
     private static List<ItemStack> all;
+    private static int version;
     private final Screen back;
     private final ArrayDeque<ItemStack> before = new ArrayDeque<>();
     private final List<Spot> spots = new ArrayList<>();
@@ -42,21 +44,48 @@ public class RecipeScreen extends PaperScreen {
         look();
     }
 
-    static List<ItemStack> stock() {
-        if (all == null) {
+    public static List<ItemStack> stock() {
+        if (all == null || version != Guide.version()) {
+            version = Guide.version();
             List<ItemStack> ours = new ArrayList<>();
             List<ItemStack> theirs = new ArrayList<>();
             List<ItemStack> create = new ArrayList<>();
+            Map<String, ItemStack> guns = new java.util.TreeMap<>();
+            java.util.Set<String> made = new java.util.HashSet<>();
+            for (Guide.Way w : Guide.ways()) {
+                for (Guide.Part p : w.out()) {
+                    if (!p.stack().isEmpty()) {
+                        String id = Guide.id(p.stack());
+                        made.add(id);
+                        if (id.startsWith("tacz:")) {
+                            guns.putIfAbsent(id, p.stack().copyWithCount(1));
+                        }
+                    } else if (p.fluid() != null) {
+                        made.add(Guide.id(new ItemStack(dev.timorousshadow.steelfront.industry.Fluids.get(p.fluid()).getBucket())));
+                    }
+                }
+            }
             ForgeRegistries.ITEMS.getEntries().forEach(e -> {
                 String space = e.getKey().location().getNamespace();
                 if (space.equals("steelfront")) {
                     ours.add(new ItemStack(e.getValue()));
                 } else if (space.startsWith("create") && !e.getKey().location().getPath().startsWith("incomplete_")) {
-                    create.add(new ItemStack(e.getValue()));
+                    if (made.contains(e.getKey().location().toString())) {
+                        create.add(new ItemStack(e.getValue()));
+                    }
                 } else if (space.equals("minecraft") && e.getValue() != net.minecraft.world.item.Items.AIR) {
+                    if (e.getValue() instanceof net.minecraft.world.item.PotionItem || e.getValue() instanceof net.minecraft.world.item.TippedArrowItem) {
+                        for (var potion : ForgeRegistries.POTIONS) {
+                            if (potion != net.minecraft.world.item.alchemy.Potions.EMPTY) {
+                                theirs.add(MoreWays.bottle(e.getValue(), potion));
+                            }
+                        }
+                        return;
+                    }
                     theirs.add(new ItemStack(e.getValue()));
                 }
             });
+            ours.addAll(guns.values());
             ours.addAll(create);
             ours.addAll(theirs);
             all = ours;
@@ -131,12 +160,12 @@ public class RecipeScreen extends PaperScreen {
         float sw = COLS * 24;
         Theme.box(g, x + 16, y + 40, sw, 16, typing ? Theme.WHITE : Theme.FRAME);
         Theme.box(g, x + 16.8f, y + 40.8f, sw - 1.6f, 14.4f, Theme.WELL);
-        Draw.text(g, Face.TEXT, search.isEmpty() && !typing ? "Search " + all.size() + " items" : search + (typing ? "_" : ""), x + 22, y + 48 - Draw.half(Face.TEXT, 6.8f), 6.8f, search.isEmpty() && !typing ? Theme.DIM : Theme.WHITE);
+        Draw.text(g, Face.TEXT, search.isEmpty() && !typing ? "Search " + all.size() + " items, or @mod" : search + (typing ? "_" : ""), x + 22, y + 48 - Draw.half(Face.TEXT, 6.8f), 6.8f, search.isEmpty() && !typing ? Theme.DIM : Theme.WHITE);
         for (int i = 0; i < COLS * ROWS && scroll * COLS + i < shown.size(); i++) {
             ItemStack stack = shown.get(scroll * COLS + i);
             float cx = x + 16 + i % COLS * 24;
             float cy = y + 60 + i / COLS * 23;
-            boolean on = stack.is(item.getItem());
+            boolean on = Guide.same(stack, item);
             Theme.box(g, cx, cy, 22, 21, on ? Theme.RED : over(cx, cy, 22, 21) ? 0xFF4A4959 : Theme.BOX);
             Draw.item(g, stack, cx + 3, cy + 2.5f, 16);
             spots.add(new Spot(cx, cy, 22, stack, stack.getHoverName().getString()));
@@ -250,7 +279,7 @@ public class RecipeScreen extends PaperScreen {
         }
         for (Spot s : spots) {
             if (!s.stack.isEmpty() && over(s.x, s.y, s.w, 22)) {
-                open(s.stack, !s.stack.is(item.getItem()));
+                open(s.stack, !Guide.same(s.stack, item));
                 click(1);
                 return true;
             }
@@ -271,7 +300,7 @@ public class RecipeScreen extends PaperScreen {
 
     @Override
     public boolean charTyped(char c, int mods) {
-        if (typing && c >= ' ' && c != '\u00A7' && search.length() < 30) {
+        if (typing && c >= ' ' && c != '\u00A7' && search.length() < 40) {
             search += c;
             filter();
             return true;

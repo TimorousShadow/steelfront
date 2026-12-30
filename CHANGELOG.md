@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.13.1, 30 December 2026
+
+- **Every recipe in the list:** The item list now shows recipes for guns, ammo, attachments, smithing, potions, dyeing and liquids, and which ore gives each raw metal.
+- **Search by mod:** Type @create or @tacz in the item search to see one mod. Add a word to narrow it, like @create wheel.
+- **Save warning:** A short message above the hotbar tells you a few seconds before the world is saved, because the game can freeze for a moment.
+
 ## 0.13.0, 30 December 2026
 
 - **A new spawn:** The old carrier is now a flying fortress with shops, a vehicle museum, a reactor yard, a radar hill and three jump gates.
