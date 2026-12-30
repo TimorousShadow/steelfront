@@ -77,10 +77,8 @@ public final class ItemPanel {
         made = now;
         String word = search.toLowerCase(Locale.ROOT);
         List<ItemStack> first = new ArrayList<>(), rest = new ArrayList<>();
-        for (ItemStack stack : RecipeScreen.stock()) {
-            if (word.isEmpty() || stack.getHoverName().getString().toLowerCase(Locale.ROOT).contains(word)) {
-                (kept.contains(Guide.id(stack)) ? first : rest).add(stack);
-            }
+        for (ItemStack stack : word.isEmpty() ? RecipeScreen.stock() : Guide.search(RecipeScreen.stock(), word)) {
+            (kept.contains(Guide.id(stack)) ? first : rest).add(stack);
         }
         first.addAll(rest);
         shown = first;

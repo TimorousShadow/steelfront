@@ -224,6 +224,7 @@ essentials/Commands.who
 essentials/Commands.word
 essentials/Commands.word
 essentials/DevServer.accept
+essentials/DevServer.badge
 essentials/DevServer.bring
 essentials/DevServer.commands
 essentials/DevServer.go
@@ -233,7 +234,10 @@ essentials/DevServer.move
 essentials/DevServer.open
 essentials/DevServer.pass
 essentials/DevServer.read
+essentials/DevServer.tester
+essentials/DevServer.testers
 essentials/DevServer.tick
+essentials/DevServer.write
 essentials/DevServer.write
 essentials/Feed.cause
 essentials/Feed.cut
@@ -495,6 +499,8 @@ gear/Gear.hurt
 gear/Gear.kit
 gear/Gear.lend
 gear/Gear.listen
+gear/Gear.off
+gear/Gear.on
 gear/Gear.packet
 gear/Gear.reduce
 gear/Gear.remove
@@ -504,6 +510,13 @@ gear/Gear.send
 gear/Gear.take
 gear/Gear.toggle
 gear/Gear.wear
+gear/Packs.close
+gear/Packs.load
+gear/Packs.menu
+gear/Packs.open
+gear/Packs.pull
+gear/Packs.put
+gear/Packs.worn
 industry/MachineEntity.boiler
 industry/MachineEntity.burner
 industry/MachineEntity.complete
@@ -1234,15 +1247,8 @@ vehicle/Duty.take
 vehicle/Duty.tell
 vehicle/Duty.tick
 vehicle/Duty.tow
-vehicle/Flight.balloon
 vehicle/Flight.crash
-vehicle/Flight.heading
-vehicle/Flight.heli
-vehicle/Flight.plane
 vehicle/Flight.strike
-vehicle/Flight.tick
-vehicle/Flight.warm
-vehicle/Flight.wind
 vehicle/Rail.cars
 vehicle/Rail.charge
 vehicle/Rail.couple
@@ -1261,9 +1267,12 @@ vehicle/VehicleEntity.drive
 vehicle/VehicleEntity.fireGun
 vehicle/VehicleEntity.hazards
 vehicle/VehicleEntity.ignite
+vehicle/VehicleEntity.input
 vehicle/VehicleEntity.launch
+vehicle/VehicleEntity.listen
 vehicle/VehicleEntity.paint
 vehicle/VehicleEntity.release
+vehicle/VehicleEntity.report
 vehicle/VehicleEntity.traverse
 vehicle/VehicleEntity.use
 vehicle/VehicleEntity.weapons
@@ -1351,6 +1360,8 @@ world/Events.storm
 world/Events.tick
 world/FabricatorMenu.craft
 world/FabricatorMenu.give
+world/Graves.beside
+world/Graves.covered
 world/Graves.drops
 world/Graves.end
 world/Graves.experience
@@ -1361,6 +1372,7 @@ world/Graves.of
 world/Graves.open
 world/Graves.rest
 world/Graves.save
+world/Graves.shift
 world/Graves.stand
 world/Graves.sweep
 world/Graves.tell

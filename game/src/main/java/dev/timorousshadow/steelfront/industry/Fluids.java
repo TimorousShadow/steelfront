@@ -76,6 +76,9 @@ public final class Fluids {
     }
 
     public static Fluid get(String id) {
+        if (id.indexOf(':') > 0) {
+            return ForgeRegistries.FLUIDS.getValue(new net.minecraft.resources.ResourceLocation(id));
+        }
         return id.equals("water") ? net.minecraft.world.level.material.Fluids.WATER : id.equals("lava") ? net.minecraft.world.level.material.Fluids.LAVA : SOURCE.get(id).get();
     }
 
@@ -85,6 +88,14 @@ public final class Fluids {
 
     public static int colour(Fluid fluid) {
         String id = id(fluid);
-        return id.equals("water") ? 0xFF3F76E4 : id.equals("lava") ? 0xFFFF7A1E : SPECS.containsKey(id) ? SPECS.get(id).argb() : 0xFFFFFFFF;
+        return id.equals("water") ? 0xFF3F76E4 : id.equals("lava") ? 0xFFFF7A1E : SPECS.containsKey(id) ? SPECS.get(id).argb() : switch (id) {
+            case "tea" -> 0xFFC06A3A;
+            case "chocolate" -> 0xFF7A4028;
+            case "honey" -> 0xFFF0A21E;
+            case "seed_oil" -> 0xFFD8C24A;
+            case "bioethanol" -> 0xFFB6D65A;
+            case "potion" -> 0xFFB04FD0;
+            default -> 0xFFFFFFFF;
+        };
     }
 }

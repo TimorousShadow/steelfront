@@ -54,6 +54,7 @@ public final class ClientSetup {
     public static final KeyMapping SETTINGS = key("settings", GLFW.GLFW_KEY_K);
 
     public static final KeyMapping GEAR = key("gear", GLFW.GLFW_KEY_M);
+    public static final KeyMapping PACK = key("pack", GLFW.GLFW_KEY_I);
     public static final KeyMapping NVG = key("nvg", GLFW.GLFW_KEY_N);
 
     public static final KeyMapping FACTION = key("faction", GLFW.GLFW_KEY_O);
@@ -75,6 +76,7 @@ public final class ClientSetup {
         event.enqueueWork(() -> {
             Report.watch(Thread.currentThread());
             GunKeys.start();
+            MenuScreens.register(Content.PACK_MENU.get(), PackScreen::new);
             MenuScreens.register(Content.FABRICATOR_MENU.get(), FabricatorScreen::new);
             MenuScreens.register(dev.timorousshadow.steelfront.industry.Industry.MENU.get(), MachineScreen::new);
         });
@@ -185,7 +187,7 @@ public final class ClientSetup {
 
     @SubscribeEvent
     public static void keys(RegisterKeyMappingsEvent event) {
-        for (KeyMapping key : new KeyMapping[]{PLANS, MAP, RELOAD, MODE, SEAT, ENGINE, RANGE, COAX, WHEEL, PAGE, SETTINGS, LAYOUT, GEAR, NVG, FACTION, DEV, BANK, MOD}) {
+        for (KeyMapping key : new KeyMapping[]{PLANS, MAP, RELOAD, MODE, SEAT, ENGINE, RANGE, COAX, WHEEL, PAGE, SETTINGS, LAYOUT, GEAR, PACK, NVG, FACTION, DEV, BANK, MOD}) {
             event.register(key);
         }
     }
@@ -271,6 +273,9 @@ public final class ClientSetup {
                 if (mc.screen == null) {
                     mc.setScreen(new GearScreen());
                 }
+            }
+            while (PACK.consumeClick()) {
+                Net.toServer(new dev.timorousshadow.steelfront.net.GearPackets.Order(dev.timorousshadow.steelfront.net.GearPackets.Order.Kind.PACK, "", 0));
             }
             while (NVG.consumeClick()) {
                 Net.toServer(new dev.timorousshadow.steelfront.net.GearPackets.Order(dev.timorousshadow.steelfront.net.GearPackets.Order.Kind.NVG, "", 0));
@@ -539,10 +544,18 @@ public final class ClientSetup {
         @SubscribeEvent
         public static void closed(net.minecraftforge.client.event.ScreenEvent.Init.Post event) {
             if (HomeScreen.on() && event.getScreen() instanceof net.minecraft.client.gui.screens.DisconnectedScreen) {
-                event.getListenersList().stream().filter(net.minecraft.client.gui.components.Button.class::isInstance).map(net.minecraft.client.gui.components.Button.class::cast).findFirst().ifPresent(b ->
+                event.getListenersList().stream().filter(net.minecraft.client.gui.components.Button.class::isInstance).map(net.minecraft.client.gui.components.Button.class::cast).findFirst().ifPresent(b -> {
+                    b.setMessage(net.minecraft.network.chat.Component.literal("Back to menu"));
                     event.addListener(net.minecraft.client.gui.components.Button.builder(net.minecraft.network.chat.Component.literal("Send game log"), press -> Minecraft.getInstance().setScreen(new ReportScreen(event.getScreen())))
-                        .bounds(b.getX(), b.getY() + b.getHeight() + 4, b.getWidth(), b.getHeight()).build()));
-                event.getListenersList().stream().filter(net.minecraft.client.gui.components.Button.class::isInstance).map(net.minecraft.client.gui.components.Button.class::cast).forEach(b -> b.setMessage(net.minecraft.network.chat.Component.literal("Back to menu")));
+                        .bounds(b.getX(), b.getY() + b.getHeight() + 4, b.getWidth(), b.getHeight()).build());
+                });
+            }
+        }
+
+        @SubscribeEvent
+        public static void letGo(net.minecraftforge.client.event.ScreenEvent.MouseButtonReleased.Post event) {
+            if (event.getScreen() instanceof net.minecraft.client.gui.screens.DisconnectedScreen) {
+                event.getScreen().setFocused(null);
             }
         }
 

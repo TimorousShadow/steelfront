@@ -124,7 +124,7 @@ public final class Gear {
         STATE.clear();
     }
 
-    private static CompoundTag store(Player player) {
+    static CompoundTag store(Player player) {
         CompoundTag data = player.getPersistentData();
         if (!data.contains(Player.PERSISTED_NBT_TAG)) {
             data.put(Player.PERSISTED_NBT_TAG, new CompoundTag());
@@ -145,11 +145,18 @@ public final class Gear {
     private static void flag(ServerPlayer player, int flag, boolean on) {
     }
 
-    private static boolean take(ServerPlayer player, String id) {
-        return false;
+    private static ItemStack take(ServerPlayer player, String id) {
+        return null;
     }
 
-    private static void give(ServerPlayer player, String id) {
+    private static ItemStack off(ServerPlayer player, String[] ids, int slot) {
+        return null;
+    }
+
+    private static void on(ServerPlayer player, String[] ids, int slot, String id, ItemStack stack) {
+    }
+
+    private static void give(ServerPlayer player, ItemStack stack) {
     }
 
     public static boolean wear(ServerPlayer player, String id) {

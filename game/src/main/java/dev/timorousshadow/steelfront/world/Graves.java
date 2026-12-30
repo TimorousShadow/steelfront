@@ -82,6 +82,17 @@ public final class Graves extends SavedData {
     public static void experience(LivingExperienceDropEvent event) {
     }
 
+    private static boolean covered(ServerLevel level, BlockPos at) {
+        return false;
+    }
+
+    public static BlockPos beside(ServerLevel level, BlockPos from) {
+        return null;
+    }
+
+    private void shift(ServerLevel level, Grave g) {
+    }
+
     private void stand(ServerLevel level, Grave g) {
     }
 

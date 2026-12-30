@@ -182,9 +182,17 @@ public class MoneyScreen extends DeskScreen {
         for (int i = 0; i < PACKS.length; i++) {
             int at = i;
             float bx = x + 190 + i * 32;
-            Theme.solid(g, "x" + PACKS[i], bx, y + 32, 29, 17, i == packs ? CALM : PLAIN, true, over(bx, y + 32, 29, 17), false);
-            area(bx, y + 32, 29, 17, () -> packs = at);
+            Theme.solid(g, "x" + PACKS[i], bx, y + 32, 29, 17, i == packs && typed.getOrDefault("lots", "").isEmpty() ? CALM : PLAIN, true, over(bx, y + 32, 29, 17), false);
+            area(bx, y + 32, 29, 17, () -> {
+                packs = at;
+                typed.remove("lots");
+            });
         }
+        field(g, "lots", "", "Type a number", x + 322, y + 23.4f, 78, true, 4);
+        if (number("lots") > dev.timorousshadow.steelfront.economy.Teller.MOST) {
+            typed.put("lots", String.valueOf(dev.timorousshadow.steelfront.economy.Teller.MOST));
+        }
+        long n = typed.getOrDefault("lots", "").isEmpty() ? PACKS[packs] : Math.max(1, Math.min(dev.timorousshadow.steelfront.economy.Teller.MOST, number("lots")));
         List<Ware> all = Ware.SHOP.get(shelf);
         int rows = (all.size() + 1) / 2;
         int first = from("shop", rows, 7);
@@ -200,7 +208,6 @@ public class MoneyScreen extends DeskScreen {
             }
             Draw.text(g, Face.BOLD, Draw.clip(Face.BOLD, stack.getHoverName().getString(), 6.8f, 74), cx + 28, cy + 8, 6.8f, Theme.WHITE);
             Draw.text(g, Face.TEXT, ware.count == 1 ? "Single" : "Pack of " + ware.count, cx + 28, cy + 18, 5.6f, Theme.MUTED);
-            long n = PACKS[packs];
             if (ware.buy > 0) {
                 button(g, "Buy " + cash(ware.buy * n), cx + 105, cy + (ware.sell > 0 ? 1.5f : 8), 82, 13, GO, whole("balance") >= ware.buy * n, () -> ask("buy", ware.item, "", n, 0, 0));
             }

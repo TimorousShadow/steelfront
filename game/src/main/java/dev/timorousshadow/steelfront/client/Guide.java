@@ -23,7 +23,14 @@ public final class Guide {
         public JsonArray body;
     }
 
-    public record Part(ItemStack stack, String fluid, int amount) {
+    public record Part(ItemStack stack, String fluid, int amount, float chance) {
+        public Part(ItemStack stack, String fluid, int amount) {
+            this(stack, fluid, amount, 1);
+        }
+
+        public String odds() {
+            return chance >= 0.9995f ? "" : ", " + (chance < 0.1f ? String.format("%.1f", chance * 100) : String.valueOf(Math.round(chance * 100))) + "% chance";
+        }
     }
 
     public static final Part NONE = new Part(ItemStack.EMPTY, null, 0);
@@ -59,6 +66,51 @@ public final class Guide {
     public static String id(ItemStack stack) {
         var key = ForgeRegistries.ITEMS.getKey(stack.getItem());
         return key == null ? "" : key.getNamespace().equals("steelfront") ? key.getPath() : key.toString();
+    }
+
+    private static final Map<net.minecraft.world.item.Item, String> TOLD = new java.util.IdentityHashMap<>();
+
+    public static String info(ItemStack stack) {
+        return stack.isEmpty() ? "" : TOLD.computeIfAbsent(stack.getItem(), item -> {
+            String about = stack.getDescriptionId() + ".tooltip.summary";
+            if (net.minecraft.client.resources.language.I18n.exists(about)) {
+                return net.minecraft.client.resources.language.I18n.get(about).replace("_", "");
+            }
+            var key = ForgeRegistries.ITEMS.getKey(item);
+            var player = Minecraft.getInstance().player;
+            if (key == null || !key.getNamespace().equals("steelfront") || player == null) {
+                return "";
+            }
+            var machine = Industry.MACHINES.get(key.getPath());
+            if (machine != null) {
+                return machine.info + (machine.use > 0 ? " Uses " + machine.use + " FE/t." : "") + (machine.make > 0 && !machine.info.contains("FE/t") ? " Makes " + machine.make + " FE/t." : "") + (machine.buffer > 0 ? " Stores " + String.format("%,d", machine.buffer) + " FE." : "");
+            }
+            List<String> lines = new ArrayList<>();
+            var all = new ItemStack(item).getTooltipLines(player, net.minecraft.world.item.TooltipFlag.NORMAL);
+            for (int i = 1; i < all.size(); i++) {
+                String line = net.minecraft.ChatFormatting.stripFormatting(all.get(i).getString()).strip();
+                if (line.startsWith("When ") || line.startsWith("Air left") || line.isEmpty()) {
+                    break;
+                }
+                lines.add(line.endsWith(".") ? line : line + ".");
+            }
+            return String.join(" ", lines);
+        });
+    }
+
+    public static boolean finds(ItemStack stack, String word) {
+        return stack.getHoverName().getString().toLowerCase(java.util.Locale.ROOT).contains(word) || word.length() > 2 && info(stack).toLowerCase(java.util.Locale.ROOT).contains(word);
+    }
+
+    public static List<ItemStack> search(List<ItemStack> from, String word) {
+        List<ItemStack> named = new ArrayList<>(), told = new ArrayList<>();
+        for (ItemStack stack : from) {
+            if (finds(stack, word)) {
+                (stack.getHoverName().getString().toLowerCase(java.util.Locale.ROOT).contains(word) ? named : told).add(stack);
+            }
+        }
+        named.addAll(told);
+        return named;
     }
 
     public static Page page(String id) {
@@ -106,10 +158,23 @@ public final class Guide {
         if (level == null) {
             return all;
         }
+        boolean create = net.minecraftforge.fml.ModList.get().isLoaded("create");
         for (Recipe<?> recipe : level.getRecipeManager().getRecipes()) {
+            if (create) {
+                Way way = null;
+                try {
+                    way = CreateWays.read(recipe);
+                } catch (RuntimeException | LinkageError e) {
+                    com.mojang.logging.LogUtils.getLogger().warn("Recipe {} cannot be shown: {}", recipe.getId(), e.toString());
+                }
+                if (way != null) {
+                    all.add(way);
+                    continue;
+                }
+            }
             ItemStack made = recipe.getResultItem(level.registryAccess());
             boolean cook = recipe instanceof AbstractCookingRecipe;
-            if (made.isEmpty() || !cook && !(recipe instanceof CraftingRecipe)) {
+            if (made.isEmpty() || !cook && !(recipe instanceof CraftingRecipe) && !(recipe instanceof net.minecraft.world.item.crafting.StonecutterRecipe)) {
                 continue;
             }
             Map<String, Part> in = new LinkedHashMap<>();
@@ -138,7 +203,7 @@ public final class Guide {
                 }
                 ItemStack at = recipe.getToastSymbol();
                 var crafter = ForgeRegistries.ITEMS.getValue(new net.minecraft.resources.ResourceLocation("create:mechanical_crafter"));
-                if (!cook && !table && crafter != null && crafter != net.minecraft.world.item.Items.AIR) {
+                if (!cook && !table && recipe instanceof CraftingRecipe && crafter != null && crafter != net.minecraft.world.item.Items.AIR) {
                     at = new ItemStack(crafter);
                 }
                 Way way = new Way(at.getHoverName().getString(), at, cook ? ((AbstractCookingRecipe) recipe).getCookingTime() / 20 + " s" : "", List.copyOf(in.values()), List.of(new Part(made.copy(), null, made.getCount())), shape);

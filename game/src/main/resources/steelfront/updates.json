@@ -1,5 +1,79 @@
 [
  {
+  "version": "0.12.0",
+  "date": "December 2026",
+  "title": "Packs, pipes and flying",
+  "notes": [
+   {
+    "icon": "steelfront:pack_field",
+    "title": "Packs carry things",
+    "text": "The field pack holds 27 stacks, the assault pack 18, the ammo backpack 18 stacks of ammo, and the radio pack and chest rig 9 each. Press I to open what you wear."
+   },
+   {
+    "icon": "minecraft:elytra",
+    "title": "Smoother flying",
+    "text": "Aircraft now answer your controls at once, even with a slow connection."
+   },
+   {
+    "icon": "create:mechanical_mixer",
+    "title": "Create in the recipes",
+    "text": "The recipe viewer and item list now show Create's items and how to make them."
+   },
+   {
+    "icon": "steelfront:wrench",
+    "title": "Cut a pipe",
+    "text": "Right-click a cable, pipe or tube with a wrench to disconnect that side. Do it again to join it."
+   },
+   {
+    "icon": "steelfront:air_separator",
+    "title": "Machine details",
+    "text": "The recipes page shows what a machine does and how much power it uses. Search looks there too."
+   },
+   {
+    "icon": "minecraft:white_wool",
+    "title": "Buy in bulk",
+    "text": "Type how many packs you want in the shop, up to 2,304."
+   }
+  ]
+ },
+ {
+  "version": "0.11.2",
+  "date": "December 2026",
+  "title": "Your reports",
+  "notes": [
+   {
+    "icon": "minecraft:filled_map",
+    "title": "Waypoints by coordinates",
+    "text": "Type X and Z on the map to put a waypoint there. X, Y and Z work too."
+   },
+   {
+    "icon": "minecraft:compass",
+    "title": "Waypoints in vehicles",
+    "text": "You now see your waypoints while driving and flying."
+   },
+   {
+    "icon": "steelfront:fabricator",
+    "title": "Type the amount",
+    "text": "Click the number on the fabricator or gun bench and type how many you want."
+   },
+   {
+    "icon": "minecraft:chest",
+    "title": "Graves and wrecks",
+    "text": "If a vehicle or wreck covers your grave, the grave moves out beside it."
+   },
+   {
+    "icon": "minecraft:writable_book",
+    "title": "Send game log is back",
+    "text": "The connection lost screen showed Back to menu twice. The second button is Send game log again."
+   },
+   {
+    "icon": "minecraft:clock",
+    "title": "Sleeping",
+    "text": "Only half of the players online need to sleep to skip the night."
+   }
+  ]
+ },
+ {
   "version": "0.11.1",
   "date": "December 2026",
   "title": "Fixes",

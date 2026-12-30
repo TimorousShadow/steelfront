@@ -53,6 +53,22 @@ public final class DevServer {
         return null;
     }
 
+    public static String write(String kind, long now) {
+        return null;
+    }
+
+    private static Path badge(UUID id) {
+        return null;
+    }
+
+    private static boolean tester(UUID id) {
+        return false;
+    }
+
+    private static int testers(CommandSourceStack source, Collection<com.mojang.authlib.GameProfile> who, boolean add) {
+        return 0;
+    }
+
     public static String read(String text, long now) {
         return null;
     }

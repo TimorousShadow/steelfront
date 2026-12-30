@@ -165,6 +165,9 @@ public class GearScreen extends CodexScreen {
         Theme.title(g, "Gear", x + 16, y + 13, 20, Theme.RED);
         Theme.button(g, "Back to kits", x + 222, y + 14, 88, 17, true, over(x + 222, y + 14, 88, 17));
         String[] worn = worn();
+        if (packed(worn)) {
+            Theme.button(g, "Open pack", x + 126, y + 14, 88, 17, true, over(x + 126, y + 14, 88, 17));
+        }
         grid(g);
         String[] shown = worn.clone();
         if (hot != null) {
@@ -271,7 +274,16 @@ public class GearScreen extends CodexScreen {
         return false;
     }
 
+    private static boolean packed(String[] worn) {
+        return java.util.Arrays.stream(worn).anyMatch(id -> dev.timorousshadow.steelfront.gear.Packs.size(id) > 0);
+    }
+
     private boolean pressPiece() {
+        if (packed(worn()) && over(x + 126, y + 14, 88, 17)) {
+            Net.toServer(new Order(Order.Kind.PACK, "", 0));
+            click(1);
+            return true;
+        }
         if (over(x + 222, y + 14, 88, 17)) {
             pieces = false;
             click(0.9f);

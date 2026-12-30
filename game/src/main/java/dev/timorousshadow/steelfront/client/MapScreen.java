@@ -21,7 +21,7 @@ import org.lwjgl.glfw.GLFW;
 public class MapScreen extends PaperScreen {
     static final int[] COLOURS = {0xF03A28, 0xFFC43D, 0x35B86B, 0x4AA3FF, 0xB58CFF, 0xFFFFFF};
     private static final float WIDE = 448, HIGH = 276, SIDE = 126;
-    private static final int ROWS = 7;
+    private static final int ROWS = 6;
     private static boolean land = true, marks = true, people = true;
     private static float zoom = 1;
     private double cx, cz;
@@ -29,6 +29,8 @@ public class MapScreen extends PaperScreen {
     private boolean typing, dragging, fleet;
     private int scroll;
     private String bot = "";
+    private String coords = "";
+    private boolean asking;
 
     public MapScreen() {
         super(Component.literal("Map"), 616, 336);
@@ -149,6 +151,37 @@ public class MapScreen extends PaperScreen {
         typing = true;
         scroll = Math.max(0, points().size() - ROWS);
         Atlas.keep();
+    }
+
+    public static int[] parse(String text) {
+        String[] parts = text.replaceAll("[^0-9\\-]+", " ").strip().split(" ");
+        if (parts.length != 2 && parts.length != 3) {
+            return null;
+        }
+        try {
+            int[] at = java.util.Arrays.stream(parts).mapToInt(Integer::parseInt).toArray();
+            int east = at[0], south = at[at.length - 1];
+            return Math.abs((long) east) > 29_999_984 || Math.abs((long) south) > 29_999_984 ? null : at.length == 3 ? new int[]{east, south, Mth.clamp(at[1], -64, 320)} : new int[]{east, south};
+        } catch (NumberFormatException e) {
+            return null;
+        }
+    }
+
+    private boolean place() {
+        int[] at = parse(coords);
+        if (at == null || Atlas.POINTS.size() >= 100) {
+            return false;
+        }
+        add(at[0], at[1]);
+        if (at.length == 3) {
+            chosen.y = at[2];
+            Atlas.keep();
+        }
+        cx = at[0];
+        cz = at[1];
+        coords = "";
+        asking = false;
+        return true;
     }
 
     private void tag(GuiGraphics g, String text, float px, float py, int colour) {
@@ -304,6 +337,11 @@ public class MapScreen extends PaperScreen {
             Draw.right(g, Face.TEXT, away, px + SIDE - 5, ry + 8 - Draw.half(Face.TEXT, 6), 6, Theme.MUTED);
             Draw.text(g, Face.TEXT, Draw.clip(Face.TEXT, p.name, 6.6f, SIDE - 30 - Draw.width(Face.TEXT, away, 6)), px + 17, ry + 8 - Draw.half(Face.TEXT, 6.6f), 6.6f, p.shown ? Theme.WHITE : Theme.MUTED);
         }
+        float cy = top() + 170;
+        Theme.box(g, px, cy, 88, 16, asking ? Theme.WHITE : Theme.FRAME);
+        Theme.box(g, px + 0.8f, cy + 0.8f, 86.4f, 14.4f, Theme.WELL);
+        Draw.text(g, Face.TEXT, coords.isEmpty() && !asking ? "Type X Z" : coords + (asking ? "_" : ""), px + 6, cy + 8 - Draw.half(Face.TEXT, 6.6f), 6.6f, coords.isEmpty() && !asking ? Theme.DIM : asking || parse(coords) != null ? Theme.WHITE : Theme.MUTED);
+        button(g, "Add", px + 92, cy, 34, parse(coords) != null);
         if (chosen == null || !points.contains(chosen)) {
             return;
         }
@@ -329,6 +367,7 @@ public class MapScreen extends PaperScreen {
         float by = top() + 192;
         boolean had = typing;
         typing = false;
+        asking = false;
         if (had) {
             Atlas.keep();
         }
@@ -394,6 +433,16 @@ public class MapScreen extends PaperScreen {
                     return true;
                 }
             }
+            if (over(px, top() + 170, 88, 16)) {
+                asking = true;
+                click(1);
+                return true;
+            }
+            if (over(px + 92, top() + 170, 34, 16)) {
+                asking = !place();
+                click(asking ? 0.7f : 1.2f);
+                return true;
+            }
             if (chosen == null || !points.contains(chosen)) {
                 return false;
             }
@@ -458,6 +507,12 @@ public class MapScreen extends PaperScreen {
 
     @Override
     public boolean charTyped(char c, int mods) {
+        if (asking) {
+            if (coords.length() < 22 && (c >= '0' && c <= '9' || c == '-' || c == ' ' || c == ',')) {
+                coords += c;
+            }
+            return true;
+        }
         if (typing && chosen != null && c >= ' ' && c != '\u00A7' && chosen.name.length() < 22) {
             chosen.name += c;
             return true;
@@ -467,6 +522,17 @@ public class MapScreen extends PaperScreen {
 
     @Override
     public boolean keyPressed(int key, int scan, int mods) {
+        if (asking && key != GLFW.GLFW_KEY_ESCAPE) {
+            if (key == GLFW.GLFW_KEY_BACKSPACE && !coords.isEmpty()) {
+                coords = coords.substring(0, coords.length() - 1);
+            } else if (key == GLFW.GLFW_KEY_ENTER || key == GLFW.GLFW_KEY_KP_ENTER) {
+                click(place() ? 1.2f : 0.7f);
+            } else if (net.minecraft.client.gui.screens.Screen.isPaste(key)) {
+                String held = minecraft.keyboardHandler.getClipboard().replaceAll("[^0-9\\-]+", " ").strip();
+                coords = (coords + held).substring(0, Math.min(22, coords.length() + held.length()));
+            }
+            return true;
+        }
         if (typing && chosen != null && key != GLFW.GLFW_KEY_ESCAPE) {
             if (key == GLFW.GLFW_KEY_BACKSPACE && !chosen.name.isEmpty()) {
                 chosen.name = chosen.name.substring(0, chosen.name.length() - 1);

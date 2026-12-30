@@ -47,6 +47,10 @@ public final class Links {
         return be != null && be.getCapability(type.capability(), side).isPresent();
     }
 
+    public static boolean cut(BlockGetter level, BlockPos pos, Direction side) {
+        return level.getBlockState(pos).getBlock() instanceof ConduitBlock && level.getBlockEntity(pos) instanceof ConduitEntity e && e.cut(side);
+    }
+
     private static boolean tile(BlockGetter level, BlockPos pos, Type type) {
         return type == Type.POWER && level.getBlockState(pos).getBlock() instanceof MachineBlock block && block == Industry.BLOCK.get("solar_tile").get();
     }
@@ -78,7 +82,7 @@ public final class Links {
                     continue;
                 }
                 BlockPos next = at.relative(side);
-                if (seen.contains(next) || !level.isLoaded(next)) {
+                if (seen.contains(next) || !level.isLoaded(next) || cut(level, at, side) || cut(level, next, side.getOpposite())) {
                     continue;
                 }
                 if (type == Type.POWER && level.getBlockEntity(next) instanceof dev.timorousshadow.steelfront.power.PylonEntity) {

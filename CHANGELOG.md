@@ -1,5 +1,23 @@
 # Changelog
 
+## 0.12.0, 30 December 2026
+
+- **Packs carry things:** The field pack holds 27 stacks, the assault pack 18, the ammo backpack 18 stacks of ammo, and the radio pack and chest rig 9 each. Press I to open what you wear.
+- **Smoother flying:** Aircraft now answer your controls at once, even with a slow connection.
+- **Create in the recipes:** The recipe viewer and item list now show Create's items and how to make them.
+- **Cut a pipe:** Right-click a cable, pipe or tube with a wrench to disconnect that side. Do it again to join it.
+- **Machine details:** The recipes page shows what a machine does and how much power it uses. Search looks there too.
+- **Buy in bulk:** Type how many packs you want in the shop, up to 2,304.
+
+## 0.11.2, 30 December 2026
+
+- **Waypoints by coordinates:** Type X and Z on the map to put a waypoint there. X, Y and Z work too.
+- **Waypoints in vehicles:** You now see your waypoints while driving and flying.
+- **Type the amount:** Click the number on the fabricator or gun bench and type how many you want.
+- **Graves and wrecks:** If a vehicle or wreck covers your grave, the grave moves out beside it.
+- **Send game log is back:** The connection lost screen showed Back to menu twice. The second button is Send game log again.
+- **Sleeping:** Only half of the players online need to sleep to skip the night.
+
 ## 0.11.1, 29 December 2026
 
 - **Recipe crash fixed:** Clicking an item in the item list, recipes or wiki no longer closes the game.

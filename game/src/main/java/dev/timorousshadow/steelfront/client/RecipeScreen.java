@@ -46,18 +46,27 @@ public class RecipeScreen extends PaperScreen {
         if (all == null) {
             List<ItemStack> ours = new ArrayList<>();
             List<ItemStack> theirs = new ArrayList<>();
+            List<ItemStack> create = new ArrayList<>();
             ForgeRegistries.ITEMS.getEntries().forEach(e -> {
                 String space = e.getKey().location().getNamespace();
                 if (space.equals("steelfront")) {
                     ours.add(new ItemStack(e.getValue()));
+                } else if (space.startsWith("create") && !e.getKey().location().getPath().startsWith("incomplete_")) {
+                    create.add(new ItemStack(e.getValue()));
                 } else if (space.equals("minecraft") && e.getValue() != net.minecraft.world.item.Items.AIR) {
                     theirs.add(new ItemStack(e.getValue()));
                 }
             });
+            ours.addAll(create);
             ours.addAll(theirs);
             all = ours;
         }
         return all;
+    }
+
+    public static String told() {
+        long with = stock().stream().filter(s -> !Guide.info(s).isEmpty()).count();
+        return with + " of " + all.size() + " items have details";
     }
 
     public void find(String text) {
@@ -89,7 +98,7 @@ public class RecipeScreen extends PaperScreen {
 
     private void filter() {
         String word = search.toLowerCase(Locale.ROOT);
-        shown = word.isEmpty() ? all : all.stream().filter(s -> s.getHoverName().getString().toLowerCase(Locale.ROOT).contains(word)).toList();
+        shown = word.isEmpty() ? all : Guide.search(all, word);
         scroll = 0;
     }
 
@@ -103,10 +112,10 @@ public class RecipeScreen extends PaperScreen {
         if (p.fluid() != null) {
             var fluid = Fluids.get(p.fluid());
             Draw.rect(g, px + 4, py + 4, 14, 14, 0xFF000000 | Fluids.colour(fluid));
-            spots.add(new Spot(px, py, 22, ItemStack.EMPTY, new FluidStack(fluid, 1).getDisplayName().getString() + ", " + p.amount() + " mB"));
+            spots.add(new Spot(px, py, 22, ItemStack.EMPTY, new FluidStack(fluid, 1).getDisplayName().getString() + ", " + p.amount() + " mB" + p.odds()));
         } else {
             Draw.item(g, p.stack().copyWithCount(1), px + 3, py + 3, 16);
-            spots.add(new Spot(px, py, 22, p.stack(), p.stack().getHoverName().getString() + (p.amount() > 1 ? " x " + p.amount() : "")));
+            spots.add(new Spot(px, py, 22, p.stack(), p.stack().getHoverName().getString() + (p.amount() > 1 ? " x " + p.amount() : "") + p.odds()));
         }
         if (p.amount() > 1) {
             String count = p.fluid() != null && p.amount() >= 1000 ? p.amount() / 1000f + "k" : String.valueOf(p.amount());
@@ -139,8 +148,13 @@ public class RecipeScreen extends PaperScreen {
             return;
         }
         Theme.box(g, rx, y + 40, rw, 40, Theme.BOX);
+        List<String> about = Guide.info(item).isEmpty() ? List.of() : Draw.wrap(Face.TEXT, Guide.info(item), 5.8f, rw - 56);
         Draw.item(g, item, rx + 8, y + 46, 28);
-        Draw.text(g, Face.PIXEL, Draw.clip(Face.PIXEL, item.getHoverName().getString(), 10, rw - 56), rx + 46, y + 60 - Draw.half(Face.PIXEL, 10), 10, Theme.WHITE);
+        Draw.text(g, Face.PIXEL, Draw.clip(Face.PIXEL, item.getHoverName().getString(), 10, rw - 56), rx + 46, y + (about.isEmpty() ? 60 : 50) - Draw.half(Face.PIXEL, 10), 10, Theme.WHITE);
+        for (int i = 0; i < Math.min(3, about.size()); i++) {
+            Draw.text(g, Face.TEXT, about.get(i), rx + 46, y + 58.5f + i * 7, 5.8f, Theme.MUTED);
+        }
+        spots.add(new Spot(rx, y + 40, rw, ItemStack.EMPTY, Guide.info(item)));
         float half = (rw - 4) / 2;
         Theme.solid(g, "How to make it", rx, y + 85, half, 18, uses ? 0xFF5B5A67 : Theme.RED, true, over(rx, y + 85, half, 18), false);
         Theme.solid(g, "What it is for", rx + half + 4, y + 85, half, 18, uses ? Theme.RED : 0xFF5B5A67, true, over(rx + half + 4, y + 85, half, 18), false);
@@ -185,7 +199,7 @@ public class RecipeScreen extends PaperScreen {
 
     @Override
     protected void tips(GuiGraphics g, int mouseX, int mouseY) {
-        spots.stream().filter(s -> over(s.x, s.y, s.w, 22)).findFirst().ifPresent(s -> g.renderTooltip(font, Component.literal(s.text), mouseX, mouseY));
+        spots.stream().filter(s -> !s.text.isEmpty() && over(s.x, s.y, s.w, 22)).findFirst().ifPresent(s -> g.renderTooltip(font, font.split(Component.literal(s.text), 220), mouseX, mouseY));
     }
 
     @Override

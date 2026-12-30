@@ -104,6 +104,11 @@ public final class Content {
     public static final RegistryObject<Block> LADDER = BLOCKS.register("folding_ladder", dev.timorousshadow.steelfront.tool.FoldingLadderBlock::new);
     public static final RegistryObject<Block> FABRICATOR = BLOCKS.register("fabricator", FabricatorBlock::new);
     public static final RegistryObject<MenuType<FabricatorMenu>> FABRICATOR_MENU = MENUS.register("fabricator", () -> IForgeMenuType.create((id, inventory, buf) -> new FabricatorMenu(id, inventory, buf.readBlockPos())));
+    public static final RegistryObject<MenuType<dev.timorousshadow.steelfront.gear.PackMenu>> PACK_MENU = MENUS.register("pack", () -> IForgeMenuType.create((id, inventory, buf) -> {
+        String back = buf.readUtf();
+        String vest = buf.readUtf();
+        return new dev.timorousshadow.steelfront.gear.PackMenu(id, inventory, back, vest, new net.minecraft.world.SimpleContainer(dev.timorousshadow.steelfront.gear.Packs.size(back)), new net.minecraft.world.SimpleContainer(dev.timorousshadow.steelfront.gear.Packs.size(vest)));
+    }));
 
     static {
         Specs.VEHICLES.forEach((id, spec) -> {

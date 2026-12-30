@@ -24,6 +24,54 @@ public class ConduitEntity extends BlockEntity {
     private List<Links.End> ends = List.of();
     private long looked = -100;
     private int turn;
+    private int cuts;
+
+    public boolean cut(Direction side) {
+        return (cuts & 1 << side.ordinal()) != 0;
+    }
+
+    public void cut(Direction side, boolean on) {
+        int next = on ? cuts | 1 << side.ordinal() : cuts & ~(1 << side.ordinal());
+        if (next == cuts) {
+            return;
+        }
+        cuts = next;
+        looked = -100;
+        LazyOptional<?> port = ports.remove(side);
+        if (port != null) {
+            port.invalidate();
+        }
+        setChanged();
+        if (level instanceof ServerLevel server) {
+            server.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), 2);
+        }
+    }
+
+    @Override
+    protected void saveAdditional(net.minecraft.nbt.CompoundTag tag) {
+        super.saveAdditional(tag);
+        if (cuts != 0) {
+            tag.putByte("Cuts", (byte) cuts);
+        }
+    }
+
+    @Override
+    public void load(net.minecraft.nbt.CompoundTag tag) {
+        super.load(tag);
+        cuts = tag.getByte("Cuts") & 63;
+    }
+
+    @Override
+    public net.minecraft.nbt.CompoundTag getUpdateTag() {
+        net.minecraft.nbt.CompoundTag tag = super.getUpdateTag();
+        tag.putByte("Cuts", (byte) cuts);
+        return tag;
+    }
+
+    @Override
+    public net.minecraft.network.protocol.Packet<net.minecraft.network.protocol.game.ClientGamePacketListener> getUpdatePacket() {
+        return net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket.create(this);
+    }
 
     public ConduitEntity(BlockPos pos, BlockState state) {
         super(Industry.CONDUIT.get(), pos, state);
@@ -145,7 +193,7 @@ public class ConduitEntity extends BlockEntity {
 
     @Override
     public <T> LazyOptional<T> getCapability(Capability<T> kind, Direction side) {
-        if (side != null && !isRemoved() && kind == type().capability() && type() != Links.Type.SIGNAL) {
+        if (side != null && !cut(side) && !isRemoved() && kind == type().capability() && type() != Links.Type.SIGNAL) {
             return ports.computeIfAbsent(side, s -> LazyOptional.of(() -> port(s))).cast();
         }
         return super.getCapability(kind, side);

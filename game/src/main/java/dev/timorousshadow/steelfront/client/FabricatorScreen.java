@@ -33,6 +33,7 @@ public class FabricatorScreen extends CodexScreen implements MenuAccess<Fabricat
     private Blueprint selected = Blueprint.ALL.get(0);
     private String search = "";
     private boolean typing, chain = true;
+    private boolean counting, fresh;
     private Map<String, Integer> stock = Map.of();
     private final Set<String> can = new HashSet<>();
     private long pressed, turned, checked;
@@ -288,7 +289,9 @@ public class FabricatorScreen extends CodexScreen implements MenuAccess<Fabricat
 
     private void controls(GuiGraphics g, float px, float cy, float pw) {
         Theme.button(g, "-", px, cy + 2, 17, 17, times > 1, over(px, cy + 2, 17, 17));
-        Draw.centre(g, Face.PIXEL, String.valueOf(times), px + 29, cy + 7.4f, 9, Theme.WHITE);
+        Theme.box(g, px + 18.5f, cy + 2, 21, 17, counting ? Theme.WHITE : over(px + 18.5f, cy + 2, 21, 17) ? 0xFF8D8C9A : Theme.FRAME);
+        Theme.box(g, px + 19.3f, cy + 2.8f, 19.4f, 15.4f, Theme.WELL);
+        Draw.centre(g, Face.PIXEL, counting && fresh ? "_" : String.valueOf(times), px + 29, cy + 10.5f - Draw.half(Face.PIXEL, 9), 9, Theme.WHITE);
         Theme.button(g, "+", px + 41, cy + 2, 17, 17, times < 64, over(px + 41, cy + 2, 17, 17));
         if (!free()) {
             boolean over = over(px + 64, cy + 2, 58, 17);
@@ -310,8 +313,27 @@ public class FabricatorScreen extends CodexScreen implements MenuAccess<Fabricat
         }
     }
 
+    private boolean count(int key, char c) {
+        if (!counting) {
+            return false;
+        }
+        if (c >= '0' && c <= '9') {
+            if (!fresh || c != '0') {
+                times = Mth.clamp((fresh ? 0 : times * 10) + c - '0', 1, 64);
+                fresh = false;
+            }
+        } else if (key == GLFW.GLFW_KEY_BACKSPACE) {
+            fresh = fresh || times < 10;
+            times = Math.max(1, times / 10);
+        } else if (key == GLFW.GLFW_KEY_ENTER || key == GLFW.GLFW_KEY_KP_ENTER || key == GLFW.GLFW_KEY_ESCAPE) {
+            counting = false;
+        }
+        return true;
+    }
+
     @Override
     protected boolean press(int button) {
+        counting = false;
         typing = over(x + 190, y + 16, 122, 14);
         if (typing) {
             if (button == 1) {
@@ -346,6 +368,11 @@ public class FabricatorScreen extends CodexScreen implements MenuAccess<Fabricat
         }
         float cy = y + 302;
         int step = hasShiftDown() ? 10 : 1;
+        if (over(px + 18.5f, cy + 2, 21, 17)) {
+            counting = fresh = true;
+            click(1);
+            return true;
+        }
         if (over(px, cy + 2, 17, 17) || over(px + 41, cy + 2, 17, 17)) {
             times = Mth.clamp(times + (mx < px + 30 ? -step : step), 1, 64);
             click(1);
@@ -371,6 +398,9 @@ public class FabricatorScreen extends CodexScreen implements MenuAccess<Fabricat
 
     @Override
     public boolean charTyped(char c, int mods) {
+        if (count(0, c)) {
+            return true;
+        }
         if (typing && search.length() < 24 && net.minecraft.SharedConstants.isAllowedChatCharacter(c)) {
             search(search + c);
             return true;
@@ -380,6 +410,9 @@ public class FabricatorScreen extends CodexScreen implements MenuAccess<Fabricat
 
     @Override
     public boolean keyPressed(int key, int scan, int mods) {
+        if (count(key, ' ')) {
+            return true;
+        }
         if (typing) {
             if (key == GLFW.GLFW_KEY_BACKSPACE && !search.isEmpty()) {
                 search(hasControlDown() ? "" : search.substring(0, search.length() - 1));

@@ -36,6 +36,8 @@ import net.minecraftforge.fml.common.Mod;
 
 @Mod.EventBusSubscriber(modid = Steelfront.ID)
 public final class Teller {
+    public static final int MOST = 2304;
+
     private static final Set<String> LIGHT = Set.of("warn", "mute", "unmute", "kick", "freeze", "message", "spawn", "dismiss"), HEAVY = Set.of("ban", "unban", "heal", "feed", "clearwarnings");
     private static final Map<ServerPlayer, long[]> PACE = new WeakHashMap<>();
 

@@ -87,6 +87,12 @@ public class VehicleEntity extends Entity {
     private int coaxDelay;
     private int lerpSteps;
     private double lerpX, lerpY, lerpZ;
+    public Flown flown;
+    private final java.util.ArrayDeque<Order> orders = new java.util.ArrayDeque<>();
+    private int heard, slack = 99, watched;
+
+    private record Order(int seq, VehicleInput input) {
+    }
     public static java.util.function.Predicate<VehicleEntity> obscured = vehicle -> false;
     private int blasts = -1;
     private int lastShots;
@@ -217,22 +223,32 @@ public class VehicleEntity extends Entity {
     }
 
     public float throttle() {
-        return entityData.get(THROTTLE);
+        return flown != null ? flown.throttle : entityData.get(THROTTLE);
     }
 
     void throttle(float value) {
+        if (flown != null) {
+            flown.throttle = value;
+            return;
+        }
         entityData.set(THROTTLE, value);
     }
 
     public float pitch() {
-        return entityData.get(PITCH);
+        return flown != null ? flown.pitch : entityData.get(PITCH);
     }
 
     public float roll() {
-        return entityData.get(ROLL);
+        return flown != null ? flown.roll : entityData.get(ROLL);
     }
 
     void attitude(float pitch, float roll, float turn) {
+        if (flown != null) {
+            flown.pitch = pitch;
+            flown.roll = Math.abs(roll) < 0.01f ? 0 : roll;
+            setYRot(getYRot() + turn);
+            return;
+        }
         entityData.set(PITCH, pitch);
         entityData.set(ROLL, Math.abs(roll) < 0.01f ? 0 : roll);
         yRotO = getYRot();
@@ -241,6 +257,10 @@ public class VehicleEntity extends Entity {
     }
 
     void speedNow(float speed) {
+        if (flown != null) {
+            flown.speed = speed;
+            return;
+        }
         entityData.set(SPEED, speed);
     }
 
@@ -295,7 +315,7 @@ public class VehicleEntity extends Entity {
     }
 
     public float speed() {
-        return entityData.get(SPEED);
+        return flown != null ? flown.speed : entityData.get(SPEED);
     }
 
     public float kmh() {
@@ -433,6 +453,83 @@ public class VehicleEntity extends Entity {
         }
     }
 
+    public void input(net.minecraft.server.level.ServerPlayer from, int seq, VehicleInput input) {
+    }
+
+    private void listen(int seat) {
+    }
+
+    public int waiting() {
+        return orders.size();
+    }
+
+    public Flown.State state() {
+        return new Flown.State(position(), getYRot(), pitch(), roll(), air, turnSpeed, throttle(), winch);
+    }
+
+    private void report(int seat) {
+    }
+
+    public void steer(int seq, VehicleInput input) {
+        if (flown != null) {
+            flown.seq = seq;
+            flown.input = input;
+        }
+    }
+
+    public void hear(int seq, Flown.State state) {
+        if (flown == null) {
+            flown = new Flown(state);
+            air = state.air();
+            turnSpeed = state.turn();
+            winch = state.winch();
+        } else {
+            flown.heard(seq, state);
+        }
+    }
+
+    public void letGo() {
+        if (flown != null) {
+            Vec3 at = flown.server.at();
+            flown = null;
+            lerpTo(at.x, at.y, at.z, 0, 0, 4, false);
+        }
+    }
+
+    private void put(Flown.State s) {
+        setYRot(s.yaw());
+        flown.pitch = s.pitch();
+        flown.roll = s.roll();
+        flown.throttle = s.throttle();
+        air = s.air();
+        turnSpeed = s.turn();
+        winch = s.winch();
+    }
+
+    private void predict() {
+        yRotO = getYRot();
+        Flown.State wrong = flown.wrong();
+        if (wrong != null && flown.lost()) {
+            setPos(flown.server.at());
+            put(flown.server);
+            flown.forget();
+        } else if (wrong != null) {
+            Flown.State step = wrong.part();
+            Vec3 from = position();
+            boolean ground = onGround();
+            move(net.minecraft.world.entity.MoverType.SELF, step.at());
+            setOnGround(ground);
+            step = step.moved(position().subtract(from));
+            put(state().moved(from).plus(step));
+            flown.shift(step);
+        }
+        if (flown.seq != flown.done) {
+            flown.done = flown.seq;
+            Flight.tick(this, flown.input);
+            flown.keep(state());
+        }
+    }
+
     public Frame frame(float partial) {
         return new Frame(spec.turret, getPosition(partial), Mth.rotLerp(partial, yRotO, getYRot()), Mth.lerp(partial, bodyPitchO, bodyPitch), Mth.lerp(partial, bodyRollO, bodyRoll), Mth.rotLerp(partial, turretYawO, turretYaw), Mth.lerp(partial, gunPitchO, gunPitch));
     }
@@ -456,7 +553,9 @@ public class VehicleEntity extends Entity {
                 }
             }
             if (spec.flight != null) {
+                listen(seat("driver"));
                 Flight.tick(this, inputs[seat("driver")]);
+                report(seat("driver"));
                 if (!spec.armed()) {
                     Duty.tick(this, inputs[seat("driver")]);
                 }
@@ -486,7 +585,7 @@ public class VehicleEntity extends Entity {
             Care.tick(this);
         }
         if (spec.flight != null || spec.boat || spec.rail) {
-            float ease = level().isClientSide ? 0.45f : 1;
+            float ease = level().isClientSide && flown == null ? 0.45f : 1;
             bodyPitch += (pitch() - bodyPitch) * ease;
             bodyRoll += (roll() - bodyRoll) * ease;
         } else {
@@ -514,6 +613,16 @@ public class VehicleEntity extends Entity {
             blast();
         }
         blasts = entityData.get(SHOTS);
+        if (flown != null && wrecked()) {
+            letGo();
+        }
+        if (flown != null) {
+            predict();
+            spinO = spin;
+            gearO = gear;
+            fly();
+            return;
+        }
         if (lerpSteps > 0) {
             setPos(getX() + (lerpX - getX()) / lerpSteps, getY() + (lerpY - getY()) / lerpSteps, getZ() + (lerpZ - getZ()) / lerpSteps);
             lerpSteps--;

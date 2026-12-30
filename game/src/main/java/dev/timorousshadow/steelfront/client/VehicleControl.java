@@ -24,6 +24,8 @@ public final class VehicleControl {
     private static float zoom, zoomO;
     public static VehicleInput override;
     public static boolean forceSight;
+    public static boolean direct = true;
+    private static int seq;
 
     private VehicleControl() {
     }
@@ -57,6 +59,9 @@ public final class VehicleControl {
         VehicleEntity vehicle = riding();
         looking = vehicle == null && mc.screen == null ? find(player) : null;
         if (vehicle != boarded) {
+            if (boarded != null) {
+                boarded.letGo();
+            }
             boarded = vehicle;
             greet = 10;
         }
@@ -74,7 +79,24 @@ public final class VehicleControl {
         if (override != null) {
             input = new VehicleInput(override.throttle(), override.steer(), override.brake(), override.fire(), override.coax(), override.target() != null ? override.target() : input.target(), override.lift());
         }
-        Net.toServer(new VehicleInputPacket(input));
+        seq++;
+        if (!pilots(vehicle, player)) {
+            vehicle.letGo();
+        }
+        vehicle.steer(seq, input);
+        Net.toServer(new VehicleInputPacket(seq, input));
+    }
+
+    private static boolean pilots(VehicleEntity vehicle, LocalPlayer player) {
+        return direct && vehicle.spec.flight != null && !vehicle.wrecked() && vehicle.seatOf(player) == vehicle.seat("driver");
+    }
+
+    public static void hear(dev.timorousshadow.steelfront.net.PilotPacket packet) {
+        LocalPlayer player = Minecraft.getInstance().player;
+        VehicleEntity vehicle = riding();
+        if (vehicle != null && vehicle.getId() == packet.vehicle() && pilots(vehicle, player)) {
+            vehicle.hear(packet.seq(), packet.state());
+        }
     }
 
     public static Vec3 target(Minecraft mc, VehicleEntity vehicle) {

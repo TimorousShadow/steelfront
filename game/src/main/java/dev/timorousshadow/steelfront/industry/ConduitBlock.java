@@ -74,6 +74,9 @@ public class ConduitBlock extends Block implements net.minecraft.world.level.blo
     }
 
     private Join join(BlockGetter level, BlockPos pos, Direction side) {
+        if (Links.cut(level, pos, side) || Links.cut(level, pos.relative(side), side.getOpposite())) {
+            return Join.NONE;
+        }
         if (!Links.joins(level, pos, side, type)) {
             return type == Links.Type.FLUID && dev.timorousshadow.steelfront.compat.Pipes.opens(level, pos, side) ? Join.PLUG : Join.NONE;
         }
@@ -96,7 +99,52 @@ public class ConduitBlock extends Block implements net.minecraft.world.level.blo
 
     @Override
     public BlockState updateShape(BlockState state, Direction side, BlockState near, LevelAccessor level, BlockPos pos, BlockPos nearPos) {
+        if (near.isAir() && !level.isClientSide() && level.getBlockEntity(pos) instanceof ConduitEntity e) {
+            e.cut(side, false);
+        }
         return state.setValue(SIDES.get(side), join(level, nearPos, side.getOpposite()));
+    }
+
+    private static Direction aimed(BlockPos pos, net.minecraft.world.phys.BlockHitResult hit) {
+        var at = hit.getLocation().subtract(pos.getCenter());
+        double far = Math.max(Math.abs(at.x), Math.max(Math.abs(at.y), Math.abs(at.z)));
+        return far < 0.2 ? hit.getDirection() : Direction.getNearest(at.x, at.y, at.z);
+    }
+
+    @Override
+    public net.minecraft.world.InteractionResult use(BlockState state, net.minecraft.world.level.Level level, BlockPos pos, net.minecraft.world.entity.player.Player player, net.minecraft.world.InteractionHand hand, net.minecraft.world.phys.BlockHitResult hit) {
+        var held = net.minecraftforge.registries.ForgeRegistries.ITEMS.getKey(player.getItemInHand(hand).getItem());
+        if (type == Links.Type.SIGNAL || held == null || !held.toString().equals("steelfront:wrench") && !held.toString().equals("create:wrench")) {
+            return super.use(state, level, pos, player, hand, hit);
+        }
+        if (!level.isClientSide) {
+            turn(level, pos, aimed(pos, hit), player);
+        }
+        return net.minecraft.world.InteractionResult.sidedSuccess(level.isClientSide);
+    }
+
+    public void turn(net.minecraft.world.level.Level level, BlockPos pos, Direction side, net.minecraft.world.entity.player.Player player) {
+        if (!(level.getBlockEntity(pos) instanceof ConduitEntity here)) {
+            return;
+        }
+        BlockPos next = pos.relative(side);
+        ConduitEntity there = level.getBlockState(next).getBlock() instanceof ConduitBlock other && other.type == type && level.getBlockEntity(next) instanceof ConduitEntity e ? e : null;
+        boolean cut = Links.cut(level, pos, side) || there != null && there.cut(side.getOpposite());
+        if (!cut && level.getBlockState(pos).getValue(SIDES.get(side)) == Join.NONE) {
+            player.displayClientMessage(net.minecraft.network.chat.Component.literal("Nothing is joined on that side"), true);
+            return;
+        }
+        here.cut(side, !cut);
+        if (there != null) {
+            there.cut(side.getOpposite(), !cut);
+        }
+        level.setBlock(pos, level.getBlockState(pos).setValue(SIDES.get(side), join(level, next, side.getOpposite())), 3);
+        if (there != null) {
+            level.setBlock(next, level.getBlockState(next).setValue(SIDES.get(side.getOpposite()), join(level, pos, side)), 3);
+        }
+        level.updateNeighborsAt(pos, this);
+        level.playSound(null, pos, dev.timorousshadow.steelfront.Content.RATCHET.get(), net.minecraft.sounds.SoundSource.BLOCKS, 0.7f, cut ? 1.2f : 0.9f);
+        player.displayClientMessage(net.minecraft.network.chat.Component.literal(cut ? "Joined again" : "Disconnected"), true);
     }
 
     @Override

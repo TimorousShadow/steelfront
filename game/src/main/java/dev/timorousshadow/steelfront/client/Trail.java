@@ -211,13 +211,17 @@ public final class Trail {
         Draw.centre(g, Face.TEXT, text, p[0], py + 13 - Draw.half(Face.TEXT, 6.4f), 6.4f, Theme.WHITE);
     }
 
-    public static void draw(GuiGraphics g, LocalPlayer player, float partial, float w, float h) {
+    static void points(GuiGraphics g, LocalPlayer player, float partial, float w, float h) {
         for (Atlas.Point p : Atlas.all()) {
             if (p.shown && p.world.equals(Atlas.world())) {
                 marker(g, player, partial, new Vec3(p.x + 0.5, p.y + 1.5, p.z + 0.5), p.name, 0xFF000000 | p.colour, w, h);
             }
         }
         Locator.draw(g, player, partial, w, h);
+    }
+
+    public static void draw(GuiGraphics g, LocalPlayer player, float partial, float w, float h) {
+        points(g, player, partial, w, h);
         if (target == null) {
             return;
         }

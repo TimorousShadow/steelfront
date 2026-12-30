@@ -26,7 +26,7 @@ public final class GearPackets {
     }
 
     public record Order(Kind kind, String id, int index) {
-        public enum Kind { WEAR, REMOVE, KIT, NVG }
+        public enum Kind { WEAR, REMOVE, KIT, NVG, PACK }
 
         public void write(FriendlyByteBuf buf) {
             buf.writeEnum(kind).writeUtf(id).writeVarInt(index);

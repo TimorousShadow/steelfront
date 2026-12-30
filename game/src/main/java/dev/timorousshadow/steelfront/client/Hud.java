@@ -100,6 +100,9 @@ public final class Hud {
         if (vehicle != null) {
             boolean gunner = vehicle.controlsGun(player);
             boolean sighted = VehicleControl.zoom(partial) > 0.6f;
+            if (!sighted && mc.screen == null) {
+                Trail.points(g, player, partial, w, h);
+            }
             if (gunner) {
                 sights(g, vehicle, partial, sighted, w, h);
             }

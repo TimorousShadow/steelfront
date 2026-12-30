@@ -64,6 +64,7 @@ public final class Net {
         server(TradePackets.Order.class, TradePackets.Order::write, TradePackets.Order::read, TradePackets.Order::handle);
         client(TradePackets.View.class, TradePackets.View::write, TradePackets.View::read, TradePackets.View::handle);
         client(StaffPacket.class, StaffPacket::write, StaffPacket::read, StaffPacket::handle);
+        client(PilotPacket.class, PilotPacket::write, PilotPacket::read, PilotPacket::handle);
         client(GravePacket.class, GravePacket::write, GravePacket::read, GravePacket::handle);
         client(MovePacket.class, MovePacket::write, MovePacket::read, MovePacket::handle);
         client(NoticePacket.class, NoticePacket::write, NoticePacket::read, NoticePacket::handle);

@@ -52,6 +52,30 @@ public final class Horrors {
     private Horrors() {
     }
 
+    @Mod.EventBusSubscriber(modid = Steelfront.ID, bus = Mod.EventBusSubscriber.Bus.MOD)
+    public static final class Ground {
+        @SubscribeEvent
+        public static void ready(net.minecraftforge.fml.event.lifecycle.FMLLoadCompleteEvent event) {
+            if (!net.minecraftforge.fml.ModList.get().isLoaded("the_starved_stalker")) {
+                return;
+            }
+            int found = 0;
+            try {
+                var field = MinecraftForge.EVENT_BUS.getClass().getDeclaredField("listeners");
+                field.setAccessible(true);
+                for (Object key : List.copyOf(((Map<?, ?>) field.get(MinecraftForge.EVENT_BUS)).keySet())) {
+                    if (key instanceof Class<?> c && c.getName().equals("net.mcreator.the_starved_stalker.init.TheStarvedStalkerModBiomes")) {
+                        MinecraftForge.EVENT_BUS.unregister(key);
+                        found++;
+                    }
+                }
+            } catch (ReflectiveOperationException | RuntimeException e) {
+                org.slf4j.LoggerFactory.getLogger("steelfront").warn("Event biomes not found: {}", e.toString());
+            }
+            org.slf4j.LoggerFactory.getLogger("steelfront").info("Event biomes kept out of new land: {}", found == 1);
+        }
+    }
+
     public static List<EntityType<?>> kinds() {
         return null;
     }

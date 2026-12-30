@@ -24,6 +24,11 @@ public class GearItem extends Item {
     }
 
     @Override
+    public boolean canFitInsideContainerItems() {
+        return Packs.size(id) == 0;
+    }
+
+    @Override
     public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
         if (player instanceof ServerPlayer server) {
             Gear.wear(server, id);
@@ -42,6 +47,14 @@ public class GearItem extends Item {
         }
         if (spec.fire > 0) {
             lines.add(Component.literal("Blocks " + Math.round(spec.fire * 100) + "% of fire damage").withStyle(ChatFormatting.GRAY));
+        }
+        if (Packs.size(id) > 0) {
+            var inside = Packs.inside(stack);
+            lines.add(Component.literal(inside.isEmpty() ? "Holds " + Packs.size(id) + " stacks" + (id.equals("pack_ammo") ? " of ammo" : "") : inside.size() + " of " + Packs.size(id) + " slots used").withStyle(ChatFormatting.GRAY));
+            for (int i = 0; i < Math.min(5, inside.size()); i++) {
+                ItemStack held = ItemStack.of(inside.getCompound(i));
+                lines.add(Component.literal("  " + held.getCount() + " x ").append(held.getHoverName()).withStyle(ChatFormatting.DARK_GRAY));
+            }
         }
         lines.add(Component.literal("Right-click to wear").withStyle(ChatFormatting.GRAY));
     }

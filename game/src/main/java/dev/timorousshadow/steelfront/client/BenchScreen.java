@@ -44,6 +44,7 @@ public class BenchScreen extends CodexScreen implements MenuAccess<GunSmithTable
     private int tab, times = 1;
     private String selected = "", search = "";
     private boolean typing, fitting;
+    private boolean counting, fresh;
     private long pressed, turned, checked;
     private ItemStack tip = ItemStack.EMPTY;
 
@@ -319,7 +320,9 @@ public class BenchScreen extends CodexScreen implements MenuAccess<GunSmithTable
 
     private void controls(GuiGraphics g, GunSmithTableRecipe recipe, float px, float cy, float pw) {
         Theme.button(g, "-", px, cy + 2, 17, 17, times > 1, over(px, cy + 2, 17, 17));
-        Draw.centre(g, Face.PIXEL, String.valueOf(times), px + 29, cy + 10.5f - Draw.half(Face.PIXEL, 9), 9, Theme.WHITE);
+        Theme.box(g, px + 18.5f, cy + 2, 21, 17, counting ? Theme.WHITE : over(px + 18.5f, cy + 2, 21, 17) ? 0xFF8D8C9A : Theme.FRAME);
+        Theme.box(g, px + 19.3f, cy + 2.8f, 19.4f, 15.4f, Theme.WELL);
+        Draw.centre(g, Face.PIXEL, counting && fresh ? "_" : String.valueOf(times), px + 29, cy + 10.5f - Draw.half(Face.PIXEL, 9), 9, Theme.WHITE);
         Theme.button(g, "+", px + 41, cy + 2, 17, 17, times < MOST, over(px + 41, cy + 2, 17, 17));
         if (armed()) {
             Draw.rect(g, px + 65, cy + 5.6f, 10, 10, 0xFF0F1013);
@@ -340,8 +343,27 @@ public class BenchScreen extends CodexScreen implements MenuAccess<GunSmithTable
         }
     }
 
+    private boolean count(int key, char c) {
+        if (!counting) {
+            return false;
+        }
+        if (c >= '0' && c <= '9') {
+            if (!fresh || c != '0') {
+                times = Mth.clamp((fresh ? 0 : times * 10) + c - '0', 1, MOST);
+                fresh = false;
+            }
+        } else if (key == GLFW.GLFW_KEY_BACKSPACE) {
+            fresh = fresh || times < 10;
+            times = Math.max(1, times / 10);
+        } else if (key == GLFW.GLFW_KEY_ENTER || key == GLFW.GLFW_KEY_KP_ENTER || key == GLFW.GLFW_KEY_ESCAPE) {
+            counting = false;
+        }
+        return true;
+    }
+
     @Override
     protected boolean press(int button) {
+        counting = false;
         typing = over(x + 190, y + 16, 122, 14);
         if (typing) {
             if (button == 1) {
@@ -370,6 +392,11 @@ public class BenchScreen extends CodexScreen implements MenuAccess<GunSmithTable
         }
         float px = x + 330;
         float cy = y + 302;
+        if (over(px + 18.5f, cy + 2, 21, 17)) {
+            counting = fresh = true;
+            click(1);
+            return true;
+        }
         if (over(px, cy + 2, 17, 17) || over(px + 41, cy + 2, 17, 17)) {
             times = Mth.clamp(times + (mx < px + 30 ? -1 : 1) * (hasShiftDown() ? 5 : 1), 1, MOST);
             click(1);
@@ -400,6 +427,9 @@ public class BenchScreen extends CodexScreen implements MenuAccess<GunSmithTable
 
     @Override
     public boolean charTyped(char c, int mods) {
+        if (count(0, c)) {
+            return true;
+        }
         if (typing && search.length() < 24 && SharedConstants.isAllowedChatCharacter(c)) {
             search += c;
             filter();
@@ -410,6 +440,9 @@ public class BenchScreen extends CodexScreen implements MenuAccess<GunSmithTable
 
     @Override
     public boolean keyPressed(int key, int scan, int mods) {
+        if (count(key, ' ')) {
+            return true;
+        }
         if (typing && key != GLFW.GLFW_KEY_ESCAPE) {
             if (key == GLFW.GLFW_KEY_BACKSPACE && !search.isEmpty()) {
                 search = search.substring(0, search.length() - 1);
