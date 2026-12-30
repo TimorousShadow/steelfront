@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.13.0, 30 December 2026
+
+- **A new spawn:** The old carrier is now a flying fortress with shops, a vehicle museum, a reactor yard, a radar hill and three jump gates.
+- **Live war map:** The map in the middle of spawn shows the land each faction really holds. Boards nearby show the top factions, today's deals and the last battle.
+- **Open factions:** Leaders can open their faction with /f open, and anyone can join it. /f close stops that.
+- **Tutorial, pick a faction:** The tutorial now shows the open factions to join, or lets you create your own.
+- **Mob repulsor:** The model grows with its range, and an energy fence shows the edge of the field.
+
 ## 0.12.2, 30 December 2026
 
 - **Freeze fixed:** Fixed a rare freeze that could stop your game and the whole server.

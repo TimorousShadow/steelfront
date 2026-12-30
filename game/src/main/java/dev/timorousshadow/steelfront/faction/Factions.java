@@ -59,7 +59,7 @@ public class Factions extends SavedData {
         return tag;
     }
 
-    private Map<Long, UUID> world(String id) {
+    Map<Long, UUID> world(String id) {
         return claims.computeIfAbsent(id, key -> new HashMap<>());
     }
 

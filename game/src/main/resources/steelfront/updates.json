@@ -1,5 +1,32 @@
 [
  {
+  "version": "0.13.0",
+  "date": "December 2026",
+  "title": "A new spawn",
+  "notes": [
+   {
+    "icon": "minecraft:compass",
+    "title": "A new spawn",
+    "text": "The old carrier is now a flying fortress with shops, a vehicle museum, a reactor yard, a radar hill and three jump gates."
+   },
+   {
+    "icon": "minecraft:filled_map",
+    "title": "Live war map",
+    "text": "The map in the middle of spawn shows the land each faction really holds. Boards nearby show the top factions, today's deals and the last battle."
+   },
+   {
+    "icon": "steelfront:flagpole",
+    "title": "Open factions",
+    "text": "Leaders can open their faction with /f open, and anyone can join it. /f close stops that."
+   },
+   {
+    "icon": "minecraft:writable_book",
+    "title": "Tutorial: pick a faction",
+    "text": "The tutorial now shows the open factions to join, or lets you create your own."
+   }
+  ]
+ },
+ {
   "version": "0.12.2",
   "date": "December 2026",
   "title": "Freeze fixed",

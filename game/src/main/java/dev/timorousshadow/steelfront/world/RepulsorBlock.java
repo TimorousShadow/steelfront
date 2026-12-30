@@ -32,6 +32,31 @@ public class RepulsorBlock extends DecorBlock {
         return tier * 32;
     }
 
+    public static double tip(int tier) {
+        return new double[]{16, 20.9, 26.4, 31.3}[tier - 1] / 16;
+    }
+
+    private static final net.minecraft.world.phys.shapes.VoxelShape[] SHAPES = {Block.box(3, 0, 3, 13, 16, 13), Block.box(2.4, 0, 2.4, 13.6, 16, 13.6), Block.box(1.6, 0, 1.6, 14.4, 16, 14.4), Block.box(0.8, 0, 0.8, 15.2, 16, 15.2)};
+
+    @Override
+    public net.minecraft.world.phys.shapes.VoxelShape getShape(BlockState state, net.minecraft.world.level.BlockGetter level, BlockPos pos, net.minecraft.world.phys.shapes.CollisionContext context) {
+        return SHAPES[state.getValue(TIER) - 1];
+    }
+
+    @Override
+    public int getLightEmission(BlockState state, net.minecraft.world.level.BlockGetter level, BlockPos pos) {
+        return 4 + state.getValue(TIER) * 2;
+    }
+
+    @Override
+    public void animateTick(BlockState state, Level level, BlockPos pos, net.minecraft.util.RandomSource random) {
+        dev.timorousshadow.steelfront.net.FieldPacket.seen.accept(pos.immutable());
+        int tier = state.getValue(TIER);
+        if (random.nextInt(5) < tier) {
+            level.addParticle(net.minecraft.core.particles.ParticleTypes.ELECTRIC_SPARK, pos.getX() + 0.5 + (random.nextDouble() - 0.5) * 0.6, pos.getY() + 0.5 + random.nextDouble() * (tip(tier) - 0.4), pos.getZ() + 0.5 + (random.nextDouble() - 0.5) * 0.6, 0, 0.12, 0);
+        }
+    }
+
     public static int cost(int tier) {
         return tier * 2;
     }

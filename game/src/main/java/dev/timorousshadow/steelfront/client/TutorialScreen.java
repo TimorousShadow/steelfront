@@ -19,11 +19,12 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.item.ItemStack;
 
 public class TutorialScreen extends Screen {
-    private static final String[] ICONS = {"minecraft:feather", "minecraft:chest", "minecraft:iron_ore", "minecraft:crafting_table", "fabricator", "minecraft:gold_ingot"};
-    private static final String[] ACTIONS = {"Show me the way", "Take my free kit", "Show me the way", "Show the recipe", "Got it", "Open the shop"};
+    private static final String[] ICONS = {"minecraft:feather", "minecraft:chest", "minecraft:white_banner", "minecraft:iron_ore", "minecraft:crafting_table", "fabricator", "minecraft:gold_ingot"};
+    private static final String[] ACTIONS = {"Show me the way", "Take my free kit", "Choose a faction", "Show me the way", "Show the recipe", "Got it", "Open the shop"};
     private static final String[] HELP = {
         "Follow the yellow arrows on the ground. Your parachute opens by itself.",
         "It has tools, food and what you need for the first hour.",
+        "Join people who are already playing, or start your own.",
         "Look in caves and on hillsides. Yellow arrows lead you to iron you can already see.",
         "The recipe also shows inside the crafting table, so you only fill the slots.",
         "Hold it, right-click the ground, then right-click it to see what it makes.",
@@ -55,9 +56,13 @@ public class TutorialScreen extends Screen {
 
     public static void tick(Minecraft mc) {
         if (queued >= 0 && mc.screen == null && mc.player.onGround()) {
-            mc.setScreen(new TutorialScreen(queued, QuestScreen.now().getCompound("Now")));
+            mc.setScreen(at(queued, QuestScreen.now().getCompound("Now")));
             queued = -2;
         }
+    }
+
+    public static Screen at(int step, CompoundTag goal) {
+        return step == 2 ? new JoinScreen(true) : new TutorialScreen(step, goal);
     }
 
     private boolean end() {
@@ -117,7 +122,7 @@ public class TutorialScreen extends Screen {
         }
         float size = Math.min(26, 26 * (w - 60) / Math.max(1, Draw.width(Face.TITLE, title, 26)));
         Draw.centre(g, Face.TITLE, title, mid, y + 106, size, Theme.WHITE);
-        String text = step < 0 ? "Learn the basics in six short steps. Each one pays a little money the first time." : end() ? "Missions tell you what to do next, and the wiki explains everything in detail." : HELP[step];
+        String text = step < 0 ? "Learn the basics in seven short steps. Each one pays a little money the first time." : end() ? "Missions tell you what to do next, and the wiki explains everything in detail." : HELP[step];
         List<String> lines = Draw.wrap(Face.TEXT, text, 9, 380);
         for (int i = 0; i < lines.size(); i++) {
             Draw.centre(g, Face.TEXT, lines.get(i), mid, y + 143 + i * 13, 9, 0xFFD5D4DE);
@@ -180,12 +185,13 @@ public class TutorialScreen extends Screen {
         } else if (over(mid - 150, y + 200, 180, 26)) {
             switch (step) {
                 case 1 -> run("kit starter");
-                case 3 -> {
+                case 2 -> minecraft.setScreen(new JoinScreen(true));
+                case 4 -> {
                     ItemStack want = new ItemStack(Blueprint.resolve("fabricator"));
                     Guide.makes(want).stream().filter(Guide.Way::table).findFirst().ifPresent(Ghost::pin);
                     minecraft.setScreen(new RecipeScreen(null, want));
                 }
-                case 5 -> run("shop");
+                case 6 -> run("shop");
                 default -> minecraft.setScreen(null);
             }
         } else if (over(mid + 36, y + 200, 114, 26)) {

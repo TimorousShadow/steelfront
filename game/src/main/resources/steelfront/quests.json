@@ -2,7 +2,7 @@
  "steps": [
   {
    "id": "t_land",
-   "title": "Jump off the carrier",
+   "title": "Jump off the fortress",
    "text": "Walk off the edge. Your parachute opens by itself.",
    "key": "land",
    "need": 1,
@@ -19,9 +19,18 @@
    "page": "start"
   },
   {
+   "id": "t_faction",
+   "title": "Join a faction",
+   "text": "Type /f to choose one or create yours.",
+   "key": "faction",
+   "need": 1,
+   "pay": 100,
+   "page": "factions"
+  },
+  {
    "id": "t_iron",
    "title": "Mine 8 iron ore",
-   "text": "Look in caves and hillsides, away from the carrier.",
+   "text": "Look in caves and hillsides, away from the fortress.",
    "key": "mine:iron_ore",
    "need": 8,
    "pay": 75,
@@ -59,7 +68,7 @@
   {
    "id": "m_faction",
    "title": "Join a faction",
-   "text": "Found one or accept an invitation.",
+   "text": "Join an open one or create your own with /f.",
    "key": "faction",
    "need": 1,
    "pay": 150,

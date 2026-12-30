@@ -34,7 +34,7 @@ public class QuestScreen extends PaperScreen {
     public static void receive(QuestPackets.View packet) {
         now = packet.tag();
         if (packet.open().equals("welcome")) {
-            Minecraft.getInstance().setScreen(new TutorialScreen(active() ? step() : -1, now.getCompound("Now")));
+            Minecraft.getInstance().setScreen(TutorialScreen.at(active() ? step() : -1, now.getCompound("Now")));
         } else if (!packet.open().isEmpty()) {
             Minecraft.getInstance().setScreen(new QuestScreen(packet.open(), packet.tag()));
         }

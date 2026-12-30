@@ -135,13 +135,14 @@ public class FactionScreen extends PaperScreen {
         float rx = x + 368;
         grey(g, "Teleport home", rx + 10, y + 32, 122, true);
         grey(g, "Invite a player", rx + 10, y + 51, 122, officer);
-        well(g, rx, y + 78, 134, 187);
-        Draw.rect(g, rx, y + 97, 134, 2, Theme.BACK);
-        Draw.text(g, Face.PIXEL, "Members", rx + 7, y + 84.6f, 8, Theme.WHITE);
-        Draw.right(g, Face.TEXT, "[" + f.people().size() + "]", rx + 127, y + 84.8f, 6.6f, Theme.WHITE);
+        grey(g, f.open() ? "Open to everyone" : "Invited players only", rx + 10, y + 70, 122, f.role() == Faction.Role.LEADER.ordinal());
+        well(g, rx, y + 92, 134, 173);
+        Draw.rect(g, rx, y + 111, 134, 2, Theme.BACK);
+        Draw.text(g, Face.PIXEL, "Members", rx + 7, y + 98.6f, 8, Theme.WHITE);
+        Draw.right(g, Face.TEXT, "[" + f.people().size() + "]", rx + 127, y + 98.8f, 6.6f, Theme.WHITE);
         people = Mth.clamp(people, 0, Math.max(0, f.people().size() - 9));
         Faction.Role last = null;
-        float ry = y + 103;
+        float ry = y + 117;
         for (int i = people; i < f.people().size() && ry < y + 252; i++) {
             FactionPacket.Person p = f.people().get(i);
             if (p.role() != last) {
@@ -166,7 +167,7 @@ public class FactionScreen extends PaperScreen {
             Draw.text(g, Face.TEXT, line, cx, ty, 7.2f, 0xFFB9B8C4);
             ty += 11;
         }
-        Theme.solid(g, "Found a faction", cx, y + 118, 130, 22, 0xFFE8362A, true, over(cx, y + 118, 130, 22), false);
+        Theme.solid(g, "Find a faction", cx, y + 118, 130, 22, 0xFFE8362A, true, over(cx, y + 118, 130, 22), false);
         long open = f.others().stream().filter(FactionPacket.Other::invited).count();
         if (open > 0) {
             Theme.solid(g, open == 1 ? "1 invitation" : open + " invitations", cx + 138, y + 118, 130, 22, 0xFF1E8A4C, true, over(cx + 138, y + 118, 130, 22), false);
@@ -289,7 +290,7 @@ public class FactionScreen extends PaperScreen {
 
     private static String action(FactionPacket f, FactionPacket.Other o) {
         if (f.role() < 0) {
-            return o.invited() ? "Join" : null;
+            return o.invited() || o.open() ? "Join" : null;
         }
         return f.role() < Faction.Role.OFFICER.ordinal() ? null : o.relation() == Faction.Relation.NEUTRAL ? "Offer alliance" : o.relation() == Faction.Relation.ENEMY ? "Make peace" : "End alliance";
     }
@@ -327,7 +328,7 @@ public class FactionScreen extends PaperScreen {
             }
         } else if (f.role() < 0) {
             if (over(x + 144, y + 118, 130, 22)) {
-                minecraft.setScreen(new ChatScreen("/f create "));
+                minecraft.setScreen(new JoinScreen(false));
                 return true;
             }
             if (f.others().stream().anyMatch(FactionPacket.Other::invited) && over(x + 282, y + 118, 130, 22)) {
@@ -343,6 +344,10 @@ public class FactionScreen extends PaperScreen {
             }
             if (officer && over(x + 378, y + 51, 122, 15)) {
                 minecraft.setScreen(new ChatScreen("/f invite "));
+                return true;
+            }
+            if (f.role() == Faction.Role.LEADER.ordinal() && over(x + 378, y + 70, 122, 15)) {
+                run(f.open() ? "f close" : "f open");
                 return true;
             }
             if (officer && over(x + 22, y + 197, 332, 68)) {

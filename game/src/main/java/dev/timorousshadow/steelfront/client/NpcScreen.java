@@ -82,6 +82,7 @@ public class NpcScreen extends PaperScreen {
         switch (kind) {
             case "say" -> speak(rest);
             case "open" -> minecraft.setScreen(new MoneyScreen(rest));
+            case "join" -> minecraft.setScreen(new JoinScreen(false));
             case "faction" -> minecraft.setScreen(new FactionScreen(Integer.parseInt(rest)));
             case "cmd" -> {
                 minecraft.setScreen(null);

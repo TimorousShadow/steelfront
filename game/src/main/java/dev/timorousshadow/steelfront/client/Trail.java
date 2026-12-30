@@ -151,11 +151,11 @@ public final class Trail {
                     target = player.onGround() ? edge(player) : null;
                     label = "Jump here";
                 }
-                case 2 -> {
+                case 3 -> {
                     target = near(player, 20, 14, p -> level.getBlockState(p).is(BlockTags.IRON_ORES) && bare(level, p));
                     label = "Iron ore";
                 }
-                case 3 -> {
+                case 4 -> {
                     target = near(player, 20, 5, p -> level.getBlockState(p).is(Blocks.CRAFTING_TABLE));
                     label = "Crafting table";
                 }

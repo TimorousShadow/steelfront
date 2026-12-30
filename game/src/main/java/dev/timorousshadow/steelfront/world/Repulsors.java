@@ -74,4 +74,7 @@ public final class Repulsors extends SavedData {
 
     public static void ring(ServerPlayer player, BlockPos pos, int range) {
     }
+
+    private static void flash(ServerLevel level, Mob mob, BlockPos post, int range) {
+    }
 }

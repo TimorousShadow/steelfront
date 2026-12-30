@@ -24,14 +24,18 @@ public class Faction {
     public String name, tag, motto = "";
     public int colour;
     public double power = 10;
-    public boolean boundless;
+    public boolean boundless, open;
     public int xp, points;
     public final int[] research = new int[dev.timorousshadow.steelfront.quest.Research.values().length];
     public BlockPos home;
     public String homeWorld = "";
     public final Map<UUID, Member> members = new LinkedHashMap<>();
     public final Map<UUID, Relation> stance = new LinkedHashMap<>();
-    public final Set<UUID> invited = new HashSet<>();
+    public final Set<UUID> invited = new HashSet<>(), barred = new HashSet<>();
+
+    public boolean welcomes(UUID player) {
+        return invited.contains(player) || open && !barred.contains(player);
+    }
 
     public Faction(UUID id, String name, String tag, int colour) {
         this.id = id;
@@ -59,6 +63,7 @@ public class Faction {
         member.role = role;
         members.put(player, member);
         invited.remove(player);
+        barred.remove(player);
     }
 
     CompoundTag save() {
@@ -70,6 +75,14 @@ public class Faction {
         tag.putInt("Colour", colour);
         tag.putDouble("Power", power);
         tag.putBoolean("Boundless", boundless);
+        tag.putBoolean("Open", this.open);
+        ListTag out = new ListTag();
+        barred.forEach(player -> {
+            CompoundTag i = new CompoundTag();
+            i.putUUID("Id", player);
+            out.add(i);
+        });
+        tag.put("Barred", out);
         tag.putInt("Xp", xp);
         tag.putInt("Points", points);
         tag.putIntArray("Research", research);
@@ -109,6 +122,10 @@ public class Faction {
         f.motto = tag.getString("Motto");
         f.power = tag.getDouble("Power");
         f.boundless = tag.getBoolean("Boundless");
+        f.open = tag.getBoolean("Open");
+        for (Tag each : tag.getList("Barred", Tag.TAG_COMPOUND)) {
+            f.barred.add(((CompoundTag) each).getUUID("Id"));
+        }
         f.xp = tag.getInt("Xp");
         f.points = tag.getInt("Points");
         int[] done = tag.getIntArray("Research");

@@ -52,7 +52,7 @@ import net.minecraftforge.fml.common.Mod;
 
 @Mod.EventBusSubscriber(modid = Steelfront.ID)
 public final class SafeZone extends SavedData {
-    public static final int REACH = 6, COLOUR = 0x2EE06F;
+    public static final int REACH = 6, WIDE = 8, SKY = 150, COLOUR = 0x2EE06F;
     public static final String SHOW = "steelfront_display";
     private static final int DECK = 215, STEP = 32, AREA = 1024;
     private static final Set<String> OPEN = Set.of("steelfront:fabricator", "minecraft:crafting_table", "minecraft:ender_chest");
@@ -80,6 +80,14 @@ public final class SafeZone extends SavedData {
     }
 
     public static boolean guards(Level level, int cx, int cz) {
+        return false;
+    }
+
+    private static boolean within(ServerLevel server, int cx, int cz, int far) {
+        return false;
+    }
+
+    public static boolean covers(Level level, int cx, int cz) {
         return false;
     }
 
@@ -181,7 +189,10 @@ public final class SafeZone extends SavedData {
         return 0;
     }
 
-    public static BlockPos create(ServerLevel level, BlockPos middle) {
+    static void show(ServerLevel level, BlockPos origin, Plant.Thing thing) {
+    }
+
+    public static Raise raise(ServerLevel level, BlockPos middle, java.util.function.Consumer<BlockPos> then) {
         return null;
     }
 

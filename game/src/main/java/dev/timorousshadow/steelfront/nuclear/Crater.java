@@ -46,7 +46,7 @@ final class Crater {
         for (int x = -reach; x <= reach; x++) {
             for (int z = -reach; z <= reach; z++) {
                 ChunkPos c = new ChunkPos(mid.x + x, mid.z + z);
-                if (far(c) < r && !SafeZone.guards(level, c.x, c.z)) {
+                if (far(c) < r && !SafeZone.covers(level, c.x, c.z)) {
                     left.add(c);
                     level.getChunkSource().addRegionTicket(TICKET, c, 0, c);
                 }

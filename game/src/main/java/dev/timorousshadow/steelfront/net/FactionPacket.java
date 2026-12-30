@@ -8,15 +8,15 @@ import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.level.ChunkPos;
 
-public record FactionPacket(String name, String tag, String motto, int colour, int role, float power, float limit, int land, List<Person> people, List<Other> others, int cx, int cz, int[] claims) {
+public record FactionPacket(String name, String tag, String motto, int colour, int role, float power, float limit, int land, List<Person> people, List<Other> others, int cx, int cz, int[] claims, boolean open) {
     public static final int REACH = 8, SIDE = REACH * 2 + 1;
-    public static final FactionPacket NONE = new FactionPacket("", "", "", 0, -1, 0, 0, 0, List.of(), List.of(), 0, 0, new int[SIDE * SIDE]);
+    public static final FactionPacket NONE = new FactionPacket("", "", "", 0, -1, 0, 0, 0, List.of(), List.of(), 0, 0, new int[SIDE * SIDE], false);
     public static FactionPacket last = NONE;
 
     public record Person(String name, Faction.Role role, boolean online) {
     }
 
-    public record Other(String name, String tag, int colour, Faction.Relation relation, int members, int land, int power, boolean invited) {
+    public record Other(String name, String tag, int colour, Faction.Relation relation, int members, int land, int power, boolean invited, boolean open, int online, String motto, String advert) {
     }
 
     public static FactionPacket of(ServerPlayer player) {
@@ -26,9 +26,13 @@ public record FactionPacket(String name, String tag, String motto, int colour, i
     public void write(FriendlyByteBuf buf) {
         buf.writeUtf(name).writeUtf(tag).writeUtf(motto).writeInt(colour).writeInt(role).writeFloat(power).writeFloat(limit).writeInt(land);
         buf.writeCollection(people, (b, p) -> b.writeUtf(p.name).writeEnum(p.role).writeBoolean(p.online));
-        buf.writeCollection(others, (b, o) -> b.writeUtf(o.name).writeUtf(o.tag).writeEnum(o.relation).writeInt(o.colour).writeInt(o.members).writeInt(o.land).writeInt(o.power).writeBoolean(o.invited));
+        buf.writeCollection(others, (b, o) -> {
+            b.writeUtf(o.name).writeUtf(o.tag).writeEnum(o.relation).writeInt(o.colour).writeInt(o.members).writeInt(o.land).writeInt(o.power).writeBoolean(o.invited).writeBoolean(o.open).writeInt(o.online);
+            b.writeUtf(o.motto).writeUtf(o.advert);
+        });
         buf.writeInt(cx).writeInt(cz);
         buf.writeVarIntArray(claims);
+        buf.writeBoolean(open);
     }
 
     public static FactionPacket read(FriendlyByteBuf buf) {
@@ -38,8 +42,8 @@ public record FactionPacket(String name, String tag, String motto, int colour, i
                 String name = b.readUtf();
                 String tag = b.readUtf();
                 Faction.Relation relation = b.readEnum(Faction.Relation.class);
-                return new Other(name, tag, b.readInt(), relation, b.readInt(), b.readInt(), b.readInt(), b.readBoolean());
-            }), buf.readInt(), buf.readInt(), buf.readVarIntArray(SIDE * SIDE));
+                return new Other(name, tag, b.readInt(), relation, b.readInt(), b.readInt(), b.readInt(), b.readBoolean(), b.readBoolean(), b.readInt(), b.readUtf(), b.readUtf());
+            }), buf.readInt(), buf.readInt(), buf.readVarIntArray(SIDE * SIDE), buf.readBoolean());
     }
 
     public void handle() {

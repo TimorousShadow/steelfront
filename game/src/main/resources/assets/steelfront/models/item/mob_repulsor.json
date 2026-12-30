@@ -1,1 +1,1 @@
-{"parent": "steelfront:block/mob_repulsor", "display": {"gui": {"rotation": [30, 225, 0], "translation": [0, -0.0, 0], "scale": [0.625, 0.625, 0.625]}}}
+{"parent": "steelfront:block/mob_repulsor", "display": {"gui": {"rotation": [30, 225, 0], "translation": [0, -0.0, 0], "scale": [0.625, 0.625, 0.625]}}, "overrides": [{"predicate": {"steelfront:tier": 0.5}, "model": "steelfront:item/mob_repulsor_2"}, {"predicate": {"steelfront:tier": 0.75}, "model": "steelfront:item/mob_repulsor_3"}, {"predicate": {"steelfront:tier": 1.0}, "model": "steelfront:item/mob_repulsor_4"}]}

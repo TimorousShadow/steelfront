@@ -76,6 +76,15 @@ public final class ClientSetup {
         event.enqueueWork(() -> {
             Report.watch(Thread.currentThread());
             GunKeys.start();
+            net.minecraft.client.renderer.item.ItemProperties.register(Content.item("mob_repulsor"), new net.minecraft.resources.ResourceLocation(Steelfront.ID, "tier"), (stack, level, entity, seed) -> {
+                var tag = stack.getTagElement("BlockStateTag");
+                return tag == null ? 0.25f : switch (tag.getString("tier")) {
+                    case "2" -> 0.5f;
+                    case "3" -> 0.75f;
+                    case "4" -> 1;
+                    default -> 0.25f;
+                };
+            });
             MenuScreens.register(Content.PACK_MENU.get(), PackScreen::new);
             MenuScreens.register(Content.FABRICATOR_MENU.get(), FabricatorScreen::new);
             MenuScreens.register(dev.timorousshadow.steelfront.industry.Industry.MENU.get(), MachineScreen::new);
@@ -111,6 +120,8 @@ public final class ClientSetup {
         dev.timorousshadow.steelfront.net.MovePacket.listener = HomeScreen::move;
         dev.timorousshadow.steelfront.net.GravePacket.listener = Atlas::graves;
         dev.timorousshadow.steelfront.net.FxPacket.listener = Fx::play;
+        dev.timorousshadow.steelfront.net.FieldPacket.listener = Fields::receive;
+        dev.timorousshadow.steelfront.net.FieldPacket.seen = Fields::seen;
         dev.timorousshadow.steelfront.nuclear.ReactorBlock.open = pos -> Minecraft.getInstance().setScreen(new ReactorScreen(pos));
         dev.timorousshadow.steelfront.nuclear.ConsoleBlock.open = pos -> {
             java.util.List<net.minecraft.core.BlockPos> units = ReactorScreen.units(pos);
@@ -427,6 +438,7 @@ public final class ClientSetup {
             if (event.getStage() == RenderLevelStageEvent.Stage.AFTER_PARTICLES) {
                 Hud.remember(event.getProjectionMatrix(), event.getPoseStack().last().pose(), event.getCamera().getPosition());
                 Holo.world(event.getPoseStack(), event.getCamera().getPosition());
+                Fields.world(event.getPoseStack(), event.getCamera().getPosition());
                 DevPanel.world(event.getPoseStack(), event.getCamera().getPosition(), event.getPartialTick());
             }
         }

@@ -5,7 +5,7 @@
     "skin": "guide",
     "colour": 9343135,
     "lines": [
-      "New here? You are on the carrier, high above the front. Nobody can hurt you up here.",
+      "New here? You are on the fortress, high above the front. Nobody can hurt you up here.",
       "Down below you mine, build, trade and fight. Start with iron, coal and redstone, then craft a fabricator."
     ],
     "options": [
@@ -98,7 +98,7 @@
     "colour": 15743528,
     "lines": [
       "Alone you last a day. A faction gives you land, allies and a shared account.",
-      "Found your own or join one that invited you."
+      "Join one that is open, or start your own."
     ],
     "options": [
       {
@@ -141,5 +141,78 @@
       "I look at the automatic shutdown, the core heat, the cooling water, radiation outside and the emergency cooling tank."
     ],
     "options": []
+  },
+  "stylist": {
+    "name": "Mira Solano",
+    "title": "Style shop",
+    "skin": "auctioneer",
+    "colour": 6742271,
+    "lines": [
+      "Titles, trails, hats and name colours. Looks only, no advantage in a fight."
+    ],
+    "options": [
+      {
+        "text": "Show me the styles",
+        "run": "open:style"
+      },
+      {
+        "text": "Check my balance",
+        "run": "open:account"
+      }
+    ]
+  },
+  "jobs": {
+    "name": "Hugo Brandt",
+    "title": "Jobs",
+    "skin": "quartermaster",
+    "colour": 16761917,
+    "lines": [
+      "Farmers, mechanics, drivers and fishers all get paid here.",
+      "Your progress counts while you play."
+    ],
+    "options": [
+      {
+        "text": "How do I earn money?",
+        "run": "say:Pick work you enjoy, then sell what you make in the supply shop or the auction house."
+      },
+      {
+        "text": "Check my balance",
+        "run": "open:account"
+      }
+    ]
+  },
+  "courier": {
+    "name": "Nadia Petrov",
+    "title": "Courier",
+    "skin": "jumpmaster",
+    "colour": 16751165,
+    "lines": [
+      "Need something moved? Pay a driver, or carry a delivery yourself."
+    ],
+    "options": [
+      {
+        "text": "How do deliveries work?",
+        "run": "say:Type /delivery to see the open deliveries or to post your own."
+      }
+    ]
+  },
+  "land": {
+    "name": "Elias Ward",
+    "title": "Land office",
+    "skin": "banker",
+    "colour": 2484340,
+    "lines": [
+      "Land belongs to factions. Claim it, then keep enough power to hold it."
+    ],
+    "options": [
+      {
+        "text": "Open the faction page",
+        "run": "faction:0"
+      },
+      {
+        "text": "How do I claim land?",
+        "run": "say:Join or found a faction, stand on free land and type /f claim."
+      }
+    ]
   }
 }

@@ -16,7 +16,7 @@
 <table>
   <tr>
     <td width="50%"><img src="media/plant.jpg" alt="A nuclear power plant with two reactors and two cooling towers"></td>
-    <td width="50%"><img src="media/carrier.jpg" alt="The deck of the flying carrier where players start"></td>
+    <td width="50%"><img src="media/carrier.jpg" alt="The flying fortress where players start"></td>
   </tr>
   <tr>
     <td><img src="media/shop.jpg" alt="The shop screen with buy and sell prices"></td>
