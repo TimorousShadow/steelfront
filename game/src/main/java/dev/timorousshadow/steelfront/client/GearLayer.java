@@ -35,7 +35,7 @@ public class GearLayer extends RenderLayer<AbstractClientPlayer, PlayerModel<Abs
         int overlay = OverlayTexture.pack(0, player.hurtTime > 0);
         String[] ids = preview != null && player == net.minecraft.client.Minecraft.getInstance().player ? preview : Gear.worn(player);
         if (preview == null) {
-            ids = dressed(player, ids);
+            ids = Gear.state(player, Gear.PLAIN) || dev.timorousshadow.steelfront.relic.RelicState.has(player, dev.timorousshadow.steelfront.relic.RelicState.SUIT) ? new String[0] : dressed(player, ids);
         }
         float sway = 5 + Math.min(1, amount) * 30 + Mth.sin(age * 0.08f) * 1.5f;
         MeshModel.near(preview != null ? 0 : Math.sqrt(net.minecraft.client.Minecraft.getInstance().getEntityRenderDispatcher().distanceToSqr(player)) - 2);
@@ -130,6 +130,9 @@ public class GearLayer extends RenderLayer<AbstractClientPlayer, PlayerModel<Abs
 
     public static void arm(PoseStack stack, MultiBufferSource buffers, int light, AbstractClientPlayer player, boolean right) {
         if (Vault.sealed()) {
+            return;
+        }
+        if (Gear.state(player, Gear.PLAIN)) {
             return;
         }
         String name = right ? "right_arm" : "left_arm";

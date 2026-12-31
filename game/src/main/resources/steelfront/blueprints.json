@@ -3716,6 +3716,17 @@
   }
  },
  {
+  "result": "underwater_fan",
+  "count": 1,
+  "category": "Machines",
+  "ingredients": {
+   "machine_frame": 1,
+   "turbine_blade": 3,
+   "electric_motor": 1,
+   "rubber_pad": 2
+  }
+ },
+ {
   "result": "geothermal_plant",
   "count": 1,
   "category": "Machines",

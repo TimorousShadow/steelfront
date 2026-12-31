@@ -67,6 +67,9 @@ public class RecipeScreen extends PaperScreen {
             }
             ForgeRegistries.ITEMS.getEntries().forEach(e -> {
                 String space = e.getKey().location().getNamespace();
+                if (e.getValue() instanceof dev.timorousshadow.steelfront.relic.RelicItem) {
+                    return;
+                }
                 if (space.equals("steelfront")) {
                     ours.add(new ItemStack(e.getValue()));
                 } else if (space.startsWith("create") && !e.getKey().location().getPath().startsWith("incomplete_")) {

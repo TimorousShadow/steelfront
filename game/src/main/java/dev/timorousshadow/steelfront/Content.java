@@ -91,6 +91,11 @@ public final class Content {
         .sized(0.98f, 0.98f).clientTrackingRange(12).updateInterval(1).build("parcel"));
     public static final RegistryObject<EntityType<dev.timorousshadow.steelfront.world.GraveEntity>> GRAVE = ENTITIES.register("grave", () -> EntityType.Builder.<dev.timorousshadow.steelfront.world.GraveEntity>of(dev.timorousshadow.steelfront.world.GraveEntity::new, MobCategory.MISC)
         .sized(0.8f, 0.85f).fireImmune().noSave().clientTrackingRange(6).updateInterval(20).build("grave"));
+    public static final Map<String, RegistryObject<Item>> RELIC = new LinkedHashMap<>();
+    public static final RegistryObject<EntityType<dev.timorousshadow.steelfront.relic.RelicEntity>> RELIC_ENTITY = ENTITIES.register("relic", () -> EntityType.Builder.<dev.timorousshadow.steelfront.relic.RelicEntity>of(dev.timorousshadow.steelfront.relic.RelicEntity::new, MobCategory.MISC)
+        .sized(0.8f, 0.8f).fireImmune().noSave().noSummon().clientTrackingRange(16).updateInterval(1).build("relic"));
+    public static final RegistryObject<EntityType<dev.timorousshadow.steelfront.relic.DragonEntity>> DRAGON = ENTITIES.register("relic_dragon", () -> EntityType.Builder.<dev.timorousshadow.steelfront.relic.DragonEntity>of(dev.timorousshadow.steelfront.relic.DragonEntity::new, MobCategory.MISC)
+        .sized(2.6f, 2.4f).fireImmune().noSave().noSummon().clientTrackingRange(16).updateInterval(2).build("relic_dragon"));
     public static final RegistryObject<EntityType<BombEntity>> BOMB = ENTITIES.register("bomb", () -> EntityType.Builder.<BombEntity>of(BombEntity::new, MobCategory.MISC)
         .sized(0.5f, 0.4f).clientTrackingRange(14).updateInterval(1).fireImmune().build("bomb"));
     public static final RegistryObject<EntityType<dev.timorousshadow.steelfront.launch.MissileEntity>> MISSILE = ENTITIES.register("missile", () -> EntityType.Builder.<dev.timorousshadow.steelfront.launch.MissileEntity>of(dev.timorousshadow.steelfront.launch.MissileEntity::new, MobCategory.MISC)
@@ -139,6 +144,7 @@ public final class Content {
     }
 
     public static void register(IEventBus bus) {
+        dev.timorousshadow.steelfront.relic.RelicItem.register();
         ITEMS.register(bus);
         BLOCKS.register(bus);
         BLOCK_ENTITIES.register(bus);
@@ -160,6 +166,10 @@ public final class Content {
 
     public static net.minecraft.world.damagesource.DamageSource damage(ResourceKey<DamageType> type, net.minecraft.world.entity.Entity direct, net.minecraft.world.entity.Entity cause) {
         return new net.minecraft.world.damagesource.DamageSource(direct.level().registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(type), direct, cause);
+    }
+
+    public static void relic(String id, Supplier<Item> make) {
+        RELIC.put(id, ITEMS.register(id, make));
     }
 
     public static void item(String id, Supplier<Item> make) {

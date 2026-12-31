@@ -41,6 +41,8 @@ public final class Radar {
         return 0xFF000000 | b << 16 | g << 8 | r;
     }
 
+    static final int VOID = 0xFF17131A;
+
     static int column(net.minecraft.world.level.Level level, BlockPos.MutableBlockPos p, int x, int z, int from, int before) {
         p.set(x, from == Integer.MAX_VALUE ? level.getHeight(Heightmap.Types.WORLD_SURFACE, x, z) - 1 : from, z);
         MapColor colour = level.getBlockState(p).getMapColor(level, p);
@@ -61,7 +63,7 @@ public final class Radar {
             light = 0.84f + rise * 0.075f + (Math.floorMod(y, 8) == 0 ? -0.05f : 0);
         }
         p.setY(y);
-        return colour == MapColor.NONE ? 0xFF17131A : shade(colour.col, light);
+        return colour == MapColor.NONE ? VOID : shade(colour.col, light);
     }
 
     public static void tick(Minecraft mc, LocalPlayer player) {

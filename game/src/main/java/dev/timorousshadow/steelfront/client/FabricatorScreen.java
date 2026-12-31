@@ -9,6 +9,7 @@ import dev.timorousshadow.steelfront.net.Net;
 import dev.timorousshadow.steelfront.world.Blueprint;
 import dev.timorousshadow.steelfront.world.FabricatorMenu;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -26,7 +27,10 @@ import org.lwjgl.glfw.GLFW;
 
 public class FabricatorScreen extends CodexScreen implements MenuAccess<FabricatorMenu> {
     private final FabricatorMenu menu;
-    private final List<String> tabs = new ArrayList<>(List.of("All"));
+    private final List<String> tabs = new ArrayList<>(List.of("All", "Can build", "Starter"));
+    private static final Set<String> STARTER = Set.of("crowbar", "wrench", "head_torch", "folding_ladder", "canteen", "bandage", "supply_crate", "steel_plate", "steel_pipe", "steel_rod", "copper_wire", "lead_battery", "circuit_board",
+        "electric_motor", "coal_generator", "portable_generator", "crusher", "arc_furnace", "rolling_mill", "item_extractor", "field_pack", "refrigerator", "mob_repulsor", "magnet");
+    private final Map<String, List<Component>> hints = new HashMap<>();
     private List<Blueprint> shown = List.of();
     private float[][] tabAt;
     private int tab, times = 1;
@@ -54,7 +58,7 @@ public class FabricatorScreen extends CodexScreen implements MenuAccess<Fabricat
 
     private void filter() {
         String words = search.toLowerCase();
-        shown = Blueprint.ALL.stream().filter(b -> (tab == 0 || b.category.equals(tabs.get(tab))) && name(b).toLowerCase().contains(words)).collect(Collectors.toList());
+        shown = Blueprint.ALL.stream().filter(b -> (tab == 0 || tab == 1 && ready(b.result) || tab == 2 && STARTER.contains(b.result) || b.category.equals(tabs.get(tab))) && name(b).toLowerCase().contains(words)).collect(Collectors.toList());
         Map<String, List<String>> groups = new LinkedHashMap<>();
         shown.forEach(b -> groups.computeIfAbsent(b.category, c -> new ArrayList<>()).add(b.result));
         lay(groups);
@@ -147,8 +151,12 @@ public class FabricatorScreen extends CodexScreen implements MenuAccess<Fabricat
         stock = Blueprint.stock(minecraft.player.getInventory());
         if (Util.getMillis() - checked > 250) {
             checked = Util.getMillis();
+            Set<String> before = Set.copyOf(can);
             can.clear();
             Blueprint.ALL.stream().filter(b -> b.plan(stock, 1, chain) != null).forEach(b -> can.add(b.result));
+            if (tab == 1 && !before.equals(can)) {
+                filter();
+            }
         }
     }
 
@@ -169,7 +177,7 @@ public class FabricatorScreen extends CodexScreen implements MenuAccess<Fabricat
             Draw.text(g, Face.PIXEL, tabs.get(i), tabX(i) + 3.5f, tabY(i) + 5 - Draw.half(Face.PIXEL, 6), 6, Theme.WHITE);
         }
         if (shown.isEmpty()) {
-            Draw.centre(g, Face.TEXT, "Nothing matches that search.", x + 160, y + 160, 8, Theme.MUTED);
+            Draw.centre(g, Face.TEXT, tab == 1 && search.isEmpty() ? "Nothing can be built from what you carry." : "Nothing matches that search.", x + 160, y + 160, 8, Theme.MUTED);
         }
         grid(g);
         page(g);
@@ -266,7 +274,7 @@ public class FabricatorScreen extends CodexScreen implements MenuAccess<Fabricat
             boolean over = over(rx, ry, cell, 18);
             ItemStack part = new ItemStack(Blueprint.resolve(entry.getKey()));
             Theme.box(g, rx, ry, cell, 18, over && Blueprint.of(entry.getKey()) != null ? 0xFF383744 : 0xFF22222A);
-            if (over && mx < rx + 18) {
+            if (over) {
                 tip = part;
             }
             Draw.item(g, part, rx + 3, ry + 2.5f, 13);
@@ -285,6 +293,12 @@ public class FabricatorScreen extends CodexScreen implements MenuAccess<Fabricat
                 Draw.text(g, Face.TEXT, line, tx, ry, 6, 0xFFFF8A7C);
             }
         }
+    }
+
+    public void tab(int to) {
+        tab = to;
+        scrollTo = scroll = 0;
+        filter();
     }
 
     private void controls(GuiGraphics g, float px, float cy, float pw) {
@@ -309,7 +323,9 @@ public class FabricatorScreen extends CodexScreen implements MenuAccess<Fabricat
     @Override
     protected void tips(GuiGraphics g, int mouseX, int mouseY) {
         if (!tip.isEmpty()) {
-            g.renderTooltip(font, tip, mouseX, mouseY);
+            List<Component> lines = new ArrayList<>(getTooltipFromItem(minecraft, tip));
+            lines.addAll(hints.computeIfAbsent(Guide.id(tip), id -> RecipeHints.of(tip)));
+            g.renderComponentTooltip(font, lines, mouseX, mouseY);
         }
     }
 

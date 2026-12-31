@@ -1122,10 +1122,17 @@
  },
  "tidal_turbine": {
   "name": "Tidal turbine",
-  "info": "Place it under water in a sea or river. Makes up to 70 FE/t with the tide.",
+  "info": "Place it under water. Makes 70 FE/t in a good river current or at high tide, and up to 105 in rapids.",
   "kind": "GRID",
   "buffer": 20000,
   "make": 70
+ },
+ "underwater_fan": {
+  "name": "Underwater fan",
+  "info": "Pushes water, swimmers, items and boats up to 16 blocks forward. Uses 20 FE/t. Redstone stops it.",
+  "kind": "GRID",
+  "buffer": 8000,
+  "use": 20
  },
  "geothermal_plant": {
   "name": "Geothermal plant",

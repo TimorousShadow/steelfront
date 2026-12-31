@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.14.0, 31 December 2026
+
+- **Currents:** Rivers now carry swimmers, mobs, items and boats along, and rapids pull hard. Lakes stay still. Tidal turbines make more power where the current is stronger.
+- **Underwater fan:** A new machine that makes its own current, up to 16 blocks forward. It needs power, and redstone stops it.
+- **Find what you can build:** The fabricator has two new tabs. Can build shows what you have the parts for, and Starter shows what to make first.
+- **Cheaper ways:** Point at a part in the fabricator to see which machine makes it for less.
+- **Nether map:** The map now shows the ground around you in the Nether instead of the roof.
+- **Food waits for you:** Food in your inventory and chests no longer goes bad while you are offline. Eating also shows the right crumbs.
+- **Hide your gear:** A new button on the gear screen hides your gear and armour. They still protect you.
+- **Goggles for Create:** Ballistic goggles now also work as Create's goggles.
+- **Fair job points:** Building many items at once now gives the same job points as building them one by one.
+- **Lighter server:** Animals and monsters far from every player now use less of the server.
+
 ## 0.13.1, 30 December 2026
 
 - **Every recipe in the list:** The item list now shows recipes for guns, ammo, attachments, smithing, potions, dyeing and liquids, and which ore gives each raw metal.

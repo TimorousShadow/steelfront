@@ -75,6 +75,24 @@ public final class Farm {
     public static void tick(TickEvent.PlayerTickEvent event) {
     }
 
+    private static CompoundTag notes(ServerPlayer p) {
+        return null;
+    }
+
+    private static void later(ItemStack stack, int days) {
+    }
+
+    @SubscribeEvent
+    public static void back(net.minecraftforge.event.entity.player.PlayerEvent.PlayerLoggedInEvent event) {
+    }
+
+    public static void back(ServerPlayer p, int away) {
+    }
+
+    @SubscribeEvent
+    public static void open(net.minecraftforge.event.entity.player.PlayerContainerEvent.Open event) {
+    }
+
     public static void larder(ServerPlayer p) {
     }
 

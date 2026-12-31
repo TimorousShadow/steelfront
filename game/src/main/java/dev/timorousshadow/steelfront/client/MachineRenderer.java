@@ -13,7 +13,7 @@ import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.util.Mth;
 
 public class MachineRenderer implements BlockEntityRenderer<MachineEntity> {
-    private static final Map<String, String> MOVING = Map.of("wind_turbine", "wind_rotor", "pumpjack", "pumpjack_beam");
+    private static final Map<String, String> MOVING = Map.of("wind_turbine", "wind_rotor", "pumpjack", "pumpjack_beam", "tidal_turbine", "tidal_rotor", "underwater_fan", "fan_rotor");
     private final Map<MachineEntity, float[]> motion = new WeakHashMap<>();
 
     public MachineRenderer(BlockEntityRendererProvider.Context context) {
@@ -47,7 +47,7 @@ public class MachineRenderer implements BlockEntityRenderer<MachineEntity> {
         stack.scale(1 / 16f, 1 / 16f, 1 / 16f);
         mesh.render("root", stack, buffers.getBuffer(mesh.layer), light, OverlayTexture.NO_OVERLAY, 1, (part, pose) -> {
             if (part.equals("spin")) {
-                pose.mulPose(Axis.ZP.rotationDegrees(m[0] * 7));
+                pose.mulPose(Axis.ZP.rotationDegrees(m[0] * (id.equals("fan_rotor") ? 31 : 7)));
             } else if (part.equals("beam")) {
                 pose.mulPose(Axis.XP.rotationDegrees(Mth.sin(m[0] * 0.09f) * 13));
             }

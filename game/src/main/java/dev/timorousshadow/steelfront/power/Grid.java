@@ -85,6 +85,10 @@ public class Grid extends SavedData {
         return null;
     }
 
+    private static Status fan(ServerLevel level, MachineEntity m, int ticks) {
+        return null;
+    }
+
     private static Status lava(ServerLevel level, MachineEntity m, int ticks) {
         return null;
     }

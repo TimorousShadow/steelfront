@@ -650,6 +650,7 @@
  "block.steelfront.recycler": "Recycler",
  "block.steelfront.hydro_dam": "Hydroelectric turbine",
  "block.steelfront.tidal_turbine": "Tidal turbine",
+ "block.steelfront.underwater_fan": "Underwater fan",
  "block.steelfront.geothermal_plant": "Geothermal plant",
  "block.steelfront.biomass_boiler": "Biomass boiler",
  "block.steelfront.portable_generator": "Portable generator",

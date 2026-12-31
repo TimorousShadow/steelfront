@@ -78,7 +78,7 @@ public final class ClientItems {
 
         @Override
         public void renderByItem(ItemStack item, ItemDisplayContext context, PoseStack stack, MultiBufferSource buffers, int light, int overlay) {
-            if (Vault.sealed()) {
+            if (Vault.sealed() || item.hasTag() && item.getTag().getBoolean("Away") && context != ItemDisplayContext.GUI) {
                 return;
             }
             String id = ForgeRegistries.ITEMS.getKey(item.getItem()).getPath();

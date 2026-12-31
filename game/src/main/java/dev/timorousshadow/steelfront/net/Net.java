@@ -30,6 +30,9 @@ public final class Net {
         server(CraftPacket.class, CraftPacket::write, CraftPacket::read, CraftPacket::handle);
         server(ReactorPacket.class, ReactorPacket::write, ReactorPacket::read, ReactorPacket::handle);
         server(GearPackets.Order.class, GearPackets.Order::write, GearPackets.Order::read, GearPackets.Order::handle);
+        client(RelicPackets.State.class, RelicPackets.State::write, RelicPackets.State::read, RelicPackets.State::handle);
+        client(RelicPackets.Fx.class, RelicPackets.Fx::write, RelicPackets.Fx::read, RelicPackets.Fx::handle);
+        client(RelicPackets.Verdict.class, RelicPackets.Verdict::write, RelicPackets.Verdict::read, RelicPackets.Verdict::handle);
         client(FxPacket.class, FxPacket::write, FxPacket::read, FxPacket::handle);
         client(FieldPacket.class, FieldPacket::write, FieldPacket::read, FieldPacket::handle);
         server(DevPackets.Ask.class, DevPackets.Ask::write, DevPackets.Ask::read, DevPackets.Ask::handle);

@@ -180,6 +180,7 @@ public class GearScreen extends CodexScreen {
         halo(g, px + pw / 2, y + 160, 50, Theme.BLUE);
         figure(g, shown, px + pw / 2, y + 162, 0.68f, turn);
         badge(g, hot != null ? Gear.SPECS.get(hot).name : "Your gear", px + pw / 2, y - 3);
+        Theme.button(g, Gear.state(minecraft.player, Gear.PLAIN) ? "Show gear" : "Hide gear", px + pw - 66, y + 155, 62, 17, true, over(px + pw - 66, y + 155, 62, 17));
         Gear.Stats now = Gear.stats(worn);
         Gear.Stats next = Gear.stats(shown);
         float cell = (pw - 6) / 3;
@@ -279,6 +280,11 @@ public class GearScreen extends CodexScreen {
     }
 
     private boolean pressPiece() {
+        if (over(x + 496, y + 155, 62, 17)) {
+            Net.toServer(new Order(Order.Kind.PLAIN, "", 0));
+            click(1);
+            return true;
+        }
         if (packed(worn()) && over(x + 126, y + 14, 88, 17)) {
             Net.toServer(new Order(Order.Kind.PACK, "", 0));
             click(1);

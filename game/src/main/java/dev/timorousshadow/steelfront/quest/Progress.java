@@ -121,6 +121,10 @@ public class Progress extends SavedData {
         return 0;
     }
 
+    public static int points(Blueprint made, int times) {
+        return 0;
+    }
+
     public static void crafted(ServerPlayer player, Blueprint made, int times) {
     }
 

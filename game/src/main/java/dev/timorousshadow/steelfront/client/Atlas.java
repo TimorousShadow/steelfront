@@ -231,21 +231,19 @@ public final class Atlas {
                 }
             }
         }
-        if (mc.level.dimensionType().hasCeiling()) {
-            return;
-        }
-        int reach = Math.min(8, mc.options.getEffectiveRenderDistance());
+        boolean roof = mc.level.dimensionType().hasCeiling();
+        int reach = Math.min(roof ? 3 : 8, mc.options.getEffectiveRenderDistance());
         int across = reach * 2 + 1;
         for (int n = 0; n < (Quality.now() == Quality.LOW ? 1 : 2); n++) {
             step = (step + 1) % (across * across);
-            chunk(mc, (player.getBlockX() >> 4) - reach + step % across, (player.getBlockZ() >> 4) - reach + step / across);
+            chunk(mc, (player.getBlockX() >> 4) - reach + step % across, (player.getBlockZ() >> 4) - reach + step / across, roof ? player.getBlockY() : Integer.MAX_VALUE);
         }
         if (player.tickCount % 200 == 0) {
             TILES.values().stream().filter(t -> t.dirty).findFirst().ifPresent(Tile::save);
         }
     }
 
-    private static void chunk(Minecraft mc, int cx, int cz) {
+    private static void chunk(Minecraft mc, int cx, int cz, int top) {
         if (!mc.level.getChunkSource().hasChunk(cx, cz)) {
             return;
         }
@@ -257,11 +255,11 @@ public final class Atlas {
         for (int i = 0; i < 16; i++) {
             int before = Integer.MIN_VALUE;
             for (int j = north ? -1 : 0; j < 16; j++) {
-                int colour = Radar.column(mc.level, p, cx * 16 + i, cz * 16 + j, Integer.MAX_VALUE, before);
+                int colour = Radar.column(mc.level, p, cx * 16 + i, cz * 16 + j, top, before);
                 before = p.getY();
                 int u = (cx & 31) * 16 + i;
                 int v = (cz & 31) * 16 + j;
-                if (j >= 0 && image.getPixelRGBA(u, v) != colour) {
+                if (j >= 0 && image.getPixelRGBA(u, v) != colour && (top == Integer.MAX_VALUE || colour != Radar.VOID)) {
                     image.setPixelRGBA(u, v, colour);
                     changed = true;
                 }

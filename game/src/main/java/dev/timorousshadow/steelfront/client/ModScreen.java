@@ -21,6 +21,13 @@ public class ModScreen extends DeskScreen {
         super("Moderation", new String[]{"Overview", "Players", "Reports", "Economy", "Factions", "Log"});
     }
 
+    public static ModScreen about(String name) {
+        ModScreen screen = new ModScreen();
+        screen.tab = 1;
+        screen.who = name;
+        return screen;
+    }
+
     public static ModScreen demo(int tab) {
         ModScreen screen = new ModScreen();
         screen.tab = tab;

@@ -107,6 +107,24 @@ public class MachineEntity extends BlockEntity {
         };
     }
 
+    public float flow;
+
+    @Override
+    public void onLoad() {
+        super.onLoad();
+        if (id.equals("underwater_fan")) {
+            dev.timorousshadow.steelfront.world.Current.fans(level).add(worldPosition.immutable());
+        }
+    }
+
+    @Override
+    public void setRemoved() {
+        super.setRemoved();
+        if (level != null && id.equals("underwater_fan")) {
+            dev.timorousshadow.steelfront.world.Current.fans(level).remove(worldPosition);
+        }
+    }
+
     public static void tick(Level level, BlockPos pos, BlockState state, MachineEntity be) {
     }
 

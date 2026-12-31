@@ -1,1 +1,1 @@
-{"parent": "steelfront:block/tidal_turbine", "display": {"gui": {"rotation": [30, 225, 0], "translation": [0, -0.699, 0], "scale": [0.5376, 0.5376, 0.5376]}}}
+{"parent": "steelfront:block/tidal_turbine", "display": {"gui": {"rotation": [30, 225, 0], "translation": [0, 0.938, 0], "scale": [0.625, 0.625, 0.625]}}}

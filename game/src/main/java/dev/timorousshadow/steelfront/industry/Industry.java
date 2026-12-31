@@ -77,7 +77,7 @@ public final class Industry {
     public static final RegistryObject<MenuType<MachineMenu>> MENU = MENUS.register("machine", () -> IForgeMenuType.create((id, inventory, buf) -> new MachineMenu(id, inventory, buf.readBlockPos())));
 
     static {
-        MACHINES.forEach((id, spec) -> block(id, () -> new MachineBlock(spec)));
+        MACHINES.forEach((id, spec) -> block(id, () -> id.equals("tidal_turbine") || id.equals("underwater_fan") ? new SeaMachineBlock(spec) : new MachineBlock(spec)));
         List<String> ores = Specs.read("ores.json", new TypeToken<List<String>>() {}.getType());
         ores.forEach(id -> block(id, () -> new Block(net.minecraft.world.level.block.state.BlockBehaviour.Properties.copy(id.startsWith("deepslate") ? net.minecraft.world.level.block.Blocks.DEEPSLATE_IRON_ORE : net.minecraft.world.level.block.Blocks.IRON_ORE))));
         BlockBehaviour.Properties concrete = BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_LIGHT_GRAY).strength(4, 30).requiresCorrectToolForDrops().sound(SoundType.STONE);

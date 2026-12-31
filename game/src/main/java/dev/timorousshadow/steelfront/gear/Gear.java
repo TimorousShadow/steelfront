@@ -73,13 +73,19 @@ public final class Gear {
     private static final Map<UUID, Integer> STATE = new ConcurrentHashMap<>();
     private static final UUID MOD = UUID.fromString("0d9f7c1e-6a52-4a53-9ac0-6a4b0a5d7f11");
     private static final String TAG = "SteelfrontGear";
-    public static final int NVG = 1, CHUTE = 2, MUSIC = 4;
+    public static final int NVG = 1, CHUTE = 2, MUSIC = 4, PLAIN = 8;
     private static final java.util.Set<UUID> LOANED = new java.util.HashSet<>();
 
     private Gear() {
     }
 
     public static void lend(net.minecraft.server.level.ServerPlayer player) {
+    }
+
+    public static void plain(ServerPlayer player) {
+    }
+
+    public static void mark(ServerPlayer player, int flag, boolean on) {
     }
 
     public static void listen(ServerPlayer player, boolean on) {
@@ -202,6 +208,9 @@ public final class Gear {
     @SubscribeEvent
     public static void login(PlayerEvent.PlayerLoggedInEvent event) {
         restore(event.getEntity());
+        if (event.getEntity() instanceof ServerPlayer player && store(player).getBoolean("SteelfrontPlain")) {
+            flag(player, PLAIN, true);
+        }
     }
 
     @SubscribeEvent

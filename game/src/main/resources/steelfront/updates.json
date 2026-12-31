@@ -1,5 +1,62 @@
 [
  {
+  "version": "0.14.0",
+  "date": "December 2026",
+  "title": "Your suggestions",
+  "notes": [
+   {
+    "icon": "minecraft:water_bucket",
+    "title": "Currents",
+    "text": "Rivers now carry swimmers, mobs, items and boats along, and rapids pull hard. Lakes stay still. Tidal turbines make more power where the current is stronger."
+   },
+   {
+    "icon": "steelfront:underwater_fan",
+    "title": "Underwater fan",
+    "text": "A new machine that makes its own current, up to 16 blocks forward. It needs power, and redstone stops it."
+   },
+   {
+    "icon": "steelfront:fabricator",
+    "title": "Find what you can build",
+    "text": "The fabricator has two new tabs. Can build shows what you have the parts for, and Starter shows what to make first."
+   },
+   {
+    "icon": "steelfront:wrench",
+    "title": "Cheaper ways",
+    "text": "Point at a part in the fabricator to see which machine makes it for less."
+   },
+   {
+    "icon": "minecraft:filled_map",
+    "title": "Nether map",
+    "text": "The map now shows the ground around you in the Nether instead of the roof."
+   },
+   {
+    "icon": "minecraft:cooked_beef",
+    "title": "Food waits for you",
+    "text": "Food in your inventory and chests no longer goes bad while you are offline. Eating also shows the right crumbs."
+   },
+   {
+    "icon": "minecraft:white_wool",
+    "title": "Hide your gear",
+    "text": "A new button on the gear screen hides your gear and armour. They still protect you."
+   },
+   {
+    "icon": "minecraft:spyglass",
+    "title": "Goggles for Create",
+    "text": "Ballistic goggles now also work as Create's goggles."
+   },
+   {
+    "icon": "minecraft:crafting_table",
+    "title": "Fair job points",
+    "text": "Building many items at once now gives the same job points as building them one by one."
+   },
+   {
+    "icon": "minecraft:clock",
+    "title": "Lighter server",
+    "text": "Animals and monsters far from every player now use less of the server."
+   }
+  ]
+ },
+ {
   "version": "0.13.1",
   "date": "December 2026",
   "title": "Every recipe",

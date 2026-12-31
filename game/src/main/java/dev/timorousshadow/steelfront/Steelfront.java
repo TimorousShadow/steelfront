@@ -8,7 +8,7 @@ import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 @Mod(Steelfront.ID)
 public class Steelfront {
     public static final String ID = "steelfront";
-    public static final String RELEASE = "0.13.1";
+    public static final String RELEASE = "0.14.0";
 
     public Steelfront() {
         Content.register(FMLJavaModLoadingContext.get().getModEventBus());
@@ -18,6 +18,7 @@ public class Steelfront {
             net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(dev.timorousshadow.steelfront.compat.GunBridge.class);
         }
         FMLJavaModLoadingContext.get().getModEventBus().addListener((net.minecraftforge.event.entity.EntityAttributeCreationEvent event) -> {
+            event.put(Content.DRAGON.get(), dev.timorousshadow.steelfront.relic.DragonEntity.attributes().build());
             event.put(Content.NPC.get(), net.minecraft.world.entity.Mob.createMobAttributes().build());
             event.put(Content.ROBOT.get(), dev.timorousshadow.steelfront.robot.RobotEntity.attributes().build());
         });

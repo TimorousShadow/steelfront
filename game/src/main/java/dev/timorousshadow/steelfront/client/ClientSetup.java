@@ -73,9 +73,11 @@ public final class ClientSetup {
 
     @SubscribeEvent
     public static void setup(FMLClientSetupEvent event) {
+        event.enqueueWork(dev.timorousshadow.steelfront.compat.Eyes::join);
         event.enqueueWork(() -> {
             Report.watch(Thread.currentThread());
             GunKeys.start();
+            RelicFx.start();
             net.minecraft.client.renderer.item.ItemProperties.register(Content.item("mob_repulsor"), new net.minecraft.resources.ResourceLocation(Steelfront.ID, "tier"), (stack, level, entity, seed) -> {
                 var tag = stack.getTagElement("BlockStateTag");
                 return tag == null ? 0.25f : switch (tag.getString("tier")) {
@@ -147,6 +149,7 @@ public final class ClientSetup {
             net.minecraft.client.renderer.entity.player.PlayerRenderer renderer = event.getSkin(skin);
             if (renderer != null) {
                 renderer.addLayer(new GearLayer(renderer));
+                renderer.addLayer(new RelicLayer(renderer));
             }
         }
     }
@@ -176,6 +179,8 @@ public final class ClientSetup {
         event.registerEntityRenderer(Content.DRONE.get(), DroneRenderer::new);
         event.registerEntityRenderer(Content.PARCEL.get(), ParcelRenderer::new);
         event.registerEntityRenderer(Content.GRAVE.get(), GraveRenderer::new);
+        event.registerEntityRenderer(Content.RELIC_ENTITY.get(), RelicRenderer::new);
+        event.registerEntityRenderer(Content.DRAGON.get(), DragonRenderer::new);
         event.registerBlockEntityRenderer(dev.timorousshadow.steelfront.industry.Industry.PYLON.get(), PylonRenderer::new);
         event.registerBlockEntityRenderer(dev.timorousshadow.steelfront.industry.Industry.SHOP.get(), ShopRenderer::new);
         event.registerEntityRenderer(Content.NPC.get(), NpcRenderer::new);
@@ -206,6 +211,7 @@ public final class ClientSetup {
     @SubscribeEvent
     public static void overlays(RegisterGuiOverlaysEvent event) {
         event.registerAbove(VanillaGuiOverlay.CROSSHAIR.id(), "hud", Hud::render);
+        event.registerAbove(VanillaGuiOverlay.CROSSHAIR.id(), "relic", (gui, g, partial, w, h) -> RelicFx.hud(g, partial, w, h));
     }
 
     @SubscribeEvent
@@ -601,6 +607,31 @@ public final class ClientSetup {
             }
             if (GearLayer.covers(event.getEntity())) {
                 event.getRenderer().getModel().cloak.visible = false;
+            }
+        }
+
+        private static final java.util.Map<java.util.UUID, net.minecraft.world.item.ItemStack[]> BARED = new java.util.HashMap<>();
+
+        @SubscribeEvent(priority = net.minecraftforge.eventbus.api.EventPriority.LOWEST)
+        public static void bare(RenderPlayerEvent.Pre event) {
+            var player = event.getEntity();
+            if (event.isCanceled() || !dev.timorousshadow.steelfront.gear.Gear.state(player, dev.timorousshadow.steelfront.gear.Gear.PLAIN) && !dev.timorousshadow.steelfront.relic.RelicState.has(player, dev.timorousshadow.steelfront.relic.RelicState.SUIT) || BARED.containsKey(player.getUUID())) {
+                return;
+            }
+            var armor = player.getInventory().armor;
+            BARED.put(player.getUUID(), armor.toArray(net.minecraft.world.item.ItemStack[]::new));
+            for (int i = 0; i < armor.size(); i++) {
+                if (armor.get(i).getItem() instanceof net.minecraft.world.item.ArmorItem) {
+                    armor.set(i, net.minecraft.world.item.ItemStack.EMPTY);
+                }
+            }
+        }
+
+        @SubscribeEvent(priority = net.minecraftforge.eventbus.api.EventPriority.HIGHEST)
+        public static void bare(RenderPlayerEvent.Post event) {
+            net.minecraft.world.item.ItemStack[] kept = BARED.remove(event.getEntity().getUUID());
+            for (int i = 0; kept != null && i < kept.length; i++) {
+                event.getEntity().getInventory().armor.set(i, kept[i]);
             }
         }
 
