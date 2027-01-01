@@ -1,5 +1,57 @@
 [
  {
+  "version": "0.14.1",
+  "date": "January 2027",
+  "title": "Shops and fixes",
+  "notes": [
+   {
+    "icon": "steelfront:shop_stand",
+    "title": "Chest shops",
+    "text": "Put a shop stand on a chest and it sells what is inside. Only you and your officers can open that chest."
+   },
+   {
+    "icon": "minecraft:gold_ingot",
+    "title": "Shops on your land",
+    "text": "Anyone can now buy from a shop stand on faction land. Officers can send the money to the faction."
+   },
+   {
+    "icon": "steelfront:steam_drive",
+    "title": "Steam drive",
+    "text": "Turns steam from a boiler or reactor straight into Create rotation, with no generator or motor in between."
+   },
+   {
+    "icon": "steelfront:keycard_hatch",
+    "title": "Keycard trapdoor",
+    "text": "A keycard door for floors and ceilings. Put several side by side to make a bigger one."
+   },
+   {
+    "icon": "steelfront:light_panel",
+    "title": "Lights and beams",
+    "text": "Light panels now fit on walls and floors, and steel beams can lie sideways."
+   },
+   {
+    "icon": "steelfront:raw_titanium",
+    "title": "Miners find our ores",
+    "text": "Miner robots now dig Steelfront ores. Your own miner job also counts them."
+   },
+   {
+    "icon": "steelfront:nvg",
+    "title": "Night vision",
+    "text": "Night vision goggles no longer fill your screen with green."
+   },
+   {
+    "icon": "minecraft:ancient_debris",
+    "title": "Core sampler",
+    "text": "It now lists every ore in the chunk, including ancient debris."
+   },
+   {
+    "icon": "minecraft:iron_helmet",
+    "title": "Hide gear or armour",
+    "text": "The gear screen has a button for each. Hiding armour also hides Create's goggles."
+   }
+  ]
+ },
+ {
   "version": "0.14.0",
   "date": "December 2026",
   "title": "Your suggestions",

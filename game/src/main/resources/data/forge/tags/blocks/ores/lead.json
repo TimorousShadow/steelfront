@@ -1,0 +1,7 @@
+{
+ "replace": false,
+ "values": [
+  "steelfront:lead_ore",
+  "steelfront:deepslate_lead_ore"
+ ]
+}

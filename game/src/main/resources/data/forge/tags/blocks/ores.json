@@ -1,0 +1,23 @@
+{
+ "replace": false,
+ "values": [
+  "#forge:ores/tin",
+  "#forge:ores/lead",
+  "#forge:ores/zinc",
+  "#forge:ores/nickel",
+  "#forge:ores/aluminium",
+  "#forge:ores/titanium",
+  "#forge:ores/tungsten",
+  "#forge:ores/chromium",
+  "#forge:ores/silver",
+  "#forge:ores/cobalt",
+  "#forge:ores/lithium",
+  "#forge:ores/manganese",
+  "#forge:ores/molybdenum",
+  "#forge:ores/thorium",
+  "#forge:ores/zirconium",
+  "#forge:ores/sulfur",
+  "#forge:ores/niter",
+  "#forge:ores/uranium"
+ ]
+}

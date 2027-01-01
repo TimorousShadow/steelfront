@@ -151,6 +151,8 @@
   "steelfront:blast_door",
   "steelfront:sliding_gate",
   "steelfront:keycard_door",
+  "steelfront:keycard_hatch",
+  "steelfront:steam_drive",
   "steelfront:lift_platform",
   "steelfront:vehicle_lift",
   "steelfront:tunnel_support",

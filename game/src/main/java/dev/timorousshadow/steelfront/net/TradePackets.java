@@ -10,7 +10,7 @@ import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.server.level.ServerPlayer;
 
 public final class TradePackets {
-    public enum Deal { SET, PRICE, FILL, EMPTY, BUY }
+    public enum Deal { SET, PRICE, FILL, EMPTY, BUY, CHEST, TEAM }
 
     public enum Act { LOOK, PEACE, SWAP, ACCEPT, REFUSE }
 

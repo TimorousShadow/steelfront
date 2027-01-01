@@ -19,10 +19,34 @@ repositories {
     }
 }
 
+def createParts = file("${projectDir}/.gradle/create-parts")
+if (!createParts.exists()) {
+    def whole = file("${projectDir}/.gradle/create.jar")
+    whole.parentFile.mkdirs()
+    whole.bytes = new URL('https://api.modrinth.com/maven/maven/modrinth/create/mc1.20.1-6.0.8/create-mc1.20.1-6.0.8.jar').bytes
+    if (java.security.MessageDigest.getInstance('SHA-256').digest(whole.bytes).encodeHex().toString() != '6fbb910c367dbce8e4fc7e5bf64b6edd4de980906ed00af8e47e4af843c0d9b0') {
+        whole.delete()
+        throw new GradleException('The Create file is not the expected one')
+    }
+    copy {
+        from { zipTree(whole) }
+        include 'META-INF/jarjar/*.jar'
+        eachFile { path = name }
+        includeEmptyDirs = false
+        into createParts
+    }
+}
+repositories {
+    flatDir { dirs createParts }
+}
+
 dependencies {
     minecraft "net.minecraftforge:forge:${minecraft_version}-${forge_version}"
     compileOnly fg.deobf("maven.modrinth:timeless-and-classics-zero:${tacz_version}")
     compileOnly fg.deobf("maven.modrinth:create:mc1.20.1-6.0.8")
+    ['flywheel-forge-1.20.1:1.0.5', 'Ponder-Forge-1.20.1:1.0.91', 'Registrate-MC1.20:1.3.3'].each {
+        compileOnly fg.deobf('local:' + it)
+    }
 }
 
 tasks.named('processResources', ProcessResources).configure {

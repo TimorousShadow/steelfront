@@ -1,0 +1,7 @@
+{
+ "replace": false,
+ "values": [
+  "steelfront:uranium_ore",
+  "steelfront:deepslate_uranium_ore"
+ ]
+}

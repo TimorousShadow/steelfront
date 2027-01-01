@@ -718,6 +718,8 @@
  "block.steelfront.blast_door": "Blast door",
  "block.steelfront.sliding_gate": "Sliding gate",
  "block.steelfront.keycard_door": "Keycard door",
+ "block.steelfront.keycard_hatch": "Keycard trapdoor",
+ "block.steelfront.steam_drive": "Steam drive",
  "block.steelfront.lift_platform": "Lift",
  "block.steelfront.vehicle_lift": "Vehicle lift",
  "block.steelfront.tunnel_support": "Tunnel support",

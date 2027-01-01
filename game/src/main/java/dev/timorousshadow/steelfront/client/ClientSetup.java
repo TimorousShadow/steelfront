@@ -183,6 +183,9 @@ public final class ClientSetup {
         event.registerEntityRenderer(Content.DRAGON.get(), DragonRenderer::new);
         event.registerBlockEntityRenderer(dev.timorousshadow.steelfront.industry.Industry.PYLON.get(), PylonRenderer::new);
         event.registerBlockEntityRenderer(dev.timorousshadow.steelfront.industry.Industry.SHOP.get(), ShopRenderer::new);
+        if (dev.timorousshadow.steelfront.compat.Drives.here()) {
+            SteamDriveRenderer.join(event);
+        }
         event.registerEntityRenderer(Content.NPC.get(), NpcRenderer::new);
         event.registerEntityRenderer(Content.ROBOT.get(), RobotRenderer::new);
         event.registerEntityRenderer(Content.SEAT.get(), net.minecraft.client.renderer.entity.NoopRenderer::new);
@@ -615,13 +618,13 @@ public final class ClientSetup {
         @SubscribeEvent(priority = net.minecraftforge.eventbus.api.EventPriority.LOWEST)
         public static void bare(RenderPlayerEvent.Pre event) {
             var player = event.getEntity();
-            if (event.isCanceled() || !dev.timorousshadow.steelfront.gear.Gear.state(player, dev.timorousshadow.steelfront.gear.Gear.PLAIN) && !dev.timorousshadow.steelfront.relic.RelicState.has(player, dev.timorousshadow.steelfront.relic.RelicState.SUIT) || BARED.containsKey(player.getUUID())) {
+            if (event.isCanceled() || !dev.timorousshadow.steelfront.gear.Gear.state(player, dev.timorousshadow.steelfront.gear.Gear.ARMOUR) && !dev.timorousshadow.steelfront.relic.RelicState.has(player, dev.timorousshadow.steelfront.relic.RelicState.SUIT) || BARED.containsKey(player.getUUID())) {
                 return;
             }
             var armor = player.getInventory().armor;
             BARED.put(player.getUUID(), armor.toArray(net.minecraft.world.item.ItemStack[]::new));
             for (int i = 0; i < armor.size(); i++) {
-                if (armor.get(i).getItem() instanceof net.minecraft.world.item.ArmorItem) {
+                if (!(armor.get(i).getItem() instanceof net.minecraft.world.item.ElytraItem)) {
                     armor.set(i, net.minecraft.world.item.ItemStack.EMPTY);
                 }
             }

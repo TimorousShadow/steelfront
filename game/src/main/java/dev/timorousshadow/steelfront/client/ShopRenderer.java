@@ -18,6 +18,18 @@ public class ShopRenderer implements BlockEntityRenderer<ShopEntity> {
         if (shop.item.isEmpty()) {
             return;
         }
+        if (Minecraft.getInstance().player.distanceToSqr(shop.getBlockPos().getCenter()) < 100) {
+            var font = Minecraft.getInstance().font;
+            String[] lines = {shop.lot + " x " + shop.item.getHoverName().getString(), shop.total() < shop.lot ? "Sold out" : QuestScreen.money(shop.price)};
+            stack.pushPose();
+            stack.translate(0.5, 1.9, 0.5);
+            stack.mulPose(Minecraft.getInstance().getEntityRenderDispatcher().cameraOrientation());
+            stack.scale(-0.016f, -0.016f, 0.016f);
+            for (int i = 0; i < 2; i++) {
+                font.drawInBatch(lines[i], -font.width(lines[i]) / 2f, i * 11, i == 0 ? 0xFFFFFFFF : shop.total() < shop.lot ? 0xFFE8362A : 0xFF58D07A, false, stack.last().pose(), buffers, net.minecraft.client.gui.Font.DisplayMode.NORMAL, 0xA016161C, net.minecraft.client.renderer.LightTexture.FULL_BRIGHT);
+            }
+            stack.popPose();
+        }
         float time = (shop.getLevel().getGameTime() % 360 + partial) * 2;
         stack.pushPose();
         stack.translate(0.5, 0.86 + Math.sin(Math.toRadians(time)) * 0.03, 0.5);

@@ -158,6 +158,10 @@ public final class Tools {
         return false;
     }
 
+    private static boolean ore(net.minecraft.world.level.block.state.BlockState state) {
+        return false;
+    }
+
     public static Map<String, Integer> ores(LevelChunk chunk) {
         return null;
     }

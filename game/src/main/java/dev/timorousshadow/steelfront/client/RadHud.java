@@ -36,12 +36,23 @@ public final class RadHud {
     }
 
     public static void goggles(GuiGraphics g, float w, float h) {
-        g.pose().pushPose();
+        g.flush();
+        com.mojang.blaze3d.systems.RenderSystem.disableDepthTest();
         com.mojang.blaze3d.systems.RenderSystem.enableBlend();
         com.mojang.blaze3d.systems.RenderSystem.blendFunc(com.mojang.blaze3d.platform.GlStateManager.SourceFactor.DST_COLOR, com.mojang.blaze3d.platform.GlStateManager.DestFactor.ZERO);
-        g.fill(0, 0, (int) w, (int) h, 0xFF58F070);
-        g.flush();
+        com.mojang.blaze3d.systems.RenderSystem.setShader(net.minecraft.client.renderer.GameRenderer::getPositionColorShader);
+        var tesselator = com.mojang.blaze3d.vertex.Tesselator.getInstance();
+        var buffer = tesselator.getBuilder();
+        var pose = g.pose().last().pose();
+        buffer.begin(com.mojang.blaze3d.vertex.VertexFormat.Mode.QUADS, com.mojang.blaze3d.vertex.DefaultVertexFormat.POSITION_COLOR);
+        buffer.vertex(pose, 0, h, 0).color(0xFF58F070).endVertex();
+        buffer.vertex(pose, w, h, 0).color(0xFF58F070).endVertex();
+        buffer.vertex(pose, w, 0, 0).color(0xFF58F070).endVertex();
+        buffer.vertex(pose, 0, 0, 0).color(0xFF58F070).endVertex();
+        tesselator.end();
         com.mojang.blaze3d.systems.RenderSystem.defaultBlendFunc();
+        com.mojang.blaze3d.systems.RenderSystem.enableDepthTest();
+        g.pose().pushPose();
         float edge = h * 0.2f;
         for (int i = 0; i < 12; i++) {
             int shade = (int) (18 + i * 2.5f) << 24;

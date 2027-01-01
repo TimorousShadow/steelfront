@@ -77,6 +77,7 @@ public final class Industry {
     public static final RegistryObject<MenuType<MachineMenu>> MENU = MENUS.register("machine", () -> IForgeMenuType.create((id, inventory, buf) -> new MachineMenu(id, inventory, buf.readBlockPos())));
 
     static {
+        dev.timorousshadow.steelfront.compat.Drives.join(ENTITIES);
         MACHINES.forEach((id, spec) -> block(id, () -> id.equals("tidal_turbine") || id.equals("underwater_fan") ? new SeaMachineBlock(spec) : new MachineBlock(spec)));
         List<String> ores = Specs.read("ores.json", new TypeToken<List<String>>() {}.getType());
         ores.forEach(id -> block(id, () -> new Block(net.minecraft.world.level.block.state.BlockBehaviour.Properties.copy(id.startsWith("deepslate") ? net.minecraft.world.level.block.Blocks.DEEPSLATE_IRON_ORE : net.minecraft.world.level.block.Blocks.IRON_ORE))));
@@ -116,11 +117,13 @@ public final class Industry {
         block("power_pylon", dev.timorousshadow.steelfront.power.PylonBlock::new);
         block("conveyor_belt", dev.timorousshadow.steelfront.works.ConveyorBlock::new);
         block("office_chair", () -> new dev.timorousshadow.steelfront.build.SeatBlock(Block.box(2, 0, 2, 14, 16, 14), 0.3));
-        block("light_panel", () -> new dev.timorousshadow.steelfront.tech.DecorBlock(Block.box(0, 14, 0, 16, 16, 16), 15));
+        block("light_panel", () -> new dev.timorousshadow.steelfront.build.PanelBlock(0, 2, 15));
         block("catwalk", () -> new dev.timorousshadow.steelfront.tech.DecorBlock(Block.box(0, 14, 0, 16, 16, 16), 0));
         block("blast_door", () -> new dev.timorousshadow.steelfront.build.SlideBlock(40, 1200, 14, false, 6));
         block("sliding_gate", () -> new dev.timorousshadow.steelfront.build.SlideBlock(5, 12, 4, false, 2));
         block("keycard_door", () -> new dev.timorousshadow.steelfront.build.SlideBlock(8, 30, 3, true, 3));
+        block("keycard_hatch", dev.timorousshadow.steelfront.build.HatchBlock::new);
+        block("steam_drive", dev.timorousshadow.steelfront.compat.Drives::make);
         block("lift_platform", () -> new dev.timorousshadow.steelfront.build.LiftBlock(false));
         block("vehicle_lift", () -> new dev.timorousshadow.steelfront.build.LiftBlock(true));
         block("kitchen_sink", () -> new dev.timorousshadow.steelfront.build.FixtureBlock(Block.box(0, 0, 1, 16, 15, 16), false));
@@ -128,7 +131,7 @@ public final class Industry {
         block("bathtub", () -> new dev.timorousshadow.steelfront.build.FixtureBlock(Block.box(0, 0, 0, 16, 11, 16), false));
         block("bunk_bed", () -> new dev.timorousshadow.steelfront.build.FixtureBlock(Block.box(0, 0, 0, 16, 24, 16), true));
         block("tunnel_support", () -> new dev.timorousshadow.steelfront.tech.DecorBlock(Block.box(0, 13, 5, 16, 16, 11), 0));
-        block("steel_beam", () -> new dev.timorousshadow.steelfront.tech.DecorBlock(Block.box(2, 0, 1, 14, 16, 15), 0));
+        block("steel_beam", () -> new dev.timorousshadow.steelfront.build.BeamBlock(2, 1));
         block("corrugated_roof", () -> new dev.timorousshadow.steelfront.tech.DecorBlock(Block.box(0, 0, 0, 16, 2, 16), 0));
         block("filing_cabinet", () -> new dev.timorousshadow.steelfront.tech.DecorBlock(Block.box(2, 0, 1, 14, 16, 15), 0));
         block("whiteboard", () -> new dev.timorousshadow.steelfront.tech.DecorBlock(Block.box(0, 0, 13, 16, 16, 16), 0));
@@ -139,8 +142,8 @@ public final class Industry {
         block("road_barrier", () -> new dev.timorousshadow.steelfront.tech.DecorBlock(Block.box(0, 0, 0, 16, 14, 16), 0));
         block("desk_lamp", () -> new dev.timorousshadow.steelfront.tech.DecorBlock(Block.box(5, 0, 2, 11, 11, 12), 13));
         block("rusty_plate", () -> new dev.timorousshadow.steelfront.tech.DecorBlock(Block.box(0, 0, 0, 16, 16, 16), 0));
-        block("rusty_beam", () -> new dev.timorousshadow.steelfront.tech.DecorBlock(Block.box(3, 0, 1, 13, 16, 15), 0));
-        block("broken_light", () -> new dev.timorousshadow.steelfront.tech.DecorBlock(Block.box(1, 13, 1, 15, 16, 15), 0));
+        block("rusty_beam", () -> new dev.timorousshadow.steelfront.build.BeamBlock(3, 1));
+        block("broken_light", () -> new dev.timorousshadow.steelfront.build.PanelBlock(1, 3, 0));
         block("gutted_machine", () -> new dev.timorousshadow.steelfront.tech.DecorBlock(Block.box(0, 0, 0, 16, 16, 16), 0));
         block("cut_cable", () -> new dev.timorousshadow.steelfront.tech.DecorBlock(Block.box(6, 0, 3, 10, 3, 16), 0));
         block("faction_vault", () -> new dev.timorousshadow.steelfront.faction.GuardBlock(true));

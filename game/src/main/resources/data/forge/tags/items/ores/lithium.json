@@ -1,0 +1,7 @@
+{
+ "replace": false,
+ "values": [
+  "steelfront:lithium_ore",
+  "steelfront:deepslate_lithium_ore"
+ ]
+}

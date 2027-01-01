@@ -1,0 +1,7 @@
+{
+ "replace": false,
+ "values": [
+  "steelfront:sulfur_ore",
+  "steelfront:deepslate_sulfur_ore"
+ ]
+}

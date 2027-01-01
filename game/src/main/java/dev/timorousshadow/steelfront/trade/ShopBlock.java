@@ -48,6 +48,8 @@ public class ShopBlock extends DecorBlock implements EntityBlock {
     public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
         if (level.isClientSide) {
             open.accept(pos);
+        } else if (level.getBlockEntity(pos) instanceof ShopEntity shop) {
+            shop.refresh();
         }
         return InteractionResult.sidedSuccess(level.isClientSide);
     }

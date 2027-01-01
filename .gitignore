@@ -1,4 +1,5 @@
-build/
+/game/build/
+/launcher/build/
 .gradle/
 run/
 target/

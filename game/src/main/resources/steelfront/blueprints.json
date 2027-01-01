@@ -4348,6 +4348,26 @@
   }
  },
  {
+  "result": "keycard_hatch",
+  "count": 2,
+  "category": "Machines",
+  "ingredients": {
+   "steel_plate": 3,
+   "circuit_board": 1
+  }
+ },
+ {
+  "result": "steam_drive",
+  "count": 1,
+  "category": "Machines",
+  "ingredients": {
+   "steel_plate": 6,
+   "turbine_blade": 6,
+   "ball_bearing": 2,
+   "steel_pipe": 4
+  }
+ },
+ {
   "result": "lift_platform",
   "count": 1,
   "category": "Machines",

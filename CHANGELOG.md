@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.14.1, 1 January 2027
+
+- **Chest shops:** Put a shop stand on a chest and it sells what is inside. Only you and your officers can open that chest.
+- **Shops on your land:** Anyone can now buy from a shop stand on faction land. Officers can send the money to the faction.
+- **Steam drive:** Turns steam from a boiler or reactor straight into Create rotation, with no generator or motor in between.
+- **Keycard trapdoor:** A keycard door for floors and ceilings. Put several side by side to make a bigger one.
+- **Lights and beams:** Light panels now fit on walls and floors, and steel beams can lie sideways.
+- **Miners find our ores:** Miner robots now dig Steelfront ores. Your own miner job also counts them.
+- **Night vision:** Night vision goggles no longer fill your screen with green.
+- **Core sampler:** It now lists every ore in the chunk, including ancient debris.
+- **Hide gear or armour:** The gear screen has a button for each. Hiding armour also hides Create's goggles.
+
 ## 0.14.0, 31 December 2026
 
 - **Currents:** Rivers now carry swimmers, mobs, items and boats along, and rapids pull hard. Lakes stay still. Tidal turbines make more power where the current is stronger.
