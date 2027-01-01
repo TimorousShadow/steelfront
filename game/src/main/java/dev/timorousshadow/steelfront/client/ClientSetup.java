@@ -78,6 +78,7 @@ public final class ClientSetup {
             Report.watch(Thread.currentThread());
             GunKeys.start();
             RelicFx.start();
+            dev.timorousshadow.steelfront.net.RelicPackets.Ready.listener = RelicKeys::ready;
             net.minecraft.client.renderer.item.ItemProperties.register(Content.item("mob_repulsor"), new net.minecraft.resources.ResourceLocation(Steelfront.ID, "tier"), (stack, level, entity, seed) -> {
                 var tag = stack.getTagElement("BlockStateTag");
                 return tag == null ? 0.25f : switch (tag.getString("tier")) {
@@ -209,12 +210,20 @@ public final class ClientSetup {
         for (KeyMapping key : new KeyMapping[]{PLANS, MAP, RELOAD, MODE, SEAT, ENGINE, RANGE, COAX, WHEEL, PAGE, SETTINGS, LAYOUT, GEAR, PACK, NVG, FACTION, DEV, BANK, MOD}) {
             event.register(key);
         }
+        for (KeyMapping key : RelicKeys.KEYS) {
+            event.register(key);
+        }
     }
 
     @SubscribeEvent
     public static void overlays(RegisterGuiOverlaysEvent event) {
         event.registerAbove(VanillaGuiOverlay.CROSSHAIR.id(), "hud", Hud::render);
-        event.registerAbove(VanillaGuiOverlay.CROSSHAIR.id(), "relic", (gui, g, partial, w, h) -> RelicFx.hud(g, partial, w, h));
+        event.registerAbove(VanillaGuiOverlay.CROSSHAIR.id(), "relic", (gui, g, partial, w, h) -> {
+            RelicFx.hud(g, partial, w, h);
+            if (!Minecraft.getInstance().options.hideGui) {
+                RelicKeys.hud(g, w, h);
+            }
+        });
     }
 
     @SubscribeEvent

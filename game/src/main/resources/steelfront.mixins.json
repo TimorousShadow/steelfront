@@ -12,7 +12,8 @@
     "DrainMixin",
     "FillMixin",
     "SawMixin",
-    "SpoutMixin"
+    "SpoutMixin",
+    "WheelMixin"
   ],
   "injectors": {
     "defaultRequire": 1

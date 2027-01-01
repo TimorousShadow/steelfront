@@ -40,7 +40,7 @@ public final class RelicPackets {
     }
 
     public record Fx(Kind kind, Vec3 from, Vec3 to, float size, int life, int colour) {
-        public enum Kind { BEAM, BOLT, RING, SHIELD, DOME, FIRE, BURST }
+        public enum Kind { BEAM, BOLT, RING, SHIELD, DOME, FIRE, BURST, ERUPT, STRIKE, NOVA, PIERCE, SUCK, HOVER, FALL, PUFF, SPLASH, ANVIL }
 
         public static Consumer<Fx> listener = fx -> {
         };
@@ -77,6 +77,40 @@ public final class RelicPackets {
 
         public void handle() {
             listener.accept(name);
+        }
+    }
+
+    public record Cast(int index) {
+        public void write(FriendlyByteBuf buf) {
+            buf.writeByte(index);
+        }
+
+        public static Cast read(FriendlyByteBuf buf) {
+            return new Cast(buf.readByte());
+        }
+
+        public void handle(net.minecraft.server.level.ServerPlayer player) {
+    }
+    }
+
+    public record Ready(String id, int index, int ticks) {
+        public interface Listener {
+            void ready(String id, int index, int ticks);
+        }
+
+        public static Listener listener = (id, index, ticks) -> {
+        };
+
+        public void write(FriendlyByteBuf buf) {
+            buf.writeUtf(id).writeVarInt(index).writeVarInt(ticks);
+        }
+
+        public static Ready read(FriendlyByteBuf buf) {
+            return new Ready(buf.readUtf(32), buf.readVarInt(), buf.readVarInt());
+        }
+
+        public void handle() {
+            listener.ready(id, index, ticks);
         }
     }
 }

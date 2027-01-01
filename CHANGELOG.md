@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.14.2, 1 January 2027
+
+- **A quiet End:** The dragon is gone, and so are its egg and the credits. The way home is always open, and a gateway leads to the outer islands.
+- **Fans turn water wheels:** An underwater fan makes Create water wheels spin up to 4 times faster. Total power stays the same.
+- **Miners don't get stuck:** A miner robot that can't reach a place now gives up and looks elsewhere.
+
 ## 0.14.1, 1 January 2027
 
 - **Chest shops:** Put a shop stand on a chest and it sells what is inside. Only you and your officers can open that chest.

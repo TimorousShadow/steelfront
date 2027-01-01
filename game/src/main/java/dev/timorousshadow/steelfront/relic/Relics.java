@@ -23,6 +23,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.util.Mth;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
@@ -116,37 +117,40 @@ public final class Relics {
         return 0;
     }
 
-    private static void say(ServerPlayer p, String text) {
+    static void say(ServerPlayer p, String text) {
     }
 
-    private static void sound(Level level, Vec3 at, SoundEvent sound, float volume, float pitch) {
+    static void sound(Level level, Vec3 at, SoundEvent sound, float volume, float pitch) {
     }
 
-    private static void fx(ServerLevel level, Fx fx) {
+    static void fx(ServerLevel level, Fx fx) {
+    }
+
+    private static void show(ServerLevel level, Fx.Kind kind, Vec3 at, double size, int life, int colour) {
     }
 
     private static void wait(ServerPlayer p, ItemStack stack, int ticks) {
     }
 
-    private static List<Entity> near(ServerPlayer p, Level level, Vec3 at, double r) {
+    static List<Entity> near(ServerPlayer p, Level level, Vec3 at, double r) {
         return null;
     }
 
-    private static void hurt(ServerPlayer p, Entity e, float amount) {
+    static void hurt(ServerPlayer p, Entity e, float amount) {
     }
 
-    private static void push(Entity e, Vec3 way) {
+    static void push(Entity e, Vec3 way) {
     }
 
     private static EntityHitResult entity(ServerPlayer p, Vec3 from, Vec3 to) {
         return null;
     }
 
-    private static Vec3 look(ServerPlayer p, double far) {
+    static Vec3 look(ServerPlayer p, double far) {
         return null;
     }
 
-    private static Vec3 palm(ServerPlayer p) {
+    static Vec3 palm(ServerPlayer p) {
         return null;
     }
 
@@ -175,7 +179,7 @@ public final class Relics {
     public static void carry(ServerPlayer p, RelicItem item, ItemStack stack, boolean selected) {
     }
 
-    private static void note(ServerPlayer p, String id) {
+    static void note(ServerPlayer p, String id) {
     }
 
     public static void swing(ServerPlayer p) {
@@ -200,6 +204,17 @@ public final class Relics {
     }
 
     private static void tell(ServerLevel level, List<BlockPos> at, boolean gold) {
+    }
+
+    static void gild(ServerPlayer p, BlockPos mid, int r, int ticks) {
+    }
+
+    private static int lend(ServerPlayer from, java.util.Collection<ServerPlayer> to, String id, int minutes) {
+        return 0;
+    }
+
+    private static int take(net.minecraft.commands.CommandSourceStack source, String name, String id) {
+        return 0;
     }
 
     private static void rewind(ServerPlayer p, ServerLevel level, ItemStack stack) {
@@ -228,7 +243,7 @@ public final class Relics {
     public static void tick(TickEvent.ServerTickEvent event) {
     }
 
-    private static boolean has(ServerPlayer p, String id) {
+    static boolean has(ServerPlayer p, String id) {
         return false;
     }
 

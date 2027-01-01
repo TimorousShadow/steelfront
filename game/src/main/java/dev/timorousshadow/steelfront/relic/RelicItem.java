@@ -69,7 +69,8 @@ public class RelicItem extends Item {
     @Override
     public void appendHoverText(ItemStack stack, Level level, List<Component> lines, TooltipFlag flag) {
         lines.add(Component.literal(info).withStyle(ChatFormatting.GRAY));
-        lines.add(Component.literal("Devs only").withStyle(ChatFormatting.DARK_AQUA));
+        lines.add(Component.literal("12 more powers on your keys while you hold it").withStyle(ChatFormatting.GRAY));
+        lines.add(Component.literal(stack.hasTag() && stack.getTag().contains("Lent") ? "Lent to " + stack.getTag().getString("Lent") : "Devs only").withStyle(ChatFormatting.DARK_AQUA));
     }
 
     @Override

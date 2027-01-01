@@ -33,6 +33,8 @@ public final class Net {
         client(RelicPackets.State.class, RelicPackets.State::write, RelicPackets.State::read, RelicPackets.State::handle);
         client(RelicPackets.Fx.class, RelicPackets.Fx::write, RelicPackets.Fx::read, RelicPackets.Fx::handle);
         client(RelicPackets.Verdict.class, RelicPackets.Verdict::write, RelicPackets.Verdict::read, RelicPackets.Verdict::handle);
+        client(RelicPackets.Ready.class, RelicPackets.Ready::write, RelicPackets.Ready::read, RelicPackets.Ready::handle);
+        server(RelicPackets.Cast.class, RelicPackets.Cast::write, RelicPackets.Cast::read, RelicPackets.Cast::handle);
         client(FxPacket.class, FxPacket::write, FxPacket::read, FxPacket::handle);
         client(FieldPacket.class, FieldPacket::write, FieldPacket::read, FieldPacket::handle);
         server(DevPackets.Ask.class, DevPackets.Ask::write, DevPackets.Ask::read, DevPackets.Ask::handle);

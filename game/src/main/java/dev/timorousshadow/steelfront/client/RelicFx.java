@@ -60,6 +60,10 @@ public final class RelicFx {
 
     public static void start() {
         Fx.listener = fx -> {
+            if (fx.kind().ordinal() > Fx.Kind.BURST.ordinal()) {
+                RelicShow.play(fx);
+                return;
+            }
             if (LIVE.size() < 160) {
                 LIVE.add(new Live(fx, Util.getMillis()));
             }
@@ -85,7 +89,7 @@ public final class RelicFx {
             Vec3 way = fx.to().subtract(fx.from()).normalize();
             for (int i = 0; i < 170; i++) {
                 Vec3 v = way.scale(0.9 + r.nextDouble() * 1.1).add(r.nextGaussian() * 0.13, r.nextGaussian() * 0.13, r.nextGaussian() * 0.13);
-                level.addParticle(i % 5 == 0 ? ParticleTypes.LARGE_SMOKE : ParticleTypes.FLAME, true, fx.from().x, fx.from().y, fx.from().z, v.x, v.y, v.z);
+                level.addParticle(i % 5 == 0 ? ParticleTypes.LARGE_SMOKE : i % 5 == 1 ? ParticleTypes.DRAGON_BREATH : i % 9 == 0 ? ParticleTypes.LAVA : ParticleTypes.FLAME, true, fx.from().x, fx.from().y, fx.from().z, v.x, v.y, v.z);
             }
         } else if (fx.kind() == Fx.Kind.BURST) {
             for (int i = 0; i < 70; i++) {
@@ -278,6 +282,10 @@ public final class RelicFx {
                 }
             }
             if (p.walkAnimation.speed() > 0.3f) {
+                boolean wet = !level.getFluidState(BlockPos.containing(p.getX(), p.getY() - 0.2, p.getZ())).isEmpty();
+                for (int i = 0; i < 6; i++) {
+                    level.addParticle(wet ? ParticleTypes.SPLASH : ParticleTypes.CLOUD, p.getRandomX(0.6), p.getY() + 0.1, p.getRandomZ(0.6), 0, wet ? 0.3 : 0.02, 0);
+                }
                 level.addParticle(ParticleTypes.END_ROD, p.getRandomX(0.4), p.getY() + 0.1, p.getRandomZ(0.4), 0, 0.01, 0);
             }
         }
@@ -290,7 +298,8 @@ public final class RelicFx {
         }
         if ((mask & RelicState.STORM) != 0) {
             Vec3 at = p.position().add(0, p.getBbHeight() + 1.5, 0);
-            for (int i = 0; i < 3; i++) {
+            for (int i = 0; i < 6; i++) {
+                level.addParticle(ParticleTypes.ELECTRIC_SPARK, at.x + r.nextGaussian() * 1.2, at.y - r.nextDouble() * 2.5, at.z + r.nextGaussian() * 1.2, 0, 0, 0);
                 level.addParticle(ParticleTypes.CAMPFIRE_COSY_SMOKE, at.x + r.nextGaussian() * 0.5, at.y + r.nextGaussian() * 0.12, at.z + r.nextGaussian() * 0.5, 0, 0, 0);
             }
             level.addParticle(ParticleTypes.FALLING_WATER, at.x + r.nextGaussian() * 0.6, at.y - 0.2, at.z + r.nextGaussian() * 0.6, 0, 0, 0);

@@ -103,24 +103,7 @@ public class RelicRenderer extends EntityRenderer<RelicEntity> {
                     RelicFx.dot(out, m, p.subtract(up.scale(0.02)), 0xFFE08A, (float) fa);
                 }
             }
-            case TIDE -> {
-                VertexConsumer out = buffers.getBuffer(RelicFx.Light.SOLID);
-                float fade = Math.min(1, (31 - age) / 8f);
-                double tall = 3.6 * Math.min(1, age / 6);
-                double[][] rows = {{-2.6, 0, 0.55}, {-1, 0.55, 0.75}, {-0.1, 0.95, 0.8}, {0.35, 1, 1}, {0.75, 0.86, 1}, {0.45, 0.55, 0.8}, {0.35, 0, 0.7}};
-                int[] tint = {0x1E5FA8, 0x2A7CC8, 0x4AA6E0, 0xEAF8FF, 0xFFFFFF, 0x3C90D4, 0x1E5FA8};
-                for (int i = 0; i < 64; i++) {
-                    double a = Math.PI * 2 * i / 64, b = Math.PI * 2 * (i + 1) / 64;
-                    double ha = tall * (0.88 + 0.12 * Math.sin(a * 9 + time * 6)), hb = tall * (0.88 + 0.12 * Math.sin(b * 9 + time * 6));
-                    for (int r = 0; r + 1 < rows.length; r++) {
-                        double[] lo = rows[r], hi = rows[r + 1];
-                        RelicFx.dot(out, m, new Vec3(Math.cos(a) * (size + lo[0]), lo[1] * ha, Math.sin(a) * (size + lo[0])), tint[r], (float) lo[2] * fade * 0.85f);
-                        RelicFx.dot(out, m, new Vec3(Math.cos(b) * (size + lo[0]), lo[1] * hb, Math.sin(b) * (size + lo[0])), tint[r], (float) lo[2] * fade * 0.85f);
-                        RelicFx.dot(out, m, new Vec3(Math.cos(b) * (size + hi[0]), hi[1] * hb, Math.sin(b) * (size + hi[0])), tint[r + 1], (float) hi[2] * fade * 0.85f);
-                        RelicFx.dot(out, m, new Vec3(Math.cos(a) * (size + hi[0]), hi[1] * ha, Math.sin(a) * (size + hi[0])), tint[r + 1], (float) hi[2] * fade * 0.85f);
-                    }
-                }
-            }
+            case TIDE -> wave(e, m, stack.last().normal(), buffers.getBuffer(net.minecraft.client.renderer.Sheets.translucentCullBlockSheet()), size, time, light);
             case METEOR -> {
                 VertexConsumer out = buffers.getBuffer(RelicFx.Light.GLOW);
                 Vec3 tail = e.getDeltaMovement().lengthSqr() > 0.01 ? e.getDeltaMovement() : e.position().subtract(new Vec3(e.xo, e.yo, e.zo));
@@ -141,7 +124,13 @@ public class RelicRenderer extends EntityRenderer<RelicEntity> {
             case PORTAL -> {
                 float open = Math.min(1, age / 10f) * Math.min(1, Math.max(0, (1200 - age) / 10f));
                 Vec3 side = Vec3.directionFromRotation(0, e.getYRot() + 90).scale(1.05 * open), up = y.scale(1.45 * open), mid = new Vec3(0, 1.62, 0);
-                RelicFx.ring(buffers.getBuffer(RelicFx.Light.SOLID), m, mid, side, up, 0, 1, 0x1A1030, 0.95f, 0.75f);
+                VertexConsumer sky = buffers.getBuffer(net.minecraft.client.renderer.RenderType.endPortal());
+                for (int i = 0; i < 48; i++) {
+                    Vec3 a = mid.add(side.scale(Math.cos(Math.PI * i / 24))).add(up.scale(Math.sin(Math.PI * i / 24))), b = mid.add(side.scale(Math.cos(Math.PI * (i + 1) / 24))).add(up.scale(Math.sin(Math.PI * (i + 1) / 24)));
+                    for (Vec3 v : new Vec3[]{mid, a, b, b, mid, b, a, a}) {
+                        sky.vertex(m, (float) v.x, (float) v.y, (float) v.z).endVertex();
+                    }
+                }
                 VertexConsumer out = buffers.getBuffer(RelicFx.Light.GLOW);
                 Vec3 toward = entityRenderDispatcher.camera.getPosition().subtract(e.getPosition(partial)), face = Vec3.directionFromRotation(0, e.getYRot());
                 Vec3 front = mid.add(face.scale(toward.dot(face) > 0 ? 0.06 : -0.06));
@@ -164,6 +153,73 @@ public class RelicRenderer extends EntityRenderer<RelicEntity> {
             }
         }
         super.render(e, yaw, partial, stack, buffers, light);
+    }
+
+    private static double height(float size, double across, double along, double time) {
+        double wide = 1 - across * across / (size * size + 0.01);
+        if (wide <= 0) {
+            return 0;
+        }
+        double back = along > 0 ? 1 : Math.max(0, 1 + along / 7);
+        return RelicShow.tall(size) * Math.sqrt(wide) * back * (0.94 + 0.06 * Math.sin(across * 1.1 + time * 9) + 0.05 * Math.sin(along * 1.7 - time * 7));
+    }
+
+    private static void face(VertexConsumer out, Matrix4f m, org.joml.Matrix3f n, net.minecraft.client.renderer.texture.TextureAtlasSprite sprite, Vec3 a, Vec3 b, Vec3 c, Vec3 d, Vec3 normal, int colour, float alpha, double rise, int light) {
+        Vec3[] at = {a, b, c, d};
+        double[][] uv = {{0, 8 * rise}, {8, 8 * rise}, {8, 0}, {0, 0}};
+        for (int i = 0; i < 4; i++) {
+            out.vertex(m, (float) at[i].x, (float) at[i].y, (float) at[i].z).color(colour >> 16 & 255, colour >> 8 & 255, colour & 255, (int) (alpha * 255))
+                .uv(sprite.getU(uv[i][0]), sprite.getV(uv[i][1])).overlayCoords(OverlayTexture.NO_OVERLAY).uv2(light).normal(n, (float) normal.x, (float) normal.y, (float) normal.z).endVertex();
+        }
+    }
+
+    private static void both(VertexConsumer out, Matrix4f m, org.joml.Matrix3f n, net.minecraft.client.renderer.texture.TextureAtlasSprite sprite, Vec3 a, Vec3 b, Vec3 c, Vec3 d, Vec3 normal, int colour, float alpha, double rise, int light) {
+        face(out, m, n, sprite, a, b, c, d, normal, colour, alpha, rise, light);
+        face(out, m, n, sprite, b, a, d, c, normal, colour, alpha, rise, light);
+    }
+
+    private static void wave(RelicEntity e, Matrix4f m, org.joml.Matrix3f n, VertexConsumer out, float size, double time, int light) {
+        var atlas = net.minecraft.client.Minecraft.getInstance().getTextureAtlas(InventoryMenu.BLOCK_ATLAS);
+        var flow = atlas.apply(new ResourceLocation("block/water_flow"));
+        var foam = atlas.apply(new ResourceLocation("block/powder_snow"));
+        int tint = e.level().getBiome(e.blockPosition()).value().getWaterColor();
+        Vec3 way = Vec3.directionFromRotation(0, e.getYRot()), side = new Vec3(-way.z, 0, way.x), up = new Vec3(0, 1, 0);
+        int reach = (int) Math.ceil(size);
+        for (int i = -reach; i < reach; i++) {
+            double mid = i + 0.5;
+            for (int j = -7; j <= 2; j++) {
+                double h = height(size, mid, j, time), low = 0;
+                if (h < 0.15) {
+                    continue;
+                }
+                if (j > 0) {
+                    low = h * (j == 1 ? 0.5 : 0.74);
+                    h *= j == 1 ? 1 : 0.95;
+                }
+                Vec3 c00 = side.scale(i).add(way.scale(j)), c10 = c00.add(side), c01 = c00.add(way), c11 = c10.add(way);
+                boolean crest = j >= 0;
+                Vec3 y1 = up.scale(h), y0 = up.scale(low);
+                both(out, m, n, crest ? foam : flow, c00.add(y1), c10.add(y1), c11.add(y1), c01.add(y1), up, crest ? 0xFFFFFF : tint, crest ? 0.95f : 0.8f, 1, light);
+                if (j > 0) {
+                    both(out, m, n, flow, c00.add(y0), c10.add(y0), c11.add(y0), c01.add(y0), up, tint, 0.85f, 1, light);
+                }
+                double[] near = {height(size, mid + 1, j, time), height(size, mid - 1, j, time), j == 2 ? 0 : j == 1 ? h * 0.74 : j == 0 ? h * 0.5 : h, j == -7 ? 0 : height(size, mid, j - 1, time)};
+                Vec3[][] walls = {{c10, c11, side}, {c01, c00, side.scale(-1)}, {c11, c01, way}, {c00, c10, way.scale(-1)}};
+                for (int w = 0; w < 4; w++) {
+                    double from = Math.max(low, w == 2 && j < 2 ? 0 : Math.min(near[w], h));
+                    double to = w == 2 && j < 2 ? near[2] : h;
+                    if (w == 2 && j < 0) {
+                        continue;
+                    }
+                    for (double y = from; y < to - 0.01; ) {
+                        double next = Math.min(to, Math.floor(y + 1.0001));
+                        boolean white = w == 2 && next > h - 0.9 || crest && next >= h - 0.3;
+                        both(out, m, n, white ? foam : flow, walls[w][0].add(0, y, 0), walls[w][1].add(0, y, 0), walls[w][1].add(0, next, 0), walls[w][0].add(0, next, 0), walls[w][2], white ? 0xFFFFFF : tint, white ? 0.9f : 0.82f, next - y, light);
+                        y = next;
+                    }
+                }
+            }
+        }
     }
 
     static final class MeshTop {

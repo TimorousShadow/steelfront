@@ -170,6 +170,10 @@ public final class Brain {
     public static void hold(RobotEntity r) {
     }
 
+    public static String walk(RobotEntity r) {
+        return null;
+    }
+
     public static void recall(RobotEntity r) {
     }
 
