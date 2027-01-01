@@ -90,6 +90,14 @@ public class Robots extends SavedData {
         return false;
     }
 
+    public static boolean command(ServerPlayer player, UUID id, Boolean work) {
+        return false;
+    }
+
+    public static int room(MinecraftServer server, Faction f) {
+        return 0;
+    }
+
     public static boolean shielded(RobotEntity r, ServerPlayer player) {
         return false;
     }

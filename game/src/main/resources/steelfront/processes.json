@@ -3679,5 +3679,61 @@
   "out": {},
   "fluid_in": {},
   "fluid_out": {}
+ },
+ {
+  "machine": "chemical_plant",
+  "time": 160,
+  "in": {
+   "carbon_fiber": 2
+  },
+  "out": {
+   "graphene_sheet": 2
+  },
+  "fluid_in": {
+   "petroleum_gas": 50
+  },
+  "fluid_out": {}
+ },
+ {
+  "machine": "chemical_plant",
+  "time": 220,
+  "in": {
+   "lithium_wire": 2,
+   "graphene_sheet": 1
+  },
+  "out": {
+   "superconductor": 2
+  },
+  "fluid_in": {
+   "nitrogen": 50
+  },
+  "fluid_out": {}
+ },
+ {
+  "machine": "laser_cutter",
+  "time": 80,
+  "in": {
+   "titanium_plate": 1
+  },
+  "out": {
+   "titanium_feather": 4
+  },
+  "fluid_in": {
+   "argon": 20
+  },
+  "fluid_out": {}
+ },
+ {
+  "machine": "centrifuge",
+  "time": 3600,
+  "in": {
+   "pure_core": 1,
+   "superconductor": 4
+  },
+  "out": {
+   "antigrav_core": 1
+  },
+  "fluid_in": {},
+  "fluid_out": {}
  }
 ]

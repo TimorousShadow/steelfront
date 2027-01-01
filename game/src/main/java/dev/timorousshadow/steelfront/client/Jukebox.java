@@ -102,7 +102,7 @@ public final class Jukebox {
         @Override
         public void tick() {
             if (view.pocket()) {
-                volume = view.deck.volume() / 100f;
+                volume = view.deck.volume() / 100f * dev.timorousshadow.steelfront.client.god.GodHud.duck();
                 return;
             }
             var camera = Minecraft.getInstance().gameRenderer.getMainCamera();
@@ -110,7 +110,7 @@ public final class Jukebox {
             x = mix.from().x;
             y = mix.from().y;
             z = mix.from().z;
-            volume = mix.volume() * view.deck.volume() / 100f * (Pocket.on() ? 0.2f : 1);
+            volume = mix.volume() * view.deck.volume() / 100f * (Pocket.on() ? 0.2f : 1) * dev.timorousshadow.steelfront.client.god.GodHud.duck();
         }
     }
 

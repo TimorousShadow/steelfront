@@ -6,6 +6,8 @@ import com.tacz.guns.api.event.common.GunFireEvent;
 import com.tacz.guns.api.event.common.GunMeleeEvent;
 import com.tacz.guns.api.event.common.GunShootEvent;
 import com.tacz.guns.config.common.AmmoConfig;
+import dev.timorousshadow.steelfront.god.God;
+import dev.timorousshadow.steelfront.god.GodView;
 import dev.timorousshadow.steelfront.vehicle.VehicleEntity;
 import dev.timorousshadow.steelfront.world.SafeZone;
 import net.minecraft.ChatFormatting;
@@ -18,6 +20,20 @@ import net.minecraftforge.eventbus.api.SubscribeEvent;
 
 public class GunBridge {
     private GunBridge() {
+    }
+
+    private static boolean still(LivingEntity shooter) {
+        if (shooter.level().isClientSide) {
+            GodView now = GodView.now;
+            return now.quiet() * 50L > System.currentTimeMillis() - GodView.at && now.inside(shooter.getX(), shooter.getZ());
+        }
+        if (!God.still(shooter.level(), shooter.blockPosition())) {
+            return false;
+        }
+        if (shooter instanceof ServerPlayer player) {
+            player.displayClientMessage(Component.literal("Your gun does not answer").withStyle(ChatFormatting.GOLD), true);
+        }
+        return true;
     }
 
     private static boolean held(LivingEntity shooter) {
@@ -35,14 +51,14 @@ public class GunBridge {
 
     @SubscribeEvent(priority = EventPriority.HIGHEST)
     public static void shoot(GunShootEvent event) {
-        if (held(event.getShooter())) {
+        if (still(event.getShooter()) || held(event.getShooter())) {
             event.setCanceled(true);
         }
     }
 
     @SubscribeEvent(priority = EventPriority.HIGHEST)
     public static void fire(GunFireEvent event) {
-        if (held(event.getShooter())) {
+        if (still(event.getShooter()) || held(event.getShooter())) {
             event.setCanceled(true);
         }
     }

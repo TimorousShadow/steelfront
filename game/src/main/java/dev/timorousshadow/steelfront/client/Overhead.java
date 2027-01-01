@@ -49,7 +49,7 @@ public final class Overhead {
         List<? extends Player> players = mc.level.players().stream().filter(p -> shows(mc, p)).sorted(Comparator.comparingDouble(p -> -p.getEyePosition().distanceToSqr(Hud.eye()))).toList();
         float z = 0;
         for (Player player : players) {
-            Vec3 at = player.getPosition(partial).add(0, player.getBbHeight() + 0.32 + GearLayer.tall(player), 0);
+            Vec3 at = player.getPosition(partial).add(0, player.getBbHeight() + 0.32 + GearLayer.tall(player) + (player.getItemBySlot(net.minecraft.world.entity.EquipmentSlot.HEAD).is(dev.timorousshadow.steelfront.god.GodItems.item("atef_crown")) ? 0.6 : 0), 0);
             float[] foot = Hud.project(at, w, h);
             float[] top = Hud.project(at.add(0, 1, 0), w, h);
             if (foot == null || top == null) {

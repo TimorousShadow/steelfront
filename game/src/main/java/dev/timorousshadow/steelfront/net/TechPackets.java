@@ -13,7 +13,7 @@ import net.minecraft.server.level.ServerPlayer;
 public final class TechPackets {
     public enum Act { LOOK, SWITCH, ALL_OFF, ALL_ON, START, STOP, ADD, REMOVE, NOTES }
 
-    public enum Break { LOOK, BREACH, GUESS, PAYLOAD, PURGE }
+    public enum Break { LOOK, BREACH, GUESS, PAYLOAD, PURGE, SWITCH, LINES_OFF, LINES_ON, ROBOT, ROBOTS_WAIT, ROBOTS_WORK, EJECT, FIT, UNFIT, TOGGLE, NOTICE }
 
     private TechPackets() {
     }
@@ -67,13 +67,18 @@ public final class TechPackets {
         }
     }
 
-    public record Hack(BlockPos at, Break act, java.util.UUID target, int value) {
+    public record Hack(BlockPos at, Break act, java.util.UUID target, int value, String text) {
+        public Hack(BlockPos at, Break act, java.util.UUID target, int value) {
+            this(at, act, target, value, "");
+        }
+
         public void write(FriendlyByteBuf buf) {
             buf.writeBlockPos(at).writeEnum(act).writeUUID(target).writeInt(value);
+            buf.writeUtf(text, 200);
         }
 
         public static Hack read(FriendlyByteBuf buf) {
-            return new Hack(buf.readBlockPos(), buf.readEnum(Break.class), buf.readUUID(), buf.readInt());
+            return new Hack(buf.readBlockPos(), buf.readEnum(Break.class), buf.readUUID(), buf.readInt(), buf.readUtf(200));
         }
 
         public void handle(ServerPlayer player) {

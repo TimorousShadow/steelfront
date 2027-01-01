@@ -78,6 +78,8 @@ public final class ClientSetup {
             Report.watch(Thread.currentThread());
             GunKeys.start();
             RelicFx.start();
+            dev.timorousshadow.steelfront.client.god.GodHud.start();
+            dev.timorousshadow.steelfront.client.god.GodFx.start();
             dev.timorousshadow.steelfront.net.RelicPackets.Ready.listener = RelicKeys::ready;
             net.minecraft.client.renderer.item.ItemProperties.register(Content.item("mob_repulsor"), new net.minecraft.resources.ResourceLocation(Steelfront.ID, "tier"), (stack, level, entity, seed) -> {
                 var tag = stack.getTagElement("BlockStateTag");
@@ -182,6 +184,9 @@ public final class ClientSetup {
         event.registerEntityRenderer(Content.GRAVE.get(), GraveRenderer::new);
         event.registerEntityRenderer(Content.RELIC_ENTITY.get(), RelicRenderer::new);
         event.registerEntityRenderer(Content.DRAGON.get(), DragonRenderer::new);
+        event.registerEntityRenderer(Content.GOD.get(), dev.timorousshadow.steelfront.client.god.GodRenderer::new);
+        event.registerEntityRenderer(Content.PILLAR.get(), dev.timorousshadow.steelfront.client.god.PillarRenderer::new);
+        event.registerEntityRenderer(Content.GUARD.get(), dev.timorousshadow.steelfront.client.god.GuardRenderer::new);
         event.registerBlockEntityRenderer(dev.timorousshadow.steelfront.industry.Industry.PYLON.get(), PylonRenderer::new);
         event.registerBlockEntityRenderer(dev.timorousshadow.steelfront.industry.Industry.SHOP.get(), ShopRenderer::new);
         if (dev.timorousshadow.steelfront.compat.Drives.here()) {
@@ -218,6 +223,7 @@ public final class ClientSetup {
     @SubscribeEvent
     public static void overlays(RegisterGuiOverlaysEvent event) {
         event.registerAbove(VanillaGuiOverlay.CROSSHAIR.id(), "hud", Hud::render);
+        event.registerAbove(VanillaGuiOverlay.CROSSHAIR.id(), "god", (gui, g, partial, w, h) -> dev.timorousshadow.steelfront.client.god.GodHud.render(g, partial, w, h));
         event.registerAbove(VanillaGuiOverlay.CROSSHAIR.id(), "relic", (gui, g, partial, w, h) -> {
             RelicFx.hud(g, partial, w, h);
             if (!Minecraft.getInstance().options.hideGui) {

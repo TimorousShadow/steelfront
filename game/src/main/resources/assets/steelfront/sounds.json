@@ -457,5 +457,133 @@
     "name": "steelfront:ringing"
    }
   ]
+ },
+ "god_omen": {
+  "sounds": [
+   {
+    "name": "steelfront:god_omen",
+    "stream": true
+   }
+  ]
+ },
+ "god_arrive": {
+  "sounds": [
+   {
+    "name": "steelfront:god_arrive",
+    "stream": true
+   }
+  ]
+ },
+ "god_taunt": {
+  "sounds": [
+   {
+    "name": "steelfront:god_taunt",
+    "stream": true
+   }
+  ]
+ },
+ "god_still": {
+  "sounds": [
+   {
+    "name": "steelfront:god_still",
+    "stream": true
+   }
+  ]
+ },
+ "god_pillars": {
+  "sounds": [
+   {
+    "name": "steelfront:god_pillars",
+    "stream": true
+   }
+  ]
+ },
+ "god_broken": {
+  "sounds": [
+   {
+    "name": "steelfront:god_broken",
+    "stream": true
+   }
+  ]
+ },
+ "god_judge": {
+  "sounds": [
+   {
+    "name": "steelfront:god_judge",
+    "stream": true
+   }
+  ]
+ },
+ "god_arise": {
+  "sounds": [
+   {
+    "name": "steelfront:god_arise",
+    "stream": true
+   }
+  ]
+ },
+ "god_fury": {
+  "sounds": [
+   {
+    "name": "steelfront:god_fury",
+    "stream": true
+   }
+  ]
+ },
+ "god_grief": {
+  "sounds": [
+   {
+    "name": "steelfront:god_grief",
+    "stream": true
+   }
+  ]
+ },
+ "god_slain": {
+  "sounds": [
+   {
+    "name": "steelfront:god_slain",
+    "stream": true
+   }
+  ]
+ },
+ "god_fear": {
+  "sounds": [
+   {
+    "name": "steelfront:god_fear",
+    "stream": true
+   }
+  ]
+ },
+ "god_death": {
+  "sounds": [
+   {
+    "name": "steelfront:god_death",
+    "stream": true
+   }
+  ]
+ },
+ "god_victory": {
+  "sounds": [
+   {
+    "name": "steelfront:god_victory",
+    "stream": true
+   }
+  ]
+ },
+ "god_laugh": {
+  "sounds": [
+   {
+    "name": "steelfront:god_laugh",
+    "stream": true
+   }
+  ]
+ },
+ "god_respect": {
+  "sounds": [
+   {
+    "name": "steelfront:god_respect",
+    "stream": true
+   }
+  ]
  }
 }

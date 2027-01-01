@@ -502,9 +502,9 @@ public class DevScreen extends DeskScreen {
             Draw.text(g, Face.BOLD, "x " + Math.max(1, number("count")), x + 194, y + 229 - Draw.half(Face.BOLD, 6.8f), 6.8f, Theme.WHITE);
         }
         field(g, "wait", "Do it later: minutes from now, 0 = now", "0", x + 20, y + 244, 150, true, 5);
-        Theme.divider(g, "Running", "", x + 334, y + 32, 186);
         JsonArray running = rows("live");
-        for (int i = 0; i < Math.min(5, running.size()); i++) {
+        Theme.divider(g, "Running", String.valueOf(running.size()), x + 334, y + 32, 186);
+        for (int i = 0; i < Math.min(3, running.size()); i++) {
             JsonObject e = running.get(i).getAsJsonObject();
             float ry = y + 48 + i * 19;
             well(g, x + 334, ry, 186, 17);
@@ -514,6 +514,7 @@ public class DevScreen extends DeskScreen {
         if (running.isEmpty()) {
             Draw.text(g, Face.TEXT, "No events right now", x + 336, y + 53, 6.8f, Theme.MUTED);
         }
+        osiris(g, wait);
         JsonArray plans = rows("plans");
         Theme.divider(g, "Planned", String.valueOf(plans.size()), x + 334, y + 150, 186);
         int at = from("plans", plans.size(), 5);
@@ -522,6 +523,7 @@ public class DevScreen extends DeskScreen {
             float ry = y + 166 + (i - at) * 19;
             int index = i;
             String what = switch (e.get("act").getAsString()) {
+                case "devgod" -> "Osiris, " + e.get("a").getAsString() + " min";
                 case "devhorror" -> "Night of terror, " + e.get("a").getAsString() + " min";
                 case "devsay" -> "Say: " + e.get("text").getAsString().replace("|", ", ");
                 case "devevent" -> events[Math.floorMod(e.get("a").getAsInt(), 3)];
@@ -537,5 +539,28 @@ public class DevScreen extends DeskScreen {
         if (plans.isEmpty()) {
             Draw.text(g, Face.TEXT, "Nothing planned", x + 336, y + 171, 6.8f, Theme.MUTED);
         }
+    }
+
+    private void osiris(GuiGraphics g, int wait) {
+        if (!data.has("god")) {
+            return;
+        }
+        JsonObject god = data.getAsJsonObject("god");
+        String stage = god.get("stage").getAsString();
+        long left = god.get("left").getAsLong(), slow = god.get("slow").getAsLong();
+        boolean on = !stage.equals("NONE"), counting = stage.equals("SIGNAL") && left > 0;
+        String now = switch (stage) {
+            case "SIGNAL" -> left > 0 ? span(left) : "Waiting";
+            case "AWAKENING" -> "Waking";
+            case "FIGHT" -> Math.round(god.get("health").getAsFloat() * 100) + "% left";
+            case "WON" -> "Beaten";
+            case "LOST" -> "He won";
+            default -> slow > 0 ? "Slow " + span(slow) : "Off";
+        };
+        Theme.divider(g, "Osiris", now, x + 334, y + 108, 186);
+        field(g, "signal", "Minutes", "10", x + 334, y + 117, 36, true, 2);
+        careful(g, wait > 0 ? "Plan" : "Start", x + 374, y + 125.1f, 44, !on, () -> ask("devgod", "", "start", number("signal") > 0 ? number("signal") : 10, 0, wait));
+        button(g, "Skip wait", x + 422, y + 125.1f, 58, 18, CALM, counting, () -> ask("devgod", "", "skip", 0, 0, 0));
+        careful(g, "Stop", x + 484, y + 125.1f, 36, on || slow > 0, () -> ask("devgod", "", "stop", 0, 0, 0));
     }
 }

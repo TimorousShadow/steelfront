@@ -40,6 +40,8 @@ public class MachineScreen extends AbstractContainerScreen<MachineMenu> {
             case NO_OIL -> "No oil here";
             case FULL -> "Output full";
             case STOPPED -> "Stopped";
+            case NO_SERVER -> "Needs a server";
+            case SAVING -> "Saving power";
         };
     }
 

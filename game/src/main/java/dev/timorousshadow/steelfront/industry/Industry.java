@@ -154,7 +154,7 @@ public final class Industry {
         block("motion_sensor", dev.timorousshadow.steelfront.tech.SensorBlock::new);
         block("speaker", () -> new dev.timorousshadow.steelfront.tech.DecorBlock(Block.box(3, 2, 8, 13, 14, 16), 0));
         block("firewall_unit", () -> new dev.timorousshadow.steelfront.tech.DecorBlock(Block.box(1, 0, 1, 15, 8, 15), 3));
-        block("decoy_server", () -> new dev.timorousshadow.steelfront.tech.DecorBlock(Block.box(0, 0, 0, 16, 16, 16), 0));
+        block("decoy_server", dev.timorousshadow.steelfront.tech.DecoyBlock::new);
         block("neon_sign", () -> new dev.timorousshadow.steelfront.build.SignBlock(false));
         block("flagpole", () -> new dev.timorousshadow.steelfront.build.SignBlock(true));
         for (net.minecraft.world.item.DyeColor c : net.minecraft.world.item.DyeColor.values()) {

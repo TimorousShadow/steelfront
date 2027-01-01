@@ -1,0 +1,114 @@
+{
+ "omen": {
+  "mood": "dread",
+  "text": "I have slept beneath the sand for four thousand years... and you woke me... with ENGINES.",
+  "start": 1.6,
+  "end": 10.48,
+  "length": 14.98
+ },
+ "arrive": {
+  "mood": "pride",
+  "text": "Kneel. I am OSIRIS. Every wire, every wheel, every spark you own... was MINE before you had a NAME!",
+  "start": 1.6,
+  "end": 14.8,
+  "length": 19.3
+ },
+ "taunt": {
+  "mood": "contempt",
+  "text": "You bring me guns? I have weighed kings... against a FEATHER.",
+  "start": 1.6,
+  "end": 7.92,
+  "length": 12.42
+ },
+ "still": {
+  "mood": "command",
+  "text": "Your machines remember their master. BE STILL!",
+  "start": 1.6,
+  "end": 5.52,
+  "length": 10.02
+ },
+ "pillars": {
+  "mood": "command",
+  "text": "Rise, pillars of the underworld. Drink the light from their cities.",
+  "start": 1.6,
+  "end": 7.84,
+  "length": 12.34
+ },
+ "broken": {
+  "mood": "anger",
+  "text": "You would break MY temple? Then you will carry its stones... forever.",
+  "start": 1.6,
+  "end": 8.16,
+  "length": 12.66
+ },
+ "judge": {
+  "mood": "dread",
+  "text": "Your heart is on the scale... and it is HEAVY.",
+  "start": 1.6,
+  "end": 8.08,
+  "length": 12.58
+ },
+ "arise": {
+  "mood": "command",
+  "text": "Sleepers of the sand... your king calls you. ARISE!",
+  "start": 1.6,
+  "end": 6.8,
+  "length": 11.3
+ },
+ "fury": {
+  "mood": "fury",
+  "text": "Enough. I gave you fire... and you built THIS? I will take it ALL back!",
+  "start": 1.6,
+  "end": 10.16,
+  "length": 14.66
+ },
+ "grief": {
+  "mood": "grief",
+  "text": "I was torn apart once... by my own brother. You are not even the first... to betray me.",
+  "start": 1.6,
+  "end": 10.8,
+  "length": 15.3
+ },
+ "slain": {
+  "mood": "calm",
+  "text": "Another name... for my book of the dead.",
+  "start": 1.6,
+  "end": 4.96,
+  "length": 9.46
+ },
+ "fear": {
+  "mood": "fear",
+  "text": "No... this cannot be. The river... does not run backwards!",
+  "start": 1.6,
+  "end": 7.36,
+  "length": 11.86
+ },
+ "death": {
+  "mood": "tired",
+  "text": "Then keep your fire, little makers. But all things... return to the sand.",
+  "start": 1.6,
+  "end": 9.76,
+  "length": 14.26
+ },
+ "victory": {
+  "mood": "joy",
+  "text": "It is done. Your lights go dark... one by one. Sleep now.",
+  "start": 1.6,
+  "end": 10.64,
+  "length": 15.14
+ },
+ "laugh": {
+  "mood": "joy",
+  "text": "Run, little makers... RUN.",
+  "start": 1.6,
+  "end": 7.52,
+  "length": 12.02
+ },
+ "respect": {
+  "mood": "calm",
+  "text": "You still stand? Hm. I had forgotten... what courage looks like.",
+  "start": 1.6,
+  "end": 7.6,
+  "length": 12.1
+ }
+}

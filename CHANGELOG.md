@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.15.1, 1 January 2027
+
+- **No more crash on old versions:** If your game and the server have different versions, you now get a message instead of a crash. Update in the launcher, then join again.
+
+## 0.15.0, 1 January 2027
+
+- **Servers run your base:** Machines and robots on faction land now need a server rack. Every faction gets one for free, and it needs no power or cables.
+- **Command centre:** Right-click a rack to see your power, switch machines on or off, give robots orders and read the log.
+- **Daily orders:** Each day your server asks for three things your machines can make. Finish one and your treasury gets paid. You keep the items.
+- **Levels and modules:** Your server earns XP when your machines finish items. Each level gives a slot for a module, such as faster machines or room for more robots.
+- **Automation:** Your server can save power when batteries run low, shut down hot reactors and throw out unknown drives.
+- **Breach drive:** Put one on an enemy rack, then break in from a computer. You get 5 more attempts and no time limit, but only once.
+- **Decoy server:** Put one near your rack. Once a day it catches an attacker who finds the code, and shows you where they are.
+- **Icarus wings:** You can now build them yourself. It is a very long craft that needs a nuclear reactor and Create machines.
+
 ## 0.14.2, 1 January 2027
 
 - **A quiet End:** The dragon is gone, and so are its egg and the credits. The way home is always open, and a gateway leads to the outer islands.

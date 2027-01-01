@@ -1,4 +1,4 @@
-# Downloads in version 0.14.2
+# Downloads in version 0.15.1
 
 Everything the launcher can put on your PC, with the exact file it accepts. A file with any other SHA-256 is refused.
 
@@ -6,7 +6,7 @@ This page is generated from [`manifest.json`](launcher/dist/launcher/manifest.js
 
 | File | What it is | Size | Downloaded from |
 |---|---|---|---|
-| Steelfront | The game itself. Source in [`game/`](game) | 15.1 MB | steelfront.xyz |
+| Steelfront | The game itself. Source in [`game/`](game) | 19.3 MB | steelfront.xyz |
 | [Embeddium](https://modrinth.com/mod/embeddium) | Faster rendering | 1.3 MB | cdn.modrinth.com |
 | [Oculus](https://modrinth.com/mod/oculus) | Shader support | 2.7 MB | cdn.modrinth.com |
 | [FerriteCore](https://modrinth.com/mod/ferrite-core) | Uses less memory | 120 KB | cdn.modrinth.com |
@@ -33,7 +33,7 @@ The Forge installer also downloads the libraries Forge needs, from Forge's and M
 ## SHA-256
 
 ```text
-63548080b862e6199533a68fd933c8ee002f36bfe3d6346c49eb92ca812ac739  mods/steelfront.jar
+33261cea5d2defd640896e1f51c42c5159c0367c247ae081aea256891d81b7b6  mods/steelfront.jar
 eed3d1325f2acc2fd4e69bb495e5ccb91d962126ac5330f0582ebc2a3daf47fb  mods/embeddium.jar
 0945df0cba0f62b3901dd80c3268e5311b770ece78c78037a45db12ac0425fef  mods/oculus.jar
 9c2c9396a49e796d88497758caa4637d2bcbb433c318e2dd9cebcffbaf0f6c54  mods/ferritecore.jar
@@ -61,7 +61,7 @@ e40df8ac71558cd2fdf8ea07286c87414dd202db3c1bf589502a19e5a4cc6b51  steelfront-lau
 
 ## Direct links
 
-- `mods/steelfront.jar`: <https://steelfront.xyz/launcher/steelfront-0.14.2-63548080.jar>
+- `mods/steelfront.jar`: <https://steelfront.xyz/launcher/steelfront-0.15.1-33261cea.jar>
 - `mods/embeddium.jar`: <https://cdn.modrinth.com/data/sk9rgfiA/versions/UTbfe5d1/embeddium-0.3.31%2Bmc1.20.1.jar>
 - `mods/oculus.jar`: <https://cdn.modrinth.com/data/GchcoXML/versions/iQ1SwGc3/oculus-mc1.20.1-1.8.0.jar>
 - `mods/ferritecore.jar`: <https://cdn.modrinth.com/data/uXXizFIs/versions/DG5Fn9Sz/ferritecore-6.0.1-forge.jar>

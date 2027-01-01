@@ -43,6 +43,10 @@ public class Fleet extends SavedData {
         return null;
     }
 
+    public static JsonObject list(ServerPlayer player, Faction mine) {
+        return null;
+    }
+
     static void send(ServerPlayer player) {
     }
 }

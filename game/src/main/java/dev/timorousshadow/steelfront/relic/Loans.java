@@ -16,6 +16,7 @@ public class Loans extends SavedData {
     }
 
     public final Map<UUID, Loan> all = new HashMap<>();
+    public final Map<UUID, java.util.Set<String>> owned = new HashMap<>();
 
     public static Loans of(MinecraftServer server) {
         return null;
@@ -30,10 +31,17 @@ public class Loans extends SavedData {
         return null;
     }
 
+    public void own(ServerPlayer p, String id) {
+    }
+
     public void lend(ServerPlayer to, String id, int minutes) {
     }
 
     public int take(String name, String id) {
+        return 0;
+    }
+
+    public int disown(UUID who, String id) {
         return 0;
     }
 

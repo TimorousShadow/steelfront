@@ -12,7 +12,7 @@ import net.minecraftforge.network.PacketDistributor;
 import net.minecraftforge.network.simple.SimpleChannel;
 
 public final class Net {
-    private static final String VERSION = "1";
+    private static final String VERSION = Steelfront.RELEASE;
     private static final SimpleChannel CHANNEL = NetworkRegistry.newSimpleChannel(Steelfront.id("main"), () -> VERSION, VERSION::equals, VERSION::equals);
     private static int next;
 
@@ -35,6 +35,9 @@ public final class Net {
         client(RelicPackets.Verdict.class, RelicPackets.Verdict::write, RelicPackets.Verdict::read, RelicPackets.Verdict::handle);
         client(RelicPackets.Ready.class, RelicPackets.Ready::write, RelicPackets.Ready::read, RelicPackets.Ready::handle);
         server(RelicPackets.Cast.class, RelicPackets.Cast::write, RelicPackets.Cast::read, RelicPackets.Cast::handle);
+        client(GodPackets.View.class, GodPackets.View::write, GodPackets.View::read, GodPackets.View::handle);
+        client(GodPackets.Say.class, GodPackets.Say::write, GodPackets.Say::read, GodPackets.Say::handle);
+        client(GodPackets.Act.class, GodPackets.Act::write, GodPackets.Act::read, GodPackets.Act::handle);
         client(FxPacket.class, FxPacket::write, FxPacket::read, FxPacket::handle);
         client(FieldPacket.class, FieldPacket::write, FieldPacket::read, FieldPacket::handle);
         server(DevPackets.Ask.class, DevPackets.Ask::write, DevPackets.Ask::read, DevPackets.Ask::handle);

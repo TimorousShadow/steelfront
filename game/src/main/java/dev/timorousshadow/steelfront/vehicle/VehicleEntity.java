@@ -80,6 +80,7 @@ public class VehicleEntity extends Entity {
     public boolean recorder;
     String why = "Hit by weapons";
     Vec3 air = Vec3.ZERO;
+    private boolean stalled;
     private int coaxShots;
     public float spin, spinO, gear = 1, gearO = 1;
     private final VehicleInput[] inputs;
@@ -552,6 +553,7 @@ public class VehicleEntity extends Entity {
                     inputs[i] = VehicleInput.NONE;
                 }
             }
+            stall();
             if (spec.flight != null) {
                 listen(seat("driver"));
                 Flight.tick(this, inputs[seat("driver")]);
@@ -605,6 +607,23 @@ public class VehicleEntity extends Entity {
         if (entityData.get(SHOTS) != lastShots) {
             lastShots = entityData.get(SHOTS);
             recoil = 1;
+        }
+    }
+
+    private void stall() {
+        if (dev.timorousshadow.steelfront.god.God.still(level(), blockPosition())) {
+            if (engineOn()) {
+                stalled = true;
+                entityData.set(ENGINE, false);
+            }
+            if (spec.flight != null && !wrecked() && air.y < -0.4) {
+                air = new Vec3(air.x, -0.4, air.z);
+            }
+        } else if (stalled) {
+            stalled = false;
+            if (!wrecked() && fuel() > 0 && health("engine") > 0 && !getPassengers().isEmpty()) {
+                entityData.set(ENGINE, true);
+            }
         }
     }
 

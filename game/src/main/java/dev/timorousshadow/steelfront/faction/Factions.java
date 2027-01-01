@@ -126,6 +126,9 @@ public class Factions extends SavedData {
         if (dev.timorousshadow.steelfront.world.SafeZone.guards(level, chunk.x, chunk.z)) {
             return "Land in the safe zone can't be claimed";
         }
+        if (dev.timorousshadow.steelfront.god.God.lies(level, chunk.x, chunk.z)) {
+            return "Nobody can claim land around the signal right now";
+        }
         if (dev.timorousshadow.steelfront.world.Events.near(level, chunk.x, chunk.z)) {
             return "Land around an outpost can't be claimed";
         }

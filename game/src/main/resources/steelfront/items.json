@@ -1698,5 +1698,67 @@
   "name": "Isotope therapy",
   "info": "Use it on a sick bay bed. Removes the lasting damage of old radiation doses.",
   "stack": 4
+ },
+ "graphene_sheet": {
+  "name": "Graphene sheet",
+  "info": "Pressed in a chemical plant from carbon fibre. The start of the wing skin."
+ },
+ "superconductor": {
+  "name": "Superconductor coil",
+  "info": "Supercooled graphene and lithium. Carries huge current with no loss."
+ },
+ "titanium_feather": {
+  "name": "Titanium feather",
+  "info": "A single wing feather, cut on the laser under argon."
+ },
+ "antigrav_core": {
+  "name": "Antigravity core",
+  "info": "A reactor pure core wound with superconductor until it floats. The heart of flight.",
+  "stack": 16
+ },
+ "levitation_coil": {
+  "name": "Levitation coil",
+  "info": "Three superconductor rings around a magnet. Pushes against the ground.",
+  "stack": 16
+ },
+ "feather_array": {
+  "name": "Feather array",
+  "info": "A fan of titanium feathers laced with wire.",
+  "stack": 16
+ },
+ "wing_spar": {
+  "name": "Wing spar",
+  "info": "The load-bearing bone of the wing.",
+  "stack": 16
+ },
+ "servo_joint": {
+  "name": "Servo joint",
+  "info": "A powered hinge that folds and beats the wing.",
+  "stack": 16
+ },
+ "flight_computer": {
+  "name": "Flight computer",
+  "info": "Reads your motion and trims the wings a thousand times a second.",
+  "stack": 16
+ },
+ "aether_capacitor": {
+  "name": "Aether capacitor",
+  "info": "A plutonium cell that holds the charge the coils drink.",
+  "stack": 16
+ },
+ "wing_frame": {
+  "name": "Wing frame",
+  "info": "Spars, feathers and servos assembled into one wing.",
+  "stack": 8
+ },
+ "avionics_pack": {
+  "name": "Avionics pack",
+  "info": "The brain and battery of the wings in one sealed box.",
+  "stack": 8
+ },
+ "breach_drive": {
+  "name": "Breach drive",
+  "info": "Plug it into an enemy server. Your next break-in has no time limit and 5 more attempts. Used up each time.",
+  "stack": 4
  }
 }

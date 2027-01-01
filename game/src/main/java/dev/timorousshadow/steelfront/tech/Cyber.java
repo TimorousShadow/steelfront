@@ -35,7 +35,7 @@ public class Cyber extends SavedData {
         public int[] code;
         public int tries, wall;
         public long until;
-        public boolean warned, open;
+        public boolean warned, open, drive;
         public final List<int[]> guesses = new ArrayList<>();
     }
 
@@ -59,7 +59,7 @@ public class Cyber extends SavedData {
         return 0;
     }
 
-    private void hold(String key, long time) {
+    public void hold(String key, long time) {
     }
 
     public static List<RackEntity> racks(MinecraftServer server, Faction f) {
@@ -100,11 +100,18 @@ public class Cyber extends SavedData {
         return null;
     }
 
+    static void boost(Session s) {
+    }
+
     public static int[] marks(int[] code, int[] guess) {
         return null;
     }
 
     private static String guess(ServerPlayer player, int packed) {
+        return null;
+    }
+
+    private static String span(int ticks) {
         return null;
     }
 

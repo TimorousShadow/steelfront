@@ -4684,6 +4684,110 @@
   }
  },
  {
+  "result": "levitation_coil",
+  "count": 1,
+  "category": "Parts",
+  "ingredients": {
+   "superconductor": 8,
+   "magnet": 4,
+   "lithium_cell": 4
+  }
+ },
+ {
+  "result": "feather_array",
+  "count": 1,
+  "category": "Parts",
+  "ingredients": {
+   "titanium_feather": 32,
+   "graphene_sheet": 4,
+   "titanium_wire": 8
+  }
+ },
+ {
+  "result": "wing_spar",
+  "count": 1,
+  "category": "Parts",
+  "ingredients": {
+   "carbon_fiber": 12,
+   "tungsten_rod": 6,
+   "titanium_gear": 4
+  }
+ },
+ {
+  "result": "servo_joint",
+  "count": 1,
+  "category": "Parts",
+  "ingredients": {
+   "servo": 4,
+   "titanium_gear": 4,
+   "control_unit": 2
+  }
+ },
+ {
+  "result": "flight_computer",
+  "count": 1,
+  "category": "Electronics",
+  "ingredients": {
+   "processor": 3,
+   "gyroscope": 2,
+   "fiber_optic_cable": 4,
+   "circuit_board": 4
+  }
+ },
+ {
+  "result": "aether_capacitor",
+  "count": 1,
+  "category": "Nuclear",
+  "ingredients": {
+   "plutonium": 1,
+   "battery_pack": 4,
+   "superconductor": 4
+  }
+ },
+ {
+  "result": "wing_frame",
+  "count": 1,
+  "category": "Parts",
+  "ingredients": {
+   "wing_spar": 2,
+   "feather_array": 2,
+   "servo_joint": 4,
+   "levitation_coil": 2
+  }
+ },
+ {
+  "result": "avionics_pack",
+  "count": 1,
+  "category": "Electronics",
+  "ingredients": {
+   "flight_computer": 1,
+   "aether_capacitor": 1,
+   "fiber_optic_cable": 8
+  }
+ },
+ {
+  "result": "breach_drive",
+  "count": 1,
+  "category": "Electronics",
+  "ingredients": {
+   "processor": 2,
+   "memory_module": 2,
+   "radio_module": 1,
+   "plastic_sheet": 4
+  }
+ },
+ {
+  "result": "icarus_wings",
+  "count": 1,
+  "category": "Gear",
+  "ingredients": {
+   "wing_frame": 2,
+   "avionics_pack": 1,
+   "antigrav_core": 1,
+   "create:precision_mechanism": 4
+  }
+ },
+ {
   "result": "conveyor_belt",
   "count": 8,
   "category": "Machines",

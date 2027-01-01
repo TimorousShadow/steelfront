@@ -72,7 +72,7 @@ public final class LookAt {
     public static void render(GuiGraphics g, LocalPlayer player, float w, float h) {
         Minecraft mc = Minecraft.getInstance();
         boolean sample = mc.screen instanceof LayoutScreen;
-        if (mc.screen != null && !sample) {
+        if (mc.screen != null && !sample || !sample && dev.timorousshadow.steelfront.client.god.GodHud.loud()) {
             return;
         }
         HitResult hit = mc.hitResult;

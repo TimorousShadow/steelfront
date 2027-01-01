@@ -11,6 +11,9 @@ public final class Borders {
     }
 
     public static boolean may(Level level, BlockPos from, BlockPos to) {
+        if (to != null && level instanceof ServerLevel land && dev.timorousshadow.steelfront.god.Desert.covers(land, to)) {
+            return false;
+        }
         if (!(level instanceof ServerLevel server) || from == null || to == null || from.getX() >> 4 == to.getX() >> 4 && from.getZ() >> 4 == to.getZ() >> 4) {
             return true;
         }

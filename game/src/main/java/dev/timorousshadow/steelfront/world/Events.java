@@ -5,6 +5,7 @@ import dev.timorousshadow.steelfront.Steelfront;
 import dev.timorousshadow.steelfront.economy.Bank;
 import dev.timorousshadow.steelfront.faction.Faction;
 import dev.timorousshadow.steelfront.faction.Factions;
+import dev.timorousshadow.steelfront.god.God;
 import dev.timorousshadow.steelfront.net.EventPacket;
 import dev.timorousshadow.steelfront.net.EventPacket.Kind;
 import dev.timorousshadow.steelfront.net.EventPacket.Mark;
@@ -14,6 +15,7 @@ import dev.timorousshadow.steelfront.net.NoticePacket;
 import dev.timorousshadow.steelfront.nuclear.Fallout;
 import dev.timorousshadow.steelfront.trade.CrateEntity;
 import dev.timorousshadow.steelfront.vehicle.VehicleEntity;
+import com.mojang.brigadier.arguments.IntegerArgumentType;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.HashSet;
@@ -180,5 +182,9 @@ public class Events extends SavedData {
 
     @SubscribeEvent
     public static void commands(RegisterCommandsEvent event) {
+    }
+
+    private static int osiris(net.minecraft.commands.CommandSourceStack source, String what, int value) {
+        return 0;
     }
 }

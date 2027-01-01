@@ -47,7 +47,7 @@ public final class Layout {
         add("look", "Looking at", "Name, tool and live state of what you look at", When.FOOT, true, false, (w, h) -> new float[]{w / 2 - 75, 8 + (strip() ? 23 : 0) + (moved("alert") ? 0 : Alert.used), 150, 42});
         add("quest", "Tutorial", "Your current step", When.FOOT, true, false, (w, h) -> new float[]{w - 146, 165, 138, 67});
         add("events", "Events", "Drops, crashes, storms and outposts", When.FOOT, true, false, (w, h) -> new float[]{w - 146, QuestScreen.active() ? 236 : 165, 138, 79});
-        add("notice", "Announcements", "Messages from the staff", When.ALWAYS, true, false, (w, h) -> new float[]{w / 2 - Notice.WIDE / 2, Math.max(moved("alert") ? 64 : Math.max(64, 14 + (strip() ? 23 : 0) + Alert.used), h * 0.2f), Notice.WIDE, Notice.HIGH});
+        add("notice", "Announcements", "Messages from the staff", When.ALWAYS, true, false, (w, h) -> new float[]{w / 2 - Notice.WIDE / 2, Math.max(moved("alert") ? 64 : Math.max(64, 14 + (strip() ? 23 : 0) + Alert.used + dev.timorousshadow.steelfront.client.god.GodHud.tall), h * 0.2f), Notice.WIDE, Notice.HIGH});
         add("card", "Target card", "The vehicle you look at", When.FOOT, true, false, (w, h) -> new float[]{w - 166, 69, 158, 92});
         add("heading", "Compass", "A compass strip on foot", When.FOOT, false, false, (w, h) -> new float[]{w / 2 - 114, 7, 228, 20});
         add("compass", "Vehicle compass", "With the hull direction", When.VEHICLE, true, false, (w, h) -> new float[]{w / 2 - 114, 5, 228, 35});
@@ -60,7 +60,7 @@ public final class Layout {
         add("strike", "Strike details", "When your land is the target", When.ALWAYS, true, false, (w, h) -> riding() ? new float[]{6, 6, 114, 124} : new float[]{w - 122, 163, 114, 124});
         add("feed", "Kill feed", "Who killed whom, and with what", When.ALWAYS, true, false, (w, h) -> new float[]{w - 8 - KillFeed.WIDE, KillFeed.base(h) - KillFeed.TALL, KillFeed.WIDE, KillFeed.TALL});
         add("playing", "Now playing", "Songs you can hear, loudest on top", When.ALWAYS, true, false, NowPlaying::spot);
-        add("hits", "Hit report", "What your shot did", When.ALWAYS, true, false, (w, h) -> new float[]{w / 2 - 103, strip() ? riding() ? 100 : 88 : 66, 206, 66});
+        add("hits", "Hit report", "What your shot did", When.ALWAYS, true, false, (w, h) -> new float[]{w / 2 - 103, Math.max(strip() ? riding() ? 100 : 88 : 66, 8 + (strip() ? 23 : 0) + Alert.used + dev.timorousshadow.steelfront.client.god.GodHud.tall), 206, 66});
         add("radiation", "Radiation", "Geiger counter and dose", When.ALWAYS, true, false, (w, h) -> new float[]{w - 142, 8, 134, 58});
         add("effects", "Effects", "Active effects and time left", When.ALWAYS, true, false, (w, h) -> new float[]{8, 147, 98, 48});
         add("keys", "Keystrokes", "Movement keys and mouse buttons", When.ALWAYS, false, true, (w, h) -> new float[]{w - 200, h - 184, 66, 70});

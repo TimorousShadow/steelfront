@@ -3,6 +3,7 @@ package dev.timorousshadow.steelfront.industry;
 import dev.timorousshadow.steelfront.world.Blueprint;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Set;
 import java.util.Map;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -32,7 +33,7 @@ import net.minecraftforge.items.ItemHandlerHelper;
 import net.minecraftforge.items.ItemStackHandler;
 
 public class MachineEntity extends BlockEntity {
-    public enum Status { IDLE, RUNNING, NO_POWER, NO_INPUT, NO_FUEL, NO_WATER, NO_SUN, NO_SKY, NO_OIL, FULL, STOPPED }
+    public enum Status { IDLE, RUNNING, NO_POWER, NO_INPUT, NO_FUEL, NO_WATER, NO_SUN, NO_SKY, NO_OIL, FULL, STOPPED, NO_SERVER, SAVING }
 
     public static final java.util.Set<MachineEntity> LIVE = java.util.Collections.newSetFromMap(new java.util.WeakHashMap<>());
     public final Industry.Machine spec;
@@ -186,8 +187,23 @@ public class MachineEntity extends BlockEntity {
     }
 
     private float fast = 1, gain = 1;
+    private boolean cut, paused;
+    private static final Set<String> MANUAL = Set.of("cooling_tower", "desalination_plant", "water_treatment", "lake_condenser", "emergency_tank", "waste_vault", "cleaner_robot");
+
+    public boolean led() {
+        return !MANUAL.contains(id) && switch (spec.kind) {
+            case PROCESS, EXTRACTOR, PUMPJACK, FARM, WORKS, LAB -> true;
+            default -> false;
+        };
+    }
 
     private void step(ServerLevel level) {
+    }
+
+    private boolean makes() {
+        Industry.Kind k = spec.kind;
+        return k == Industry.Kind.SOLAR || k == Industry.Kind.WIND || k == Industry.Kind.BURNER || k == Industry.Kind.BOILER || k == Industry.Kind.TURBINE || k == Industry.Kind.PUMP
+            || k == Industry.Kind.PUMPJACK || k == Industry.Kind.PROCESS || k == Industry.Kind.EXTRACTOR || k == Industry.Kind.FARM || k == Industry.Kind.WORKS;
     }
 
     public int signal() {

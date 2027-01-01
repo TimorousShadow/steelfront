@@ -29,8 +29,9 @@ import java.util.UUID;
 
 public class HackScreen extends PaperScreen {
     private static final int[] INKS = {0xFFE5484D, 0xFFF2A93B, 0xFFF4E04D, 0xFF35B86B, 0xFF4F8FE8, 0xFFB57BF2};
-    private static final String[] NAMES = {"Stop production", "Cut the power", "Copy their logs"};
-    private static final String[] TEXTS = {"Their processing machines stop for 3 minutes.", "Batteries and generators stop sending power for 1 minute.", "Read what their server recorded. Does no damage."};
+    private static final String[] NAMES = {"Stop production", "Cut the power", "Copy their logs", "Stop their robots"};
+    private static final String[] TEXTS = {"Their processing machines stop for 3 minutes.", "Batteries and generators stop sending power for 1 minute.", "Read what their server recorded. Does no damage.", "Every robot they own freezes for 3 minutes."};
+    private static final int ROWS = 9;
     private final BlockPos desk;
     private final int[] pick = new int[Cyber.LENGTH];
     private CompoundTag data;
@@ -118,7 +119,7 @@ public class HackScreen extends PaperScreen {
             Theme.box(g, x + 18, ry, 434, 22, Theme.BOX);
             Draw.diamond(g, x + 29, ry + 11, 3, 0xFF000000 | t.getInt("Colour"));
             Draw.text(g, Face.PIXEL, Draw.clip(Face.PIXEL, t.getString("Name"), 7, 108), x + 39, ry + 11 - Draw.half(Face.PIXEL, 7), 7, Theme.WHITE);
-            Draw.text(g, Face.TEXT, Draw.clip(Face.TEXT, no.isEmpty() ? "Firewall " + t.getInt("Wall") + " of 4" : no, 6.6f, 196), x + 156, ry + 11 - Draw.half(Face.TEXT, 6.6f), 6.6f, Theme.MUTED);
+            Draw.text(g, Face.TEXT, Draw.clip(Face.TEXT, no.isEmpty() ? "Firewall " + t.getInt("Wall") + " of 4" + (t.getBoolean("Drive") ? ". Your drive is plugged in" : "") : no, 6.6f, 196), x + 156, ry + 11 - Draw.half(Face.TEXT, 6.6f), 6.6f, Theme.MUTED);
             Theme.solid(g, "Break in", x + 364, ry + 3, 82, 16, Theme.RED, no.isEmpty(), over(x + 364, ry + 3, 82, 16), false);
         }
         Draw.text(g, Face.TEXT, said.isEmpty() ? "Failing tells them who and where you are." : said, x + 18, y + 270, 7, said.isEmpty() ? Theme.MUTED : Theme.YELLOW);
@@ -129,9 +130,10 @@ public class HackScreen extends PaperScreen {
         int used = all.length / 6;
         int tries = s.getInt("Tries");
         long left = Math.max(0, s.getInt("Left") - (Util.getMillis() - got));
-        Theme.header(g, "Breaking into " + s.getString("Name"), left / 1000 + " seconds left", x + 18, y + 44, 434);
-        for (int i = 0; i < tries; i++) {
-            float ry = y + 61 + i * 24;
+        Theme.header(g, "Breaking into " + s.getString("Name"), s.getInt("Left") < 0 ? "No time limit" : left / 1000 + " seconds left", x + 18, y + 44, 434);
+        int first = Mth.clamp(used - ROWS + 1, 0, Math.max(0, tries - ROWS));
+        for (int i = first; i < Math.min(tries, first + ROWS); i++) {
+            float ry = y + 61 + (i - first) * 24;
             Theme.box(g, x + 18, ry, 258, 22, i == used ? 0xFF3A3947 : Theme.BOX);
             Draw.text(g, Face.PIXEL, String.valueOf(i + 1), x + 27, ry + 11 - Draw.half(Face.PIXEL, 7), 7, Theme.MUTED);
             for (int j = 0; j < Cyber.LENGTH; j++) {
@@ -167,11 +169,11 @@ public class HackScreen extends PaperScreen {
         long left = Math.max(0, s.getInt("Left") - (Util.getMillis() - got));
         Theme.header(g, "Inside " + s.getString("Name"), left / 1000 + " seconds left", x + 18, y + 44, 434);
         for (int i = 0; i < NAMES.length; i++) {
-            float ry = y + 64 + i * 62;
-            Theme.box(g, x + 18, ry, 434, 54, Theme.BOX);
-            Draw.text(g, Face.PIXEL, NAMES[i], x + 32, ry + 14, 9, Theme.WHITE);
-            Draw.text(g, Face.TEXT, TEXTS[i], x + 32, ry + 32, 7, Theme.MUTED);
-            Theme.solid(g, "Run", x + 356, ry + 16, 82, 22, Theme.RED, true, over(x + 356, ry + 16, 82, 22), false);
+            float ry = y + 62 + i * 49;
+            Theme.box(g, x + 18, ry, 434, 45, Theme.BOX);
+            Draw.text(g, Face.PIXEL, NAMES[i], x + 32, ry + 10, 9, Theme.WHITE);
+            Draw.text(g, Face.TEXT, TEXTS[i], x + 32, ry + 27, 7, Theme.MUTED);
+            Theme.solid(g, "Run", x + 356, ry + 11, 82, 22, Theme.RED, true, over(x + 356, ry + 11, 82, 22), false);
         }
         Draw.text(g, Face.TEXT, "You can pick one. After that they are protected for 30 minutes.", x + 18, y + 262, 7, Theme.MUTED);
     }
@@ -193,7 +195,7 @@ public class HackScreen extends PaperScreen {
         if (data.contains("Session")) {
             if (data.getCompound("Session").getBoolean("Open")) {
                 for (int i = 0; i < NAMES.length; i++) {
-                    if (over(x + 356, y + 80 + i * 62, 82, 22)) {
+                    if (over(x + 356, y + 73 + i * 49, 82, 22)) {
                         ask(Break.PAYLOAD, Util.NIL_UUID, i);
                         click(0.7f);
                         return true;
